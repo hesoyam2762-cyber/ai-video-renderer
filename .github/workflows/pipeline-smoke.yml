@@ -1,0 +1,24 @@
+name: Verify rendering pipeline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify production infrastructure
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f .github/workflows/render.yml
+          test -f scripts/Download-GitHubArtifactParallel.ps1
+          test -f director-protocol-v3/AGENTS.md
+          test -f template-one-config/pipeline/credential-map.json
+          grep -q 'default: "20"' .github/workflows/render.yml
+          grep -q 'max-parallel: 20' .github/workflows/render.yml
+          grep -q 'hesoyam2762-cyber/ai-video-renderer' template-one-config/pipeline/credential-map.json
