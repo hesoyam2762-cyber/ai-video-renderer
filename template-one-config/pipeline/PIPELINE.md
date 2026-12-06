@@ -7,7 +7,7 @@ The canonical operating standards are `pipeline/MASTER_VIDEO_PRODUCTION_STANDARD
 ## Input contract
 
 - The user supplies the final script. Preserve its wording unless editing is explicitly requested.
-- Use authenticated real visuals for every named real subject. Use generated imagery for abstractions, metaphors, reconstructions, or subjects that do not exist as a specific real object. Generic stock footage is not a default source.
+- Use authenticated real visuals for every named real subject. Image generation is disabled until the user explicitly enables it again. Use sourced real media and bespoke Remotion motion graphics for abstractions, metaphors, and reconstructions. Generic stock footage is not a default source.
 - Split narration into logically complete sections of no more than 1000 words. Generate each section with `gemini-3.8-flash-tts`, voice `Algenib`, and join the validated sections into one seamless final track before timing the picture.
 
 ## Production sequence
@@ -54,8 +54,8 @@ This folder structure is reusable infrastructure. It does not prescribe scene co
 
 ## Medium decisions
 
-- Use generated imagery for worlds, people, objects, atmosphere, metaphor, scale, and emotionally memorable tableaux.
-- Seek the strongest available real photograph, official image, document, screenshot, map, interface, or other exact visual for every semantic beat. If an appropriate real asset cannot be used, generate a photorealistic replacement for non-specific subjects or a clearly framed reconstruction.
+- Do not generate imagery. Build worlds, atmosphere, metaphor, scale, and emotionally memorable tableaux from exact sourced visuals, screen recordings, editorial montage, and bespoke Remotion staging.
+- Seek the strongest available real photograph, official image, document, screenshot, map, interface, or other exact visual for every semantic beat. If an appropriate real asset cannot be used, create a clearly framed code-built reconstruction or explanatory scene rather than a synthetic image.
 - There is no fixed image percentage. Use as many meaningfully different images as the script supports; 30% is not an image target or cap.
 - Use motion graphics for relationships, quantities, processes, geography, hierarchy, causality, time, comparison, and other ideas that become clearer when diagrammed.
 - Use a hybrid shot when the image provides context and graphics identify, measure, connect, reveal, or transform something anchored in that image.
@@ -74,7 +74,7 @@ This folder structure is reusable infrastructure. It does not prescribe scene co
 - Transitions must grow from adjacent ideas, shapes, movement, light, scale, or color. Do not attach a transition pack after editing.
 - Pacing follows meaning, event boundaries, syntax, pauses, expectation, and emotional release. Deliberate stillness is allowed when it creates attention, comprehension, or emotional weight.
 - The film must read as one directed work with a logical beginning, development, and ending; scenes should hand off attention through object, gesture, motion, shape, sound, light, scale, or causality.
-- Generated images within one film share an image bible: lens, lighting, materials, realism, palette, texture, people treatment, negative space, and prohibited clichés.
+- Sourced visuals within one film share a treatment bible: crop, contrast, palette, texture, people treatment, negative space, annotation language, and prohibited clichés.
 - A graphic overlay must reduce cognitive work. Generic HUDs, decorative particles, repeated neon outlines, and data rain are forbidden unless the subject specifically requires them.
 
 ## What may be reused

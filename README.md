@@ -1,6 +1,6 @@
 # AI Video Renderer
 
-One public repository renders all films. Each film lives in `films/<film-id>` and keeps its own Remotion composition, timing, generated imagery, and one continuous narration track.
+One public repository renders all films. Each film lives in `films/<film-id>` and keeps its own Remotion composition, timing, sourced real media, and one continuous narration track. Image generation is disabled in the active pipeline.
 
 ## Current film
 
@@ -12,7 +12,9 @@ One public repository renders all films. Each film lives in `films/<film-id>` an
 
 ## Rendering
 
-Run the **Render video in parallel** workflow from the Actions tab. The default run splits the film into 12 independent frame ranges, renders them on separate GitHub-hosted runners, then joins the video losslessly and adds the narration once.
+Run the **Cloud delivery: render, QA, publish** workflow from the Actions tab for the complete cloud path, or **Render video in parallel** for render-only work. The default render splits the film into 20 independent frame ranges, renders them on separate GitHub-hosted runners, then joins the video losslessly and adds the narration once.
+
+For a cloud-created film, first run **Generate cloud narration** after committing `films/<film-id>/narration/sections.json`. Use its successful run ID when starting **Cloud delivery: render, QA, publish**. This guarantees that timing work and final assembly use the same Algenib narration artifact. See `CLOUD_PIPELINE.md` for the full path and credential map.
 
 The final MP4 is uploaded as the `ai-reality-gap-2026-11-21-final` workflow artifact. Intermediate chunks and the final artifact are retained for one day to minimize storage use.
 

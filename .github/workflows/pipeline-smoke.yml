@@ -16,9 +16,16 @@ jobs:
         run: |
           set -euo pipefail
           test -f .github/workflows/render.yml
+          test -f .github/workflows/generate-narration.yml
+          test -f .github/workflows/cloud-delivery.yml
+          test -f scripts/generate_gemini_tts.py
           test -f scripts/Download-GitHubArtifactParallel.ps1
           test -f director-protocol-v3/AGENTS.md
           test -f template-one-config/pipeline/credential-map.json
           grep -q 'default: "20"' .github/workflows/render.yml
           grep -q 'max-parallel: 20' .github/workflows/render.yml
           grep -q 'hesoyam2762-cyber/ai-video-renderer' template-one-config/pipeline/credential-map.json
+          jq -e '.services.image_generation.enabled == false' template-one-config/pipeline/credential-map.json >/dev/null
+          jq -e '.services.gemini_tts.github_secret == "GEMINI_API_KEY"' template-one-config/pipeline/credential-map.json >/dev/null
+          jq -e '.services.youtube.github_secret == "YOUTUBE_TOKEN_JSON"' template-one-config/pipeline/credential-map.json >/dev/null
+          python -m py_compile scripts/generate_gemini_tts.py

@@ -1,0 +1,73 @@
+name: Cloud delivery - render, QA, publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: Validated film directory name under films/
+        required: true
+        type: string
+      shards:
+        description: Number of parallel render jobs
+        required: true
+        default: "20"
+        type: choice
+        options:
+          - "4"
+          - "8"
+          - "12"
+          - "16"
+          - "20"
+      narration_run_id:
+        description: Successful Generate cloud narration workflow run ID
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: cloud-delivery-${{ inputs.film }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: Validate cloud film package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check required files and disabled image generation
+        shell: bash
+        env:
+          FILM: ${{ inputs.film }}
+        run: |
+          set -euo pipefail
+          film_dir="films/${FILM}"
+          test -f "${film_dir}/render-config.json"
+          test -f "${film_dir}/package-lock.json"
+          test -f "${film_dir}/packaging/youtube-metadata.json"
+          test -f "${film_dir}/packaging/thumbnail-final.png"
+          test -f "${film_dir}/packaging/captions.en.vtt"
+          test -f "template-one-config/pipeline/credential-map.json"
+          jq -e '.services.image_generation.enabled == false' \
+            template-one-config/pipeline/credential-map.json >/dev/null
+
+  render:
+    name: Render and assemble
+    needs: preflight
+    uses: ./.github/workflows/render.yml
+    with:
+      film: ${{ inputs.film }}
+      shards: ${{ inputs.shards }}
+      narration_run_id: ${{ inputs.narration_run_id }}
+
+  publish:
+    name: QA and publish to YouTube
+    needs: render
+    uses: ./.github/workflows/publish-youtube.yml
+    with:
+      film: ${{ inputs.film }}
+      render_run_id: ${{ needs.render.outputs.render_run_id }}
+    secrets: inherit

@@ -1,6 +1,19 @@
 name: Publish rendered film to YouTube
 
 on:
+  workflow_call:
+    inputs:
+      film:
+        description: Film directory name under films/
+        required: true
+        type: string
+      render_run_id:
+        description: Successful render workflow run containing the final artifact
+        required: true
+        type: string
+    secrets:
+      YOUTUBE_TOKEN_JSON:
+        required: true
   workflow_dispatch:
     inputs:
       film:

@@ -1,6 +1,26 @@
 name: Render video in parallel
 
 on:
+  workflow_call:
+    inputs:
+      film:
+        description: Film directory name under films/
+        required: true
+        type: string
+      shards:
+        description: Number of parallel render jobs
+        required: false
+        default: "20"
+        type: string
+      narration_run_id:
+        description: Optional narration workflow run containing the exact voice artifact
+        required: false
+        default: ""
+        type: string
+    outputs:
+      render_run_id:
+        description: Workflow run containing the final render artifact
+        value: ${{ jobs.assemble.outputs.render_run_id }}
   workflow_dispatch:
     inputs:
       film:
@@ -21,6 +41,7 @@ on:
           - "20"
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -151,8 +172,35 @@ jobs:
       - render
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      render_run_id: ${{ steps.run-info.outputs.render_run_id }}
     steps:
       - uses: actions/checkout@v5
+
+      - id: run-info
+        name: Record artifact run
+        run: echo "render_run_id=${GITHUB_RUN_ID}" >> "${GITHUB_OUTPUT}"
+
+      - name: Download exact cloud narration
+        if: ${{ inputs.narration_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.film }}-narration
+          path: cloud-narration
+          run-id: ${{ inputs.narration_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Stage cloud narration at the configured path
+        if: ${{ inputs.narration_run_id != '' }}
+        shell: bash
+        env:
+          FILM: ${{ inputs.film }}
+          AUDIO_FILE: ${{ needs.plan.outputs.audio_file }}
+        run: |
+          set -euo pipefail
+          target="films/${FILM}/public/${AUDIO_FILE}"
+          mkdir -p "$(dirname "${target}")"
+          cp cloud-narration/voice.wav "${target}"
 
       - name: Download rendered parts
         uses: actions/download-artifact@v4

@@ -40,7 +40,9 @@ Use:
 
 Do not ask the user optional production questions. Make professional decisions from the script, current research, project registry, and platform requirements. Pause only for a genuinely required account authentication, policy confirmation, missing locked input, or external service failure that cannot be recovered safely.
 
-Before production, run `pipeline/Initialize-TemplateOneMachine.ps1`. Install or refresh the canonical project skill copy when needed and verify that Gemini TTS, YouTube OAuth, GitHub rendering, and optional Colab access are available. Never place plaintext keys or reusable OAuth refresh tokens in the project, Git history, render logs, chat, or generated metadata.
+Before production, run `pipeline/Initialize-TemplateOneMachine.ps1` when working locally, or use the repository/cloud preflight when working in Codex Cloud. Install or refresh the canonical project skill copy when needed and verify that Gemini TTS, YouTube OAuth, GitHub rendering, and optional Colab access are available. Never place plaintext keys or reusable OAuth refresh tokens in the project, Git history, render logs, chat, or generated metadata.
+
+Image generation is disabled until the user explicitly enables it again. Do not call an image-generation service for film frames or thumbnails. Source exact real visuals and construct abstractions, reconstructions, packaging, and explanatory imagery from those sources plus bespoke Remotion/code-built graphics.
 
 ## Delivery definition
 
@@ -48,7 +50,7 @@ Template One is complete only when:
 
 - the final film has passed picture, timing, evidence, sound, rights/source, encoding, and whole-film QA;
 - the MP4 filename matches the chosen final YouTube title as closely as Windows permits;
-- the thumbnail is generated once as a finished asset unless generation fails objectively;
+- the thumbnail is assembled once as a finished 16:9 asset from exact sourced visuals, typography, and code-built composition; no image-generation API is used;
 - the English title, description, five focused tags, six hashtags, and five to eight factual chapters are prepared from the actual runtime;
 - YouTube receives the video, custom thumbnail, captions, `Unlisted` privacy, `Not made for kids`, English language fields, and `containsSyntheticMedia=true`;
 - YouTube processing succeeds and the settings are verified through the official API;

@@ -1,3 +1,7 @@
+# Active image policy
+
+Image generation is disabled until the user explicitly enables it again. Any later generated-image or one-request thumbnail instruction is inactive. Build the film and thumbnail from exact sourced visuals, screenshots, screen recordings, typography, and bespoke Remotion/code-built composition.
+
 # Template One production standard
 
 ## What stays consistent
@@ -119,3 +123,4 @@ Poll processing to `succeeded`. Verify the exact current title, description, fiv
 ### 11. Durable memory
 
 Register delivered and materially rejected creative directions in `pipeline/creative-registry.json`. Keep only compact metadata required for anti-repetition, evidence, source-risk, delivery verification, and later performance learning. After enough YouTube data exists, create a performance review without converting one result into a universal rule.
+

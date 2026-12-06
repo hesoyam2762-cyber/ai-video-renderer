@@ -25,6 +25,9 @@ if (-not (Test-Path -LiteralPath $credentialMapPath)) {
 $credentialMap = Get-Content -LiteralPath $credentialMapPath -Raw | ConvertFrom-Json
 $expectedGitHubAccount = [string]$credentialMap.services.github.account
 $expectedGitHubRepository = [string]$credentialMap.services.github.repository
+$geminiGitHubSecret = [string]$credentialMap.services.gemini_tts.github_secret
+$youtubeGitHubSecret = [string]$credentialMap.services.youtube.github_secret
+$imageGenerationDisabled = -not [bool]$credentialMap.services.image_generation.enabled
 if (-not (Test-Path -LiteralPath (Join-Path $canonicalSkill 'SKILL.md'))) {
     throw "Canonical Template One skill is missing: $canonicalSkill"
 }
@@ -42,6 +45,8 @@ $ghCommand = Get-Command gh -ErrorAction SilentlyContinue
 $ghAuthenticated = $false
 $ghExpectedAccountActive = $false
 $ghRepositoryReachable = $false
+$ghGeminiSecretPresent = $false
+$ghYouTubeSecretPresent = $false
 if ($ghCommand) {
     & $ghCommand.Source auth status --hostname github.com 2>$null | Out-Null
     $ghAuthenticated = $LASTEXITCODE -eq 0
@@ -51,6 +56,11 @@ if ($ghCommand) {
         if ($ghExpectedAccountActive) {
             & $ghCommand.Source repo view $expectedGitHubRepository --json nameWithOwner 2>$null | Out-Null
             $ghRepositoryReachable = $LASTEXITCODE -eq 0
+            if ($ghRepositoryReachable) {
+                $secretNames = @(& $ghCommand.Source secret list --repo $expectedGitHubRepository --json name --jq '.[].name' 2>$null)
+                $ghGeminiSecretPresent = $secretNames -contains $geminiGitHubSecret
+                $ghYouTubeSecretPresent = $secretNames -contains $youtubeGitHubSecret
+            }
         }
     }
 }
@@ -68,10 +78,15 @@ $checks = [ordered]@{
     github_expected_account_active = $ghExpectedAccountActive
     github_repository = $expectedGitHubRepository
     github_repository_reachable = $ghRepositoryReachable
+    github_gemini_secret = $geminiGitHubSecret
+    github_gemini_secret_present = $ghGeminiSecretPresent
+    github_youtube_secret = $youtubeGitHubSecret
+    github_youtube_secret_present = $ghYouTubeSecretPresent
+    image_generation_disabled = $imageGenerationDisabled
     colab_optional = $true
 }
 
-$checks['ready_for_default_template_one'] =
+$checks['ready_for_local_template_one'] =
     $checks.canonical_skill_present -and
     $checks.installed_skill_present -and
     $checks.gemini_tts_secret_present -and
@@ -80,5 +95,15 @@ $checks['ready_for_default_template_one'] =
     $checks.github_authenticated -and
     $checks.github_expected_account_active -and
     $checks.github_repository_reachable
+
+$checks['ready_for_cloud_template_one'] =
+    $checks.github_authenticated -and
+    $checks.github_expected_account_active -and
+    $checks.github_repository_reachable -and
+    $checks.github_gemini_secret_present -and
+    $checks.github_youtube_secret_present -and
+    $checks.image_generation_disabled
+
+$checks['ready_for_default_template_one'] = $checks.ready_for_cloud_template_one
 
 $checks | ConvertTo-Json -Depth 4

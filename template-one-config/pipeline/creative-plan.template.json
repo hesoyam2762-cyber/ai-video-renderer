@@ -21,7 +21,7 @@
   "audience_effect": "What the viewer should understand and feel",
   "narrative_topology": "discovery | transformation | comparison | journey | accumulation | investigation | cause-and-effect | custom",
   "visual_world": "The spatial, material, lighting, and atmospheric world",
-  "dominant_medium": "generated-imagery | motion-graphics | hybrid | custom",
+  "dominant_medium": "real-media | motion-graphics | hybrid | custom",
   "image_language": "Lens, framing, realism, lighting, texture, people treatment, and negative-space logic",
   "motion_grammar": [
     "Meaning-driven motion rule one",
@@ -67,7 +67,7 @@
       "attention_delta": "What changes in understanding, evidence, emotion, or expectation",
       "event_boundary": "Why this beat begins and ends here",
       "purpose": "The information or emotional job",
-      "medium": "generated-image | motion-graphic | hybrid | kinetic-type | custom",
+      "medium": "real-media | screenshot | screen-recording | motion-graphic | hybrid | kinetic-type | custom",
       "evidence": "Exact source, authenticated real subject, data, document, or clearly labeled reconstruction",
       "source_status": "official | public-web-editorial-use | owned | licensed | permission | public-domain | creative-commons | generated | pending",
       "motion": "Meaning-driven movement",

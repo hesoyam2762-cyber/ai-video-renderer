@@ -1,0 +1,45 @@
+name: Generate cloud narration
+
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: Film directory name under films/
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: narration-${{ inputs.film }}
+  cancel-in-progress: false
+
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Generate one continuous Algenib narration
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          python scripts/generate_gemini_tts.py \
+            --sections "films/${{ inputs.film }}/narration/sections.json" \
+            --output "cloud-narration/voice.wav" \
+            --metadata "cloud-narration/narration-metadata.json"
+
+      - name: Upload narration for timing and final assembly
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.film }}-narration
+          path: cloud-narration/
+          if-no-files-found: error
+          retention-days: 7

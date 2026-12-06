@@ -6,7 +6,18 @@ The canonical Template One skill lives at `project-skills/template-one-video-pro
 
 This makes the workflow, configuration, cleanup policy, render method, QA gates, publication settings, and service map portable with the project.
 
-## Machine-secure access layer
+## Cloud-secure access layer
+
+The default production path is cloud-first and does not depend on the user's computer remaining on:
+
+- Codex Cloud works in `hesoyam2762-cyber/ai-video-renderer`.
+- GitHub Actions uses `GEMINI_API_KEY` for Gemini TTS and `YOUTUBE_TOKEN_JSON` for YouTube delivery.
+- GitHub's automatic workflow token handles repository reads and workflow artifacts; no personal access token is stored in the repository.
+- The complete render, assembly, QA, and publication path is `.github/workflows/cloud-delivery.yml`.
+
+The old `arm8083-max/ai-video-renderer` repository is legacy history only. Do not dispatch new jobs or write new production files there.
+
+## Local fallback access layer
 
 Reusable credentials remain in the machine's protected stores:
 
@@ -15,11 +26,11 @@ Reusable credentials remain in the machine's protected stores:
 - GitHub Actions access: GitHub CLI token in the operating-system credential store.
 - Google Colab: the official Colab CLI/account session and the reusable `video-render-t4` session when present.
 
-All chats on the same computer reuse these locations automatically. Cleanup must never delete them.
+All chats on the same computer reuse these locations automatically. Cleanup must never delete them. These files are fallbacks and are not required by cloud jobs.
 
 ## New computer behavior
 
-Secrets must not be committed into the project or a public repository. Therefore a new computer requires a one-time secure bootstrap:
+Secrets must not be committed into the project or a public repository. A new computer does not need provider authentication when the work stays in Codex Cloud and GitHub Actions. Local execution still requires a one-time secure bootstrap:
 
 1. Copy or clone the workspace.
 2. Run `pipeline/Initialize-TemplateOneMachine.ps1 -InstallSkill`.
@@ -28,8 +39,8 @@ Secrets must not be committed into the project or a public repository. Therefore
 5. Complete one GitHub CLI login for the renderer repository.
 6. Authenticate the official Colab CLI only if a GPU task actually needs Colab.
 
-After this bootstrap, every chat in the project can use the same APIs without reconfiguration.
+After this bootstrap, every local chat in the project can use the same APIs without reconfiguration. Cloud production remains independent of the computer.
 
 It is technically unsafe to make active provider sessions appear on an unrelated computer without either transferring secrets or authenticating that computer. Do not solve portability by storing plaintext keys, OAuth refresh tokens, browser cookies, or passwords in `AGENTS.md`, project files, Git, chat, or render artifacts.
 
-If zero-interaction machine changes become mandatory, use a private external secret vault or dedicated remote workflows with repository secrets. That is a separate security decision because it grants persistent remote access to the YouTube channel and API billing project.
+Repository secrets are the approved zero-interaction machine-change mechanism for the current cloud pipeline. Never copy their plaintext values into Codex instructions, commits, logs, or artifacts.

@@ -10,4 +10,5 @@ output/
 *.log
 .DS_Store
 Thumbs.db
+.tmp-cloud-tts/
 

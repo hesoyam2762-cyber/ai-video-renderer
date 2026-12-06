@@ -1,3 +1,6 @@
+ACTIVE PIPELINE OVERRIDE — 2026-12-06
+Image generation is disabled until the user explicitly enables it again. Any later section that describes generated film frames, reconstructions, or thumbnails is inactive during this period. Use exact sourced real media, screenshots, screen recordings, and bespoke Remotion/code-built graphics instead. Historical records remain unchanged.
+
 ЕДИНЫЙ СТАНДАРТ СОЗДАНИЯ, РЕНДЕРИНГА И ПУБЛИКАЦИИ ВИДЕО
 Версия: 2.0
 Дата фиксации: 28 ноября 2026 года
@@ -1311,3 +1314,4 @@ https://support.google.com/youtube/answer/6304325
 30) после накопления достаточных данных создать performance-review и записать доказательные уроки в реестр.
 
 Конечная планка: зритель должен воспринимать результат как работу профессиональной студии, а не как автоматически собранное видео.
+

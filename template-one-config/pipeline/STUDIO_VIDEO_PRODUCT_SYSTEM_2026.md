@@ -1,3 +1,7 @@
+# Active pipeline override — 2026-12-06
+
+Image generation is disabled until the user explicitly enables it again. Any later discussion of generated film frames, reconstructions, or thumbnails is inactive during this period. Use exact sourced real media, screenshots, screen recordings, and bespoke Remotion/code-built graphics instead. Historical records remain unchanged.
+
 # Система студийного YouTube-видеопродукта — 2026
 
 Версия: 1.0  
@@ -641,3 +645,4 @@ Retention-график не трактуется механически:
 - YouTube 2026 — reducing repetitive low-quality AI content: https://blog.youtube/inside-youtube/the-future-of-youtube-2026/
 
 Источники задают принципы и измерения, но не универсальную формулу хита. Конкретная режиссура всегда выводится из сценария, зрителя, темы, доказательств и фактических данных канала.
+

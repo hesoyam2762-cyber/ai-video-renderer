@@ -16,6 +16,9 @@
   "delivery_end": "verified unlisted YouTube upload",
   "portable_project_configuration": true,
   "plaintext_secrets_in_project": false,
-  "new_machine_requires_one_time_provider_authentication": true,
-  "last_verified": "2026-11-29T21:19:00+03:00"
+  "new_machine_requires_one_time_provider_authentication": false,
+  "cloud_repository": "hesoyam2762-cyber/ai-video-renderer",
+  "cloud_delivery_workflow": ".github/workflows/cloud-delivery.yml",
+  "image_generation_enabled": false,
+  "last_verified": "2026-12-06T19:30:00+03:00"
 }
