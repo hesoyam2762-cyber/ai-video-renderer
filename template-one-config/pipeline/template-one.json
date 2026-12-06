@@ -1,0 +1,21 @@
+{
+  "name": "Template One",
+  "aliases": [
+    "Шаблон 1",
+    "шаблон один",
+    "Template One"
+  ],
+  "status": "active",
+  "benchmark_project": "ai-shutdown-resistance-2026-11-29",
+  "canonical_skill": "project-skills/template-one-video-production/SKILL.md",
+  "installed_skill": "%USERPROFILE%/.codex/skills/template-one-video-production/SKILL.md",
+  "machine_preflight": "pipeline/Initialize-TemplateOneMachine.ps1",
+  "credential_map": "pipeline/credential-map.json",
+  "cleanup_helper": "%USERPROFILE%/.codex/skills/template-one-video-production/scripts/Invoke-TemplateOneCleanup.ps1",
+  "cleanup_timing": "after choosing the next project id and before research or asset generation",
+  "delivery_end": "verified unlisted YouTube upload",
+  "portable_project_configuration": true,
+  "plaintext_secrets_in_project": false,
+  "new_machine_requires_one_time_provider_authentication": true,
+  "last_verified": "2026-11-29T21:19:00+03:00"
+}

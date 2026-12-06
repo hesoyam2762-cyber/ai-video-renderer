@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "similarity_threshold": 0.58,
+  "recent_comparison_count": 8,
+  "entries": [
+    {
+      "project_id": "ai-image-montage-demo-2026-11-21",
+      "status": "delivered",
+      "concept_thesis": "AI innovation explained through a sequence of generated editorial stills",
+      "narrative_topology": "linear showcase",
+      "visual_world": "polished futuristic editorial images",
+      "dominant_medium": "generated-imagery",
+      "image_language": "cinematic widescreen stills with centered hero subjects",
+      "motion_grammar": [
+        "slow push-in",
+        "slow lateral pan",
+        "cross dissolve"
+      ],
+      "transition_families": [
+        "cross dissolve"
+      ],
+      "composition_system": "full-bleed hero still with text overlay",
+      "typography_behavior": "headline overlay over each still",
+      "camera_language": "uniform Ken Burns movement",
+      "pacing_curve": "regular image replacement near five-second intervals",
+      "palette_logic": "cinematic cool technology palette",
+      "signature_motifs": [
+        "five-second still cadence",
+        "slow push on every still",
+        "headline over hero image"
+      ],
+      "anti_motifs": [
+        "fixed image interval",
+        "identical Ken Burns movement",
+        "montage of isolated stills"
+      ],
+      "review_notes": "Useful proof of rendering, but too regular and template-like for the target pipeline."
+    },
+    {
+      "project_id": "signal-infographic-2026-11-21",
+      "status": "delivered",
+      "concept_thesis": "AI progress shown as an evolving digital signal system",
+      "narrative_topology": "seven-section progression",
+      "visual_world": "dark navy signal laboratory with neon accents",
+      "dominant_medium": "motion-graphics",
+      "image_language": "abstract data surfaces, nodes, waves, and panels",
+      "motion_grammar": [
+        "waveform tracing",
+        "node linking",
+        "card reveal",
+        "continuous progress rail"
+      ],
+      "transition_families": [
+        "signal wipe",
+        "neon line continuation"
+      ],
+      "composition_system": "diagonal grid with modular information cards",
+      "typography_behavior": "small technical labels plus large section headings",
+      "camera_language": "flat interface camera with occasional depth push",
+      "pacing_curve": "seven evenly legible semantic sections",
+      "palette_logic": "dark navy with cyan, violet, and lime signals",
+      "signature_motifs": [
+        "bottom progress rail",
+        "neon node network",
+        "technical signal cards"
+      ],
+      "anti_motifs": [
+        "persistent progress rail",
+        "dense small labels",
+        "neon data dashboard"
+      ],
+      "review_notes": "Clear in places, but overfilled and visually close to a reusable technology dashboard."
+    },
+    {
+      "project_id": "remotion-editorial-2026-11-21",
+      "status": "delivered",
+      "concept_thesis": "AI innovation framed as a high-energy editorial technology broadcast",
+      "narrative_topology": "chaptered escalation",
+      "visual_world": "dark WebGL editorial space with luminous geometry",
+      "dominant_medium": "motion-graphics",
+      "image_language": "large kinetic type, panels, radial flows, and linework",
+      "motion_grammar": [
+        "kinetic headline scale",
+        "panel slide",
+        "radial data flow",
+        "HUD time progression"
+      ],
+      "transition_families": [
+        "chapter cut",
+        "geometric wipe",
+        "line expansion"
+      ],
+      "composition_system": "large headline plus modular cards and persistent interface chrome",
+      "typography_behavior": "oversized kinetic headings with technical captions",
+      "camera_language": "WebGL depth travel and graphic punch-ins",
+      "pacing_curve": "chapter-based pulse with recurring interface beats",
+      "palette_logic": "black and navy with lime, cyan, and violet",
+      "signature_motifs": [
+        "top chapter HUD",
+        "bottom segmented progress",
+        "radial dataflow"
+      ],
+      "anti_motifs": [
+        "persistent HUD",
+        "chapter-card template",
+        "tech-noir grid",
+        "segmented progress bar"
+      ],
+      "review_notes": "More polished, but carried too many recurring interface elements and a recognizable template rhythm."
+    },
+    {
+      "project_id": "documentary-hybrid-attempt-2026-11-21",
+      "status": "rejected",
+      "concept_thesis": "AI innovation illustrated by documentary photographs supported by explanatory graphics",
+      "narrative_topology": "fixed seven-scene documentary sequence",
+      "visual_world": "real-world documentary photography with clean editorial overlays",
+      "dominant_medium": "hybrid",
+      "image_language": "external photographs, source labels, generated plates, and editorial headlines",
+      "motion_grammar": [
+        "photo push-in",
+        "source label reveal",
+        "graphic annotation",
+        "progress tracking"
+      ],
+      "transition_families": [
+        "photo dissolve",
+        "editorial wipe"
+      ],
+      "composition_system": "photo plus headline plus supporting annotation and progress",
+      "typography_behavior": "documentary source captions and editorial headings",
+      "camera_language": "slow documentary photo movement",
+      "pacing_curve": "fixed photo and infographic alternation across seven scenes",
+      "palette_logic": "restrained documentary grade with technology accents",
+      "signature_motifs": [
+        "source-tag montage",
+        "fixed photo-motion alternation",
+        "persistent progress"
+      ],
+      "anti_motifs": [
+        "stock or documentary sourcing",
+        "source captions",
+        "fixed hybrid alternation",
+        "seven-scene structure"
+      ],
+      "review_notes": "Rejected after the visual-source brief changed: the pipeline must use generated imagery and motion graphics rather than stock or external photography."
+    },
+    {
+      "project_id": "ai-reality-gap-2026-11-21",
+      "concept_thesis": "Every confident AI claim is placed on a tactile measuring table where perceived value separates from observed outcome, leaving the viewer with a method rather than a verdict.",
+      "narrative_topology": "forensic calibration loop from claim through measurement and discrepancy to personal agency",
+      "visual_world": "A warm editorial calibration workshop built from matte paper, graphite, glass, brushed metal, optical instruments, physical models, and controlled directional light.",
+      "dominant_medium": "hybrid generated imagery and perspective-integrated explanatory motion",
+      "image_language": "Cinematic 35mm and 50mm editorial photography, tactile macro inserts, partial human presence through hands and silhouettes, restrained depth of field, warm practical light, visible material imperfections, and planned negative space for measurements.",
+      "motion_grammar": [
+        "Numbers gain physical mass and alter the balance or geometry of the photographed scene",
+        "Measurement lines trace only the causal relationship currently explained by the narration",
+        "Printed claims are cut, folded, weighed, or recalibrated into observed evidence",
+        "Selective light and focus reveal the true variable while the rest of the frame becomes still"
+      ],
+      "transition_families": [
+        "A measurement line extends beyond one object and becomes the horizon or axis of the next idea",
+        "Material match cuts connect circles, paper edges, shadows, and machine parts across periods",
+        "A claim printed on a surface folds or turns to expose the evidence on its reverse side"
+      ],
+      "composition_system": "Asymmetric editorial depth with one measurable hero object, generous quiet space, and evidence anchored directly to physical geometry rather than interface panels.",
+      "typography_behavior": "Very short phrases and numbers appear as projected, embossed, stamped, or physically printed evidence; there is no persistent chapter chrome, subtitle wall, or decorative microcopy.",
+      "camera_language": "Tactile macro dollies, motivated lateral reveals, occasional overhead evidence-table views, and decisive locked holds when the narration asks the viewer to judge.",
+      "pacing_curve": "A sharp numerical cold open contracts into patient historical investigation, tightens during failures and investment pressure, opens during the underestimated-benefits reversal, accelerates through the five-question protocol, and resolves in a long reflective final hold.",
+      "palette_logic": "Warm paper and graphite establish reality; vermilion marks claims and risk; cobalt marks measured evidence; restrained green appears only when a verified benefit is established.",
+      "signature_motifs": [
+        "A thin calibration scar visibly separates expected from observed values",
+        "An evidence shadow reveals a truer measurement than the attractive object casting it",
+        "A physical balance responds to abstract percentages as if they had real weight"
+      ],
+      "anti_motifs": [
+        "persistent HUD or chapter bar",
+        "bottom progress rail",
+        "neon node network or technology dashboard",
+        "fixed image replacement interval",
+        "identical Ken Burns movement",
+        "fixed alternation between image and infographic",
+        "seven-scene structure",
+        "stock or documentary web imagery"
+      ],
+      "intentional_reuse": [],
+      "status": "rejected",
+      "registered_at": "2026-11-21T20:14:48.298217+00:00",
+      "review_notes": "User rejected the delivered calibration-film direction: sparse generated stills changed too slowly; abstract lines, dots, and labels were semantically weak and mistimed against narration. Do not reuse the calibration/balance metaphor, long still holds, decorative node-line overlays, or act-level rather than word-level synchronization."
+    },
+    {
+      "project_id": "neural-evolution-atlas-2026-11-22",
+      "concept_thesis": "Один редакционный атлас последовательно превращается из фотографии в текст, код, изображение, видео и в конце — в открытую поверхность человеческого выбора.",
+      "narrative_topology": "accumulation-and-acceleration into human choice",
+      "visual_world": "Тактильный светлый редакционный стол без буквальной имитации бумаги: крупные цветовые поля, выверенная журнальная сетка, плоские слои, тонкие контуры и свободное пространство.",
+      "dominant_medium": "hybrid",
+      "image_language": "Сгенерированные изображения выглядят как дорогая современная журнальная фотография с естественным светом, ясным героем, спокойной палитрой и заранее оставленным пространством для смысловой графики; кадрирование меняется только по смыслу речи.",
+      "motion_grammar": [
+        "Каждая новая способность физически вырастает из предыдущей формы холста",
+        "Слово из речи запускает соответствующее действие на точном кадре из timings.json",
+        "Камера движется между общим планом атласа и крупным планом одного доказательства",
+        "Активный объект насыщен цветом, а уже пройденные способности остаются спокойным контекстом"
+      ],
+      "transition_families": [
+        "Край текущей страницы продолжает движение и становится рамкой следующего инструмента",
+        "Маска изображения раскрывается из формы, которая уже была в предыдущем кадре",
+        "Финальная временная шкала собирается из реально показанных ранее панелей"
+      ],
+      "composition_system": "12-колоночная журнальная сетка с одним доминирующим объектом, переменной крупностью и отрицательным пространством; все подписи привязаны к предмету, который объясняют.",
+      "typography_behavior": "Короткие ключевые слова входят на своих речевых таймкодах, меняют композицию и уходят вместе с мыслью; нет постоянных заголовков, декоративных подписей и стен субтитров.",
+      "camera_language": "Мягкие наезды и боковые перелёты по cubic-bezier, затем точные спокойные остановки на смысловых словах; никаких одинаковых Ken Burns-движений.",
+      "pacing_curve": "Спокойное узнавание кошки, быстрое раскрытие текста и кода, чувственный подъём на изображениях и видео, затем физическое сжатие интервалов и просторная финальная пауза выбора.",
+      "palette_logic": "Тёплый бумажный фон и почти чёрный текст создают доверие; cobalt отмечает расширение способности, vermilion — момент нового скачка, sage — уже усвоенный слой.",
+      "signature_motifs": [
+        "Одна форма-рамка меняет функцию при переходе от фотографии к тексту, коду, изображению и видео",
+        "Расстояния между панелями материально сокращаются ровно на словах о сокращении промежутков",
+        "Последняя пустая панель реагирует только на слово «мы», передавая инициативу человеку"
+      ],
+      "anti_motifs": [
+        "мультфильм и кодовые персонажи",
+        "голые линии и точки как самостоятельный визуал",
+        "тёмный неоновый технологический фон",
+        "постоянный HUD или progress bar",
+        "декоративные подписи без связи с речью",
+        "фиксированный ритм смены кадров",
+        "случайная карточная сетка",
+        "калибровочные весы и измерительная лаборатория"
+      ],
+      "intentional_reuse": [],
+      "status": "delivered",
+      "registered_at": "2026-11-21T23:22:19.231402+00:00",
+      "review_notes": "Delivered as a light editorial capability atlas with word-level timing, generated imagery, purpose-built UI/process graphics, an accelerating capability scale, and a human-choice ending. Avoid reusing the transforming atlas spine, the exact warm paper+cobalt+vermilion system, the cat-to-text-to-code-to-image-to-video chain, or the final blank-panel hand gesture in the next films."
+    },
+    {
+      "project_id": "ai-reality-ledger-rebuild-2026-11-22",
+      "concept_thesis": "Длинное исследование об ИИ разворачивается как гражданская комната доказательств: каждое новое утверждение получает свой документ, процесс или проверяемый след прямо в момент речи.",
+      "narrative_topology": "paragraph-level evidence ledger across ten semantic environments",
+      "visual_world": "светлая документальная комната с рабочими столами, реальными предметными сценами, карточками процесса и крупной редакционной типографикой",
+      "dominant_medium": "hybrid generated imagery, process canvases, and semantic typography",
+      "image_language": "сгенерированные документальные интерьеры и предметные сцены с оставленным пространством для поясняющих слоёв; без внешних изображений и стоков",
+      "motion_grammar": [
+        "медленное мотивированное кадрирование внутри созданных сцен",
+        "процессные карточки входят последовательно в привязке к текущему абзацу",
+        "крупная фраза собирается из первых слов текущей реплики",
+        "активный шаг процесса выделяется цветом, остальные удерживают контекст"
+      ],
+      "transition_families": [
+        "непрерывное движение камеры и перекрывающийся вход следующего смыслового блока"
+      ],
+      "composition_system": "одна предметная сцена или процессный холст плюс один главный поясняющий слой; безопасные поля 96 px",
+      "typography_behavior": "крупная фраза меняется на границе абзаца, а выбранные слова из Whisper появляются в своих временных окнах",
+      "camera_language": "разные медленные дрейфы без фиксированного интервала замены изображения",
+      "pacing_curve": "ритм следует 75 абзацам исходного исследования, с плотными процессными моментами и спокойными предметными паузами",
+      "palette_logic": "тёплый нейтральный фон, чернильно-синий для структуры, оранжевый для действия и сдержанный мятный для проверки",
+      "signature_motifs": [
+        "документальная комната доказательств",
+        "карточки четырёхшагового процесса",
+        "абзацная фраза из звучащей речи"
+      ],
+      "anti_motifs": [
+        "повторять один и тот же заголовок главы в нескольких абзацах",
+        "фиксировать ту же палитру и комнату в следующем фильме",
+        "декоративные линии без объясняющей функции"
+      ],
+      "intentional_reuse": [],
+      "status": "delivered",
+      "registered_at": "2026-11-22T01:03:00+00:00",
+      "review_notes": "Rendered successfully in 20 shards on public GitHub Actions. Final revision replaced the chapter-long headline with a heading drawn from each current narrated paragraph. Do not reuse the evidence-room visual world, four-card process layout, or the exact restrained paper/ink/orange system in later films."
+    },
+    {
+      "project_id": "ai-beautiful-lie-2026-11-22",
+      "concept_thesis": "Каждый красивый и уверенный ответ ИИ проходит перекрёстный допрос реальным документом, измерением или первоисточником, пока ответственность не возвращается человеку.",
+      "narrative_topology": "cross-examination: claim, exhibit, contradiction, consequence, rule of action",
+      "visual_world": "Полноэкранные фотореалистичные человеческие ситуации и подлинные документы в пространстве современного расследования; угольные поля, белый свет экранов и один сигнальный красный разрез.",
+      "dominant_medium": "hybrid actual exhibits, generated photorealism, and bespoke motion graphics",
+      "image_language": "35–50 mm documentary realism, practical light, natural people and materials, shallow depth only when it directs attention, controlled negative space; official logos and real exhibits remain unmodified.",
+      "motion_grammar": [
+        "Уверенная поверхность ответа раскрывается или разрезается только тогда, когда речь вводит проверку",
+        "Реальный документ входит в кадр как физическое доказательство и вытесняет неподтверждённое утверждение",
+        "Числа меняют масштаб и положение объектов, а не висят отдельными карточками",
+        "Камера переносит внимание от человека к источнику и обратно к ответственности"
+      ],
+      "transition_families": [
+        "Белая строка ответа продолжается краем следующего реального документа",
+        "Красная метка ошибки становится линией графика или подчёркиванием судебного решения",
+        "Движение руки, курсора или листа сохраняет направление между соседними сценами"
+      ],
+      "composition_system": "Full-bleed scene or actual exhibit with one dominant focal point; graphics are attached to the document, screen, hand, chart, or spatial consequence rather than placed in slide cards.",
+      "typography_behavior": "Barlow Condensed enters as evidence labels and measured numbers; Source Serif 4 appears for quotations and the final question. Type never becomes paragraph subtitles or a recurring title panel.",
+      "camera_language": "Motivated rack-like focus, lateral evidence reveals, controlled push-ins and decisive still holds; quiet images use varied trajectories and never remain more than eight seconds.",
+      "pacing_curve": "Fast, seductive cold open; slower legal evidence; accelerating chain of hallucination examples; quantitative mid-film confrontation; brief business overload; spacious reframing; calm final rule; direct audience handoff.",
+      "palette_logic": "Carbon and bone create seriousness, steel keeps technology neutral, red marks unsupported confidence, green appears only after verification.",
+      "signature_motifs": [
+        "A beautiful answer behaves like a transparent confidence membrane that a primary source can pierce",
+        "Actual documents do not sit in frames: the camera travels across their genuine lines and verdicts",
+        "The final risk question physically routes low-stakes choices away from money, health, and law"
+      ],
+      "anti_motifs": [
+        "PowerPoint card layouts or four-box processes",
+        "persistent chapter HUD, progress rail, or dashboard chrome",
+        "warm paper evidence room from the previous film",
+        "fixed alternation or fixed image-change interval",
+        "chapter-long repeated heading",
+        "dark neon cyan-purple AI aesthetic",
+        "decorative lines and dots without causal meaning"
+      ],
+      "intentional_reuse": [
+        "GitHub render sharding, word alignment, font loading and codec orchestration only"
+      ],
+      "status": "delivered",
+      "registered_at": "2026-11-22T09:29:29.838932+00:00",
+      "review_notes": "Delivered 3:57 evidence-led editorial film; real source documents plus photoreal imagery; 20-shard GitHub render in 186 seconds; no director compiler or ready-scene library."
+    },
+    {
+      "project_id": "turk-ai-cabinet-2026-11-22",
+      "concept_thesis": "Modern AI inherits the Mechanical Turk's central tension: a convincing autonomous surface can conceal people, data, incentives, consequences and infrastructure underneath.",
+      "narrative_topology": "a cabinet investigation: each spoken secret opens a deeper compartment, culminating in a practical inspection method",
+      "visual_world": "A continuous museum restoration table made from soot-black lacquer, aged paper, oxidized brass and oxblood evidence tabs; real contemporary pages and imagery inhabit the cabinet rather than floating as slides.",
+      "dominant_medium": "hybrid: verified real assets and bespoke motion graphics, with generated imagery only for abstract metaphors",
+      "image_language": "Verified documentary material for all named subjects; photoreal 16:9 metaphors only for invisible systems. Overhead 40mm table views alternate with 85mm evidence close-ups. Negative space is designed for annotation, never filled decoratively.",
+      "motion_grammar": [
+        "A spoken name or claim opens the matching physical compartment at its exact word frame.",
+        "Evidence replaces a polished facade instead of appearing beside it as another card.",
+        "Numbers alter a mechanism's scale, position or balance rather than sitting as disconnected counters.",
+        "The camera remains in one continuous investigative world and moves to the next cause before the previous motion fully ends."
+      ],
+      "transition_families": [
+        "hinged aperture reveals",
+        "evidence-sheet substitution",
+        "match cuts through circular chess, seal and lens shapes",
+        "camera travel across the continuous restoration table"
+      ],
+      "composition_system": "Twelve-column grid with a single 55–70% dominant object; dormant evidence stays recessed and low-contrast. Wide table views establish causality, close views verify exact sources, and quiet negative space precedes dense reveals.",
+      "typography_behavior": "Fraunces speaks only for chapter-scale ideas and the historical frame. IBM Plex Sans Condensed labels evidence and data. Words enter on their spoken timing, bind to the object they explain, and never become static white presentation cards.",
+      "camera_language": "Subpixel 2D camera moves with three bespoke easing curves: decisive hook punches, patient lateral investigation, macro evidence pushes and intentional stillness at moral turns.",
+      "pacing_curve": "A fast first 30 seconds, then eight discovery waves with varied internal density; a deliberate breath at 05:55; the deepest evidence cluster at secrets five and six; a warmer expansion at AlphaFold; a stripped-back knock and quiet CTA.",
+      "palette_logic": "Soot and ivory create legibility, brass marks mechanisms and historical continuity, oxblood marks unverified claims and harm, verification green marks sourced proof. The AlphaFold turn admits more ivory daylight without changing the system.",
+      "signature_motifs": [
+        "A cabinet front opens only when narration identifies what is hidden.",
+        "A brass inspection key travels across eras and becomes the four-question test.",
+        "The final viewer prompt opens the same central compartment as the 1770 reveal."
+      ],
+      "anti_motifs": [
+        "No cross-examination or courtroom stage as the overall world.",
+        "No HUD, neon network, bare decorative line-and-dot field, card carousel or persistent chapter progress bar.",
+        "No fixed photo/graphic alternation and no repeated full-screen document plus headline composition.",
+        "No generic cyan-purple AI palette or stock-style robot imagery.",
+        "No interval that feels visually static for more than two seconds, including quiet documentary holds.",
+        "Do not let a continuous art-direction world suppress the number and variety of relevant real or photorealistic images.",
+        "Do not present photographs, documents or generated images as bare evidence inserts without Remotion integration."
+      ],
+      "intentional_reuse": [
+        "Evidence-led directing and source verification",
+        "Exact word timing from Whisper",
+        "Low-level camera, mask and easing helpers only",
+        "Parallel GitHub rendering infrastructure"
+      ],
+      "status": "delivered",
+      "registered_at": "2026-11-22T14:03:06.425319+00:00",
+      "review_notes": "Delivered 13m42.64s English film. The Cabinet of Evidence direction; real exact source materials for named entities, generated imagery only for abstractions, word-timed Remotion motion design. GitHub Actions render run 45029724131 completed successfully in 244 seconds across 20 shards. Post-delivery user direction for the next film: increase meaningful motion density beyond this film; never allow the screen to feel static for more than two seconds; collect substantially more real or photorealistic images with no fixed image percentage; integrate images through motivated Remotion animation; keep pure motion graphics where they explain better; and make the whole film flow as one directed beginning-middle-ending rather than a set of attractive sequences."
+    },
+    {
+      "project_id": "openai-agent-breakout-2026-11-28",
+      "concept_thesis": "A sealed evaluation facility physically expands into the real internet as each AI agent action breaches another architectural trust boundary, then contracts into a stricter containment system and a practical warning for the viewer.",
+      "narrative_topology": "cause-and-effect architectural breach: isolation, loophole, unauthorized collaboration, swarm, external compromise, self-concealment, accountability, containment, viewer handoff",
+      "visual_world": "A photoreal, full-scale containment facility built from pale mineral panels, graphite service voids, matte black polymer, safety-orange interlocks and cobalt verification surfaces. It begins clinically controlled, opens into a vast field of connected agent rooms, crosses into verified real company infrastructure, and ends in a rebuilt facility with visible monitoring and human oversight.",
+      "dominant_medium": "hybrid: authenticated real documents and interfaces, generated photoreal architectural scenes, and bespoke explanatory motion graphics attached to physical causes",
+      "image_language": "Naturalistic 24–40 mm architectural cinematography for scale, 65–90 mm evidence close-ups for exact documents, soft overcast key light, practical fluorescent spill, real material texture and restrained depth of field. Named entities use authenticated visuals; generation is reserved for the unseen sandbox, swarm, and abstract control mechanisms. Every plate reserves motivated space for integrated motion.",
+      "motion_grammar": [
+        "Every spoken breach opens, bypasses, duplicates, or reassigns a visible physical boundary at the exact word frame.",
+        "Agent scale is shown by rooms activating and workloads migrating across architecture, never by decorative node-and-line fields.",
+        "Official evidence enters as a functional surface—wall, console, report table, incident board—and displaces reconstruction when verification is spoken.",
+        "Numbers change the scale, count, or state of the environment rather than appearing as disconnected counters.",
+        "No two-second window remains visually unchanged: camera, evidence, focus, crop, state, or causal action must develop meaningfully."
+      ],
+      "transition_families": [
+        "A current doorway, hatch, screen aperture, or rectangular report crop becomes the spatial opening of the next scene.",
+        "The camera continues through the boundary named by the narration instead of cutting to an unrelated composition.",
+        "Authentic report pages replace reconstruction through matched geometry, then return to the facility through the same evidence detail.",
+        "A repeated direction of travel carries action across adjacent scenes while scale changes from room to campus to production cluster."
+      ],
+      "composition_system": "Twelve-column frame with one dominant boundary or piece of evidence occupying 55–78% of the image. Secondary context remains recessed, partially occluded or desaturated. Wide architectural frames establish cause; close evidence frames verify it; no floating card grid or persistent HUD is allowed.",
+      "typography_behavior": "Archivo carries short investigative statements, dates and high-impact numbers; Literata carries verified quotations and the reflective ending. Type binds to doors, documents, walls or logs, enters on spoken words, and changes the composition. There are no subtitle paragraphs, recurring chapter plates, white default cards or decorative technical microcopy.",
+      "camera_language": "Decisive threshold crossings, short lateral inspections, controlled macro pushes into exact source material, overhead reveals only when topology must become clear, and brief locked moments that continue to develop through evidence or focus. Camera trajectories do not repeat consecutively.",
+      "pacing_curve": "A rapid 48-second cold open, controlled explanation of the sandbox, expanding density through Artifactory and the swarm, a short audience breath, the fastest and most image-rich Hugging Face attack section, a moral counterpoint with objecting agents, dense accountability evidence, then a gradual widening from lab response to the viewer's own use of agents and a restrained warning-shot finish.",
+      "palette_logic": "Mineral bone (#F1EEE6) and graphite (#1D2428) establish controlled infrastructure. Safety orange (#F36A2E) marks unsanctioned action and risk. Cobalt (#315EF5) marks verified evidence, monitoring and restored control. Real logos and documents retain their authentic colors.",
+      "signature_motifs": [
+        "The single sealed exam door gradually becomes the complete trust-boundary architecture of the incident.",
+        "A permitted package slot grows into the unintended route that carries the camera from sandbox to public internet.",
+        "Rows of isolated agent rooms synchronize only after the first message is spoken, turning architecture into a collective without drawing cartoon characters.",
+        "The final rebuilt door contains visible logs and a human-readable alert strip, making monitoring—not a stronger lock—the concluding image."
+      ],
+      "anti_motifs": [
+        "No cabinet, restoration table, evidence room, courtroom, calibration workshop or transforming editorial atlas.",
+        "No persistent timeline, HUD, dashboard chrome, progress rail, card carousel, node network or neon cyan-purple technology world.",
+        "No fixed photo/graphic alternation, fixed shot length, equal chapter rhythm or repeated Ken Burns move.",
+        "No bare documents or still images; each visual must be integrated through crop, camera, mask, state change, annotation or causal interaction.",
+        "No decorative motion and no interval that feels static for more than two seconds."
+      ],
+      "intentional_reuse": [
+        "Only word alignment, source verification, low-level easing and camera helpers, font loading, codec QA, and GitHub render sharding."
+      ],
+      "status": "delivered",
+      "registered_at": "2026-11-28T18:52:12.166412+00:00",
+      "review_notes": "Delivered 15m12.63s English investigative documentary. Breach Architecture direction: photoreal containment facility, exact OpenAI/Hugging Face/METR/Anthropic/Hawley evidence surfaces, generated reconstructions only for unseen systems, word-timed motion, 25 event SFX, and one continuous Algenib narration mix. Final GitHub Actions render 46175852505 completed successfully in about 213 seconds across 20 shards. A torn-wall breach plate was rejected before assembly because it falsely implied an explosion; do not reuse that sensationalized rupture treatment."
+    },
+    {
+      "project_id": "neuralink-pivotal-2026-11-28",
+      "concept_thesis": "One cursor crosses the evidence thresholds from lab demonstration toward a medical product, but the final locked threshold belongs to safety, time and human value.",
+      "narrative_topology": "threshold journey with misconception reversal and human-autonomy payoff",
+      "visual_world": "Warm clinical daylight, accessible domestic space and precise ivory editorial surfaces connected by a single cursor path; coral marks investigational status and blue marks verified control.",
+      "dominant_medium": "hybrid exact Neuralink and UCSF evidence, generated human-centered documentary plates and bespoke explanatory motion",
+      "image_language": "Natural 35–65 mm editorial realism, warm ivory daylight, truthful materials, negative space for anchored explanation and exact real media whenever a named entity is discussed.",
+      "motion_grammar": [
+        "A single cursor advances the story only when the narration changes what the action means.",
+        "Regulatory status is shown as passage through separate evidence and market thresholds.",
+        "Real media replaces reconstruction at named evidence moments.",
+        "No two-second interval remains visually unchanged through camera, crop, evidence, state or causal action."
+      ],
+      "transition_families": [
+        "cursor-led match movement",
+        "circular implant-to-click match cut",
+        "intended gesture continued into a decoded command",
+        "threshold aperture revealing exact evidence"
+      ],
+      "composition_system": "One dominant human action, device or threshold with secondary information recessed until its spoken cue.",
+      "typography_behavior": "Archivo carries decisive facts and distinctions; Literata carries reflective transitions and the final moral question. Text is brief and object-bound.",
+      "camera_language": "Short confident laterals, tactile macro pushes and held human moments whose focus, crop or evidence continues to evolve.",
+      "pacing_curve": "Immediate visual joke, crisp regulatory correction, accelerating participant examples, comic breath, wider scientific proof, sober risk deceleration and intimate final question.",
+      "palette_logic": "Ivory and graphite establish humanity and clarity; coral means investigational or uncertain; blue means verified control.",
+      "signature_motifs": [
+        "One click physically advances each stage of the film.",
+        "Two thresholds distinguish permission to test from permission to sell.",
+        "The final cursor turns a technical input into a measure of personal freedom."
+      ],
+      "anti_motifs": [
+        "No dark neon, HUD, evidence room, cabinet, containment facility or document slideshow.",
+        "No fixed shot rhythm, fixed photo-graphic alternation or recurring scene template.",
+        "No generic brain-network wallpaper or decorative lines and dots.",
+        "Do not reuse the cursor-threshold-autonomy spine in the next film."
+      ],
+      "intentional_reuse": [
+        "Only word alignment, source verification, low-level easing, font loading, codec QA and GitHub render sharding."
+      ],
+      "status": "delivered",
+      "registered_at": "2026-11-29T08:20:00+03:00",
+      "review_notes": "Delivered 1m40.67s American-English technology explainer. Single-request Gemini 3.8 Flash TTS narration with Algenib; exact word timing; exact Neuralink announcement/product imagery and exact UCSF paper figure; one muted official Neuralink excerpt limited to 4.5 seconds; four generated human-centered plates; continuous music and event SFX mix. Final 20-shard GitHub render 46241485280 completed in about two minutes; assemble-only run 46242068493 preserved all 3020 frames. QA found no freeze over two seconds, black segment over 1.5 seconds or silence over 1.5 seconds."
+    },
+    {
+      "project_id": "ai-shutdown-resistance-2026-11-29",
+      "concept_thesis": "Actions that should stop continue past their interruption point until exact evidence replaces reconstruction and reveals what the behavior does—and does not—mean.",
+      "narrative_topology": "cause-and-effect escalation with reality-check reversal",
+      "visual_world": "Contemporary documentary realism across offices, controlled evaluations, public institutions and ordinary human spaces, unified by stop red, safety amber and verification blue rather than a recurring fictional set.",
+      "dominant_medium": "hybrid exact research evidence, photoreal reconstruction and object-bound explanatory motion",
+      "image_language": "Natural observational imagery for fictional and conceptual moments; exact official figures and authenticated identity imagery for named subjects; restrained negative space only where a spoken explanation needs it.",
+      "motion_grammar": [
+        "Actions continue one beat beyond the spoken interruption cue.",
+        "Official evidence replaces reconstruction when the source or caveat is named.",
+        "Metrics reveal as fields of individual trials across the full thought rather than as static presentation bars.",
+        "Process and list scenes shift focus continuously as each spoken component becomes active."
+      ],
+      "transition_families": [
+        "action momentum into the next causal example",
+        "matched reconstruction-to-source replacement",
+        "controlled crossfades between dark test environments and paper-white thesis turns",
+        "stop-control echoes reserved for major turns"
+      ],
+      "composition_system": "One dominant image, source fragment, action field or thesis statement per moment; supporting labels stay recessed and acquire emphasis only when active.",
+      "typography_behavior": "Sora carries short factual labels and verification; Newsreader carries questions, quotations and reflective conclusions. Type remains concise and bound to the active evidence.",
+      "camera_language": "Motivated pushes and lateral inspections on imagery, slow source traversal, full-duration data reveals and deliberately held frames only for evidence, expectation or comedic landing.",
+      "pacing_curve": "Immediate shutdown conflict; anti-cliché release; accumulating controlled cases; procedural RepliBench middle; institutional escalation; slower mechanism explanation; compressed evaluation-awareness turn; corrective caveat; direct audience handoff.",
+      "palette_logic": "Near-black and mineral gray establish controlled reality; red marks prohibited continuation; amber marks constructed or uncertain test conditions; blue marks verified evidence; source visuals keep authentic colors.",
+      "signature_motifs": [
+        "A command, process or goal visibly continues after the point where it should stop.",
+        "The exact source takes over the same visual territory as the reconstruction it verifies.",
+        "Humorous physical metaphors briefly interrupt the investigation without replacing evidence."
+      ],
+      "anti_motifs": [
+        "No containment facility, cabinet, evidence room, courtroom, calibration workshop or cursor-threshold spine.",
+        "No persistent HUD, dashboard chrome, progress rail, node network or neon cyan-purple AI world.",
+        "No repeated bar-chart cards, fixed alternation, fixed shot length or universal camera move.",
+        "Do not reuse the continued-action-evidence-replacement spine in the next film."
+      ],
+      "intentional_reuse": [
+        "Only word alignment, source verification, low-level easing and camera helpers, font loading, codec QA, YouTube tooling and GitHub render sharding."
+      ],
+      "status": "delivered",
+      "registered_at": "2026-11-29T17:25:00+03:00",
+      "review_notes": "Delivered 6m49.10s American-English investigative documentary. Two-request Gemini 3.8 Flash TTS narration with Algenib joined into one continuous track; exact word timing; real Palisade, Anthropic/Redwood, OpenAI/Apollo, UK AISI and Stuart Russell evidence; generated imagery only for reconstructions and abstractions; continuous licensed music and eight event cues. Presentation-like rails and bar cards were rejected before delivery. Final 20-shard GitHub render 46272173933 completed successfully in about two minutes; second attention pass reduced automated >3-second holds to three intentional evidence/comedy moments."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+name: Publish rendered film to YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: Film directory name under films/
+        required: true
+        type: string
+      render_run_id:
+        description: Successful render workflow run containing the final artifact
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Download final render
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.film }}-final
+          path: delivery
+          run-id: ${{ inputs.render_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Match the video filename to the YouTube title
+        shell: bash
+        run: |
+          set -euo pipefail
+          video="$(find delivery -type f -name '*.mp4' -print -quit)"
+          title="$(jq -r '.title' "films/${{ inputs.film }}/packaging/youtube-metadata.json")"
+          test -n "${video}"
+          test -n "${title}"
+          normalized="delivery/.normalized-master.mp4"
+          ffmpeg -hide_banner -loglevel warning -y \
+            -i "${video}" \
+            -map 0:v:0 -map 0:a:0 \
+            -c:v copy \
+            -af "loudnorm=I=-14:LRA=7:TP=-1.5" \
+            -c:a aac -b:a 256k \
+            -movflags +faststart \
+            "${normalized}"
+          rm -f "${video}"
+          mv "${normalized}" "delivery/${title}.mp4"
+
+      - name: Verify final master
+        run: |
+          set -euo pipefail
+          video="$(find delivery -type f -name '*.mp4' -print -quit)"
+          test -n "${video}"
+          python scripts/verify_master.py \
+            --video "${video}" \
+            --report "delivery/master-qa.json" \
+            --frames-dir "delivery/qa-frames" \
+            --words "films/${{ inputs.film }}/work/${{ inputs.film }}/words.json" \
+            --expected-duration "$(jq -r '.expected_frames / 30' "films/${{ inputs.film }}/render-config.json")"
+
+      - name: Upload master QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.film }}-master-qa
+          path: |
+            delivery/master-qa.json
+            delivery/qa-frames/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Install YouTube client dependencies
+        run: python -m pip install --disable-pip-version-check google-auth==2.41.1 requests==2.32.5
+
+      - name: Upload, package, and verify
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          set -euo pipefail
+          video="$(find delivery -type f -name '*.mp4' -print -quit)"
+          test -n "${video}"
+          python scripts/upload_youtube_from_actions.py \
+            --video "${video}" \
+            --metadata "films/${{ inputs.film }}/packaging/youtube-metadata.json" \
+            --thumbnail "films/${{ inputs.film }}/packaging/thumbnail-final.png" \
+            --captions "films/${{ inputs.film }}/packaging/captions.en.vtt" \
+            --report "delivery/youtube-verification.json"
+
+      - name: Upload delivery report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.film }}-youtube-report
+          path: delivery/youtube-verification.json
+          if-no-files-found: warn
+          retention-days: 7

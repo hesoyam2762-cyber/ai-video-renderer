@@ -1,0 +1,79 @@
+{
+  "project_id": "replace-with-project-id",
+  "product": {
+    "target_viewer": "Specific viewer, prior knowledge, and viewing context",
+    "viewer_need": "Problem, fear, curiosity, or desire that brings the viewer",
+    "honest_promise": "What the packaging and film promise to deliver",
+    "payoff": "The concrete answer, transformation, or conclusion earned by watching",
+    "why_now": "Why this subject matters at publication time",
+    "opening_proof": "The exact evidence or event that confirms the packaging in the opening",
+    "next_view_path": "The natural next video or action after the ending"
+  },
+  "packaging_hypotheses": [
+    {
+      "angle": "A materially distinct title/thumbnail promise",
+      "title_direction": "Working title, not final clickbait",
+      "thumbnail_conflict": "One recognizable visual conflict",
+      "opening_contract": "How the first seconds visibly honor this promise"
+    }
+  ],
+  "concept_thesis": "One sentence describing the visual argument of this film",
+  "audience_effect": "What the viewer should understand and feel",
+  "narrative_topology": "discovery | transformation | comparison | journey | accumulation | investigation | cause-and-effect | custom",
+  "visual_world": "The spatial, material, lighting, and atmospheric world",
+  "dominant_medium": "generated-imagery | motion-graphics | hybrid | custom",
+  "image_language": "Lens, framing, realism, lighting, texture, people treatment, and negative-space logic",
+  "motion_grammar": [
+    "Meaning-driven motion rule one",
+    "Meaning-driven motion rule two"
+  ],
+  "transition_families": [
+    "Project-specific transition logic"
+  ],
+  "composition_system": "How focal points, scale, depth, and negative space are organized",
+  "typography_behavior": "When type appears, how it behaves, and what it never does",
+  "camera_language": "Camera distance, movement, lens behavior, and intentional stillness",
+  "pacing_curve": "How intensity and visual density change with the narration",
+  "attention_architecture": "Viewer questions, event boundaries, payoffs, and re-engagement points without a fixed cut interval",
+  "evidence_strategy": "How claims and named entities are supported by exact real visuals, documents, data, or labeled reconstruction",
+  "source_risk_strategy": "Exact public-web sourcing, provenance, five-second third-party video ceiling, original-audio handling, and editorial risk decisions",
+  "palette_logic": "Color relationships and their semantic purpose",
+  "signature_motifs": [
+    "One project-specific motif"
+  ],
+  "anti_motifs": [
+    "Concrete recent pattern that must not carry over"
+  ],
+  "intentional_reuse": [],
+  "audio": {
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Algenib",
+    "request_count": null,
+    "single_continuous_track": true,
+    "duration_seconds": null,
+    "checksum": null
+  },
+  "route_scores": {
+    "semantic_fit": 0,
+    "clarity": 0,
+    "emotional_pull": 0,
+    "originality": 0,
+    "production_risk_veto": false
+  },
+  "scene_strategy": [
+    {
+      "beat": "Semantic beat, not a fixed time slot",
+      "viewer_question": "What must become clear here?",
+      "attention_delta": "What changes in understanding, evidence, emotion, or expectation",
+      "event_boundary": "Why this beat begins and ends here",
+      "purpose": "The information or emotional job",
+      "medium": "generated-image | motion-graphic | hybrid | kinetic-type | custom",
+      "evidence": "Exact source, authenticated real subject, data, document, or clearly labeled reconstruction",
+      "source_status": "official | public-web-editorial-use | owned | licensed | permission | public-domain | creative-commons | generated | pending",
+      "motion": "Meaning-driven movement",
+      "transition": "How this beat grows from and hands attention to adjacent beats",
+      "cognitive_load": "low | medium | high with justification",
+      "why": "Why this is the clearest and most engaging choice"
+    }
+  ]
+}

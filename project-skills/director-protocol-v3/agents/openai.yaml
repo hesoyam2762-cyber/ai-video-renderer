@@ -1,0 +1,4 @@
+interface:
+  display_name: "Director Protocol v3"
+  short_description: "Produce studio-grade tech films with enforced QA gates"
+  default_prompt: "Create this video using Director Protocol v3."
