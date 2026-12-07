@@ -1,6 +1,24 @@
 name: Cloud delivery - render, QA, publish
 
 on:
+  workflow_call:
+    inputs:
+      film:
+        description: Validated film directory name under films/
+        required: true
+        type: string
+      shards:
+        description: Number of parallel render jobs
+        required: false
+        default: "20"
+        type: string
+      narration_run_id:
+        description: Successful narration router run ID
+        required: true
+        type: string
+    secrets:
+      YOUTUBE_TOKEN_JSON:
+        required: true
   workflow_dispatch:
     inputs:
       film:

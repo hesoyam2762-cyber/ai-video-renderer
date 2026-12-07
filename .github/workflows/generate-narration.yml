@@ -1,6 +1,15 @@
 name: Generate cloud narration
 
 on:
+  workflow_call:
+    inputs:
+      film:
+        description: Film directory name under films/
+        required: true
+        type: string
+    secrets:
+      GEMINI_API_KEY:
+        required: true
   workflow_dispatch:
     inputs:
       film:

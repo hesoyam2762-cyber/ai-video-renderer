@@ -1,0 +1,70 @@
+name: Route cloud video production
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "films/*/production-request.json"
+  workflow_dispatch:
+    inputs:
+      film:
+        description: Film directory whose committed production request should run
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: production-router-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    name: Resolve committed production stages
+    runs-on: ubuntu-latest
+    outputs:
+      narration: ${{ steps.requests.outputs.narration }}
+      delivery: ${{ steps.requests.outputs.delivery }}
+      narration_count: ${{ steps.requests.outputs.narration_count }}
+      delivery_count: ${{ steps.requests.outputs.delivery_count }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - id: requests
+        name: Validate production requests
+        env:
+          MANUAL_FILM: ${{ inputs.film }}
+        run: python scripts/resolve_production_requests.py
+
+  narration:
+    name: Narrate ${{ matrix.request.film }}
+    needs: resolve
+    if: ${{ needs.resolve.outputs.narration_count != '0' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        request: ${{ fromJSON(needs.resolve.outputs.narration) }}
+    uses: ./.github/workflows/generate-narration.yml
+    with:
+      film: ${{ matrix.request.film }}
+    secrets: inherit
+
+  delivery:
+    name: Deliver ${{ matrix.request.film }}
+    needs: resolve
+    if: ${{ needs.resolve.outputs.delivery_count != '0' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        request: ${{ fromJSON(needs.resolve.outputs.delivery) }}
+    uses: ./.github/workflows/cloud-delivery.yml
+    with:
+      film: ${{ matrix.request.film }}
+      shards: ${{ format('{0}', matrix.request.shards) }}
+      narration_run_id: ${{ format('{0}', matrix.request.narration_run_id) }}
+    secrets: inherit

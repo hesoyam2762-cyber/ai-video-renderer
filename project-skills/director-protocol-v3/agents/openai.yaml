@@ -1,4 +1,4 @@
 interface:
   display_name: "Director Protocol v3"
-  short_description: "Produce studio-grade tech films with enforced QA gates"
-  default_prompt: "Create this video using Director Protocol v3."
+  short_description: "Route studio-grade video production through cloud QA"
+  default_prompt: "Use $director-protocol-v3 to produce and deliver this video through the repository cloud pipeline."

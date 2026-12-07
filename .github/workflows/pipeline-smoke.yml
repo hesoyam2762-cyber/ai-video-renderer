@@ -18,7 +18,10 @@ jobs:
           test -f .github/workflows/render.yml
           test -f .github/workflows/generate-narration.yml
           test -f .github/workflows/cloud-delivery.yml
+          test -f .github/workflows/production-router.yml
           test -f scripts/generate_gemini_tts.py
+          test -f scripts/resolve_production_requests.py
+          test -f scripts/update_production_request.py
           test -f scripts/Download-GitHubArtifactParallel.ps1
           test -f director-protocol-v3/AGENTS.md
           test -f template-one-config/pipeline/credential-map.json
@@ -29,3 +32,5 @@ jobs:
           jq -e '.services.gemini_tts.github_secret == "GEMINI_API_KEY"' template-one-config/pipeline/credential-map.json >/dev/null
           jq -e '.services.youtube.github_secret == "YOUTUBE_TOKEN_JSON"' template-one-config/pipeline/credential-map.json >/dev/null
           python -m py_compile scripts/generate_gemini_tts.py
+          python -m py_compile scripts/resolve_production_requests.py scripts/update_production_request.py
+          python scripts/resolve_production_requests.py --self-test
