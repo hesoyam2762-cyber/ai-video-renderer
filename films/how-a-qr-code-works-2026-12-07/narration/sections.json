@@ -1,0 +1,6 @@
+{
+  "style": " ",
+  "sections": [
+    "A QR code looks like a grid of random squares. But look at the three large squares in its corners. They help your camera locate the code and work out which way it is facing. The smaller squares carry the message, along with extra information for error correction. That redundancy lets a scanner recover the message even if part of the code is damaged."
+  ]
+}
