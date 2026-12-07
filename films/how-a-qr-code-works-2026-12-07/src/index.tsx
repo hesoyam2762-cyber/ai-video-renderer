@@ -32,7 +32,7 @@ function ShotView({shot,phase}: {shot:Shot;phase:number}) {
   if (shot.transition_in === "wipe") style.clipPath = `inset(0 ${18*(1-reveal)}% 0 0)`;
   if (shot.transition_in === "lift") style.transform = `translateY(${38*(1-reveal)}px)`;
   if (shot.transition_in === "shutter") style.clipPath = `inset(${17*(1-reveal)}% 0 0 0)`;
-  if (shot.base==="explainer") return <AbsoluteFill style={style}><Sampling phase={phase} matrix={matrix}/></AbsoluteFill>;
+  if (shot.base==="explainer") return <AbsoluteFill style={style}><Sampling phase={phase} matrix={matrix} movement={move}/></AbsoluteFill>;
   const name = shot.media_name!;
   const Overlay = overlayByMedia[name];
   const transform=name==="orientation"?`scale(${1+.025*move})`:name==="guide"?`scale(1.02) translateX(${-12+24*move}px)`:`scale(1.02) translateY(${10-20*move}px)`;
