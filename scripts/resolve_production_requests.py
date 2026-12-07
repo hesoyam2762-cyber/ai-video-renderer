@@ -140,8 +140,13 @@ def main() -> None:
         return
     root = args.repo_root.resolve()
     paths = changed_request_paths(root, args.event_name, args.event_path, args.manual_film)
+    paths = [path for path in paths if (root / path).is_file()]
     if not paths:
-        fail("No changed production-request.json files were found")
+        if args.output is None:
+            print(json.dumps({"narration": [], "delivery": []}, indent=2))
+        else:
+            write_outputs(args.output, [], [])
+        return
     requests = [load_request(root, path) for path in paths]
     narration = [item for item in requests if item["stage"] == "narration"]
     delivery = [item for item in requests if item["stage"] == "delivery"]
