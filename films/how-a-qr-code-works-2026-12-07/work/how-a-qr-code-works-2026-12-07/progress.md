@@ -1,0 +1,5 @@
+- GitHub Actions 47768605892 generated Algenib narration. Verified its SHA-256 against the job artifact.
+- Aligned 121 spoken words; measured narration duration 39.26 seconds.
+- Rendered six style studies. Recorded four OpenCV experiments and captured three original stills.
+- Cut 16 shots and added seven media overlays plus one Remotion explainer. Asset measurements and timeline validator passed.
+- Prepared two original thumbnails, captions, and unlisted YouTube metadata.

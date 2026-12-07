@@ -1,0 +1,15 @@
+{
+  "title": "How a QR Code Works",
+  "description": "How does a phone turn a square into a link? A working decoder shows QR finder patterns, module sampling, and what happens when part of a symbol is covered.\n\nOriginal QR detection experiments recorded with OpenCV QRCodeDetector. English narration by Google Gemini TTS.\n\n#QRCode #Technology #HowItWorks",
+  "tags": [
+    "QR code",
+    "QR scanner",
+    "error correction",
+    "finder patterns",
+    "computer vision",
+    "how QR codes work"
+  ],
+  "category_id": "28",
+  "language": "en",
+  "privacy_status": "unlisted"
+}

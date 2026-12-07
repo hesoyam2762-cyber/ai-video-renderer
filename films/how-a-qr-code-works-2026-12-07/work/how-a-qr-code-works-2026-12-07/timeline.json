@@ -1,0 +1,596 @@
+{
+  "fps": 30,
+  "duration_sec": 42.4,
+  "design": {
+    "palette": "ultramarine",
+    "type_pair": "instrument",
+    "texture": "paper",
+    "texture_secondary": "metal",
+    "signature": "optical registration marks",
+    "motion": "optics",
+    "ink_share": 0.65
+  },
+  "scenes": [
+    {
+      "id": "S001",
+      "kind": "explainer",
+      "file": "src/scenes/Sampling.tsx",
+      "start": 17.266666666666666,
+      "end": 27.866666666666667,
+      "explains": "The reader maps the symbol to a grid, distinguishes module values, and uses redundancy when information is missing.",
+      "concepts": [
+        "An optical bench connects a scan head to reading positions on the grid.",
+        "A line of encoded rows moves through a series of mechanical gates.",
+        "A typographic cross-section separates the symbol and recovered payload."
+      ],
+      "chosen": 0,
+      "constraint": "depth_layers",
+      "real_assets": [],
+      "bridge_in": "The measured quad opens into a flat sampling grid.",
+      "bridge_out": "The missing patch becomes part of a live decoder experiment.",
+      "fingerprint": {
+        "space": "diorama",
+        "data_repr": "dot_density",
+        "camera": "topdown_glide",
+        "reveal": "draw_on",
+        "relation": "through",
+        "metaphor": "An optical bench that resolves a photographed symbol."
+      },
+      "elements": [
+        {
+          "id": "map",
+          "means": "Sampling positions mapped into a regular grid"
+        },
+        {
+          "id": "reader",
+          "means": "A scan head selects the relevant row"
+        },
+        {
+          "id": "dark",
+          "means": "Dark module seen at the sampling point"
+        },
+        {
+          "id": "bit",
+          "means": "The sampled light or dark value represented as a bit"
+        },
+        {
+          "id": "data",
+          "means": "Data bits grouped as a payload block"
+        },
+        {
+          "id": "message",
+          "means": "Decoded message illustrates the payload role"
+        },
+        {
+          "id": "extra",
+          "means": "Parity information travels beside the payload"
+        },
+        {
+          "id": "repair",
+          "means": "Extra information helps resolve missing modules"
+        },
+        {
+          "id": "mask",
+          "means": "Damage hides cells in the measured symbol"
+        }
+      ],
+      "beats": [
+        {
+          "t": 17.266666666666666,
+          "word_idx": 57,
+          "element": "map",
+          "action": "reveal"
+        },
+        {
+          "t": 18.166666666666668,
+          "word_idx": 61,
+          "element": "reader",
+          "action": "reveal"
+        },
+        {
+          "t": 19.033333333333335,
+          "word_idx": 64,
+          "element": "dark",
+          "action": "reveal"
+        },
+        {
+          "t": 20.466666666666665,
+          "word_idx": 69,
+          "element": "bit",
+          "action": "reveal"
+        },
+        {
+          "t": 21.9,
+          "word_idx": 73,
+          "element": "data",
+          "action": "reveal"
+        },
+        {
+          "t": 22.766666666666666,
+          "word_idx": 76,
+          "element": "message",
+          "action": "reveal"
+        },
+        {
+          "t": 24.033333333333335,
+          "word_idx": 79,
+          "element": "extra",
+          "action": "reveal"
+        },
+        {
+          "t": 25.266666666666666,
+          "word_idx": 82,
+          "element": "repair",
+          "action": "reveal"
+        },
+        {
+          "t": 26.466666666666665,
+          "word_idx": 84,
+          "element": "mask",
+          "action": "reveal"
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "H0001",
+      "start": 0.0,
+      "end": 5.166666666666667,
+      "type": "capture",
+      "transition_in": "cut",
+      "why": "proof",
+      "bridge": "",
+      "anchor_word_idx": 0,
+      "base": "video",
+      "assets": [
+        "A0001"
+      ],
+      "display_width_px": 1850,
+      "zoom_max": 1.03,
+      "frame_fill": 1.0,
+      "media_name": "scan",
+      "overlay": {
+        "id": "O0001",
+        "file": "src/overlays/CameraInput.tsx",
+        "ops": [
+          "lens",
+          "annotation_chain"
+        ],
+        "explains": "The camera resolves the working URL from the square modules.",
+        "beats": [
+          {
+            "t": 0.0,
+            "word_idx": 0,
+            "element": "lens",
+            "action": "reveal"
+          },
+          {
+            "t": 1.0666666666666667,
+            "word_idx": 5,
+            "element": "annotation_chain",
+            "action": "reveal"
+          }
+        ],
+        "fingerprint": {
+          "layout": "CameraInput",
+          "entry": "lens",
+          "reveal": "annotation_chain",
+          "motion": "capture",
+          "form": "scan"
+        }
+      }
+    },
+    {
+      "id": "H0002",
+      "start": 5.166666666666667,
+      "end": 10.266666666666667,
+      "type": "locator",
+      "transition_in": "cut",
+      "why": "proof",
+      "bridge": "The QR experiment advances from capture to locator.",
+      "anchor_word_idx": 17,
+      "base": "video",
+      "assets": [
+        "A0007"
+      ],
+      "display_width_px": 1850,
+      "zoom_max": 1.03,
+      "frame_fill": 1.0,
+      "media_name": "locate",
+      "overlay": {
+        "id": "O0002",
+        "file": "src/overlays/Finders.tsx",
+        "ops": [
+          "path_trace",
+          "bracket_group"
+        ],
+        "explains": "The finder pattern establishes a stable corner orientation.",
+        "beats": [
+          {
+            "t": 5.166666666666667,
+            "word_idx": 17,
+            "element": "path_trace",
+            "action": "reveal"
+          },
+          {
+            "t": 6.333333333333333,
+            "word_idx": 22,
+            "element": "bracket_group",
+            "action": "reveal"
+          }
+        ],
+        "fingerprint": {
+          "layout": "Finders",
+          "entry": "path_trace",
+          "reveal": "bracket_group",
+          "motion": "locator",
+          "form": "locate"
+        }
+      }
+    },
+    {
+      "id": "H0003",
+      "start": 10.266666666666667,
+      "end": 13.733333333333333,
+      "type": "polygon",
+      "transition_in": "aperture",
+      "why": "proof",
+      "bridge": "The QR experiment advances from locator to polygon.",
+      "anchor_word_idx": 33,
+      "base": "screen",
+      "assets": [
+        "A0003"
+      ],
+      "display_width_px": 1850,
+      "zoom_max": 1.03,
+      "frame_fill": 1.0,
+      "media_name": "orientation",
+      "motion": "push_pull",
+      "text_px": 36,
+      "overlay": {
+        "id": "O0003",
+        "file": "src/overlays/Orientation.tsx",
+        "ops": [
+          "tether",
+          "measure"
+        ],
+        "explains": "The camera reports symbol corners in a repeatable order.",
+        "beats": [
+          {
+            "t": 10.266666666666667,
+            "word_idx": 33,
+            "element": "tether",
+            "action": "reveal"
+          },
+          {
+            "t": 11.033333333333333,
+            "word_idx": 36,
+            "element": "measure",
+            "action": "reveal"
+          }
+        ],
+        "fingerprint": {
+          "layout": "Orientation",
+          "entry": "tether",
+          "reveal": "measure",
+          "motion": "polygon",
+          "form": "orientation"
+        }
+      }
+    },
+    {
+      "id": "H0004",
+      "start": 13.733333333333333,
+      "end": 17.266666666666666,
+      "type": "rectification",
+      "transition_in": "cut",
+      "why": "proof",
+      "bridge": "The QR experiment advances from polygon to rectification.",
+      "anchor_word_idx": 46,
+      "base": "screen",
+      "assets": [
+        "A0002"
+      ],
+      "display_width_px": 1850,
+      "zoom_max": 1.03,
+      "frame_fill": 1.0,
+      "media_name": "guide",
+      "motion": "parallax_drift",
+      "text_px": 36,
+      "overlay": {
+        "id": "O0004",
+        "file": "src/overlays/Perspective.tsx",
+        "ops": [
+          "ghost",
+          "inset_map"
+        ],
+        "explains": "The skewed outer corners describe a flat square in perspective.",
+        "beats": [
+          {
+            "t": 13.733333333333333,
+            "word_idx": 46,
+            "element": "ghost",
+            "action": "reveal"
+          },
+          {
+            "t": 15.466666666666667,
+            "word_idx": 53,
+            "element": "inset_map",
+            "action": "reveal"
+          }
+        ],
+        "fingerprint": {
+          "layout": "Perspective",
+          "entry": "ghost",
+          "reveal": "inset_map",
+          "motion": "rectification",
+          "form": "guide"
+        }
+      }
+    },
+    {
+      "id": "H0005",
+      "start": 17.266666666666666,
+      "end": 18.166666666666668,
+      "type": "mapped-grid",
+      "transition_in": "slide",
+      "why": "reveal",
+      "bridge": "The QR experiment advances from rectification to mapped-grid.",
+      "anchor_word_idx": 57,
+      "base": "explainer",
+      "scene": "S001",
+      "assets": []
+    },
+    {
+      "id": "H0006",
+      "start": 18.166666666666668,
+      "end": 19.033333333333335,
+      "type": "sample",
+      "transition_in": "focus",
+      "why": "reveal",
+      "bridge": "The QR experiment advances from mapped-grid to sample.",
+      "anchor_word_idx": 61,
+      "base": "explainer",
+      "scene": "S001",
+      "assets": []
+    },
+    {
+      "id": "H0007",
+      "start": 19.033333333333335,
+      "end": 20.466666666666665,
+      "type": "dark-module",
+      "transition_in": "cut",
+      "why": "reveal",
+      "bridge": "The QR experiment advances from sample to dark-module.",
+      "anchor_word_idx": 64,
+      "base": "explainer",
+      "scene": "S001",
+      "assets": []
+    },
+    {
+      "id": "H0008",
+      "start": 20.466666666666665,
+      "end": 21.9,
+      "type": "bit",
+      "transition_in": "ink",
+      "why": "reveal",
+      "bridge": "The QR experiment advances from dark-module to bit.",
+      "anchor_word_idx": 69,
+      "base": "explainer",
+      "scene": "S001",
+      "assets": []
+    },
+    {
+      "id": "H0009",
+      "start": 21.9,
+      "end": 22.766666666666666,
+      "type": "data",
+      "transition_in": "cut",
+      "why": "reveal",
+      "bridge": "The QR experiment advances from bit to data.",
+      "anchor_word_idx": 73,
+      "base": "explainer",
+      "scene": "S001",
+      "assets": []
+    },
+    {
+      "id": "H0010",
+      "start": 22.766666666666666,
+      "end": 24.033333333333335,
+      "type": "payload",
+      "transition_in": "split",
+      "why": "reveal",
+      "bridge": "The QR experiment advances from data to payload.",
+      "anchor_word_idx": 76,
+      "base": "explainer",
+      "scene": "S001",
+      "assets": []
+    },
+    {
+      "id": "H0011",
+      "start": 24.033333333333335,
+      "end": 25.266666666666666,
+      "type": "parity",
+      "transition_in": "wipe",
+      "why": "reveal",
+      "bridge": "The QR experiment advances from payload to parity.",
+      "anchor_word_idx": 79,
+      "base": "explainer",
+      "scene": "S001",
+      "assets": []
+    },
+    {
+      "id": "H0012",
+      "start": 25.266666666666666,
+      "end": 26.466666666666665,
+      "type": "correction",
+      "transition_in": "cut",
+      "why": "reveal",
+      "bridge": "The QR experiment advances from parity to correction.",
+      "anchor_word_idx": 82,
+      "base": "explainer",
+      "scene": "S001",
+      "assets": []
+    },
+    {
+      "id": "H0013",
+      "start": 26.466666666666665,
+      "end": 27.866666666666667,
+      "type": "occlusion",
+      "transition_in": "lift",
+      "why": "reveal",
+      "bridge": "The QR experiment advances from correction to occlusion.",
+      "anchor_word_idx": 84,
+      "base": "explainer",
+      "scene": "S001",
+      "assets": []
+    },
+    {
+      "id": "H0014",
+      "start": 27.866666666666667,
+      "end": 32.9,
+      "type": "recoverable",
+      "transition_in": "cut",
+      "why": "proof",
+      "bridge": "The QR experiment advances from occlusion to recoverable.",
+      "anchor_word_idx": 90,
+      "base": "video",
+      "assets": [
+        "A0006"
+      ],
+      "display_width_px": 1850,
+      "zoom_max": 1.03,
+      "frame_fill": 1.0,
+      "media_name": "cover",
+      "overlay": {
+        "id": "O0014",
+        "file": "src/overlays/SmallPatch.tsx",
+        "ops": [
+          "before_after",
+          "dim_focus"
+        ],
+        "explains": "A modest occlusion can leave enough information to decode.",
+        "beats": [
+          {
+            "t": 27.866666666666667,
+            "word_idx": 90,
+            "element": "before_after",
+            "action": "reveal"
+          },
+          {
+            "t": 29.8,
+            "word_idx": 97,
+            "element": "dim_focus",
+            "action": "reveal"
+          }
+        ],
+        "fingerprint": {
+          "layout": "SmallPatch",
+          "entry": "before_after",
+          "reveal": "dim_focus",
+          "motion": "recoverable",
+          "form": "cover"
+        }
+      }
+    },
+    {
+      "id": "H0015",
+      "start": 32.9,
+      "end": 38.43333333333333,
+      "type": "failure",
+      "transition_in": "shutter",
+      "why": "proof",
+      "bridge": "The QR experiment advances from recoverable to failure.",
+      "anchor_word_idx": 106,
+      "base": "video",
+      "assets": [
+        "A0005"
+      ],
+      "display_width_px": 1850,
+      "zoom_max": 1.03,
+      "frame_fill": 1.0,
+      "media_name": "blocked",
+      "overlay": {
+        "id": "O0015",
+        "file": "src/overlays/MissingFinder.tsx",
+        "ops": [
+          "redact_reveal",
+          "cutaway"
+        ],
+        "explains": "Covering the finder interferes with locating the symbol.",
+        "beats": [
+          {
+            "t": 32.9,
+            "word_idx": 106,
+            "element": "redact_reveal",
+            "action": "reveal"
+          },
+          {
+            "t": 34.56666666666667,
+            "word_idx": 112,
+            "element": "cutaway",
+            "action": "reveal"
+          }
+        ],
+        "fingerprint": {
+          "layout": "MissingFinder",
+          "entry": "redact_reveal",
+          "reveal": "cutaway",
+          "motion": "failure",
+          "form": "blocked"
+        }
+      }
+    },
+    {
+      "id": "H0016",
+      "start": 38.43333333333333,
+      "end": 42.4,
+      "type": "decoded",
+      "transition_in": "cut",
+      "why": "proof",
+      "bridge": "The QR experiment advances from failure to decoded.",
+      "anchor_word_idx": 119,
+      "base": "still",
+      "assets": [
+        "A0004"
+      ],
+      "display_width_px": 1850,
+      "zoom_max": 1.03,
+      "frame_fill": 1.0,
+      "media_name": "result",
+      "motion": "topdown_glide",
+      "text_px": 36,
+      "overlay": {
+        "id": "O0016",
+        "file": "src/overlays/DecodedLink.tsx",
+        "ops": [
+          "highlight_marker",
+          "label_stamp"
+        ],
+        "explains": "The decoder returns a concrete payload from the symbol.",
+        "beats": [
+          {
+            "t": 38.43333333333333,
+            "word_idx": 119,
+            "element": "highlight_marker",
+            "action": "reveal"
+          },
+          {
+            "t": 38.46666666666667,
+            "word_idx": 120,
+            "element": "label_stamp",
+            "action": "reveal"
+          }
+        ],
+        "fingerprint": {
+          "layout": "DecodedLink",
+          "entry": "highlight_marker",
+          "reveal": "label_stamp",
+          "motion": "decoded",
+          "form": "result"
+        }
+      }
+    }
+  ]
+}

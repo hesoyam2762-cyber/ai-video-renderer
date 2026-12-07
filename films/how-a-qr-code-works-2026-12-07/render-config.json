@@ -1,0 +1,6 @@
+{
+  "composition": "QRCodeExplainer",
+  "entry": "src/index.tsx",
+  "audio_file": "audio/master.wav",
+  "expected_frames": 1272
+}

@@ -1,0 +1,1 @@
+Reviewed six composition studies for line weight, panel treatment, background texture, palette, rhythm, readable type, annotations, and the light source. The recurring paper-panel sketch was too uniform for evidence footage. The final evidence experiments use seven measured layouts and separate optical annotations.

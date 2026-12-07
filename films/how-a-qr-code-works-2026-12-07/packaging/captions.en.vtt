@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.540
+Point a phone at a QR code and it can
+
+00:00:02.540 --> 00:00:03.880
+open a page almost instantly.
+
+00:00:04.820 --> 00:00:07.160
+The first clue is the three large corner squares.
+
+00:00:07.780 --> 00:00:10.520
+Their distinctive pattern helps the camera find the code and
+
+00:00:10.520 --> 00:00:11.660
+tell which way it is facing.
+
+00:00:12.280 --> 00:00:14.960
+Smaller guide marks help the scanner estimate the grid even
+
+00:00:14.960 --> 00:00:15.800
+when the code is tilted.
+
+00:00:16.540 --> 00:00:19.300
+Once the grid is mapped, the scanner reads the dark
+
+00:00:19.300 --> 00:00:20.740
+and light squares as bits.
+
+00:00:21.340 --> 00:00:23.000
+Some of those bits encode the message.
+
+00:00:23.520 --> 00:00:25.920
+Others carry extra information for error correction.
+
+00:00:26.480 --> 00:00:29.240
+Cover a small patch and the remaining information can still
+
+00:00:29.240 --> 00:00:30.540
+be enough to recover the message.
+
+00:00:31.140 --> 00:00:34.160
+Cover too much or hide the corner patterns and the
+
+00:00:34.160 --> 00:00:34.840
+scanner may fail.
+
+00:00:35.540 --> 00:00:38.640
+Those little squares balance storage, alignment, and resilience.
+
