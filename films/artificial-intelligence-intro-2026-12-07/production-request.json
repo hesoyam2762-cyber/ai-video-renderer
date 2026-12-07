@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "film": "artificial-intelligence-intro-2026-12-07",
+  "stage": "narration",
+  "target": "youtube_unlisted",
+  "shards": 20,
+  "narration_run_id": null,
+  "request_revision": 1
+}
