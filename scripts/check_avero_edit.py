@@ -25,7 +25,8 @@ def url(x):
 def timeline(t,sections,voice):
     original=read(sections)
     expected=words(" ".join(original if isinstance(original,list) else original["sections"]))
-    need(t["schema"]==1 and t["engine"]=="faster-whisper/small.en","expected Faster-Whisper word timestamps, not subtitle blocks or estimates")
+    lang=original.get("language","en") if isinstance(original,dict) else "en"
+    need(lang in {"en","ru"} and t["language"]==lang and t["schema"]==1 and t["engine"]==("faster-whisper/small.en" if lang=="en" else "faster-whisper/medium"),"expected matching Faster-Whisper word timestamps, not subtitle blocks or estimates")
     need(t["voice_sha256"]==sha(voice) and t["script_sha256"]==sha(sections),"word times do not belong to this voice/script")
     need(.95<=t["match_ratio"]<=1,"spoken text failed matching threshold")
     with wave.open(str(voice),"rb") as wav:duration=wav.getnframes()/wav.getframerate()
