@@ -1,0 +1,66 @@
+name: AVERO timed Google narration | Flight-path episode
+on:
+  push:
+    branches: [film/flight-path-curves-ru-2026-12-08]
+    paths: [.github/workflows/flight-path-ru-narration.yml]
+
+permissions:
+  contents: read
+concurrency:
+  group: avero-timed-narration-flight-path-curves-ru-2026-12-08
+  cancel-in-progress: false
+
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      FILM: flight-path-curves-ru-2026-12-08
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate input path
+        run: |
+          set -euo pipefail
+          [[ "$FILM" =~ ^[a-z0-9][a-z0-9-]{0,80}$ ]]
+          test -s "films/$FILM/narration/sections.json"
+      - name: Install alignment dependencies
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Prepare film-only Russian alignment without changing the quality gate
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          python - <<'PYCODE'
+          from pathlib import Path
+          t = Path("scripts/align_avero_narration.py").read_text()
+          t=t.replace('WhisperModel("small.en",device="cpu",compute_type="int8")','WhisperModel("large-v3-turbo",device="cpu",compute_type="int8",cpu_threads=4)')
+          t=t.replace('language="en"','language="ru"').replace('engine="faster-whisper/small.en"','engine="faster-whisper/large-v3-turbo"')
+          t=t.replace('a=expected,b=observed,autojunk=False','a=[x.replace("ё","е") for x in expected],b=[x.replace("ё","е") for x in observed],autojunk=False')
+          assert '"large-v3-turbo",device' in t and 'if ratio<.95' in t
+          Path("build/align_ru_flight.py").write_text(t)
+          PYCODE
+          python build/align_ru_flight.py --preflight
+      - name: Generate the locked Google Gemini Algenib voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scripts/generate_gemini_tts.py --sections "films/$FILM/narration/sections.json" --output build/voice.wav --metadata build/narration.json --voice Algenib
+      - name: Align the actual spoken words to the locked script
+        run: python build/align_ru_flight.py build/voice.wav "films/$FILM/narration/sections.json" build/words.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flight-path-curves-ru-2026-12-08-avero-timed-narration
+          path: |
+            build/voice.wav
+            build/narration.json
+            build/words.json
+          if-no-files-found: error
+          retention-days: 7
