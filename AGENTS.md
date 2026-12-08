@@ -1,3 +1,5 @@
 # Video production
 
-For new films follow [CLOUD_PIPELINE.md](CLOUD_PIPELINE.md) and use **Video skeleton - voice, render, deliver**. Keep each film in its own folder. Do not use the legacy Director Protocol or the production router for new films. The shared workflow must not dictate or create the visuals inside the video; source and build the visual cut separately according to the actual request. Use Google Gemini for narration and GitHub Actions for rendering, not a local replacement. For requested YouTube uploads, generate the cover with the assistant's image generator, write the description, and upload unlisted with those files. Do not upload if the user only asks for a video. Never ask for plaintext credentials.
+For new films follow [CLOUD_PIPELINE.md](CLOUD_PIPELINE.md) and use **Video skeleton - voice, render, deliver**. Keep each film in its own folder. The legacy Director Protocol and production router are not used for new films. Use Google Gemini for narration and GitHub Actions for rendering, not a local replacement.
+
+Only when YouTube delivery is requested, follow [YOUTUBE_PACKAGING.md](YOUTUBE_PACKAGING.md) and upload unlisted after checks pass. Never ask for plaintext credentials.

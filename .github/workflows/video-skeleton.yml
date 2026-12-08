@@ -53,7 +53,7 @@ jobs:
           if [[ -z "$RUN_ID" ]]; then test -s "films/$FILM/input/visual.mp4"; fi
           if [[ "$PUBLISH" == "true" ]]; then
             pkg="films/$FILM/packaging"
-            jq -e '(.title | type == "string" and length > 0 and length <= 100) and (.description | type == "string" and length > 0 and length <= 5000) and ((.tags // []) | type == "array") and .privacy_status == "unlisted" and .language == "en"' "$pkg/youtube-metadata.json" >/dev/null
+            python scripts/check_youtube_packaging.py "$pkg/youtube-metadata.json"
             test -s "$pkg/thumbnail-final.png"
             test "$(stat -c '%s' "$pkg/thumbnail-final.png")" -le 2097152
           fi
@@ -106,6 +106,14 @@ jobs:
           visual="films/$FILM/input/visual.mp4"
           if [[ -n "$RUN_ID" ]]; then visual="visual-input/visual.mp4"; fi
           python scripts/render_video_skeleton.py "$visual" build/voice.wav build/final.mp4
+      - name: Check chapter lengths against the rendered MP4
+        if: inputs.publish
+        env:
+          FILM: ${{ inputs.film }}
+        run: |
+          set -euo pipefail
+          duration="$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 build/final.mp4)"
+          python scripts/check_youtube_packaging.py "films/$FILM/packaging/youtube-metadata.json" --duration "$duration"
       - name: Save narration for correcting a visual cut if needed
         if: always()
         uses: actions/upload-artifact@v4
