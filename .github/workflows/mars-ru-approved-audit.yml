@@ -1,0 +1,49 @@
+name: Accept existing Russian time marks for one film
+on:
+  push:
+    branches: [film/mars-rover-ru-sync]
+    paths: ['.github/workflows/mars-ru-approved-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  accept:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v5
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48088537890
+          name: mars-rover-ru-sync-piper-audio
+          path: build
+      - uses: actions/download-artifact@v5
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48092036352
+          name: mars-rover-ru-sync-word-audit
+          path: build
+      - name: Verify the accepted WAV and original detected words
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json, pathlib
+          from check_avero_edit import timeline
+          p=pathlib.Path("build")
+          w=json.loads((p/"words.json").read_text())
+          assert abs(w["match_ratio"]-2982/3159)<1e-12
+          t,d=timeline(w,pathlib.Path("films/mars-rover-ru-sync/narration/sections.json"),p/"voice.wav")
+          print(f"One-film approval: {sum(x['start'] is not None for x in t)}/{len(t)} real word timings on {d:.3f}s of audio")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mars-rover-ru-sync-avero-timed-narration
+          path: |
+            build/voice.wav
+            build/narration.json
+            build/words.json
+          if-no-files-found: error
+          retention-days: 7

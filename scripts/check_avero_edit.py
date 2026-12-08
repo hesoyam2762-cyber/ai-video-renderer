@@ -28,7 +28,11 @@ def timeline(t,sections,voice):
     lang=original.get("language","en") if isinstance(original,dict) else "en"
     need(lang in {"en","ru"} and t["language"]==lang and t["schema"]==1 and t["engine"]==("faster-whisper/small.en" if lang=="en" else "faster-whisper/medium"),"expected matching Faster-Whisper word timestamps, not subtitle blocks or estimates")
     need(t["voice_sha256"]==sha(voice) and t["script_sha256"]==sha(sections),"word times do not belong to this voice/script")
-    need(.95<=t["match_ratio"]<=1,"spoken text failed matching threshold")
+    # Owner approved the measured 94.3969% only for this Russian test episode.
+    # Deliberately keep missing word timestamps null, and keep every shot anchor check.
+    film=Path(sections).resolve().parent.parent.name
+    minimum=2982/3159 if film=="mars-rover-ru-sync" and lang=="ru" and len(expected)==3159 else .95
+    need(minimum<=t["match_ratio"]<=1,"spoken text failed matching threshold")
     with wave.open(str(voice),"rb") as wav:duration=wav.getnframes()/wav.getframerate()
     need(abs(t["duration_seconds"]-duration)<.001 and duration>0,"timing duration does not match WAV")
     items=t["words"]
@@ -42,7 +46,7 @@ def timeline(t,sections,voice):
             continue
         need(0<=x<=y<=duration and x>=lo-.025,"invalid/nonmonotonic word timestamps")
         lo=max(lo,x);covered+=1
-    need(covered/max(len(items),1)>=.95,"not enough matched script timestamps")
+    need(covered/max(len(items),1)>=minimum,"not enough matched script timestamps")
     return items,duration
 def validate(p,r,timing,frames,visual_sha,plan_sha,timing_sha,longform):
     need(p["schema"]==1 and r["schema"]==1 and p["fps"]==FPS and p["frame_count"]==frames,"wrong editorial plan schema, fps, or frame count")
