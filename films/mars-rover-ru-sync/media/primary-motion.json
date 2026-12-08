@@ -1,0 +1,22 @@
+{
+  "first-autonav": [
+    "https://assets.science.nasa.gov/content/dam/science/psd/mars/downloadable_items/4/6/46263_1-PIA24722-Perseverances_First_Autonav_Drive.mp4",
+    "https://science.nasa.gov/resource/perseverances-first-autonav-drive/"
+  ],
+  "autonav-terrain": [
+    "https://assets.science.nasa.gov/content/dam/science/psd/mars/downloadable_items/4/7/47165_PIA25215.mp4",
+    "https://science.nasa.gov/resource/autonav-drives-perseverance-forward/"
+  ],
+  "sol-200": [
+    "https://assets.science.nasa.gov/content/dam/science/psd/mars/videos/2024/6085_sol_200_autonav.mp4",
+    "https://science.nasa.gov/resource/perseverances-sol-200-auto-nav-drive/"
+  ],
+  "boulder": [
+    "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26073/PIA26073.mov",
+    "https://science.nasa.gov/photojournal/perseverance-autonav-avoids-a-boulder/"
+  ],
+  "pinpoint": [
+    "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26705/PIA26705.mp4",
+    "https://science.nasa.gov/photojournal/mars-global-localization-pinpoints-perseverances-location/"
+  ]
+}
