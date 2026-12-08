@@ -1,0 +1,30 @@
+name: Prepare targeted source clips from separate editorial searches
+on:
+  push:
+    branches: [film/mars-rover-ru-sync]
+    paths: ['.github/workflows/mars-ru-visual-direct.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        batch: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 films/mars-rover-ru-sync/media/direct-scout.py films/mars-rover-ru-sync/media/first-parallel-sources.json "${{ matrix.batch }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mars-ru-targeted-${{ matrix.batch }}
+          path: scout/
+          retention-days: 7
