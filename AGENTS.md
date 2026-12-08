@@ -1,5 +1,8 @@
-# Video production
+# AVERO video production
 
-For new films follow [CLOUD_PIPELINE.md](CLOUD_PIPELINE.md) and use **Video skeleton - voice, render, deliver**. Keep each film in its own folder. The legacy Director Protocol and production router are not used for new films. Use Google Gemini for narration and GitHub Actions for rendering, not a local replacement.
+For every new AVERO film, read [CLOUD_PIPELINE.md](CLOUD_PIPELINE.md) and [AVERO_EDITORIAL_STANDARD.md](AVERO_EDITORIAL_STANDARD.md) before sourcing or authoring a single shot. These rules apply in every Codex, ChatGPT, and Dot session working from this repository; a vague new-video request is not an exception.
 
-Only when YouTube delivery is requested, follow [YOUTUBE_PACKAGING.md](YOUTUBE_PACKAGING.md) and upload unlisted after checks pass. Never ask for plaintext credentials.
+- Start with **AVERO timed Google narration** (Gemini, Algenib). Cut from the published Faster-Whisper word times of that exact take. Never stretch audio to fit picture or guess word times.
+- Construct authored 2.5D explanatory scenes from distinct lit depth layers; require a unique source and a perceptually distinct composition for each shot. Use heavier 3D only where it contributes actual information. Never recycle a clip by cropping, flipping or freezing it.
+- Complete and verify `edit/shot-plan.json` and `edit/review.json` against the real cut, not a storyboard or file list. Do not waive sync, uniqueness or source-quality checks. Use **Video skeleton - voice, render, deliver** as the final gate and render entry point, with up to 20 standard GitHub runners.
+- Deliver only after final picture and sound review. Only if the user requests publication, follow [YOUTUBE_PACKAGING.md](YOUTUBE_PACKAGING.md) and upload unlisted after checks pass. Never disclose or request plaintext credentials. Legacy workflows are not for new AVERO films.

@@ -6,130 +6,170 @@ on:
         description: Folder name under films/
         required: true
         type: string
-      publish:
-        description: Upload to YouTube as Unlisted
-        required: true
-        default: false
-        type: boolean
       narration_run_id:
-        description: Optional run from Generate cloud narration; reuse its Google voice track
-        required: false
+        description: Run ID from AVERO timed Google narration
+        required: true
         type: string
       visual_run_id:
-        description: Optional same-repository run containing FILM-visual artifact
+        description: Optional same-repository run containing FILM-visual (visual.mp4)
         required: false
         type: string
+      publish:
+        description: Upload to YouTube as Unlisted only when explicitly requested
+        default: false
+        type: boolean
 
 permissions:
   contents: read
   actions: read
-
 concurrency:
   group: skeleton-${{ inputs.film }}
   cancel-in-progress: false
 
+env:
+  FILM: ${{ inputs.film }}
+  PUBLISH: ${{ inputs.publish }}
+  VISUAL_RUN: ${{ inputs.visual_run_id }}
+  NARRATION_RUN: ${{ inputs.narration_run_id }}
+
 jobs:
-  render:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      matrix: ${{ steps.validate.outputs.matrix }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - name: Validate inputs and packaging before using services
-        env:
-          FILM: ${{ inputs.film }}
-          RUN_ID: ${{ inputs.visual_run_id }}
-          NARRATION_RUN_ID: ${{ inputs.narration_run_id }}
-          PUBLISH: ${{ inputs.publish }}
+      - name: Validate request and file inventory
         run: |
           set -euo pipefail
-          [[ -z "$NARRATION_RUN_ID" || "$NARRATION_RUN_ID" =~ ^[1-9][0-9]*$ ]]
-          [[ "$FILM" =~ ^[a-z0-9][a-z0-9-]{0,80}$ ]]
-          [[ -z "$RUN_ID" || "$RUN_ID" =~ ^[1-9][0-9]*$ ]]
-          test -s "films/$FILM/narration/sections.json"
-          python -c 'from scripts.generate_gemini_tts import read_sections; from pathlib import Path; import os; read_sections(Path("films") / os.environ["FILM"] / "narration/sections.json")'
-          if [[ -z "$RUN_ID" ]]; then test -s "films/$FILM/input/visual.mp4"; fi
+          [[ "$FILM" =~ ^[a-z0-9][a-z0-9-]{0,80}$ && "$NARRATION_RUN" =~ ^[1-9][0-9]*$ ]]
+          [[ -z "$VISUAL_RUN" || "$VISUAL_RUN" =~ ^[1-9][0-9]*$ ]]
+          dir="films/$FILM"
+          test -s "$dir/edit/shot-plan.json"
+          test -s "$dir/edit/review.json"
+          test -s "$dir/narration/sections.json"
+          if [[ -z "$VISUAL_RUN" ]]; then test -s "$dir/input/visual.mp4"; fi
           if [[ "$PUBLISH" == "true" ]]; then
-            pkg="films/$FILM/packaging"
-            python scripts/check_youtube_packaging.py "$pkg/youtube-metadata.json"
-            test -s "$pkg/thumbnail-final.png"
-            test "$(stat -c '%s' "$pkg/thumbnail-final.png")" -le 2097152
+            test -s "$dir/packaging/thumbnail-final.png"
+            test "$(stat -c '%s' "$dir/packaging/thumbnail-final.png")" -le 2097152
+            python scripts/check_youtube_packaging.py "$dir/packaging/youtube-metadata.json"
           fi
-      - name: Download supplied visual master
+      - uses: actions/download-artifact@v4
         if: inputs.visual_run_id != ''
-        uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.film }}-visual
           path: visual-input
           run-id: ${{ inputs.visual_run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.film }}-avero-timed-narration
+          path: audio-input
+          run-id: ${{ inputs.narration_run_id }}
+          github-token: ${{ github.token }}
       - name: Install FFmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Check visual master and YouTube cover
-        env:
-          FILM: ${{ inputs.film }}
-          RUN_ID: ${{ inputs.visual_run_id }}
-          PUBLISH: ${{ inputs.publish }}
+      - id: validate
+        name: Gate exact cut, word anchors, 2.5D, and reviewed unique sources
         run: |
           set -euo pipefail
-          visual="films/$FILM/input/visual.mp4"
-          if [[ -n "$RUN_ID" ]]; then visual="visual-input/visual.mp4"; fi
-          test -s "$visual"
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_type -of csv=p=0 "$visual" | grep -qx video
+          dir="films/$FILM"
+          visual="$dir/input/visual.mp4"
+          if [[ -n "$VISUAL_RUN" ]]; then visual=visual-input/visual.mp4; fi
+          python scripts/check_avero_edit.py "$dir/edit/shot-plan.json" "$dir/edit/review.json" audio-input/words.json audio-input/voice.wav "$dir/narration/sections.json" "$visual" build/edit-gate.json
           if [[ "$PUBLISH" == "true" ]]; then
-            ffprobe -v error -show_entries stream=codec_name,width,height -of csv=p=0 "films/$FILM/packaging/thumbnail-final.png" | grep -qx 'png,1280,720'
+            ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "$dir/packaging/thumbnail-final.png" | grep -qx 'png,1280,720'
           fi
-      - name: Reuse exact Google narration
-        if: inputs.narration_run_id != ''
-        uses: actions/download-artifact@v4
+          printf 'matrix=%s\n' "$(python scripts/render_avero_shards.py matrix "$visual")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.film }}-narration
-          path: build
-          run-id: ${{ inputs.narration_run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Generate Google Gemini narration
-        if: inputs.narration_run_id == ''
-        env:
-          FILM: ${{ inputs.film }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          set -euo pipefail
-          python scripts/generate_gemini_tts.py --sections "films/$FILM/narration/sections.json" --output build/voice.wav --metadata build/narration.json
-      - name: Render supplied video with narration
-        env:
-          FILM: ${{ inputs.film }}
-          RUN_ID: ${{ inputs.visual_run_id }}
+          name: ${{ inputs.film }}-editorial-gate
+          path: build/edit-gate.json
+          if-no-files-found: error
+          retention-days: 7
+
+  shards:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      INDEX: ${{ matrix.index }}
+      START: ${{ matrix.start }}
+      COUNT: ${{ matrix.frames }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        if: inputs.visual_run_id != ''
+        with:
+          name: ${{ inputs.film }}-visual
+          path: visual-input
+          run-id: ${{ inputs.visual_run_id }}
+          github-token: ${{ github.token }}
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Render assigned contiguous frame range
         run: |
           set -euo pipefail
           visual="films/$FILM/input/visual.mp4"
-          if [[ -n "$RUN_ID" ]]; then visual="visual-input/visual.mp4"; fi
-          python scripts/render_video_skeleton.py "$visual" build/voice.wav build/final.mp4
-      - name: Check chapter lengths against the rendered MP4
-        if: inputs.publish
-        env:
-          FILM: ${{ inputs.film }}
+          if [[ -n "$VISUAL_RUN" ]]; then visual=visual-input/visual.mp4; fi
+          printf -v output 'pieces/part-%03d.mp4' "$INDEX"
+          python scripts/render_avero_shards.py shard "$visual" "$START" "$COUNT" "$output"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-shard-${{ matrix.index }}
+          path: pieces/*.mp4
+          if-no-files-found: error
+          retention-days: 1
+
+  render:
+    needs: [plan,shards]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        if: inputs.visual_run_id != ''
+        with:
+          name: ${{ inputs.film }}-visual
+          path: visual-input
+          run-id: ${{ inputs.visual_run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.film }}-avero-timed-narration
+          path: audio-input
+          run-id: ${{ inputs.narration_run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: avero-shard-*
+          path: pieces
+          merge-multiple: true
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Assemble and verify frame-exact delivery at all cut boundaries and anchors
         run: |
           set -euo pipefail
-          duration="$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 build/final.mp4)"
-          python scripts/check_youtube_packaging.py "films/$FILM/packaging/youtube-metadata.json" --duration "$duration"
-      - name: Save narration for correcting a visual cut if needed
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ inputs.film }}-skeleton-narration
-          path: |
-            build/voice.wav
-            build/narration.json
-          if-no-files-found: ignore
-          retention-days: 7
+          dir="films/$FILM"
+          visual="$dir/input/visual.mp4"
+          if [[ -n "$VISUAL_RUN" ]]; then visual=visual-input/visual.mp4; fi
+          python scripts/render_avero_shards.py assemble pieces "$visual" audio-input/voice.wav "$dir/edit/shot-plan.json" build/final.mp4 --music "$dir/input/music.wav"
+          if [[ "$PUBLISH" == "true" ]]; then
+            duration="$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 build/final.mp4)"
+            python scripts/check_youtube_packaging.py "$dir/packaging/youtube-metadata.json" --duration "$duration"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.film }}-skeleton-final
           path: build/final.mp4
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 2
+
 
   publish:
     if: inputs.publish

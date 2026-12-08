@@ -2,6 +2,13 @@ name: Verify rendering pipeline
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'AGENTS.md'
+      - '.github/workflows/video-skeleton.yml'
+      - '.github/workflows/avero-timed-narration.yml'
+      - 'scripts/*avero*.py'
 
 permissions:
   contents: read
@@ -34,3 +41,10 @@ jobs:
           python -m py_compile scripts/generate_gemini_tts.py
           python -m py_compile scripts/resolve_production_requests.py scripts/update_production_request.py
           python scripts/resolve_production_requests.py --self-test
+      - name: Test the active editorial and split-render pipeline
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python -m py_compile scripts/*avero*.py
+          python scripts/test_avero_pipeline.py
+          grep -q 'max-parallel: 20' .github/workflows/video-skeleton.yml
+          grep -q 'check_avero_edit.py' .github/workflows/video-skeleton.yml
