@@ -47,6 +47,8 @@ jobs:
           [[ -z "$VISUAL_RUN" || "$VISUAL_RUN" =~ ^[1-9][0-9]*$ ]]
           dir="films/$FILM"
           test -s "$dir/edit/shot-plan.json"
+          test -s "$dir/edit/chapter-beats.json"
+          test -s "$dir/edit/chapter-dispatch.json"
           test -s "$dir/edit/review.json"
           test -s "$dir/narration/sections.json"
           if [[ -z "$VISUAL_RUN" ]]; then test -s "$dir/input/visual.mp4"; fi
@@ -77,6 +79,7 @@ jobs:
           dir="films/$FILM"
           visual="$dir/input/visual.mp4"
           if [[ -n "$VISUAL_RUN" ]]; then visual=visual-input/visual.mp4; fi
+          python scripts/plan_avero_chapters.py verify audio-input/words.json "$dir/edit/chapter-beats.json" "$dir/edit/chapter-dispatch.json" "$dir/edit/shot-plan.json" "$dir"/edit/chapters/*.json
           python scripts/check_avero_edit.py "$dir/edit/shot-plan.json" "$dir/edit/review.json" audio-input/words.json audio-input/voice.wav "$dir/narration/sections.json" "$visual" build/edit-gate.json
           if [[ "$PUBLISH" == "true" ]]; then
             ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "$dir/packaging/thumbnail-final.png" | grep -qx 'png,1280,720'
