@@ -1,0 +1,116 @@
+[
+  {
+    "section": 1,
+    "start": 0,
+    "end": 44.8,
+    "opening": "A chatbot gives you an answer"
+  },
+  {
+    "section": 2,
+    "start": 44.8,
+    "end": 88.9,
+    "opening": "The difference becomes obvious the moment there is a real mouse pointer"
+  },
+  {
+    "section": 3,
+    "start": 88.9,
+    "end": 134.03,
+    "opening": "Give the model a screen and a set of controls"
+  },
+  {
+    "section": 4,
+    "start": 134.03,
+    "end": 174.33,
+    "opening": "Pause on this frame"
+  },
+  {
+    "section": 5,
+    "start": 174.33,
+    "end": 213.59,
+    "opening": "Here is a concrete distinction"
+  },
+  {
+    "section": 6,
+    "start": 213.59,
+    "end": 260.1,
+    "opening": "What actually happens between one click and the next? Let's give our agent three invoices and a refund notice"
+  },
+  {
+    "section": 7,
+    "start": 260.1,
+    "end": 305.08,
+    "opening": "Now look at the sample invoice and the sample refund side by side"
+  },
+  {
+    "section": 8,
+    "start": 305.08,
+    "end": 350.82,
+    "opening": "The expensive mistake is the one you don't notice"
+  },
+  {
+    "section": 9,
+    "start": 350.82,
+    "end": 394.75,
+    "opening": "Let's slow the demonstration down without changing the numbers"
+  },
+  {
+    "section": 10,
+    "start": 394.75,
+    "end": 433.79,
+    "opening": "The same issue appears when a product asks the agent to arrive at the right outcome, rather than to follow one exact recipe"
+  },
+  {
+    "section": 11,
+    "start": 433.79,
+    "end": 478.47,
+    "opening": "A mouse isn't always the right tool"
+  },
+  {
+    "section": 12,
+    "start": 478.47,
+    "end": 520.42,
+    "opening": "The division of labor can also make this less expensive to run"
+  },
+  {
+    "section": 13,
+    "start": 520.42,
+    "end": 567.32,
+    "opening": "Here's where permissions matter"
+  },
+  {
+    "section": 14,
+    "start": 567.32,
+    "end": 608.28,
+    "opening": "There is a second boundary hidden in the phrase \u201copen these files"
+  },
+  {
+    "section": 15,
+    "start": 608.28,
+    "end": 653.27,
+    "opening": "What does a benchmark actually tell us? Researchers use tests such as OSWorld to evaluate agents on computer tasks in real applications"
+  },
+  {
+    "section": 16,
+    "start": 653.27,
+    "end": 698.17,
+    "opening": "For a concrete example beyond our receipts, consider the published Oracle reimbursement case in OSWorld 2"
+  },
+  {
+    "section": 17,
+    "start": 698.17,
+    "end": 739.57,
+    "opening": "The published FreeCAD example makes a different point"
+  },
+  {
+    "section": 18,
+    "start": 739.57,
+    "end": 779.79,
+    "opening": "Here is a simple way to put this into practice"
+  },
+  {
+    "section": 19,
+    "start": 779.79,
+    "end": 824.38,
+    "opening": "Here's the first job I'd hand over"
+  }
+]
