@@ -20,10 +20,11 @@ jobs:
       - name: Validate film and install pinned tools
         run: |
           set -euo pipefail
+          printf 'Checkout ref: %s\n' "$GITHUB_REF_NAME"
           test "$GITHUB_REF_NAME" = "film/live-translation-ru-bench"
           s=films/live-translation-ru-bench/narration/sections.json
-          test "$(sha256sum "$s" | cut -d' ' -f1)" = 0ddd58a3912a6783073de2984d0e428db5db52a721907fd68b16199614342b6f
-          command -v ffmpeg
+          echo "0ddd58a3912a6783073de2984d0e428db5db52a721907fd68b16199614342b6f  $s" | sha256sum -c
+          if ! command -v ffmpeg; then sudo apt-get -qq update && sudo apt-get install -y --no-install-recommends ffmpeg; fi
           python -m pip install piper-tts==1.3.0 faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
       - name: Synthesize the explicitly approved film-only fallback
         run: |
