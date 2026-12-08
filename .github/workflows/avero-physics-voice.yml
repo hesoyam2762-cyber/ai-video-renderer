@@ -1,0 +1,32 @@
+name: AVERO physics - verified Google narration
+on:
+  push:
+    branches: ["film/ai-video-physics"]
+    paths: ["films/ai-video-physics/voice-request.json"]
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install audio QA tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check faster-whisper==1.2.1
+      - name: Pilot test and record natural English narration
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: PYTHONPATH="$PWD" python "films/ai-video-physics/voice_stage.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-video-physics-verified-voice
+          path: |
+            voice/voice.wav
+            voice/timing.json
+          retention-days: 7
+          if-no-files-found: error
