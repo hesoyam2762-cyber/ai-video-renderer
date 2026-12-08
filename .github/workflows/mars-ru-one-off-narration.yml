@@ -36,20 +36,73 @@ jobs:
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
           ffmpeg -version | sed -n '1p'
-      - name: Run existing word alignment and unchanged acceptance gate
+      - name: Restore first-pass word audit
+        uses: actions/download-artifact@v5
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48092036352
+          name: mars-rover-ru-sync-word-audit
+          path: audit
+      - name: Independently re-read uncertain passages and apply unchanged 95 percent gate
         run: |
           python - <<'PY'
-          import sys, subprocess, numpy as np
-          import faster_whisper.transcribe as impl
-          from scripts.align_avero_narration import main
+          import hashlib, itertools, json, subprocess
+          from pathlib import Path
+          import numpy as np
+          from faster_whisper import WhisperModel
+          from scripts.align_avero_narration import words
 
-          # Decode WAV via the runner's FFmpeg instead of the version-dependent PyAV interface.
-          def decode(path, sampling_rate=16000, **kw):
-              pcm=subprocess.check_output(["ffmpeg","-v","error","-nostdin","-i",str(path),"-vn","-ac","1","-ar",str(sampling_rate),"-f","f32le","-"])
-              return np.frombuffer(pcm, dtype="<f4").copy()
-          impl.decode_audio=decode
-          sys.argv=["align","--language","ru","build/voice.wav","films/mars-rover-ru-sync/narration/sections.json","build/words.json"]
-          main()
+          voice=Path("build/voice.wav")
+          script=Path("films/mars-rover-ru-sync/narration/sections.json")
+          report=json.loads(Path("audit/words.json").read_text())
+          sha=lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          assert report["voice_sha256"]==sha(voice) and report["script_sha256"]==sha(script)
+          assert report["language"]=="ru" and report["engine"]=="faster-whisper/medium"
+          rows=report["words"]
+          locked=words(" ".join(json.loads(script.read_text())["sections"]))
+          assert [r["word"] for r in rows]==locked
+          initial=sum(r["start"] is not None for r in rows)
+          first_ratio=report["match_ratio"]
+          denominator=round(initial/first_ratio)
+          assert denominator>=len(rows) and abs(initial/denominator-first_ratio)<1e-8
+          raw=subprocess.check_output(["ffmpeg","-v","error","-nostdin","-i",str(voice),"-vn","-ac","1","-ar","16000","-f","f32le","-"])
+          pcm=np.frombuffer(raw,dtype="<f4")
+          model=WhisperModel("medium",device="cpu",compute_type="int8")
+          runs=[list(g) for k,g in itertools.groupby(range(len(rows)),key=lambda i:rows[i]["start"] is None) if k]
+          recovered=[]
+          checked=0
+          for run in sorted(runs,key=lambda v:(-len(v),v[0])):
+              i,j=run[0],run[-1]
+              if i<2 or j+2>=len(rows) or len(run)>4: continue
+              l,r=rows[i-1],rows[j+1]
+              if l["start"] is None or r["end"] is None: continue
+              if not .25 <= r["start"]-l["end"] <= 3: continue
+              left=rows[i-2]["start"]
+              right=rows[j+2]["end"]
+              a=max(0,(left if left is not None else l["start"])-.5)
+              b=min(len(pcm)/16000,(right if right is not None else r["end"])+.5)
+              if b-a>8: continue
+              a=round(a*16000)/16000
+              segments,_=model.transcribe(pcm[round(a*16000):round(b*16000)],language="ru",word_timestamps=True,beam_size=5,vad_filter=False,condition_on_previous_text=False)
+              found=[(token,a+w.start,a+w.end,w.probability) for s in segments for w in s.words or () for token in words(w.word)]
+              expected=locked[i-1:j+2]
+              matching=[found[k:k+len(expected)] for k in range(len(found)-len(expected)+1) if [v[0] for v in found[k:k+len(expected)]]==expected]
+              checked+=1
+              if len(matching)!=1: continue
+              f=matching[0]
+              if abs(f[0][1]-l["start"])>.25 or abs(f[-1][1]-r["start"])>.25: continue
+              inner=f[1:-1]
+              if any(p<.65 or not l["end"]-.06<=s<e<=r["start"]+.06 for _,s,e,p in inner): continue
+              for idx,(_,s,e,p) in zip(run,inner):
+                  rows[idx]["start"],rows[idx]["end"]=round(s,6),round(e,6)
+                  recovered.append({"index":idx,"start":round(s,6),"end":round(e,6),"probability":p})
+              if (initial+len(recovered))/denominator>=.95: break
+              if checked>=100: break
+          report["match_ratio"]=(initial+len(recovered))/denominator
+          report["recovery"]={"method":"unprompted_retranscription_bracketed_by_exact_existing_word_anchors","baseline":first_ratio,"checked_windows":checked,"matched_words":recovered}
+          Path("build/words.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+          print(f"Recovered {len(recovered)} exact words from {checked} windows; total {report['match_ratio']:.2%}")
+          if report["match_ratio"]<.95: raise SystemExit("95 percent word alignment gate not met")
           PY
       - name: Preserve actual timings including on a failed gate
         if: always()
