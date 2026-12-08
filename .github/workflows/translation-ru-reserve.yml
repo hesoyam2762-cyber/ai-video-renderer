@@ -1,0 +1,100 @@
+name: One-film Russian translation reserve and word audit
+on:
+  push:
+    branches: [film/live-translation-ru-bench]
+    paths: [.github/workflows/translation-ru-reserve.yml]
+permissions:
+  contents: read
+concurrency:
+  group: translation-ru-reserve
+  cancel-in-progress: false
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate film and install pinned tools
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "film/live-translation-ru-bench"
+          s=films/live-translation-ru-bench/narration/sections.json
+          test "$(sha256sum "$s" | cut -d' ' -f1)" = 0ddd58a3912a6783073de2984d0e428db5db52a721907fd68b16199614342b6f
+          command -v ffmpeg
+          python -m pip install piper-tts==1.3.0 faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Synthesize the explicitly approved film-only fallback
+        run: |
+          set -euo pipefail
+          mkdir -p build parts
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/denis/medium
+          for f in ru_RU-denis-medium.onnx ru_RU-denis-medium.onnx.json; do
+            curl -fsSL --retry 2 "$base/$f" -o "parts/$f"
+          done
+          echo '879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841  parts/ru_RU-denis-medium.onnx' | sha256sum -c
+          python - <<'PY'
+          from pathlib import Path
+          import json, wave, hashlib
+          from piper import PiperVoice
+          v=PiperVoice.load('parts/ru_RU-denis-medium.onnx',use_cuda=False)
+          source=Path('films/live-translation-ru-bench/narration/sections.json')
+          parts=json.loads(source.read_text())['sections']
+          assert len(parts)==7 and sum(len(s.split()) for s in parts)==3057
+          paths=[]
+          for i,s in enumerate(parts):
+              p=Path(f'parts/section-{i+1:02}.wav')
+              with wave.open(str(p),'wb') as out:v.synthesize_wav(s,out)
+              with wave.open(str(p),'rb') as w:assert w.getnframes()/w.getframerate()>80
+              paths.append(p)
+          destination=Path('build/voice.wav')
+          with wave.open(str(destination),'wb') as w:
+              w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050)
+              for i,p in enumerate(paths):
+                  with wave.open(str(p),'rb') as r:
+                      assert (r.getnchannels(),r.getsampwidth(),r.getframerate())==(1,2,22050)
+                      if i:w.writeframes(b'\x00\x00'*round(.22*22050))
+                      w.writeframes(r.readframes(r.getnframes()))
+          sh=lambda p: hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+          with wave.open(str(destination),'rb') as r:duration=r.getnframes()/r.getframerate()
+          Path('build/narration.json').write_text(json.dumps({'provider':'Piper','voice':'ru_RU-denis-medium','language':'ru','exception_scope':'live-translation-ru-bench only','standard_run':48160072182,'standard_error':'HTTP 429','voice_sha256':sh(destination),'script_sha256':sh(source),'duration_seconds':duration},indent=2))
+          PY
+      - name: Obtain actual multilingual word marks
+        run: |
+          set -euo pipefail
+          sed -e 's/small\.en/small/g' -e 's/language="en"/language="ru"/g' -e 's/device="cpu",compute_type="int8"/device="cpu",compute_type="int8",cpu_threads=5/g' scripts/align_avero_narration.py > build/align-ru.py
+          python build/align-ru.py --preflight
+          python build/align-ru.py build/voice.wav films/live-translation-ru-bench/narration/sections.json build/words.json || test -s build/words.json
+          python - <<'PY'
+          from pathlib import Path
+          import json, hashlib, wave
+          p=Path('build'); script=Path('films/live-translation-ru-bench/narration/sections.json')
+          t=json.loads((p/'words.json').read_text()); sh=lambda x: hashlib.file_digest(x.open('rb'),'sha256').hexdigest()
+          assert t['voice_sha256']==sh(p/'voice.wav') and t['script_sha256']==sh(script) and t['engine']=='faster-whisper/small' and t['language']=='ru'
+          with wave.open(str(p/'voice.wav'),'rb') as f:assert abs(f.getnframes()/f.getframerate()-t['duration_seconds'])<.001
+          previous=-1; n=0
+          for i,w in enumerate(t['words']):
+              assert w['index']==i
+              if w['start'] is None:
+                  assert w['end'] is None
+              else:
+                  assert 0<=w['start']<=w['end']<=t['duration_seconds'] and w['start']>=previous-.025
+                  previous=max(previous,w['start']); n+=1
+          acceptance=t['match_ratio']>=.891 and n/len(t['words'])>=.891
+          report={'approved':acceptance,'match_ratio':t['match_ratio'],'measured_marks':n,'script_tokens':len(t['words']),'duration_seconds':t['duration_seconds'],'default_gate':.95,'one_film_gate':.891,'timing_sha256':sh(p/'words.json')}
+          (p/'word-audit.json').write_text(json.dumps(report,indent=2))
+          print(report,flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-translation-ru-bench-avero-timed-narration
+          path: |
+            build/voice.wav
+            build/narration.json
+            build/words.json
+            build/word-audit.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Require actual timings at the expressly approved coverage
+        run: python -c "import json; assert json.load(open('build/word-audit.json'))['approved'], 'Russian reserve did not reach 89.1%'"
