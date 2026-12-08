@@ -113,8 +113,12 @@ view(cam,(5.65,-8.95,6.23),(.62,0,.57),197)
 view(cam,(5.85,-9.3,6.4),(.53,0,.62),282)
 
 scene.render.engine='CYCLES';scene.cycles.device='CPU'
-scene.cycles.samples=int(os.environ.get('AVERO_SAMPLES','20'));scene.cycles.use_denoising=False
-scene.cycles.adaptive_threshold=.095;scene.cycles.max_bounces=6;scene.cycles.diffuse_bounces=2;scene.cycles.glossy_bounces=3;scene.cycles.transmission_bounces=5
+scene.cycles.samples=int(os.environ.get('AVERO_SAMPLES','20'));scene.cycles.use_denoising=True
+scene.cycles.denoiser='OPENIMAGEDENOISE'
+scene.cycles.denoising_input_passes='RGB_ALBEDO_NORMAL'
+scene.cycles.denoising_prefilter='ACCURATE'
+if hasattr(scene.cycles,'denoising_use_gpu'):scene.cycles.denoising_use_gpu=False
+scene.cycles.adaptive_threshold=.045;scene.cycles.adaptive_min_samples=16;scene.cycles.max_bounces=6;scene.cycles.diffuse_bounces=2;scene.cycles.glossy_bounces=3;scene.cycles.transmission_bounces=5
 scene.render.resolution_x=960;scene.render.resolution_y=540;scene.render.resolution_percentage=100
 scene.render.fps=24;scene.frame_start=1;scene.frame_end=282
 scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGB'
