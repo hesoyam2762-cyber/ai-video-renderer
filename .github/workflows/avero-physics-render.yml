@@ -32,6 +32,7 @@ jobs:
           path: voice
       - name: Align the final audio to the script word by word
         run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           python -m pip install --disable-pip-version-check faster-whisper==1.2.1
           python "$FILM/word_alignment.py" voice/voice.wav "$FILM/narration/sections.json" words.json
           python "$FILM/build_plan.py" voice/timing.json physics-plan.json words.json

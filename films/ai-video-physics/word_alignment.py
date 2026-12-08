@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Measure words in delivered narration; match the recognized stream to the script."""
-import json,re,sys,unicodedata
+import json,re,sys,unicodedata,subprocess
+import numpy as np
 from difflib import SequenceMatcher
 from pathlib import Path
 from faster_whisper import WhisperModel
@@ -11,7 +12,8 @@ def norm(s):
 voice, script, path=sys.argv[1:]
 sections=json.loads(Path(script).read_text())
 recognizer=WhisperModel("base.en",device="cpu",compute_type="int8",cpu_threads=4)
-segments,_=recognizer.transcribe(voice,language="en",word_timestamps=True,beam_size=3,vad_filter=True,condition_on_previous_text=False)
+raw=subprocess.check_output(["ffmpeg","-v","error","-i",voice,"-vn","-ar","16000","-ac","1","-f","f32le","-"])
+segments,_=recognizer.transcribe(np.frombuffer(raw,dtype=np.float32),language="en",word_timestamps=True,beam_size=3,vad_filter=True,condition_on_previous_text=False)
 heard=[]
 for seg in segments:
     for word in seg.words or []:
