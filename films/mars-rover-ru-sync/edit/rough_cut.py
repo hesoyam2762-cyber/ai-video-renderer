@@ -2,7 +2,7 @@
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageFont,ImageDraw
-import json,subprocess
+import json,subprocess,hashlib
 P=Path('edit/rough')
 P.mkdir(exist_ok=True)
 t=json.loads(Path('approved/words.json').read_text())
@@ -12,20 +12,35 @@ rows=[
 (0,132,'edit/opener/00-wheel-slip.mp4',0,'Авторская схема: пробуксовка'),
 (1780,1914,'media/samples/autonav-terrain.mp4',4,'NASA/JPL-Caltech • навигационная камера + телеметрия'),
 (2889,3189,'media/samples/first-autonav.mp4',2,'NASA/JPL-Caltech • первые навигационные кадры'),
+(3841,4139,'media/expanded-dsn/dish-flat.mp4',2,'NASA/JPL-Caltech • наземная антенна DSN'),
 (4210,4405,'edit/radio/03-time-delay.mp4',0,'Авторская схема: время в пути'),
 (8336,8608,'edit/stereo/04-stereo-vision.mp4',0,'Авторская схема: стереозрение'),
+(12928,13112,'edit/width/05-width-envelope.mp4',0,'Авторская схема: ширина машины'),
+(13112,13276,'media/expanded/cadre-obstacle.mp4',.4,'NASA/JPL-Caltech • CADRE, земное испытание'),
 (13276,13461,'media/samples/boulder.mov',4,'NASA/JPL-Caltech • визуализация телеметрии'),
 (14269,14534,'edit/drop/02-wheel-drop.mp4',0,'Авторская схема: провал под колесом'),
+(18122,18381,'edit/odom/06-matching-features-v2.mp4',0,'Авторская схема: сопоставление признаков'),
 (22546,22724,'media/samples/pinpoint.mp4',2,'NASA/JPL-Caltech • визуализация локализации'),
 (30950,31051,'media/clip-review/earth-rockyard.mp4',4.4,'NASA/JPL-Caltech • испытание на Земле'),
 (34769,34936,'media/clip-review/earth-lab.mp4',1,'NASA/JPL-Caltech • сборочный стенд'),
+(35113,35315,'media/expanded/cadre-cleanroom.mp4',.05,'NASA/JPL-Caltech • CADRE, автономный заезд на Земле'),
 ]
 ft='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 c=Image.new('RGB',(960,540),(10,22,32));d=ImageDraw.Draw(c)
 d.text((80,170),'АВЕРО  /  ВНУТРЕННИЙ МОНТАЖ',font=ImageFont.truetype(ft,25),fill=(150,205,237))
 d.text((80,230),'Кадр ещё не выбран',font=ImageFont.truetype(ft,48),fill=(245,244,238))
 d.text((80,303),'Не использовать как готовую версию',font=ImageFont.truetype(ft,22),fill=(200,202,199))
-plate=P/'not-placed.png';c.save(plate)
+plate=P/'not-placed.png'
+if not plate.exists():c.save(plate)
+approved_inputs=Path('edit/assigned-fast/assignments.json')
+if approved_inputs.is_file():
+ for a in json.loads(approved_inputs.read_text()):
+  rows.append(tuple(a[:4])+('',))
+rf=Path('edit/plan/07-plan-and-actual.mp4')
+if rf.is_file():
+ rows.append((26882,27266,str(rf),0,'Авторская схема: план и факт'))
+rows.sort(key=lambda t:t[0])
+
 seq=[];prev=0
 for lo,hi,path,inpt,tag in rows:
  if not Path(path).exists():continue
@@ -35,7 +50,15 @@ for lo,hi,path,inpt,tag in rows:
  prev=hi
 if prev<N:seq.append((prev,N,str(plate),0,'',True))
 def run(q):
- i,(lo,hi,filename,offset,title,still)=q; out=P/f'{i:03}.mp4'
+ i,(lo,hi,filename,offset,title,still)=q
+ asset=Path(filename)
+ key=hashlib.sha256(repr((filename,asset.stat().st_size,asset.stat().st_mtime_ns,hi-lo,offset,title,still)).encode()).hexdigest()[:18]
+ out=P/f'cached-{key}.mp4'
+ if out.exists():
+  try:
+   cached_frames=int(subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=nb_frames','-of','csv=p=0',str(out)],stderr=subprocess.DEVNULL))
+   if cached_frames==hi-lo:return out.name
+  except (ValueError,subprocess.CalledProcessError):pass
  cmd=['ffmpeg','-hide_banner','-nostdin','-v','error','-y']
  cmd+=['-loop','1','-framerate','30','-i',filename] if still else ['-ss',str(offset),'-i',filename]
  vf="scale=w='min(iw,960)':h='min(ih,540)':force_original_aspect_ratio=decrease,pad=960:540:(ow-iw)/2:(oh-ih)/2:color=0x111823,setsar=1,fps=30,tpad=stop_duration=0.1:stop_mode=clone"
