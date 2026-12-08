@@ -1,0 +1,83 @@
+{
+  "cadre-obstacle": {
+    "credit": "verify page",
+    "source": "https://science.nasa.gov/photojournal/cadre-mini-rover-drives-over-a-rock/",
+    "direct_candidates": [
+      "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia25/pia25667/PIA25667.mp4"
+    ],
+    "counted_as_real": false,
+    "observation": "вид снизу: CADRE переезжает камень в Mars Yard; 1280×720; не на весь экран",
+    "possible_use": "опора колеса",
+    "status": "visual shortlist; not yet approved/placed"
+  },
+  "athlete-climb": {
+    "credit": "verify page",
+    "source": "https://www-robotics.jpl.nasa.gov/gallery/athlete-climbing-2006/",
+    "direct_candidates": [
+      "https://www-robotics.jpl.nasa.gov/media/documents/vid873-125-video.wmv",
+      "https://www-robotics.jpl.nasa.gov/media/documents/vid873-123-video.wmv",
+      "https://www-robotics.jpl.nasa.gov/media/documents/vid873-130-video.wmv",
+      "https://www-robotics.jpl.nasa.gov/media/documents/vid873-121-video.wmv",
+      "https://www-robotics.jpl.nasa.gov/media/documents/vid873-131-video.wmv"
+    ],
+    "counted_as_real": false,
+    "observation": "реальное наземное испытание ATHLETE, ускорено 16×, 500×375; малое нативное окно",
+    "possible_use": "сравнение методов преодоления препятствий",
+    "status": "visual shortlist; not yet approved/placed"
+  },
+  "prototype-field": {
+    "credit": "verify page",
+    "source": "https://www.jpl.nasa.gov/images/pia26701-desert-field-test-with-nasa-advanced-rover-prototype/",
+    "direct_candidates": [],
+    "counted_as_real": false,
+    "observation": "публикация с фото, не считать видео",
+    "possible_use": "опора колеса",
+    "status": "visual shortlist; not yet approved/placed"
+  },
+  "percy-hazard-telemetry": {
+    "credit": "verify page",
+    "source": "https://science.nasa.gov/resource/how-perseverance-thinks-while-driving/",
+    "direct_candidates": [
+      "https://assets.science.nasa.gov/content/dam/science/psd/mars/videos/2024/6038_PIA24742-Sol122_ENav.mp4",
+      "https://assets.science.nasa.gov/content/dam/science/psd/mars/downloadable_items/4/6/46319_PIA24742-Sol122_ENav.mp4"
+    ],
+    "counted_as_real": false,
+    "observation": "3D-визуализация телеметрии; ни секунды не считать съёмкой",
+    "possible_use": "выбирает траекторию",
+    "status": "visual shortlist; not yet approved/placed"
+  },
+  "axel-climb": {
+    "credit": "verify page",
+    "source": "https://www.jpl.nasa.gov/videos/axel-rover/",
+    "direct_candidates": [
+      "https://d2pn8kiwq2w21t.cloudfront.net/media/videostechnologyaxel20090204axel20090204-640.webm"
+    ],
+    "counted_as_real": false,
+    "observation": "реальный прототип Axel на уклоне; 640×360; проверить непрерывный фрагмент без интервью",
+    "possible_use": "переход к уклону",
+    "status": "visual shortlist; not yet approved/placed"
+  },
+  "cadre-cleanroom": {
+    "credit": "verify page",
+    "source": "https://science.nasa.gov/photojournal/nasas-cadre-rover-takes-an-autonomous-drive/",
+    "direct_candidates": [
+      "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26297/PIA26297.mp4"
+    ],
+    "counted_as_real": false,
+    "observation": "наземный заезд CADRE в чистой комнате, 3840×2160; не про объезд камня",
+    "possible_use": "самостоятельное движение при испытаниях",
+    "status": "visual shortlist; not yet approved/placed"
+  },
+  "percy-sol130": {
+    "credit": "verify page",
+    "source": "https://science.nasa.gov/resource/perseverance-rover-camera-view-of-long-autonomous-drive/",
+    "direct_candidates": [
+      "https://assets.science.nasa.gov/content/dam/science/psd/mars/videos/2024/6037_PIA24743-sol00130_drive_ncam-stretched.mp4",
+      "https://assets.science.nasa.gov/content/dam/science/psd/mars/downloadable_items/4/6/46318_PIA24743-sol00130_drive_ncam-stretched.mp4"
+    ],
+    "counted_as_real": false,
+    "observation": "реальный отдельный проезд Perseverance, сол 130, 1280×960; не растягивать",
+    "possible_use": "автономное движение",
+    "status": "visual shortlist; not yet approved/placed"
+  }
+}
