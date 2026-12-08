@@ -1,0 +1,68 @@
+name: AVERO field notes - prepare native editorial shots
+on:
+  push:
+    branches: ["film/ai-agents-field-notes-15m"]
+    paths: ["films/ai-agents-field-notes-15m/prepare-request.json"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare-shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Read verified source run
+        id: source
+        run: |
+          set -euo pipefail
+          n="$(jq -er '.case_capture_run_id|numbers' films/ai-agents-field-notes-15m/prepare-request.json)"
+          [[ "$n" =~ ^[1-9][0-9]*$ ]]
+          echo "case_run=$n" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-agents-field-notes-15m-case-captures
+          run-id: ${{ steps.source.outputs.case_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: sources/case
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-agents-field-notes-15m-native-sources
+          run-id: 48024894671
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: sources/native
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-agents-field-notes-15m-verified-voice
+          run-id: 48022869849
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: prepared
+      - name: Download exact licensed external evidence and install compositor
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install --disable-pip-version-check Pillow==11.3.0 numpy==2.2.6
+          mkdir -p sources/public
+          curl -fsSL --retry 2 -A 'AVERO audiovisual editorial' -o sources/public/computer-mice.jpg 'https://upload.wikimedia.org/wikipedia/commons/d/dc/Computer_mice.jpg'
+          curl -fsSL --retry 2 -A 'AVERO audiovisual editorial' -o sources/public/receipt-reference.png 'https://upload.wikimedia.org/wikipedia/commons/8/86/Example_Reciept_001.png'
+          python "films/ai-agents-field-notes-15m/source_stills.py" "films/ai-agents-field-notes-15m/editorial-shots.json" sources
+      - name: Prepare unique 1080p motion and editorial plates
+        run: |
+          python "films/ai-agents-field-notes-15m/score.py" "films/ai-agents-field-notes-15m/section-timing.json" prepared/music.wav
+          python "films/ai-agents-field-notes-15m/prepare_shots.py" sources "films/ai-agents-field-notes-15m/section-timing.json" "films/ai-agents-field-notes-15m/editorial-shots.json" prepared
+          python "films/ai-agents-field-notes-15m/parallel_edit.py" plan prepared/timeline.json prepared/voice.wav prepared/check-plan.json --shards 12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-agents-field-notes-15m-prepared
+          path: |
+            prepared/shots/
+            prepared/frames/
+            prepared/timeline.json
+            prepared/voice.wav
+            prepared/music.wav
+            prepared/check-plan.json
+          retention-days: 7
+          if-no-files-found: error

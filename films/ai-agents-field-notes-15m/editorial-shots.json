@@ -1,0 +1,287 @@
+[
+  [
+    "THE MOUSE",
+    [
+      "An answer",
+      "A decision"
+    ],
+    [
+      "TEXT RESPONSE",
+      "POINTER ACTION",
+      "SAVED RESULT"
+    ],
+    "gap",
+    "public/computer-mice.jpg",
+    "public/receipt-reference.png"
+  ],
+  [
+    "THE PERMISSION",
+    [
+      "Original ≠ draft",
+      "Same click. Different effect."
+    ],
+    [
+      "OFFICIAL RECORD",
+      "WORKING COPY",
+      "NO SUBMIT"
+    ],
+    "branch",
+    "case/02-1.png",
+    "native/07-draft-not-submit.png"
+  ],
+  [
+    "LOOK / ACT / CHECK",
+    [
+      "A loop, not a guess",
+      "A new screenshot"
+    ],
+    [
+      "OBSERVE",
+      "ACT",
+      "VERIFY"
+    ],
+    "loop",
+    "holo/libreoffice-calc-1-eab36eb8/image_019.webp",
+    "holo/libreoffice-calc-1-eab36eb8/image_021.webp"
+  ],
+  [
+    "THE VISIBLE AREA",
+    [
+      "Off-screen ≠ empty",
+      "Scroll reveals evidence"
+    ],
+    [
+      "AMOUNT",
+      "REFERENCE",
+      "CURRENCY"
+    ],
+    "window",
+    "holo/libreoffice-calc-31-d0ca4043/image_012.webp",
+    "holo/libreoffice-calc-31-d0ca4043/image_024.webp"
+  ],
+  [
+    "THREE ROUTES",
+    [
+      "Coordinates can move",
+      "A field has an ID"
+    ],
+    [
+      "SCREEN PIXELS",
+      "NAMED CONTROL",
+      "DIRECT DATA"
+    ],
+    "route",
+    "holo/libreoffice-calc-13-ed80a883/image_008.webp",
+    "holo/multi-apps-76-18fd6cf6/image_007.webp"
+  ],
+  [
+    "TRACE THE SOURCE",
+    [
+      "One document. One row.",
+      "Duplicates need review"
+    ],
+    [
+      "INV-041",
+      "DRAFT ROW",
+      "REVIEW QUEUE"
+    ],
+    "trace",
+    "native/01-file-and-draft.png",
+    "holo/libreoffice-calc-1-eab36eb8/image_027.webp"
+  ],
+  [
+    "INVOICE OR CREDIT?",
+    [
+      "Same merchant",
+      "Opposite sign"
+    ],
+    [
+      "+84.50 INVOICE",
+      "−84.50 CREDIT",
+      "CHECK THE TYPE"
+    ],
+    "sign",
+    "native/04-credit-note.png",
+    "case/07-2.png"
+  ],
+  [
+    "RIGHT NUMBER. WRONG ROW.",
+    [
+      "The value is correct",
+      "The target is not"
+    ],
+    [
+      "ROW 02",
+      "84.50",
+      "ROW 03"
+    ],
+    "row",
+    "holo/libreoffice-calc-35-858e11f7/image_012.webp",
+    "holo/libreoffice-calc-35-858e11f7/image_018.webp"
+  ],
+  [
+    "CHECK THE ID",
+    [
+      "Sorting moves rows",
+      "The identity stays"
+    ],
+    [
+      "SOURCE ID",
+      "ROW ORDER",
+      "LINKED FILE"
+    ],
+    "sort",
+    "native/03-sort-and-check.png",
+    "holo/libreoffice-calc-1-eab36eb8/image_025.webp"
+  ],
+  [
+    "WHAT COUNTS AS DONE?",
+    [
+      "More than one route",
+      "One checkable outcome"
+    ],
+    [
+      "MENU",
+      "SHORTCUT",
+      "RESULT"
+    ],
+    "fork",
+    "case/10-1.png",
+    "native/06-end-state.png"
+  ],
+  [
+    "A BETTER TOOL",
+    [
+      "Click when it helps",
+      "Export when it works"
+    ],
+    [
+      "VISUAL INTERFACE",
+      "STRUCTURED CSV",
+      "VALIDATE"
+    ],
+    "packet",
+    "native/calc-2025.png",
+    "holo/libreoffice-calc-31-d0ca4043/image_028.webp"
+  ],
+  [
+    "FORMULAS FOR THE TOTAL",
+    [
+      "Keep arithmetic visible",
+      "Send exceptions to review"
+    ],
+    [
+      "SOURCE",
+      "VALIDATION",
+      "FORMULA"
+    ],
+    "sum",
+    "holo/libreoffice-calc-35-858e11f7/image_022.webp",
+    "holo/libreoffice-calc-35-858e11f7/image_026.webp"
+  ],
+  [
+    "WHO GAVE THE ORDER?",
+    [
+      "Page text isn’t permission",
+      "Don't confuse read and send"
+    ],
+    [
+      "USER REQUEST",
+      "PAGE TEXT",
+      "EXTERNAL ACTION"
+    ],
+    "wall",
+    "case/13-1.png",
+    "case/13-2.png"
+  ],
+  [
+    "THE BOUNDARY",
+    [
+      "Only what the task needs",
+      "Save. Don't submit."
+    ],
+    [
+      "READ",
+      "DRAFT",
+      "ASK BEFORE SHARE"
+    ],
+    "stop",
+    "case/14-1.png",
+    "case/14-2.png"
+  ],
+  [
+    "HOW TO TEST IT",
+    [
+      "A benchmark isn't a demo",
+      "Test your own edge cases"
+    ],
+    [
+      "NORMAL",
+      "AWKWARD",
+      "STOP AND ASK"
+    ],
+    "meter",
+    "holo/libreoffice-calc-13-ed80a883/image_024.webp",
+    "case/15-2.png"
+  ],
+  [
+    "CASE 008 / ORACLE",
+    [
+      "Evidence isn't submission",
+      "The missing step was the finish"
+    ],
+    [
+      "STEP 65   EVIDENCE",
+      "STEP 459   FORM",
+      "STEP 500   NOT DONE"
+    ],
+    "timeline",
+    "case/16-1.png",
+    "case/16-2.png"
+  ],
+  [
+    "CASE 103 / FREECAD",
+    [
+      "A shape isn't a specification",
+      "Check the actual dimensions"
+    ],
+    [
+      "DRAWING",
+      "GEOMETRY",
+      "VERIFICATION"
+    ],
+    "measure",
+    "holo/103-dc626a6c/image_008.webp",
+    "holo/103-dc626a6c/image_018.webp"
+  ],
+  [
+    "WRITE THE STOP RULE",
+    [
+      "Name the exact finish",
+      "Ask for proof you can inspect"
+    ],
+    [
+      "SCOPE",
+      "STOP CONDITION",
+      "EVIDENCE"
+    ],
+    "brief",
+    "case/18-1.png",
+    "native/05-trace-to-source.png"
+  ],
+  [
+    "A USEFUL HANDOFF",
+    [
+      "Start small and reversible",
+      "Action → evidence → stop"
+    ],
+    [
+      "CHANGED",
+      "UNCHANGED",
+      "UNVERIFIED"
+    ],
+    "handoff",
+    "case/19-1.png",
+    "case/19-2.png"
+  ]
+]
