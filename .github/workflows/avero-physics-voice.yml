@@ -23,6 +23,15 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: PYTHONPATH="$PWD" python "films/ai-video-physics/voice_stage.py"
       - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ai-video-physics-voice-checkpoint
+          path: |
+            voice/part-*.wav
+            voice/checkpoint.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
         with:
           name: ai-video-physics-verified-voice
           path: |

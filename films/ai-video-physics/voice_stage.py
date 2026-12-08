@@ -1,4 +1,5 @@
 import io
+import time
 import json
 import os
 from pathlib import Path
@@ -43,21 +44,34 @@ def opening_gate(exact,records,window=12):
     if score<.72:raise ValueError("Google audio did not begin with the supplied narration")
     return score
 
+def spaced(exact):
+    for delay in (0, 40, 100, 160):
+        if delay: time.sleep(delay)
+        try:
+            return request_audio(key,model,voice,"",exact)
+        except RuntimeError as err:
+            if "429" not in str(err) or delay==160: raise
+            print("Google returned a rate limit; waiting before retry",flush=True)
 pilot_text="A convincing picture is not the same as a convincing prediction."
 pilot=out/"pilot.wav"
-pilot.write_bytes(request_audio(key,model,voice,"",pilot_text))
+pilot.write_bytes(spaced(pilot_text))
 print(f"Algenib pilot opening match: {opening_gate(pilot_text,transcribe(pilot,15),9):.0%}",flush=True)
 parts=[]; timings=[]; elapsed=0.0
 for i,exact in enumerate(sections):
-    b=request_audio(key,model,voice,"",exact)
     file=out/f"part-{i+1:02}.wav"
-    file.write_bytes(b)
+    if file.exists():
+        b=file.read_bytes()
+    else:
+        time.sleep(27)
+        b=spaced(exact)
+        file.write_bytes(b)
     _,_,length=wav_info(b)
     cues=transcribe(file)
     score=opening_gate(exact,cues)
     parts.append(b)
     timings.append({"part":i+1,"duration_seconds":length,"seconds_in":elapsed,"words":len(exact.split()),"opening_match":score,
                     "internal_timing":[{"start":elapsed+c["start"],"end":elapsed+c["end"],"text":c["text"]} for c in cues]})
+    (out/"checkpoint.json").write_text(json.dumps({"blocks":timings},indent=2))
     elapsed+=length
     print(f"Algenib block {i+1}/{len(sections)}: {length:.1f}s; opening checked",flush=True)
 duration=join_wavs(parts,out/"voice.wav")
