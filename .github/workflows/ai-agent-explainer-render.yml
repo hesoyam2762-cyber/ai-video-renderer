@@ -2,6 +2,7 @@ name: AI agent explainer - Google voice and skeleton render
 on:
   push:
     branches: ["film/ai-agents-10min-2026-12-08"]
+    paths: ["films/ai-agents-10min-2026-12-08/render-request.json"]
 permissions:
   contents: read
 concurrency:
