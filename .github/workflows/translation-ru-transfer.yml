@@ -1,0 +1,53 @@
+name: Private film alignment transfer
+on:
+  push:
+    branches: [film/live-translation-ru-bench]
+    paths: [.github/workflows/translation-ru-transfer.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: live-translation-ru-bench-avero-timed-narration
+          github-token: ${{ github.token }}
+          run-id: 48167967920
+          path: narration
+      - name: Verify and package approved narration in portable chunks
+        run: |
+          set -euo pipefail
+          cd narration
+          printf '%s  %s\n' cb4fc850a1b6d7d8f8f3c8de23ec94730741d41f6ea746cebd0a64d443745210 voice.wav 07b01079fb38130db1764d211ba6a272b41085d5f7e096d46df1ccc2812a48a1 words.json | sha256sum -c
+          python -c "import json; d=json.load(open('word-audit.json')); assert d['approved'] and d['match_ratio']>=.891"
+          split -d -a 2 -b 20M voice.wav voice-part-
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ru-bench-approved-timing
+          path: |
+            narration/words.json
+            narration/word-audit.json
+            narration/narration.json
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ru-bench-wav-part-00
+          path: narration/voice-part-00
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ru-bench-wav-part-01
+          path: narration/voice-part-01
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ru-bench-wav-part-02
+          path: narration/voice-part-02
+          retention-days: 7
+          if-no-files-found: error
