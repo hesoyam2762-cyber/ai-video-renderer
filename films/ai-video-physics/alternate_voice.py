@@ -9,6 +9,17 @@ text=json.loads((P/"narration/sections.json").read_text())
 words=sum(len(s.split()) for s in text)
 assert 2400<=words<=2800
 m=Kokoro(sys.argv[1],sys.argv[2])
+class TypedModelSession:
+    """Match this ONNX export's tensor types, including float speed."""
+    def __init__(self, original):
+        self.original=original
+        types={"tensor(float)":np.float32,"tensor(float16)":np.float16,"tensor(int64)":np.int64,"tensor(int32)":np.int32,"tensor(double)":np.float64}
+        self.types={x.name:types[x.type] for x in original.get_inputs() if x.type in types}
+    def __getattr__(self,key):
+        return getattr(self.original,key)
+    def run(self, outputs, inputs, *args, **kwargs):
+        return self.original.run(outputs,{k:np.asarray(v,dtype=self.types[k]) if k in self.types else v for k,v in inputs.items()},*args,**kwargs)
+m.sess=TypedModelSession(m.sess)
 output=Path("voice");output.mkdir(exist_ok=True)
 voice="am_michael"
 def pcm(w):
