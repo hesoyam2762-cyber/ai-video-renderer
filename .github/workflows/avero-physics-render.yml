@@ -1,4 +1,4 @@
-name: AVERO physics — parallel native 1080p render
+name: AVERO physics — revised native 1080p render
 on:
   push:
     branches: ["film/ai-video-physics"]
@@ -30,11 +30,15 @@ jobs:
           run-id: ${{ steps.request.outputs.voice_run }}
           name: ai-video-physics-verified-voice
           path: voice
-      - name: Align the final audio to the script word by word
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48043659848
+          name: ai-video-physics-plan
+          path: reference-plan
+      - name: Recut against the verified word timing
         run: |
-          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          python -m pip install --disable-pip-version-check faster-whisper==1.2.1
-          python "$FILM/word_alignment.py" voice/voice.wav "$FILM/narration/sections.json" words.json
+          cp reference-plan/words.json words.json
           python "$FILM/build_plan.py" voice/timing.json physics-plan.json words.json
       - uses: actions/upload-artifact@v4
         with:
@@ -98,12 +102,12 @@ jobs:
       - name: Assemble and verify complete film
         run: |
           python "$FILM/score.py" voice/timing.json physics-music.wav
-          python "$FILM/render_physics.py" final physics-plan.json parts voice/voice.wav physics-music.wav final/AVERO_AI_Video_Physics.mp4
+          python "$FILM/render_physics.py" final physics-plan.json parts voice/voice.wav physics-music.wav final/AVERO_AI_Video_Physics_Revised.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: ai-video-physics-final
+          name: ai-video-physics-revised
           path: |
-            final/AVERO_AI_Video_Physics.mp4
+            final/AVERO_AI_Video_Physics_Revised.mp4
             physics-plan.json
             words.json
           retention-days: 5

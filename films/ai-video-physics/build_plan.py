@@ -9,14 +9,14 @@ SITE="https://physics-iq.github.io/"
 LICENSE="CC BY 4.0, Physics-IQ / Motamed et al.; edited excerpt"
 # Each list follows the subjects introduced in the chapter. Center angles only.
 REAL=[
- [194,191,188,197,2,20,62],
- [32,29,194,188,8,11,23,26],
+ [194,191,188,197,173,182,2],
+ [32,29,179,20,8,11,23,26],
  [131,65,68,89,71,185,86,128],
  [176,122,119,74,77,80,83,155],
  [5,14,47,50,53,95,98,101],
- [131,194,176,35,104,161,182,170]
+ [35,104,161,170,134,137,143,158]
 ]
-COMPARE=[[(194,"pika_weight","weight")],[(194,"sora_weight","weight")],
+COMPARE=[[(194,"pika_weight","weight")],[],
          [(131,"sora_paint","paint"),(131,"runway_paint","paint")],
          [(176,"sora_teapot","teapot"),(176,"runway_teapot","teapot")],
          [],[(131,"pika_paint","paint")]]
@@ -95,6 +95,10 @@ def main(timing,out,words=None):
  db={int(x["name"].split("/")[-1][:4]):BUCKET+urllib.parse.quote(x["name"],safe="/") for x in raw["items"]}
  shots=[]
  plan_cues=[]
+ used=set()
+ def candidate(k,take=1):
+  u=db[k]
+  return u if take==1 else u.replace("take-1","take-2").replace(f"/{k:04}_",f"/{k+198:04}_")
  for i,p in enumerate(q["parts"]):
   lo=round(p["seconds_in"]*FPS)
   hi=round(q["parts"][i+1]["seconds_in"]*FPS) if i+1<len(q["parts"]) else end
@@ -133,7 +137,18 @@ def main(timing,out,words=None):
      source=chosen
    shot=dict(i=len(shots),section=i,seq=seq,kind=kind,cut=cur,frames=frames,cue=cue,chapter=CH[i],terms=WORDS[i])
    if source:
-    shot.update(source_id=source,url=db[source],source_license=LICENSE,real_pixels=[3840,2160])
+    # Each excerpt and freeze frame is selected from a distinct source file.
+    # A comparison may use the same physical setup but a different take or perspective.
+    possible=[source] if kind=="video" else ([source-1,source+1,source] if kind=="still" else [source+1,source-1])
+    selected=next(((k,t,candidate(k,t)) for t in (1,2) for k in possible if k in db and candidate(k,t) not in used),None)
+    if selected is None:raise ValueError(f"No unused source for {kind} {source}")
+    k,t,url=selected;used.add(url)
+    shot.update(source_id=source,source_variant=k,source_take=t,url=url,source_license=LICENSE,real_pixels=[3840,2160])
+   if kind=="motion":
+    pn=cue.lower()
+    groups=[(key,ids) for key,ids in KEYS if re.search(key,pn)]
+    guide=tuple(k for _,ids in groups for k in ids)+tuple(STILLS[i])+tuple(REAL[i])
+    shot.update(design_id=f"chapter-{i+1}-cue-{seq}",motion_guide=list(dict.fromkeys(guide)),subject_terms=[x[0] for x in groups])
    if kind=="compare":
     name,case=cmp;shot.update(example=SITE+case+"/"+name+".gif",model={"pika":"Pika 1.0","sora":"Sora (image to video)","runway":"Runway Gen 3"}[name.split("_")[0]],case=case)
    if source and kind in ("video","still"):
@@ -142,6 +157,16 @@ def main(timing,out,words=None):
    seq+=1;cur+=frames
   assert cur==hi
  anchors=word_align(shots,json.loads(Path(words).read_text()) if words else None)
+ # Allocate motion backplates last; no camera source already used by another shot.
+ for s in shots:
+  if s["kind"]!="motion":continue
+  options=[(k,v,t,candidate(v,t)) for t in (1,2) for k in s["motion_guide"] for v in (k-1,k+1,k) if v in db and candidate(v,t) not in used]
+  if not options:raise ValueError(f"No unique motion evidence for {s['design_id']}")
+  k,v,t,url=options[0]
+  used.add(url)
+  s.update(evidence_id=k,source_variant=v,source_take=t,evidence_url=url,source_license=LICENSE,real_pixels=[3840,2160])
+ assert len(used)==len(shots)
+ assert len({s['design_id'] for s in shots if s['kind']=='motion'})==sum(s['kind']=='motion' for s in shots)
  assert sum(x["frames"] for x in shots)==end
  cats={c:sum(x["frames"] for x in shots if x["kind"]==c)/end for c in ["video","still","compare","motion"]}
  assert .30<=cats["video"]<=.35, cats
