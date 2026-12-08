@@ -1,0 +1,98 @@
+name: AVERO field notes - parallel edit
+on:
+  push:
+    branches: ["film/ai-agents-field-notes-15m"]
+    paths: ["films/ai-agents-field-notes-15m/mount-request.json"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.validate.outputs.matrix }}
+      media_run: ${{ steps.request.outputs.media_run }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: request
+        run: |
+          set -euo pipefail
+          media="$(jq -er '.prepared_media_run_id | numbers' films/ai-agents-field-notes-15m/mount-request.json)"
+          [[ "$media" =~ ^[1-9][0-9]*$ ]]
+          echo "media_run=$media" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-agents-field-notes-15m-prepared
+          run-id: ${{ steps.request.outputs.media_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: editing
+      - id: validate
+        run: python films/ai-agents-field-notes-15m/parallel_edit.py plan editing/timeline.json editing/voice.wav edit-plan.json --shards 12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: field-notes-edit-plan
+          path: edit-plan.json
+          if-no-files-found: error
+          retention-days: 2
+
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        index: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: field-notes-edit-plan
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-agents-field-notes-15m-prepared
+          run-id: ${{ needs.plan.outputs.media_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: editing
+      - name: Render exact timeline frames
+        env:
+          INDEX: ${{ matrix.index }}
+        run: |
+          part="$(printf '%02d' "$INDEX")"
+          python films/ai-agents-field-notes-15m/parallel_edit.py render edit-plan.json "$INDEX" editing "render/part-$part.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: field-notes-part-${{ matrix.index }}
+          path: render/part-*.mp4
+          retention-days: 1
+          if-no-files-found: error
+
+  assemble:
+    needs: [plan, shard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: field-notes-edit-plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: field-notes-part-*
+          merge-multiple: true
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-agents-field-notes-15m-prepared
+          run-id: ${{ needs.plan.outputs.media_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: editing
+      - name: Join picture and mix the continuous Google voice with music
+        run: python films/ai-agents-field-notes-15m/parallel_edit.py final edit-plan.json parts editing/voice.wav editing/music.wav out/AVERO_AI_Agent_Field_Test.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-agents-field-notes-15m-final
+          path: out/AVERO_AI_Agent_Field_Test.mp4
+          if-no-files-found: error
+          retention-days: 3

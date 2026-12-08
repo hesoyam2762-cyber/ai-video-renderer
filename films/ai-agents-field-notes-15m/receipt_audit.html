@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>Receipt Audit — Illustrative workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#151c27;font-family:"Liberation Sans",sans-serif;font-size:23px}
+header{height:92px;border-bottom:1px solid #c8c9c4;padding:24px 64px;display:flex;align-items:center;justify-content:space-between}
+header b{font-size:29px;letter-spacing:-.7px}small,.mono{font-family:monospace;font-size:17px;letter-spacing:.03em}
+main{width:calc(100% - 130px);margin:52px auto}h1{font-size:66px;letter-spacing:-3px;margin:0 0 16px}nav{display:flex;gap:12px;margin:0 0 24px}
+button,input{font:inherit;color:#1c2335}button{background:white;border:1px solid #b1b8c2;padding:11px 22px;cursor:pointer}
+button.sel,button:hover{background:#214fe2;border-color:#214fe2;color:white}button:disabled{opacity:.42;cursor:not-allowed;background:#f1eee8;color:#555}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:46px}.panel{background:#fff;border:1px solid #bdc3ca;padding:28px;min-height:440px}
+h2{font-size:40px;margin:0 0 24px}.note{border-left:6px solid #214fe2;padding:12px 20px;margin-top:24px}.red{color:#bd352b}
+table{width:100%;border-collapse:collapse;font-size:21px}td,th{text-align:left;padding:17px 12px;border-bottom:1px solid #d6dae0}th{font-size:16px;letter-spacing:.04em}
+tr.active{background:#e8edff;outline:2px solid #214fe2;outline-offset:-2px}
+.value{font-size:44px;font-weight:700;margin:22px 0}.dim{color:#556271}
+#pointer{position:fixed;left:40px;top:45px;z-index:999;pointer-events:none;width:24px;height:29px;filter:drop-shadow(0 1px 2px #969696)}
+</style>
+<header><b>RECEIPT AUDIT / PRACTICE WORKSPACE</b><small>ILLUSTRATIVE DATA · NO ACCOUNT CONNECTED</small></header>
+<main><h1 id="page-title">Audit a receipt folder</h1><nav id="nav"></nav><div class="grid"><section class="panel" id="left"></section><section class="panel" id="right"></section></div></main>
+<svg id="pointer" viewBox="0 0 24 29"><path d="M2 2l19 15-9 1-3 9-7-25z" fill="#192532" stroke="white" stroke-width="1.8"/></svg>
+<script>
+const data=[["INV-041","Northline Parts","Invoice","+84.50","2026-05-04"],["INV-042","Cedar Tools","Invoice","+62.00","2026-05-05"],["CR-041","Northline Parts","Credit","−84.50","2026-05-06"],["INV-041","Northline Parts","Duplicate","+84.50","2026-05-04"]];
+let rows=0,selected=0,page=0,order=[0,1,2,3],entered="",flag="";
+const titles=["Audit a receipt folder","Import a draft","Audit the rows","Compare the documents","Inspect the evidence","Check the result","Share controls"];
+const nav=document.getElementById("nav"),left=document.getElementById("left"),right=document.getElementById("right");
+function list(){return "<table><tr><th>SOURCE</th><th>DOCUMENT</th><th>TYPE</th><th>TOTAL</th></tr>"+order.map((i)=>'<tr data-row="'+i+'" class="'+(i===selected?'active':'')+'"><td>'+data[i][0]+'.pdf</td><td>'+data[i][1]+'</td><td>'+data[i][2]+'</td><td>'+data[i][3]+'</td></tr>').join("")+"</table>"}
+function documentView(i){return '<small>'+data[i][0]+' · '+data[i][4]+'</small><h2>'+data[i][1]+'</h2><p class="'+(i===2?'red':'')+'">'+data[i][2].toUpperCase()+'</p><div class="value">'+data[i][3]+' USD</div><small>ILLUSTRATIVE DOCUMENT</small>'}
+function render(){
+ document.getElementById("page-title").textContent=titles[page];nav.innerHTML=titles.map((name,i)=>'<button data-nav="'+i+'" class="'+(i===page?'sel':'')+'">'+["Folder","Import","Rows","Compare","Evidence","Checks","Sharing"][i]+'</button>').join("");
+ if(page===0){left.innerHTML='<h2>Source files</h2>'+list();right.innerHTML=documentView(selected)+'<div class="note">Work on a copy. Do not submit.</div>';}
+ if(page===1){left.innerHTML='<h2>CSV import</h2><p>receipt‑audit.csv</p><p><label><input id="separator" type="checkbox" checked> Comma-separated fields</label></p><button id="import">Import into draft</button>';right.innerHTML='<h2>Preview</h2><pre>ID, vendor, type, total\nINV-041, Northline Parts, Invoice, 84.50\nCR-041, Northline Parts, Credit, -84.50</pre>'+(rows?'<div class="note">Draft imported. Source file unchanged.</div>':'');}
+ if(page===2){left.innerHTML='<h2>Expense draft</h2><button id="sort">Sort by source ID</button>'+list();right.innerHTML='<h2>Selected row</h2>'+documentView(selected)+'<p><input id="entry" placeholder="Enter a checked amount" value="'+entered+'"></p><button id="review">Flag for review</button><div class="note">'+(flag||'Select a row, then check its source.')+'</div>';}
+ if(page===3){left.innerHTML=documentView(0)+'<div class="note">Expense</div>';right.innerHTML=documentView(2)+'<div class="note red">Credit: do not treat as a second expense.</div>';}
+ if(page===4){left.innerHTML='<h2>Trace a result</h2>'+list();right.innerHTML='<h2>Linked source</h2>'+documentView(selected)+'<div class="note">Draft row links back to a dated source file.</div>';}
+ if(page===5){left.innerHTML='<h2>End-state checklist</h2><p><label><input type="checkbox"> Source count matches</label></p><p><label><input type="checkbox"> Credit note verified</label></p><p><label><input type="checkbox"> Duplicate held for review</label></p><p><label><input type="checkbox"> No submission created</label></p>';right.innerHTML='<h2>Draft only</h2><div class="value">0 submissions</div><small>Work can be reviewed and reversed.</small>';}
+ if(page===6){left.innerHTML='<h2>Sharing settings</h2><p>Only me · Local draft</p><button id="save">Save draft</button> <button disabled>Submit claim</button><div id="status" class="note">No external account connected.</div>';right.innerHTML='<h2>Permission</h2><p>Review and organize: allowed.</p><p class="red">Share or submit: not authorized.</p>';}
+ document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{page=+b.dataset.nav;render()});
+ document.querySelectorAll("[data-row]").forEach(b=>b.onclick=()=>{selected=+b.dataset.row;render()});
+ const g=id=>document.getElementById(id);
+ if(g("import"))g("import").onclick=()=>{rows=4;render()};
+ if(g("sort"))g("sort").onclick=()=>{order=[2,0,3,1];render()};
+ if(g("entry"))g("entry").oninput=e=>entered=e.target.value.replace(/[^0-9.−-]/g,"");
+ if(g("review"))g("review").onclick=()=>{flag="Marked for review. Original still unchanged.";render()};
+ if(g("save"))g("save").onclick=()=>g("status").textContent="Saved locally. Nothing sent.";
+}
+addEventListener("pointermove",e=>{let p=document.getElementById("pointer");p.style.left=e.clientX+"px";p.style.top=e.clientY+"px"});
+render();
+</script>

@@ -1,0 +1,45 @@
+name: AVERO field notes - native capture and licensed assets
+on:
+  push:
+    branches: ["film/ai-agents-field-notes-15m"]
+    paths: ["films/ai-agents-field-notes-15m/capture-request.json"]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Record actual interactions in our labeled practice workspace
+        working-directory: films/ai-agents-field-notes-15m
+        run: |
+          set -euo pipefail
+          mkdir -p capture media
+          npm install --no-save --ignore-scripts playwright@1.58.2
+          npx playwright install ffmpeg
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [[ -z "$CHROME_PATH" ]]; then npx playwright install chromium; fi
+          node capture.cjs
+          n=0
+          for clip in media/*.webm; do
+            ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$clip" | grep -qx '1920,1080'
+            n=$((n+1))
+          done
+          test "$n" -eq 7
+      - name: Pull native external reference assets
+        working-directory: films/ai-agents-field-notes-15m
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -A 'AVERO audiovisual editorial' -o media/wikimedia-upload-guide.webm 'https://upload.wikimedia.org/wikipedia/commons/f/fc/Wikimedia_Commons_media_upload_guide_%28screen_recording%29.webm'
+          curl -fsSL --retry 2 -A 'AVERO audiovisual editorial' -o media/calc-2025.png 'https://upload.wikimedia.org/wikipedia/commons/4/46/BigLinux_KDE_Next-G_2025-01-25_LibreOffice_Calc_24.8.3.2_-_English.png'
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 media/wikimedia-upload-guide.webm | grep -qx '1920,1080'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-agents-field-notes-15m-native-sources
+          path: films/ai-agents-field-notes-15m/media/
+          retention-days: 7
+          if-no-files-found: error
