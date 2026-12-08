@@ -19,11 +19,11 @@ REAL=[
 COMPARE=[[(194,"pika_weight","weight")],[],
          [(131,"sora_paint","paint"),(131,"runway_paint","paint")],
          [(176,"sora_teapot","teapot"),(176,"runway_teapot","teapot")],
-         [],[(131,"pika_paint","paint")]]
+         [],[]]
 CH=["THE PILLOW TEST","FOLLOW THE CONTACT","TRACE THE PAINT","ONE RIGID OBJECT","SAME INPUT, DIFFERENT TEST","WATCH THE CAUSE"]
 WORDS=[("Weight","Contact","The sheet"),("Approach","Contact","Response"),("Brush","Paint","The trail"),
        ("Handle","Body","Spout"),("Starting state","Continuation","Evaluation"),("Object","Cause","Consequence")]
-STILLS=[[194,197,2,191,20],[32,194,188,8,23,26],[131,65,89,71,185,86],[176,122,74,77,80,155],[14,47,50,53,95,98],[131,194,176,35,104,161]]
+STILLS=[[194,197,2,191,20],[32,194,188,8,23,26],[131,65,89,71,185,86],[176,122,74,77,80,155],[14,47,50,53,95,98],[143,194,176,35,104,161]]
 ANCHORS=[
  ["weight","pillow","green","camera","model","lighting","research","causal"],
  ["rolling","balls","contact","camera","pillow","paper","duck","green"],
@@ -158,9 +158,13 @@ def main(timing,out,words=None):
   assert cur==hi
  anchors=word_align(shots,json.loads(Path(words).read_text()) if words else None)
  # Allocate motion backplates last; no camera source already used by another shot.
- for s in shots:
+ # Reserve the exact sources for the narrated examples, before filling transitional
+ # context shots. Tag the physical family of each insert, not a random word.
+ priority={3:[194],44:[131],66:[176],109:[131]}
+ for s in sorted(shots,key=lambda x:(x["i"] not in priority,x["i"])):
   if s["kind"]!="motion":continue
-  options=[(k,v,t,candidate(v,t)) for t in (1,2) for k in s["motion_guide"] for v in (k-1,k+1,k) if v in db and candidate(v,t) not in used]
+  if s["i"] in priority:s["motion_guide"]=priority[s["i"]]+s["motion_guide"]
+  options=[(k,v,t,candidate(v,t)) for k in s["motion_guide"] for t in (1,2) for v in (k-1,k+1,k) if v in db and candidate(v,t) not in used]
   if not options:raise ValueError(f"No unique motion evidence for {s['design_id']}")
   k,v,t,url=options[0]
   used.add(url)

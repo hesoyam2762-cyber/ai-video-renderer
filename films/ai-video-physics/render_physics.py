@@ -133,7 +133,20 @@ def motion(s,f,folder):
         ("Separate the evidence from the score",r"test|score|benchmark|different|example","sequence"),
         ("Look for what changed",r"motion|moved|moment|changes","reveal")
     ]
-    match=next(((label,kind) for label,pat,kind in patterns if re.search(pat,words)),None)
+    # Labels and visual devices describe the actual source frame. A cue can
+    # mention multiple experiments; never let a substring choose a false label.
+    case=s["evidence_id"]
+    actual={
+        "reflect": {116,119,122,155},
+        "light": {74,77,80,83},
+        "impact": {2,8,11,14,20,23,26,29,32,35,47,50,53,56,95,98,101,104,107,146,149,152,161,170,173,179,182,197},
+        "fluid": {65,68,71,86,89,128,134,137,143,164,185},
+        "wipe": {131},
+        "turn": {176,167},
+        "load": {188,191,194},
+    }
+    style=next((k for k,ids in actual.items() if case in ids),None)
+    match=next(((tag,k) for tag,_,k in patterns if k==style),None)
     label,kind=match or (subject,"reveal")
     # Time the exact source photograph to the subject. Start/end positions and
     # emphasis derive from the real frame; no cycling through a preset layout array.
