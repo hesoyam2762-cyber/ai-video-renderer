@@ -1,0 +1,30 @@
+# Shot anchors (match to timed Google voice before rendering)
+
+The cue is an anchor, not narration to add. Select the exact short excerpt at the audible words. No burned subtitles. Types are approximate; move beats to keep footage, stills, and animation around 35/30/35 without filler. A recording only counts as footage when it shows an action actually recorded. A pan across a screenshot is still imagery.
+
+| Spoken anchor | Evidence (real clip / still / motion) | Distinct shot construction |
+|---|---|---|
+| A chatbot gives you an answer | Two genuine local browser captures, one typed explanation and one pointer action in the demo worksheet; label "Illustrative test." | Black response text briefly reflected in a split; slide reveals the cursor over a live white document. No generic robot. |
+| don't submit anything | Read-only demo, actual disabled submit button in a safe sample form. | Quick hard cut from moving pointer to a still crop of the control and a small red STOP mark only at the boundary. |
+| the original and a disposable copy | Real open original and duplicate in two tabs, filenames visible, same synthetic data. | Edge-to-edge tab reveal, then match-cut from original to its duplicate at the same cell. |
+| look, act, look again | Actual screenshot sequence of the same scroll from the local UI test; one original motion graphic showing the feedback loop. | Freeze on real frame, show a click, tile the before/after at unequal sizes, then resolve into the loop. |
+| visible area / outside the viewport | Genuine screen capture of horizontal movement exposing a hidden CSV column. | Crop to amount first; follow scroll thumb to reveal the separate column, keep the same reference row. |
+| coordinates / label / app interface | Actual pointer demo, real tool documentation excerpt shown as limited evidence, and a code overlay keyed to invoice number. | Three successive reveal styles: crosshair, underline, then small editable code typeset on paper. |
+| three invoices and a refund notice | Real browser PDF viewer open on original synthetic invoice data used through the film; separate actual screenshot of example invoice and credit note. | Shuffle actual pages on a flat composition; visual key uses blue invoice, red credit label. |
+| row marked uncertain | Source-connected draft worksheet, actual selected status cell. | Pull focus away from the sum and highlight ONE cell, retaining comparison. |
+| same number / invoice / credit | Matched crop of exact samples, same 84.50 total, different document type. | Optical comparison like checking a proof sheet, thin inspection ticks centered at matched coordinates. |
+| scrolls one row too far | Original real screen recording in illustrative sandbox, deterministic wrong paste. | Mark a single row displacement in red; cut from pointer to effect, not repeated UI boxes. |
+| sorting the sheet | Original demo sort video (right document IDs follow rows) and real Calc CSV tutorial excerpt if the narration is about import; independent shots. | Two unequal windows: moving rows left, full-height source identifier right. |
+| checks at the end | Real differentiated screenshots of source directory, draft table and unchecked submission state. | Three photos treated as exhibits; chapter connective words are long-lived labels, not captions. |
+| same report every Friday | Real calendar recurrence view from an authorized mock account or local calendar with no personal details; actual data export sequence. | Lateral time strip turns into a file feed. |
+| three hundred rows / export CSV | Rich Lewis recording at the actual import step (CC BY 3.0, silent excerpt; 1010px wide max on screen), and isolated native 1080p shot of sorting/filtering synthetic data. | Centre clip in clean bordered editorial frame; use larger readable example on next cut, not an upscale. |
+| formulas handle totals | Actual numeric row selected and displayed data regenerated; diagram shows only where AI reading ends and arithmetic begins. | Horizontal receipt-to-field action followed by a vertical column graphic. |
+| page material / not permission | Demonstrate a fictional untrusted instruction as editorial example with no private information and no going outside the test environment. | Deliberate freeze and border stop line, no real sensitive text. |
+| working in private draft | Two real export states, an illustrative public/share control not acted on. | Move focus from canvas to edge of actual application, let control explain the action. |
+| OSWorld / end result | Primary published benchmark site and paper, captions or editorial labels limited to title, version, observation. | Long-horizon progress strip, then actual opening/end trace screenshots where licensed. |
+| Oracle reimbursement | OSWorld 2.0 Task 008 official failure trace: steps 65 (attachment rules), 459 (target app), 500 (calendar field). | Cut between exact trace states, author a stepped timeline indicating work done vs final action. Never claim our own run. |
+| FreeCAD dimensions | OSWorld 2.0 Task 103 trace, plus native real FreeCAD or source drawing reproduction clearly labeled and low-risk. | Grey part rotates in its real viewer; flatten to dimension markers, not dashboards. |
+| adopt a reversible job first | Real demo exports an inspectable draft, with working source links then visible verified count. | A short continuous action settles to a simple real file, no staged celebration. |
+| what it changed / what it left alone | Actual reviewed outputs inspected, followed by one standalone final graphic. | Open with the record, end on checked factual handoff labels, resolve motif from first click. |
+
+Record assets at native actual 1920×1080 with readable UI zoom. Reject footage if a viewer cannot read the evidence when reviewing the final crop at 100%. For each actual download collect source URL, author, licence, exact time interval, delivered on-screen pixel size, and why that excerpt matches the anchor. Archived sources are explicitly dated, never passed off as current UI. Use subordinate original instrumental texture; duck under the voice, silence around key stops.
