@@ -29,6 +29,13 @@ jobs:
         run: python -m pip install faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
       - name: Verify the preserved soundtrack matches its production record
         run: python -c "import hashlib,json,pathlib; p=pathlib.Path('build'); m=json.loads((p/'narration.json').read_text()); assert m['final_sha256']==hashlib.sha256((p/'voice.wav').read_bytes()).hexdigest(); assert m['script_sha256']==hashlib.sha256(pathlib.Path('films/mars-rover-ru-sync/narration/sections.json').read_bytes()).hexdigest()"
+      - name: Install and verify FFmpeg before speech alignment
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | sed -n '1p'
       - name: Run existing word alignment and unchanged acceptance gate
         run: |
           python - <<'PY'
