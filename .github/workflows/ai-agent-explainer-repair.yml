@@ -1,0 +1,46 @@
+name: AI agent explainer - checked narration edit
+on:
+  push:
+    branches: ["film/ai-agents-10min-2026-12-08"]
+    paths: ["films/ai-agents-10min-2026-12-08/repair-request.json"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-agents-10min-2026-12-08-skeleton-final
+          run-id: 48013820583
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: original
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-agents-10min-2026-12-08-captions
+          run-id: 48015676821
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: original
+      - name: Edit out spoken directions and check separate English cues
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install --disable-pip-version-check Pillow==11.3.0
+          python "films/ai-agents-10min-2026-12-08/repair.py" original/Can_AI_Use_Your_Computer.mp4 original/captions.en.vtt build
+      - name: Rebuild picture around corrected Google voice track
+        run: |
+          python "films/ai-agents-10min-2026-12-08/visual_master.py" build/voice.wav build/narration.json build/visual.mp4
+          python scripts/render_video_skeleton.py build/visual.mp4 build/voice.wav build/Can_AI_Use_Your_Computer.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-agents-10min-2026-12-08-checked
+          path: |
+            build/Can_AI_Use_Your_Computer.mp4
+            build/captions.en.vtt
+          retention-days: 3
+          if-no-files-found: error
