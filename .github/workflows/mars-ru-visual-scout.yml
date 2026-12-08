@@ -1,0 +1,30 @@
+name: Prepare archive footage previews for editorial review
+on:
+  push:
+    branches: [film/mars-rover-ru-sync]
+    paths: ['.github/workflows/mars-ru-visual-scout.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        batch: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 films/mars-rover-ru-sync/media/scout-batches.py films/mars-rover-ru-sync/media/reel-candidates.json "${{ matrix.batch }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mars-ru-scout-${{ matrix.batch }}
+          path: scout/
+          retention-days: 7
