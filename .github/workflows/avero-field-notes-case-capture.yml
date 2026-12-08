@@ -1,0 +1,39 @@
+name: AVERO field notes - additional native scene recordings
+on:
+  push:
+    branches: ["film/ai-agents-field-notes-15m"]
+    paths: ["films/ai-agents-field-notes-15m/case-capture-request.json"]
+permissions:
+  contents: read
+jobs:
+  scene-capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Record actual browser-state changes at native 1920x1080
+        working-directory: films/ai-agents-field-notes-15m
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p capture-more case-media
+          npm install --no-save --ignore-scripts playwright@1.58.2
+          npx playwright install ffmpeg
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [[ -z "$CHROME_PATH" ]]; then npx playwright install chromium; fi
+          node case_capture.cjs
+          n=0
+          for clip in case-media/*.webm; do
+            ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$clip" | grep -qx '1920,1080'
+            n=$((n+1))
+          done
+          test "$n" -eq 38
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-agents-field-notes-15m-case-captures
+          path: films/ai-agents-field-notes-15m/case-media/
+          retention-days: 7
+          if-no-files-found: error
