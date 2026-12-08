@@ -1,0 +1,158 @@
+name: Video skeleton - voice, render, deliver
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: Folder name under films/
+        required: true
+        type: string
+      publish:
+        description: Upload to YouTube as Unlisted
+        required: true
+        default: false
+        type: boolean
+      narration_run_id:
+        description: Optional run from Generate cloud narration; reuse its Google voice track
+        required: false
+        type: string
+      visual_run_id:
+        description: Optional same-repository run containing FILM-visual artifact
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: skeleton-${{ inputs.film }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate inputs and packaging before using services
+        env:
+          FILM: ${{ inputs.film }}
+          RUN_ID: ${{ inputs.visual_run_id }}
+          NARRATION_RUN_ID: ${{ inputs.narration_run_id }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          [[ -z "$NARRATION_RUN_ID" || "$NARRATION_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$FILM" =~ ^[a-z0-9][a-z0-9-]{0,80}$ ]]
+          [[ -z "$RUN_ID" || "$RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          test -s "films/$FILM/narration/sections.json"
+          python -c 'from scripts.generate_gemini_tts import read_sections; from pathlib import Path; import os; read_sections(Path("films") / os.environ["FILM"] / "narration/sections.json")'
+          if [[ -z "$RUN_ID" ]]; then test -s "films/$FILM/input/visual.mp4"; fi
+          if [[ "$PUBLISH" == "true" ]]; then
+            pkg="films/$FILM/packaging"
+            jq -e '(.title | type == "string" and length > 0 and length <= 100) and (.description | type == "string" and length > 0 and length <= 5000) and ((.tags // []) | type == "array") and .privacy_status == "unlisted" and .language == "en"' "$pkg/youtube-metadata.json" >/dev/null
+            test -s "$pkg/thumbnail-final.png"
+            test "$(stat -c '%s' "$pkg/thumbnail-final.png")" -le 2097152
+          fi
+      - name: Download supplied visual master
+        if: inputs.visual_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.film }}-visual
+          path: visual-input
+          run-id: ${{ inputs.visual_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Check visual master and YouTube cover
+        env:
+          FILM: ${{ inputs.film }}
+          RUN_ID: ${{ inputs.visual_run_id }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          visual="films/$FILM/input/visual.mp4"
+          if [[ -n "$RUN_ID" ]]; then visual="visual-input/visual.mp4"; fi
+          test -s "$visual"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_type -of csv=p=0 "$visual" | grep -qx video
+          if [[ "$PUBLISH" == "true" ]]; then
+            ffprobe -v error -show_entries stream=codec_name,width,height -of csv=p=0 "films/$FILM/packaging/thumbnail-final.png" | grep -qx 'png,1280,720'
+          fi
+      - name: Reuse exact Google narration
+        if: inputs.narration_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.film }}-narration
+          path: build
+          run-id: ${{ inputs.narration_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate Google Gemini narration
+        if: inputs.narration_run_id == ''
+        env:
+          FILM: ${{ inputs.film }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          python scripts/generate_gemini_tts.py --sections "films/$FILM/narration/sections.json" --output build/voice.wav --metadata build/narration.json
+      - name: Render supplied video with narration
+        env:
+          FILM: ${{ inputs.film }}
+          RUN_ID: ${{ inputs.visual_run_id }}
+        run: |
+          set -euo pipefail
+          visual="films/$FILM/input/visual.mp4"
+          if [[ -n "$RUN_ID" ]]; then visual="visual-input/visual.mp4"; fi
+          python scripts/render_video_skeleton.py "$visual" build/voice.wav build/final.mp4
+      - name: Save narration for correcting a visual cut if needed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.film }}-skeleton-narration
+          path: |
+            build/voice.wav
+            build/narration.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.film }}-skeleton-final
+          path: build/final.mp4
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: inputs.publish
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.film }}-skeleton-final
+          path: delivery
+      - name: Install YouTube client dependencies
+        run: python -m pip install --disable-pip-version-check google-auth==2.41.1 requests==2.32.5
+      - name: Upload with cover and description and verify
+        env:
+          FILM: ${{ inputs.film }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          set -euo pipefail
+          pkg="films/$FILM/packaging"
+          opts=()
+          if [[ -s "$pkg/captions.en.vtt" ]]; then opts+=(--captions "$pkg/captions.en.vtt"); fi
+          python scripts/upload_youtube_from_actions.py --video delivery/final.mp4 --metadata "$pkg/youtube-metadata.json" --thumbnail "$pkg/thumbnail-final.png" --report delivery/youtube-verification.json "${opts[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.film }}-skeleton-youtube-report
+          path: delivery/youtube-verification.json
+          if-no-files-found: ignore
+          retention-days: 7

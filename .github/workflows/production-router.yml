@@ -1,11 +1,6 @@
-name: Route cloud video production
+name: Legacy video production - manual only
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "films/*/production-request.json"
   workflow_dispatch:
     inputs:
       film:
