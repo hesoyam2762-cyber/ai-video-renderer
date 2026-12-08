@@ -1,0 +1,102 @@
+name: AVERO physics — parallel native 1080p render
+on:
+  push:
+    branches: ["film/ai-video-physics"]
+    paths: ["films/ai-video-physics/render-request.json"]
+permissions:
+  contents: read
+  actions: read
+env:
+  FILM: films/ai-video-physics
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      voice_run: ${{ steps.request.outputs.voice_run }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: request
+        run: |
+          python - <<'PY'
+          import json,os
+          request=json.load(open(os.environ["FILM"]+"/render-request.json"))
+          run=request["voice_run_id"]
+          assert type(run) is int and run>0
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write(f"voice_run={run}\n")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.request.outputs.voice_run }}
+          name: ai-video-physics-verified-voice
+          path: voice
+      - run: python "$FILM/build_plan.py" voice/timing.json physics-plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-video-physics-plan
+          path: physics-plan.json
+          retention-days: 7
+          if-no-files-found: error
+  shard:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-video-physics-plan
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install --disable-pip-version-check pillow numpy
+      - name: Render assigned shots
+        run: |
+          printf -v p 'output/part-%02d.mp4' '${{ matrix.idx }}'
+          python "$FILM/render_physics.py" shard physics-plan.json '${{ matrix.idx }}' "$p"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-video-physics-part-${{ matrix.idx }}
+          path: output/part-*.mp4
+          retention-days: 5
+          if-no-files-found: error
+  assemble:
+    needs: [plan,shard]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-video-physics-plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ai-video-physics-part-*
+          path: parts
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.plan.outputs.voice_run }}
+          name: ai-video-physics-verified-voice
+          path: voice
+      - name: Install tools for score and quality verification
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install --disable-pip-version-check pillow numpy
+      - name: Assemble and verify complete film
+        run: |
+          python "$FILM/score.py" voice/timing.json physics-music.wav
+          python "$FILM/render_physics.py" final physics-plan.json parts voice/voice.wav physics-music.wav final/AVERO_AI_Video_Physics.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-video-physics-final
+          path: |
+            final/AVERO_AI_Video_Physics.mp4
+            physics-plan.json
+          retention-days: 5
+          if-no-files-found: error
