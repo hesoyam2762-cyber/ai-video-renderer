@@ -14,6 +14,8 @@ jobs:
       media_run: ${{ steps.request.outputs.media_run }}
     steps:
       - uses: actions/checkout@v5
+      - name: Install renderer and quality-check tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - id: request
         run: |
           set -euo pipefail
@@ -46,6 +48,8 @@ jobs:
         index: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v5
+      - name: Install renderer and quality-check tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/download-artifact@v4
         with:
           name: field-notes-edit-plan
@@ -74,6 +78,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
+      - name: Install renderer and quality-check tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/download-artifact@v4
         with:
           name: field-notes-edit-plan
