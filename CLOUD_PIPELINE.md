@@ -1,42 +1,15 @@
-# Cloud video-production pipeline
+# Video skeleton
 
-The active production repository is `hesoyam2762-cyber/ai-video-renderer`. All new films use this repository; `arm8083-max/ai-video-renderer` is legacy read-only history.
+The shared pipeline owns only Google voiceover, GitHub rendering and optional YouTube delivery.
+It does not source, generate, or prescribe any in-video visual content. No Remotion, scene or overlay rules, stock-footage quotas or visual asset checks apply to this route.
 
-## End-to-end path
+1. Save the script as `films/<film>/narration/sections.json` (nonempty array of strings).
+   For a cut that must be timed to the voice, first run **Generate cloud narration**. It uses Google Gemini (Algenib) and returns the original WAV. Pass its run ID as `narration_run_id` later to avoid generating a different take.
+2. Supply the edited picture as `films/<film>/input/visual.mp4`, or as `visual.mp4` at the root of a same-repository Actions artifact named `<film>-visual` and provide its `visual_run_id`.
+   Use an already prepared visual cut at least as long as the voice. The renderer replaces any input audio with the Google narration and exports a 1080p/30 MP4. It does not invent missing picture.
+3. For YouTube, generate the cover separately with the assistant image generator. Save only the cover as `packaging/thumbnail-final.png` (1280×720, at most 2 MiB). Write `packaging/youtube-metadata.json` with `title`, `description`, `tags` (empty array is fine), `language: "en"` and `privacy_status: "unlisted"`. Chapters and hashtags may go inside the description. `packaging/captions.en.vtt` is optional.
+4. Run **Video skeleton - voice, render, deliver**. Set `publish` to true only when YouTube delivery is requested. Render-only (the default) returns the MP4 without contacting YouTube. When publication is requested, the workflow uses the existing YouTube credential and returns a report for the same upload. If the upload succeeds but packaging fails, check that report before retrying so as not to create a duplicate.
 
-1. Codex Cloud opens this repository and reads `AGENTS.md` plus Director Protocol v3.
-2. It creates a unique `films/<film-id>` project, locks the supplied script, researches claims, and builds source/risk and directing plans.
-3. It uses exact real media, screenshots, screen recordings, and bespoke Remotion graphics. Image generation is disabled and no image-generation API is called.
-4. Codex commits `films/<film-id>/narration/sections.json`, then runs `python scripts/update_production_request.py --film <film-id> --stage narration`. Pushing the request file automatically starts `.github/workflows/production-router.yml`; no workflow API key or manual dispatch is needed. The router calls `generate-narration.yml`. Gemini `gemini-3.8-flash-tts`, voice `Algenib`, uses the `GEMINI_API_KEY` repository secret. Logical requests stay at or below 1000 words and are joined as one continuous track. The router run and its narration artifact are the audio source of truth.
-5. Codex Cloud finds the router run for the pushed commit, downloads that exact artifact for word timing and scene direction, completes and validates the film project, then runs `python scripts/update_production_request.py --film <film-id> --stage delivery --narration-run-id <router-run-id>`. Pushing that state automatically routes the validated package to `cloud-delivery.yml` with 20 shards.
-6. GitHub Actions renders 20 parallel CPU shards, retrieves the same narration artifact, joins the video without re-encoding, adds the continuous audio track once, runs master QA, and publishes through the YouTube API.
-7. GitHub retains temporary render artifacts for one day and delivery reports for seven days. The user's computer may remain off.
+Keep the existing `GEMINI_API_KEY` and `YOUTUBE_TOKEN_JSON` in GitHub Actions secrets. Do not copy secret values into the repository. Never substitute another voice service on failure.
 
-## Semantic entrypoint
-
-The route above is mandatory whenever the requested outcome is a video deliverable or a change to one. Trigger it by intent, not by an exact phrase. Requests to create, produce, edit, revoice, render, package, upload, publish, continue, retry, or finish a video all enter the same film-specific state machine. Discussion, review, estimation, and diagnosis remain read-only unless the user also asks for a deliverable or a retry.
-
-Never render a throwaway MP4 in the Codex Cloud workspace as a substitute. Never ask the user to expose GitHub Secrets or provide the repository link. If the automatic push-triggered router cannot run, report the exact repository, push, Actions, or validation failure and stop.
-
-## Production request contract
-
-`films/<film-id>/production-request.json` is the only cloud-to-GitHub handoff. Create or update it with `scripts/update_production_request.py`; do not hand-edit workflow inputs.
-
-- `stage: narration` requires `narration/sections.json` and produces the exact Algenib narration artifact.
-- `stage: delivery` requires a successful narration run ID plus the validated render and packaging files, and produces the final render, QA, and verified unlisted YouTube delivery.
-- Each update increments `request_revision`, so a new push is explicit and auditable.
-- The request never contains credentials, tokens, cookies, or secret values.
-
-## Connected services
-
-| Service | Cloud credential | Purpose |
-|---|---|---|
-| GitHub | GitHub App / automatic workflow token | repository, 20-shard render, artifacts |
-| Gemini TTS | `GEMINI_API_KEY` | Algenib narration |
-| YouTube | `YOUTUBE_TOKEN_JSON` | upload, metadata, captions, thumbnail, verification |
-| Colab | optional account session | GPU-only tasks; not used for standard Remotion rendering |
-| Image generation | disabled | no key and no pipeline stage |
-
-## Free-use boundary
-
-The pipeline uses public-repository GitHub-hosted runners and the provider free tiers already attached to the project. This avoids a dedicated server bill, but it does not promise unlimited capacity: GitHub, Gemini, YouTube, and Codex each retain their own quotas, abuse limits, and plan allowances. A quota failure must stop with a clear report; it must not silently switch to a paid service.
+The previous Director Protocol and workflows are retained for existing productions only; they are not required for this route.
