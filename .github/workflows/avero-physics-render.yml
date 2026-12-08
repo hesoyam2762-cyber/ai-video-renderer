@@ -30,11 +30,17 @@ jobs:
           run-id: ${{ steps.request.outputs.voice_run }}
           name: ai-video-physics-verified-voice
           path: voice
-      - run: python "$FILM/build_plan.py" voice/timing.json physics-plan.json
+      - name: Align the final audio to the script word by word
+        run: |
+          python -m pip install --disable-pip-version-check faster-whisper==1.2.1
+          python "$FILM/word_alignment.py" voice/voice.wav "$FILM/narration/sections.json" words.json
+          python "$FILM/build_plan.py" voice/timing.json physics-plan.json words.json
       - uses: actions/upload-artifact@v4
         with:
           name: ai-video-physics-plan
-          path: physics-plan.json
+          path: |
+            physics-plan.json
+            words.json
           retention-days: 7
           if-no-files-found: error
   shard:
@@ -98,5 +104,6 @@ jobs:
           path: |
             final/AVERO_AI_Video_Physics.mp4
             physics-plan.json
+            words.json
           retention-days: 5
           if-no-files-found: error

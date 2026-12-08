@@ -67,7 +67,29 @@ def allocate(total,n,weights,cap=None):
 def anchor(cues,center):
  opts=[x for x in cues if x["start"]<=center<x["end"]] or sorted(cues,key=lambda x:abs(x["start"]-center))[:1]
  return opts[0]["text"].strip()
-def main(timing,out):
+
+def word_align(shots, alignment):
+ if not alignment:return 0
+ words=[w for w in alignment["words"] if w["start"] is not None]
+ total=0
+ for i,s in enumerate(shots):
+  if i==0:continue
+  old=s["cut"];prev=shots[i-1]
+  near=[w for w in words if abs(round(w["start"]*FPS)-old)<=21]
+  near.sort(key=lambda w:abs(round(w["start"]*FPS)-old)- (4 if re.search(r"ball|paint|brush|teapot|weight|pillow|mirror|paper|liquid|glass|light|stream|handle|spout|tray|model|contact",w["word"]) else 0))
+  for w in near:
+   new=round(w["start"]*FPS)
+   d=new-old
+   if prev["frames"]+d<70 or s["frames"]-d<70:continue
+   if (prev["kind"]=="video" and prev["frames"]+d>238) or (s["kind"]=="video" and s["frames"]-d>238):continue
+   if (prev["kind"]=="compare" or s["kind"]=="compare") and abs(d)>7:continue
+   prev["frames"]+=d;s["frames"]-=d;s["cut"]=new
+   s["anchor_word_idx"]=w["index"];s["anchor_word"]=w["word"];s["anchor_seconds"]=w["start"]
+   total+=1
+   break
+ return total
+
+def main(timing,out,words=None):
  q=json.loads(Path(timing).read_text()); end=round(q["duration_seconds"]*FPS)
  with urllib.request.urlopen(INDEX,timeout=40) as f:raw=json.load(f)
  db={int(x["name"].split("/")[-1][:4]):BUCKET+urllib.parse.quote(x["name"],safe="/") for x in raw["items"]}
@@ -119,6 +141,7 @@ def main(timing,out):
    shots.append(shot)
    seq+=1;cur+=frames
   assert cur==hi
+ anchors=word_align(shots,json.loads(Path(words).read_text()) if words else None)
  assert sum(x["frames"] for x in shots)==end
  cats={c:sum(x["frames"] for x in shots if x["kind"]==c)/end for c in ["video","still","compare","motion"]}
  assert .30<=cats["video"]<=.35, cats
@@ -131,6 +154,6 @@ def main(timing,out):
    s=remaining.pop(0);b.append(s);used+=s["frames"]
   assert b;batches.append(b)
  if remaining:raise ValueError("unassigned shots")
- r=dict(narration=q["narrated_words"],duration=q["duration_seconds"],frames=end,categories=cats,batches=batches)
+ r=dict(narration=q["narrated_words"],duration=q["duration_seconds"],frames=end,categories=cats,batches=batches,word_linked_cuts=anchors)
  Path(out).write_text(json.dumps(r,indent=2));print(f"{len(shots)} shots, {end} frames, mix={cats}")
 if __name__=="__main__":main(*sys.argv[1:])
