@@ -1,0 +1,90 @@
+name: AVERO Blender render
+on:
+  push:
+    branches: ["film/blender-render-trial"]
+    paths: ["films/blender-render/render-request.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: avero-blender-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  FILM: films/blender-render
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      matrix: ${{ steps.split.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: split
+        run: |
+          python3 - <<'PY'
+          import json,os
+          q=json.load(open(os.environ["FILM"]+"/render-request.json"))
+          n,k=q["frames"],q["workers"]
+          assert n==282 and 1<=k<=20
+          include=[dict(index=i,start=i*n//k+1,end=(i+1)*n//k) for i in range(k)]
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("matrix="+json.dumps({"include":include}),file=out)
+          PY
+  frames:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install public Linux Blender build
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender
+          blender -v | head -2
+      - name: Render assigned frame range
+        env:
+          AVERO_OUTPUT: ${{ runner.temp }}/avero-render
+          AVERO_SAMPLES: "20"
+          FIRST: ${{ matrix.start }}
+          LAST: ${{ matrix.end }}
+        run: |
+          blender -b -t 4 --python-exit-code 1 --python "$FILM/overflow-trial.py" -- "$FIRST" "$LAST" > blender.log 2>&1 || { tail -100 blender.log; exit 1; }
+          grep FRAME_OK blender.log
+          test "$(find "$AVERO_OUTPUT/frames" -name 'f_*.png' | wc -l)" -eq "$((LAST-FIRST+1))"
+          test "$(find "$AVERO_OUTPUT/frames" -name 'a_*.json' | wc -l)" -eq "$((LAST-FIRST+1))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-frames-${{ matrix.index }}
+          path: ${{ runner.temp }}/avero-render/frames/*
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  join:
+    needs: frames
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blender-frames-*
+          path: frames
+          merge-multiple: true
+      - name: Verify ranges, composite callouts and stitch
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-pil fonts-dejavu-core
+          /usr/bin/python3 "$FILM/labels.py"
+          ffmpeg -y -v error -framerate 24 -i frames/f_%04d.png -framerate 24 -i labels/f_%04d.png -filter_complex_threads 2 -filter_complex '[0:v]hqdn3d=3.0:2.5:5.0:4.0[base];[base][1:v]overlay=shortest=1[v]' -map '[v]' -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart AVERO_Blender_Overflow_Picture.mp4
+          test "$(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 AVERO_Blender_Overflow_Picture.mp4)" -eq 282
+          ffmpeg -v error -xerror -i AVERO_Blender_Overflow_Picture.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-blender-overflow-picture
+          path: AVERO_Blender_Overflow_Picture.mp4
+          retention-days: 2
+          if-no-files-found: error
