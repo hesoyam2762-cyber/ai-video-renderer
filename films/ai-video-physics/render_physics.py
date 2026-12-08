@@ -82,7 +82,7 @@ def compare(s,f,folder):
     png=folder/"bg.png";im.save(png)
     a=get(s["url"]); b=get(s["example"])
     ff("-threads",2,"-ss",3,"-i",a,"-ignore_loop",1,"-i",b,"-framerate",30,"-loop",1,"-i",png,
-       "-filter_complex","[0:v]fps=30,scale=800:450:flags=lanczos,setsar=1[a];[1:v]fps=30,scale='min(iw,800)':-2:flags=lanczos,pad=800:450:(ow-iw)/2:(oh-ih)/2:color=0x182a47,setsar=1,tpad=stop_mode=clone:stop_duration=1[b];[2:v][a]overlay=84:354[a0];[a0][b]overlay=1033:354[o]",
+       "-filter_complex","[0:v]fps=30,scale=800:450:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=5[a];[1:v]fps=30,scale='min(iw,800)':-2:flags=lanczos,pad=800:450:(ow-iw)/2:(oh-ih)/2:color=0x182a47,setsar=1,tpad=stop_mode=clone:stop_duration=5[b];[2:v][a]overlay=84:354[a0];[a0][b]overlay=1033:354[o]",
        "-map","[o]","-an","-frames:v",s["frames"],"-threads",3,"-c:v","libx264","-preset","veryfast","-crf",17,"-pix_fmt","yuv420p","-color_primaries","bt709","-colorspace","bt709","-color_trc","bt709",f)
 def still(s,f,folder):
     src=get(s["url"]); png=folder/"document.png";ff("-ss",3.3+s["source_seek"],"-i",src,"-frames:v",1,png)
@@ -113,122 +113,326 @@ def still(s,f,folder):
         line(dr,[(x+w-15-a,y+h-15),(x+w-15,y+h-15),(x+w-15,y+h-15-a)],c,3)
         return im
     shot_encode_raw(f,s,render)
+MOTION_DATA="[[2,\"drop\",\"Same height. Different fall.\",\"Weight\",\"Paper\"],[3,\"drag\",\"Air changes the descent\",\"Weight\",\"Paper\"],[10,\"lab\",\"One setup. Many tests.\",\"Contact\",\"Flow\",\"Rotation\"],[13,\"branch\",\"One opening, different endings\",\"Recorded\",\"Invented\"],[16,\"evidence\",\"Keep the evidence separate\",\"Recording\",\"Model output\",\"Annotation\"],[18,\"lens\",\"A believable image isn't a prediction\",\"Appearance\",\"Continuation\"],[19,\"balance\",\"Put your prediction on the line\",\"Looks plausible\",\"Keeps the rule\"],[22,\"impact\",\"Direction changes at contact\",\"Incoming\",\"Outgoing\"],[26,\"track\",\"A fixed point tells you what moved\",\"Table marker\",\"Camera path\"],[30,\"compression\",\"The surface changes the impact\",\"Wood\",\"Paper\",\"Pillow\"],[34,\"veil\",\"We can observe the output\",\"Observable\",\"Unknown\"],[36,\"deflect\",\"The obstacle changes the route\",\"Incoming path\",\"Deflected path\"],[38,\"branch\",\"Different starts can share an ending\",\"Start A\",\"Start B\"],[40,\"lens\",\"Look for the inconsistency\",\"Surface\",\"Relationship\"],[44,\"stroke\",\"The paint appears behind the brush\",\"Wet trace\",\"Brush\"],[50,\"spread\",\"A wider footprint isn't more paint\",\"Compact\",\"Spread thin\"],[53,\"strip\",\"Compare the moment of contact\",\"Recorded\",\"Generated\"],[57,\"overflow\",\"The tray catches the overflow\",\"Rim\",\"Tray\"],[59,\"flow\",\"Follow the liquid downstream\",\"Source\",\"Destination\"],[61,\"light\",\"A highlight can hide a change\",\"Glare\",\"Wet edge\"],[63,\"strip\",\"The critical event is between frames\",\"Before\",\"Contact\",\"After\"],[66,\"spin\",\"The spout and handle turn together\",\"Spout\",\"Handle\"],[69,\"stillturn\",\"One angle can't establish rotation\",\"Still\",\"Sequence\"],[75,\"mirror\",\"One motion linked across the mirror\",\"Object\",\"Reflection\"],[78,\"rays\",\"A mirror gives another viewpoint\",\"Sightline\",\"Mirror plane\"],[82,\"shadow\",\"Move the light, move the shadow\",\"Light\",\"Shadow\"],[84,\"chain\",\"Each frame adds a constraint\",\"Position\",\"Contact\",\"Result\"],[86,\"veil\",\"Judge continuity, not a single odd frame\",\"Single image\",\"Across time\"],[87,\"timeline\",\"A shared starting point\",\"Observed prefix\",\"Predicted ending\"],[90,\"ticks\",\"Speed only shows up over time\",\"One frame\",\"Frame sequence\"],[95,\"branch\",\"Two real takes needn't be identical\",\"Take A\",\"Take B\"],[98,\"bench\",\"Different benchmarks ask different questions\",\"Physics-IQ\",\"Verified\",\"PhyWorldBench\"],[102,\"sample\",\"Selected successes aren't the whole sample\",\"Shown\",\"Not shown\"],[105,\"sampleone\",\"One example is not a failure rate\",\"One example\",\"Unknown total\"],[107,\"balance\",\"Test the rule, not the polish\",\"Polish\",\"Evidence\"],[109,\"replay\",\"Rewind to the bristles touching down\",\"Before\",\"First contact\"],[114,\"freeze\",\"Pause and follow both fixed parts\",\"Spout\",\"Handle\"],[117,\"lab\",\"Three checks for a convincing shot\",\"Contact\",\"Fluids\",\"Rotation\"],[121,\"timeline\",\"Illustrating isn't simulating\",\"Illustration\",\"Prediction\"],[124,\"matrix\",\"Evaluate one relationship at a time\",\"Object\",\"Motion\",\"Contact\"],[126,\"chain\",\"The cause must persist through time\",\"Cause\",\"Change\",\"Result\"],[128,\"compression\",\"Same pillow, same physical question\",\"Before\",\"After\"]]"
+
+CARDS={row[0]:row[1:] for row in json.loads(MOTION_DATA)}
 def motion(s,f,folder):
-    """Build moving pictures from a unique, shot-local evidence frame and narrated subject."""
-    q=folder/"evidence.png"
-    src=get(s["evidence_url"])
-    words=s["cue"].lower()
-    tag=s["chapter"].title()
-    subject=caption({"source_id":s["evidence_id"]},"scene")
-    # See the object the words refer to, not a recycled generic animated diagram.
-    patterns=[
-        ("Mirror geometry",r"mirror|reflection","reflect"),
-        ("A light changes the shadow",r"lamp|shadow|highlight","light"),
-        ("Watch the point of contact",r"force|contact|collid|hits|bounce","impact"),
-        ("Watch where the liquid goes",r"pour|fluid|spill|liquid|stream|rim","fluid"),
-        ("The mark follows the brush",r"paint|brush|patch|bristles","wipe"),
-        ("One object, several cues",r"teapot|rotation|rotate|spout|handle","turn"),
-        ("A change under load",r"weight|pillow|fabric|green paper","load"),
-        ("Compare what each model saw",r"start|end|frame|recording|predict|visible","layers"),
-        ("Separate the evidence from the score",r"test|score|benchmark|different|example","sequence"),
-        ("Look for what changed",r"motion|moved|moment|changes","reveal")
-    ]
-    # Labels and visual devices describe the actual source frame. A cue can
-    # mention multiple experiments; never let a substring choose a false label.
-    case=s["evidence_id"]
-    actual={
-        "reflect": {116,119,122,155},
-        "light": {74,77,80,83},
-        "impact": {2,8,11,14,20,23,26,29,32,35,47,50,53,56,95,98,101,104,107,146,149,152,161,170,173,179,182,197},
-        "fluid": {65,68,71,86,89,128,134,137,143,164,185},
-        "wipe": {131},
-        "turn": {176,167},
-        "load": {188,191,194},
-    }
-    style=next((k for k,ids in actual.items() if case in ids),None)
-    match=next(((tag,k) for tag,_,k in patterns if k==style),None)
-    label,kind=match or (subject,"reveal")
-    # Time the exact source photograph to the subject. Start/end positions and
-    # emphasis derive from the real frame; no cycling through a preset layout array.
-    tick=2.3+((s["source_variant"]*7+s["source_take"]*11)%28)/10
-    ff("-ss",tick,"-i",src,"-frames:v",1,q)
-    original=Image.open(q).convert("RGB")
-    safe=original.resize((1540,866),Image.Resampling.LANCZOS)
-    b=base(s)
-    alt=AMBER if kind in ("impact","load") else BLUE
-    sk=s["source_variant"]
-    oldims={"reflect":(1080,607),"light":(1390,782),"impact":(1420,798),
-       "fluid":(1540,866),"wipe":(1510,849),"turn":(1120,630),
-       "load":(1360,765),"layers":(1520,855),"sequence":(1160,652),"reveal":(1380,776)}
-    ew,eh=oldims[kind]
-    centres={"reflect":(660,310),"light":(465,150),"impact":(310,180),"fluid":(313,145),
-        "wipe":(314,150),"turn":(720,231),"load":(453,181),"layers":(202,145),
-        "sequence":(704,225),"reveal":(430,171)}
-    X,Y=centres[kind]
-    X=max(100,min(1810-ew,X));Y=max(145,min(956-eh,Y))
-    base_img=original.resize((ew,eh),Image.Resampling.LANCZOS)
-    border=Image.new("L",(ew,eh));ImageDraw.Draw(border).rounded_rectangle((0,0,ew-1,eh-1),radius=29,fill=255)
-    shadow=Image.new("L",(ew+110,eh+110));ImageDraw.Draw(shadow).rounded_rectangle((50,50,ew+49,eh+49),radius=30,fill=138);shadow=shadow.filter(ImageFilter.GaussianBlur(23))
-    span=s["frames"]/F
-    xfocus=.35+(sk%31)/100
-    yfocus=.40+(sk%17)/110
-    def draw(t):
-        t0=E(t/min(1.13,span/4))
-        phase=E((t-.36)/max(1.2,span*.7))
-        photo=base_img
-        if kind in ("load","impact","wipe","reveal"):
-            fac=1+.057*phase if kind=="load" else 1+.115*phase
-            sw,sh=round(3840/fac),round(2160/fac)
-            xl=round((3840-sw)*xfocus); yl=round((2160-sh)*yfocus)
-            photo=original.crop((xl,yl,xl+sw,yl+sh)).resize((ew,eh),Image.Resampling.BICUBIC)
-        im=b.copy();d=ImageDraw.Draw(im,"RGBA")
-        x=X+round(37*(1-t0)*(1 if kind in ("light","reflect","turn") else -1));y=Y+round(24*(1-t0))
-        im.paste((2,6,16),(x-50,y-35),shadow)
-        im.paste(photo,(x,y),border)
-        rr(d,x,y,x+ew,y+eh,28,None,(150,186,228,135),2)
-        cx=x+ew*xfocus;cy=y+eh*yfocus
-        if kind=="impact":
-            # Demonstrate timing rather than a made-up tracking measurement.
-            xx=x+ew*.11; yy=y+eh*.20
-            line(d,[(xx,yy),(xx+ew*.70*phase,yy)],(*alt,207),4)
-            dot(d,xx+ew*.70*phase,yy,7,(*alt,240))
-            txt(d,(xx,yy+22),"BEFORE CONTACT     /     AFTER",19,WHITE,"mono",t0)
-        elif kind=="load":
-            mark=x+ew*.20; ya=y+eh*.39;yb=ya+eh*.26*phase
-            line(d,[(mark,ya),(mark,yb)],(*alt,218),5)
-            if phase>.2:line(d,[(mark-12,yb-14),(mark,yb),(mark+12,yb-14)],(*alt,218),4)
-        elif kind=="reflect":
-            axis=x+ew/2
-            line(d,[(axis,y+21),(axis,y+eh*.93*phase)],(*alt,210),4)
-            txt(d,(108,404),"One motion.",64,WHITE,"serif",t0)
-            txt(d,(108,482),"Two views.",64,TEXT,"serif",phase)
-        elif kind=="turn":
-            txt(d,(102,403),"Follow the",58,WHITE,"serif",t0)
-            txt(d,(103,480),"same object.",58,TEXT,"serif",phase)
-            d.arc((cx-38,cy-36,cx+38,cy+36),-80,-80+200*phase,fill=(*alt,230),width=4)
-        elif kind in ("fluid","wipe"):
-            # A mask reveals an annotated area; not a claimed fluid trajectory.
-            y0=y+eh*.71;x0=x+ew*.15
-            line(d,[(x0,y0),(x0+ew*.67*phase,y0)],(*alt,200),3)
-            if phase>.22:dot(d,x0+ew*.67*phase,y0,6,(*alt,240))
-        elif kind=="light":
-            cx0=x+ew*(.18+.53*phase)
-            layer=Image.new("RGBA",(W,H));ld=ImageDraw.Draw(layer)
-            ld.ellipse((cx0-95,y+eh*.26,cx0+95,y+eh*.60),fill=(134,207,255,42))
-            im.paste(layer,(0,0),layer);d=ImageDraw.Draw(im,"RGBA")
-        elif kind=="sequence":
-            txt(d,(95,420),"What did",59,WHITE,"serif",t0)
-            txt(d,(95,495),"the test ask?",55,TEXT,"serif",phase)
-        elif kind=="layers":
-            rr(d,x+35,y+31,x+396,y+92,27,(8,18,33,236),None)
-            txt(d,(x+54,y+49),"EVIDENCE FRAME",21,BLUE,"bold",t0)
+    mode,title,*labels=CARDS[s["i"]]
+    i=s["i"]; bright=mode in {"drop","lab","evidence","compression","spread","strip","rays","timeline","bench","sampleone","matrix","replay","stillturn","track","freeze"}
+    yy,xx=np.ogrid[0:H,0:W]
+    z=np.exp(-(((xx-(380+(i*137)%1200))/900)**2+((yy-510)/640)**2))
+    fall=np.sqrt(((xx-990)/1700)**2+((yy-500)/1120)**2)
+    if bright: colors=[246-22*fall+4*z,246-24*fall+5*z,240-13*fall+7*z]
+    else: colors=[7+20*z+6*(1-fall),16+33*z,26+51*z]
+    backdrop=Image.fromarray(np.stack(colors,axis=-1).clip(0,255).astype("uint8"))
+    ink=(19,35,48) if bright else (239,246,253)
+    sub=(63,83,101) if bright else (167,187,209)
+    a=(26,99,153) if bright else (103,201,245)
+    b=(159,70,43) if bright else (255,172,111)
+    pale=(36,87,117,43) if bright else (152,203,235,65)
+    def draw(sec):
+        t=L(sec*F/max(1,s["frames"]-1))
+        p=E((t-.05)/.84); q=E((t-.36)/.39)
+        im=backdrop.copy();d=ImageDraw.Draw(im,"RGBA")
+        def text(x,y,m,n=24,c=sub,style="mono",anchor=None):txt(d,(x,y),m,n,c,style,anchor=anchor)
+        def path(points,c=a,w=7):line(d,points,c,w)
+        def orb(x,y,r,c=a):
+            for j in range(10,0,-1):
+                k=j/10; col=tuple(int(K(v*.48,min(v+48,255),1-k)) for v in c)
+                dot(d,x-r*.20*(1-k),y-r*.23*(1-k),r*k,col)
+        def panel(x,y,w,h,r=28,c=None):
+            rr(d,x+6,y+12,x+w+6,y+h+12,r,(4,15,28,40))
+            rr(d,x,y,x+w,y+h,r,c or ((255,254,246,224) if bright else (52,91,121,160)),pale,2)
+        def poly(points,c=a):d.polygon(points,fill=c)
+        def tag(x,y,j,c=sub):text(x,y,labels[j],25,c,"bold","mt")
+        def pot(cx,cy,phase,c=a,scale=1):
+            rx=100*scale;ry=70*scale
+            rot=math.cos(phase)
+            d.ellipse((cx-rx,cy-ry,cx+rx,cy+ry),fill=(*c,200))
+            d.ellipse((cx-rx*.6,cy-ry*1.04,cx+rx*.6,cy-ry*.68),fill=(*c,215))
+            dot(d,cx,cy-ry*1.05,11*scale,c)
+            sx=cx+rot*rx;hx=cx-rot*rx
+            if rot>=0:
+                d.arc((hx-rx*.55,cy-ry*.61,hx+rx*.55,cy+ry*.58),0,360,fill=(*c,220),width=max(2,int(12*scale)))
+            else:d.arc((hx-rx*.55,cy-ry*.61,hx+rx*.55,cy+ry*.58),0,360,fill=(*c,156),width=max(2,int(8*scale)))
+            poly([(sx,cy+ry*.12),(sx+rot*rx*.84,cy-ry*.82),(sx+rot*rx*.69,cy-ry*1.02),(sx,cy-ry*.28)],c)
+            return (sx+rot*rx*.74,cy-ry*.85),(hx-rot*rx*.45,cy)
+        def brush(x,y,sc=1):
+            poly([(x-26*sc,y),(x+18*sc,y),(x+55*sc,y-62*sc),(x+17*sc,y-67*sc)],(214,157,110))
+            path([(x+35*sc,y-66*sc),(x+93*sc,y-185*sc)],ink,max(2,int(sc*20)))
+        text(90,60,"AVERO  /  VISUAL NOTES",22,sub,"bold")
+        text(1829,61,f"{i:03d}   /   DIAGRAM",20,sub,anchor="ra")
+        top=140 if mode not in {"shadow","mirror","stroke","rays","replay"} else 135
+        text(88,top,title,55 if len(title)>38 else 66,ink,"bold")
+
+        if i==2:
+            text(966,469,"SAME RELEASE HEIGHT",42,a,"bold","mt")
+            for x,kind in [(540,0),(1380,1)]:
+                y=405+220*p
+                d.arc((x-186,364,x+186,757),210,210+263*p,fill=a if not kind else b,width=9)
+                if kind: poly([(x-74,y-8),(x+40,y-48),(x+77,y+12),(x-40,y+58)],b)
+                else:orb(x,y,77,a)
+                tag(x,847,kind,ink)
+        elif i==38:
+            end=(1520,610)
+            for k,y in enumerate((430,789)):
+                pts=[(x,K(y,610,E((x-365)/1155))) for x in range(365,int(max(380,365+1155*p)),8)]
+                path(pts,b if k else a,8);orb(*pts[-1],18,b if k else a)
+                text(325,y-14,labels[k],25,ink,"bold","rm")
+            d.ellipse((1458,548,1582,672),outline=pale,width=5)
+        elif i==59:
+            for j in range(38):
+                v=(p+j/38)%1
+                x=265+1350*v;y=495+144*v+74*math.sin(v*math.pi*2)
+                orb(x,y,8+j%8,b if v>.67 else a)
+            path([(258,481),(258,669)],pale,4);path([(1644,534),(1644,714)],pale,4)
+            tag(298,800,0,a);tag(1605,800,1,b)
+        elif i==69:
+            pot(502,583,.68,a,1.52)
+            for j in range(5):
+                if p+.2<j*.21:continue
+                x=1000+j*145;pot(x,583,(j-2)*.74,b if j==2 else a,.49)
+            tag(502,824,0,a);tag(1309,824,1,b)
+        elif i==86:
+            x=K(300,1545,p)
+            for j in range(8):
+                u=336+177*j
+                orb(u,645-126*math.sin(j*.47),18,b if j==3 else a)
+            rr(d,x-82,457,x+100,753,17,None,(*a,140),4)
+            tag(550,879,0,b);tag(1390,879,1,a)
+        elif i==95:
+            for j in range(2):
+                xc=545+j*880
+                pts=[(xc+215*math.cos(v/20),609+(77-27*j)*math.sin(v/20)) for v in range(126)]
+                path(pts,pale,3);orb(xc+215*math.cos(6*p),609+(77-27*j)*math.sin(6*p),41,b if j else a)
+                tag(xc,857,j,b if j else a)
+        elif i==107:
+            poly([(294,731),(803,421),(865,506),(354,816)],(*a,86))
+            poly([(1096,487),(1535,487),(1613,589),(1172,589)],(*b,100))
+            for j in range(4):
+                x=1126+120*j
+                path([(x,560),(x+57,618),(x-12,710)],(*b,185),6)
+            orb(315+420*p,731-253*p,29,a)
+            tag(532,867,0,a);tag(1380,867,1,b)
+        elif i==117:
+            for j,(x,y) in enumerate(((500,589),(998,427),(1495,679))):
+                k=E((t-j*.15)/.47);c=(a,b,ink)[j]
+                if j==0:
+                    orb(x-110+74*k,y,43,c);orb(x+52,y,54,c)
+                elif j==1:
+                    for m in range(4):path([(x-106,y+m*23),(x-20+190*k,y+m*26+21*k)],c,5)
+                else:pot(x,y,6*k,c,.92)
+                tag(x,y+143,j,c)
+        elif i==121:
+            panel(224,402,595,355,15);d.arc((339,427,673,700),21,266,fill=a,width=9)
+            x=1086+560*p; y=778-958*p*(1-p)
+            path([(1086,778),(1671,778)],pale,2)
+            path([(1086+560*v/50,778-958*(v/50)*(1-v/50)) for v in range(max(2,round(p*50)))],b,7);orb(x,y,36,b)
+            tag(516,869,0,a);tag(1384,869,1,b)
+        elif i==126:
+            for j in range(3):
+                x=475+480*j;k=E((t-j*.19)/.34)
+                poly([(x-133,632),(x,540),(x+133,632),(x,724)],(*a,66))
+                orb(x,590-100*k,22+26*k,b if j==2 else a)
+                tag(x,854,j)
+        elif mode in {"drop","drag"}:
+            ground=824; path([(310,ground),(1620,ground)],pale,3)
+            for x in (555,1325):path([(x,332),(x,ground)],pale,2)
+            v=L((t-.13)/(.64 if mode=="drop" else .45))
+            u=L((t-.15)/.82)
+            orb(555,365+405*v*v,52,a)
+            x=1325+96*math.sin(9*u)*u;y=365+355*u
+            ang=math.sin(11*u)*.45
+            poly([(x+dx*math.cos(ang)-dy*math.sin(ang),y+dx*math.sin(ang)+dy*math.cos(ang)) for dx,dy in [(-96,-12),(83,-12),(96,12),(-82,12)]],b)
+            if mode=="drag":
+                for j in range(5):path([(x-125,y+27+j*13),(x-158-j*6,y+48+j*13)],(*b,100),2)
+            tag(555,895,0,a);tag(1325,895,1,b)
+        elif mode in {"impact","deflect"}:
+            y=573;x1=K(338,880,E(t/.53));x2=K(980,1470,E((t-.52)/.48))
+            path([(290,y),(1634,y)],pale,3)
+            path([(315,y),(x1,y)],(*a,115),5)
+            if mode=="deflect":
+                poly([(943,627),(1045,627),(1045,519)],(*b,180))
+                x2=K(948,1455,q);y2=K(y,329,q)
+                path([(943,y),(x2,y2)],(*b,175),7)
+                orb(x1 if t<.52 else x2,y if t<.52 else y2,46,a)
+            else:
+                orb(x1,y,51,a);orb(x2,y,49,b)
+            if .47<t<.7:d.ellipse((920-160*(t-.46),y-82,920+160*(t-.46),y+82),outline=(*b,int(175*(.7-t)/.23)),width=5)
+            tag(550,834,0,a);tag(1380,834,1,b)
+        elif mode=="compression":
+            n=len(labels)
+            for j,label in enumerate(labels):
+                x=int((j+1)*W/(n+1));eff=(j+1)/n
+                k=E((t-.35)/.31)*(1-.18*E((t-.72)/.28))
+                pts=[(x+u,736+int(70*k*eff*math.exp(-(u/83)**2))) for u in range(-185,190,10)]
+                poly(pts+[(x+185,815),(x-185,815)],(*b,116))
+                path(pts,b,8)
+                orb(x,K(380,686,E(t/.53))+70*k*eff,50,a);tag(x,882,j,ink)
+        elif mode in {"stroke","replay"}:
+            if mode=="stroke":
+                x=280+1230*p
+                pts=[(j,667+34*math.sin(j/160)) for j in range(290,int(max(305,x-25)),8)]
+                path(pts,(*b,100),81);path(pts,b,49)
+                path([(u,v-14) for u,v in pts],(255,215,181,160),7)
+                brush(x,667+34*math.sin(x/160),1.58)
+                tag(474,849,0,b);tag(1370,849,1,ink)
+            else:
+                for j in range(2):
+                    x=175+j*815; panel(x,375,755,434)
+                    path([(x+95,690),(x+664,690)],pale,5)
+                    brush(x+365,690-(115 if not j else 5)*(1-.24*p),.92)
+                    if j and q>.04:path([(x+250,692),(x+340+130*q,692)],b,16)
+                    tag(x+377,850,j)
+        elif mode in {"spread","flow","overflow","light"}:
+            if mode=="spread":
+                for j in range(2):
+                    x=510+j*905;c=(208,104,75) if not j else (179,76,51)
+                    rx=122+q*(30 if j==0 else 244);ry=113-q*(23 if j==0 else 62)
+                    poly([(x+(rx+13*math.sin(v*.34))*math.cos(v/9),565+(ry+10*math.cos(v*.4))*math.sin(v/9)) for v in range(57)],c)
+                    tag(x,819,j,b)
+            elif mode=="light":
+                d.ellipse((259,501,1645,752),fill=(*a,143))
+                x=K(497,1501,p)
+                for k in range(17,0,-1):d.ellipse((x-13*k,623-4*k,x+13*k,623+4*k),fill=(234,247,255,10))
+                path([(333,710),(812,723),(1140,709),(1518,684)],(*b,220),8)
+                tag(516,827,0,ink);tag(1416,827,1,b)
+            else:
+                poly([(334,604),(762,604),(720,753),(409,753)],(*a,113))
+                poly([(1110,630),(1590,630),(1555,809),(1140,809)],(*b,72))
+                ys=[(715+j,615+146*(j/467)**1.3) for j in range(int(max(3,467*p)))]
+                path(ys,b,25);path([(x,y-6) for x,y in ys],(255,217,180,157),5)
+                d.ellipse((1190,739,1190+310*q,793),fill=(*b,170))
+                tag(541,875,0,a);tag(1356,875,1,b)
+        elif mode in {"spin","mirror","stillturn","freeze","rays"}:
+            phi=2*math.pi*p
+            if mode=="spin":
+                d.ellipse((560,563,1360,793),outline=pale,width=6)
+                d.arc((560,563,1360,793),14,14+326*p,fill=a,width=6)
+                sp,h=pot(960,570,phi,a,2.1)
+                dot(d,*sp,13,b);dot(d,*h,11,ink)
+                tag(615,897,0,b);tag(1309,897,1,ink)
+            elif mode in {"mirror","rays"}:
+                poly([(900,355),(1018,314),(1018,847),(900,889)],(*a,40))
+                path([(960,335),(960,864)],pale,4)
+                y=583+55*math.sin(phi)
+                pot(540,y,phi,a,1.52);pot(1380,y,math.pi-phi,b,1.52)
+                if mode=="rays":
+                    path([(1452,441),(963,560),(560,y)],(*a,162),5)
+                    path([(1452,441),(963,560),(1380,y)],(*b,145),4)
+                    dot(d,1452,441,18,ink)
+                tag(542,884,0,a);tag(1378,884,1,b)
+            else:
+                xs=(465,963,1458)
+                for index,x in enumerate(xs):
+                    if (index-1)/2>p:continue
+                    local=0 if mode=="stillturn" and index==0 else index*.82
+                    sp,hn=pot(x,604,local,a if index!=1 else b,.95)
+                    dot(d,*sp,8,b);dot(d,*hn,8,ink)
+                    if index: text(x,796,f"0{index+1}",30,sub,"mono","mt")
+                tag(465,879,0,b);tag(1458,879,1,ink)
+        elif mode=="shadow":
+            x=K(510,1320,p)
+            poly([(x,391),(841,716),(1103,716)],(*b,34))
+            poly([(910,727),(1025,727),(K(1440,519,p)+95,836),(K(1440,519,p),836)],(2,7,17,178))
+            rr(d,902,525,1035,730,12,(*a,198))
+            path([(376,733),(1554,733)],pale,3)
+            for k in reversed(range(1,11)):dot(d,x,389,12+5*k,(*b,16))
+            orb(x,389,25,b);tag(611,900,0,b);tag(1320,900,1,sub)
+
+        elif mode=="track":
+            for j in range(10):
+                x=210+168*j;path([(x,420),(x+131,829)],pale,2)
+            for y in range(465,845,82):path([(196,y),(1739,y)],pale,2)
+            path([(570,635),(1450,635)],(*a,155),4)
+            x=K(640,1410,p);y=569+94*math.sin(math.pi*p)
+            d.ellipse((889,600,1032,740),outline=b,width=7)
+            path([(x,y),(960,668)],b,4)
+            panel(x-86,y-44,172,88,16,(*a,208));orb(x,y,16,ink)
+            tag(670,896,0,b);tag(1350,896,1,a)
+        elif mode in {"branch","timeline","chain","ticks"}:
+            n=len(labels)
+            if mode=="branch":
+                left=395;right=1530
+                for j,y in enumerate((428,769)):
+                    pts=[(x,597+(y-597)*E((x-left)/(right-left))) for x in range(left,int(K(left+8,right,p)),8)]
+                    if pts:path(pts,a if j==0 else b,9);orb(*pts[-1],18,a if j==0 else b)
+                    text(1580,y-18,labels[j],25,ink,"bold","rm")
+                orb(left,597,59,ink)
+            elif mode=="ticks":
+                path([(252,673),(1708,673)],pale,8)
+                for j in range(9):
+                    x=295+j*160;k=E((p-j*.096)/.14)
+                    path([(x,645),(x,710)],ink if j==0 else pale,3)
+                    if k>0.01:orb(x,552-(j)**2*2,8+21*k,a if j<4 else b)
+                tag(352,825,0,ink);tag(1350,825,1,b)
+            elif mode=="chain":
+                for j,lab in enumerate(labels):
+                    x=500+j*465;k=E((t-j*.19)/.39)
+                    if j:path([(x-465,595),(x-465+465*k,595)],a,7)
+                    d.ellipse((x-78,517,x+78,673),outline=(*a,190),width=4)
+                    orb(x,595,15+42*k,b if j==2 else a);tag(x,799,j)
+            else:
+                x=K(308,1585,p)
+                path([(308,625),(1585,625)],pale,11);path([(308,625),(x,625)],a,10)
+                path([(918,430),(918,810)],b,4);orb(x,625,27,b)
+                tag(520,780,0,a);tag(1290,780,1,b)
+        elif mode in {"strip","evidence","bench","lab","matrix"}:
+            n=len(labels)
+            for j,lab in enumerate(labels):
+                x=round((j+1)*W/(n+1));k=E((t-j*.13)/.61);y=556+55*(1-k)
+                c=(a,b,ink)[j]
+                if mode=="strip":
+                    panel(x-210,y-147,420,290,13)
+                    path([(x-160,y+61),(x+166,y+61)],pale,4);orb(x-110+110*k,y-32+27*j,28,c)
+                    rr(d,x+70,y+2,x+149,y+60,5,(*b,100),b,3)
+                elif mode=="evidence":
+                    poly([(x-187,y-84),(x+108,y-124),(x+194,y+83),(x-112,y+119)],(*c,100))
+                    for v in range(3):path([(x-124+v*12,y-27+37*v),(x+116,y-58+32*v)],c,3)
+                elif mode=="bench":
+                    for v in range(4):path([(x-142,y+105-v*67),(x-142+(155+45*((j+v)%3))*k,y+105-v*67)],(*c,150),8)
+                elif mode=="matrix":
+                    for v in range(5):d.arc((x-45-v*17,y-45-v*17,x+45+v*17,y+45+v*17),25*j+9*v,25*j+9*v+295*k,fill=(*c,160),width=4)
+                else:
+                    if j==0:orb(x-88+52*k,y,35,a);orb(x+54,y,48,b)
+                    elif j==1:
+                        for v in range(3):d.arc((x-108-v*20,y-66-v*18,x+108+v*20,y+66+v*18),40,40+280*k,fill=c,width=6)
+                    else:pot(x,y,k*5,c,1.05)
+                tag(x,847,j,c)
+        elif mode in {"sample","sampleone"}:
+            total=40
+            for j in range(total):
+                x=345+j%10*136;y=421+j//10*102
+                pick=(j in {3,4,14,24,25,26} if mode=="sample" else j==24)
+                r=13+(j%4)*2+8*q*pick
+                dot(d,x,y,r,b if pick else pale)
+                if pick:d.ellipse((x-r-9,y-r-9,x+r+9,y+r+9),outline=(*b,132),width=3)
+            tag(520,890,0,b);tag(1420,890,1,sub)
         else:
-            c=(*alt,round(210*t0));r=round(42+36*(1-phase))
-            d.arc((cx-r,cy-r,cx+r,cy+r),-160,90,fill=c,width=3)
-        # Native photo is credited; lines are editor annotations, not measurement.
-        txt(d,(92,1010),subject,25,WHITE,"serif")
-        txt(d,(1828,1016),label.upper(),17,TEXT,"mono",anchor="ra")
+            if mode=="balance":
+                lean=K(-.17,.23,q)
+                poly([(960,529),(876,805),(1045,805)],(*a,102))
+                path([(490,587-470*lean),(1430,587+470*lean)],ink,11)
+                orb(515,548-445*lean,53,a);orb(1412,547+450*lean,67,b)
+                tag(512,899,0,a);tag(1417,899,1,b)
+            elif mode=="lens":
+                for j in range(9):
+                    x=520+j*100;y=555+50*math.sin(j)
+                    d.ellipse((x-88,y-88,x+88,y+88),outline=(*a,130),width=3)
+                x=K(525,1366,p)
+                d.ellipse((x-148,445,x+148,741),fill=(*b,39),outline=b,width=7)
+                path([(x+115,710),(x+252,821)],b,15);tag(628,905,0,a);tag(1320,905,1,b)
+            elif mode=="veil":
+                path([(392,755),(643,477),(879,707),(1120,473),(1445,682)],a,8)
+                x=K(708,1469,p)
+                poly([(x,391),(1647,391),(1647,818),(x,818)],(17,29,44,236))
+                path([(x,391),(x,818)],b,4)
+                tag(538,897,0,a);tag(1380,897,1,b)
+            else:raise ValueError((mode,i))
         return im
+    if os.environ.get("AVERO_MOTION_FRAMES"):
+        for j,t in enumerate((.17,.51,.86)):draw(s["frames"]*t/F).resize((640,360)).save(folder/f"motion-{j}.jpg",quality=90)
+        return
     shot_encode_raw(f,s,draw)
 
 def cat(files,out,listpath):

@@ -1,7 +1,7 @@
-name: AVERO physics — revised native 1080p render
+name: AVERO physics — motion cut
 on:
   push:
-    branches: ["film/ai-video-physics"]
+    branches: ["film/ai-physics-motion-cut"]
     paths: ["films/ai-video-physics/render-request.json"]
 permissions:
   contents: read
@@ -33,13 +33,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 48043659848
+          run-id: 48050046970
           name: ai-video-physics-plan
           path: reference-plan
       - name: Recut against the verified word timing
         run: |
           cp reference-plan/words.json words.json
-          python "$FILM/build_plan.py" voice/timing.json physics-plan.json words.json
+          python "$FILM/build_motion_cut.py" reference-plan/physics-plan.json physics-plan.json
       - uses: actions/upload-artifact@v4
         with:
           name: ai-video-physics-plan
@@ -102,12 +102,12 @@ jobs:
       - name: Assemble and verify complete film
         run: |
           python "$FILM/score.py" voice/timing.json physics-music.wav
-          python "$FILM/render_physics.py" final physics-plan.json parts voice/voice.wav physics-music.wav final/AVERO_AI_Video_Physics_Revised.mp4
+          python "$FILM/render_physics.py" final physics-plan.json parts voice/voice.wav physics-music.wav final/AVERO_AI_Video_Physics_Motion_Cut.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: ai-video-physics-revised
+          name: ai-video-physics-motion-cut
           path: |
-            final/AVERO_AI_Video_Physics_Revised.mp4
+            final/AVERO_AI_Video_Physics_Motion_Cut.mp4
             physics-plan.json
             words.json
           retention-days: 5
