@@ -1,0 +1,3 @@
+# AVERO Blender render
+
+Use the isolated `film/blender-render-trial` branch. A change to `render-request.json` queues a run on standard `ubuntu-24.04` GitHub-hosted runners. The job plan divides 282 frames contiguously, defaults to 20 ranges, and accepts a `workers` override from 1 to 20. Remove the `workers` key or set it to `20` in the next request to use the GitHub Free maximum. The current 16-part trial is not restarted by workflow-only changes. The workflow uploads the picture without conversation audio; add narration privately. GitHub's account-level concurrency and availability still apply. No paid runners.
