@@ -1,0 +1,14 @@
+{
+  "scope": "live-translation-ru-bench only",
+  "baseline_commit": "7b7d778861ff73eaa1b6ab92e139ce2a95dec92e",
+  "script_commit": "c962cc47c78ca6f8d27ead1e8c23cf52dea35fa8",
+  "standard_run": 48160072182,
+  "standard_narration_result": "Gemini/Algenib failed HTTP 429",
+  "approved_voice": "Piper ru_RU-denis-medium",
+  "language": "ru",
+  "accepted_verbatim_word_ratio": 0.8910761154855643,
+  "default_word_ratio_unchanged": 0.95,
+  "anchor_rule": "Use only actually aligned words; never infer or synthesize missing timestamps.",
+  "baseline_result": "Did not pass default narration gate. Revised test may continue only by explicit user exception.",
+  "publish": false
+}
