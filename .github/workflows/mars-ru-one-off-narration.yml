@@ -1,0 +1,52 @@
+name: AVERO timed Russian narration - one-film exception
+on:
+  push:
+    branches: [film/mars-rover-ru-sync]
+    paths: ['films/mars-rover-ru-sync/narration/piper-exception.json']
+permissions:
+  contents: read
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: "4"
+      HF_HUB_DISABLE_XET: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install chosen voice and existing word alignment engine
+        run: |
+          python -m pip install piper-tts==1.9.0 faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+          mkdir models
+          cd models
+          python -m piper.download_voices ru_RU-denis-medium
+      - name: Narrate the entire Russian script using the one-film exception
+        run: python films/mars-rover-ru-sync/narration/generate_piper.py
+      - name: Preserve generated narration
+        uses: actions/upload-artifact@v4
+        with:
+          name: mars-rover-ru-sync-piper-audio
+          path: |
+            build/voice.wav
+            build/narration.json
+      - name: Run existing word alignment and unchanged acceptance gate
+        run: python scripts/align_avero_narration.py --language ru build/voice.wav films/mars-rover-ru-sync/narration/sections.json build/words.json
+      - name: Preserve actual timings including on a failed gate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mars-rover-ru-sync-word-audit
+          path: build/words.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mars-rover-ru-sync-avero-timed-narration
+          path: |
+            build/voice.wav
+            build/narration.json
+            build/words.json
+          if-no-files-found: error
+          retention-days: 7
