@@ -71,7 +71,7 @@ def request_audio(key: str, model: str, voice: str, style: str, text: str) -> by
     }
     data = json.dumps(body, ensure_ascii=False).encode("utf-8")
     last_error: Exception | None = None
-    for attempt in range(1, 4):
+    for attempt in range(1, 5):
         request = urllib.request.Request(
             endpoint,
             data=data,
@@ -104,11 +104,36 @@ def request_audio(key: str, model: str, voice: str, style: str, text: str) -> by
             if not audio.startswith(b"RIFF"):
                 raise RuntimeError("Gemini response is not a WAV file")
             return audio
-        except (urllib.error.URLError, urllib.error.HTTPError, RuntimeError, ValueError) as exc:
-            last_error = exc
-            if attempt < 3:
-                time.sleep(2 ** (attempt - 1))
-    raise RuntimeError(f"Gemini TTS failed after 3 attempts: {last_error}")
+        except urllib.error.HTTPError as exc:
+            last_error = RuntimeError(f"Google HTTP {exc.code}")
+            if exc.code not in {429,500,502,503,504}:
+                raise last_error from None
+            if exc.code == 429:
+                try:
+                    error=json.loads(exc.read()).get("error",{})
+                    detail=error.get("details",[])
+                    vs=[v for one in detail for v in one.get("violations",[])]
+                    ids=[str(v.get("quotaId","")) for v in vs]
+                    official=["".join(ch for ch in q if ch.isalnum() or ch in "_-")[:150] for q in ids]
+                    declared=[str(v.get("quotaValue","")) for v in vs]
+                    delay=max([float(str(one.get("retryDelay","0s")).rstrip("s")) for one in detail if "retryDelay" in one] or [0])
+                except Exception:
+                    official=[];declared=[];delay=0
+                print(f"Google rate limited; quota IDs: {official}; limits: {[v for v in declared if v.isdigit()]}",flush=True)
+                if any("perday" in q.lower().replace("_","") or "daily" in q.lower() for q in official) or "0" in declared:
+                    raise RuntimeError("Google daily or unavailable quota; stopped without substituting a voice") from None
+                if attempt<4:
+                    try: header=float(exc.headers.get("Retry-After","0"))
+                    except (TypeError,ValueError):header=0
+                    pause=max(75.0,header,delay+2)
+                    if pause>900:raise RuntimeError("Google requests a cooldown longer than 15 minutes; retry later") from None
+                    print(f"Waiting {pause:.0f}s for Google before bounded retry {attempt+1}/4",flush=True)
+                    time.sleep(pause)
+            elif attempt<4:time.sleep(2 ** attempt)
+        except (urllib.error.URLError, RuntimeError, ValueError) as exc:
+            last_error = RuntimeError(type(exc).__name__)
+            if attempt<4:time.sleep(2 ** attempt)
+    raise RuntimeError(f"Gemini TTS failed after 4 attempts: {last_error}")
 
 
 def wav_info(data: bytes) -> tuple[wave._wave_params, int, float]:
@@ -161,11 +186,29 @@ def main() -> int:
         raise SystemExit("GEMINI_API_KEY is not set")
 
     sections, style = read_sections(args.sections)
+    directory=Path(os.environ.get("AVERO_TTS_CACHE","build/parts"))
+    directory.mkdir(parents=True,exist_ok=True)
     audio_parts: list[bytes] = []
     part_records: list[dict[str, object]] = []
     for index, section in enumerate(sections, start=1):
-        audio = request_audio(key, args.model, args.voice, style, section)
+        identity=sha256(json.dumps([args.model,args.voice,style,section],ensure_ascii=False).encode())
+        cached=directory/f"{identity}.wav"
+        if cached.is_file():
+            audio=cached.read_bytes()
+            try:_,_,t=wav_info(audio); assert t>1
+            except Exception:
+                cached.unlink()
+        if not cached.is_file():
+            if index>1:time.sleep(75)
+            print(f"Requesting Google narration block {index}/{len(sections)}",flush=True)
+            audio=request_audio(key,args.model,args.voice,style,section)
+            _,_,t=wav_info(audio)
+            if t<=1:raise RuntimeError("Google returned an invalid short block")
+            tmp=cached.with_suffix(".pending")
+            tmp.write_bytes(audio)
+            tmp.replace(cached)
         _, _, duration = wav_info(audio)
+        print(f"Narration block {index}/{len(sections)} saved: {duration:.1f}s",flush=True)
         audio_parts.append(audio)
         part_records.append(
             {
