@@ -30,13 +30,21 @@ jobs:
           set -euo pipefail
           [[ "$FILM" =~ ^[a-z0-9][a-z0-9-]{0,80}$ ]]
           test -s "films/$FILM/narration/sections.json"
+      - name: Install alignment dependencies
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Check WAV decoding before requesting Google narration
+        run: python scripts/align_avero_narration.py --preflight
       - name: Generate the locked Google Gemini Algenib voice
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python scripts/generate_gemini_tts.py --sections "films/$FILM/narration/sections.json" --output build/voice.wav --metadata build/narration.json --voice Algenib
-      - name: Install Faster-Whisper
-        run: python -m pip install --disable-pip-version-check faster-whisper==1.1.1
       - name: Align the actual spoken words to the locked script
         run: python scripts/align_avero_narration.py build/voice.wav "films/$FILM/narration/sections.json" build/words.json
       - uses: actions/upload-artifact@v4

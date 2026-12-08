@@ -1,0 +1,27 @@
+name: Narration decoder smoke test
+on:
+  push:
+    paths: ['scripts/align_avero_narration.py', '.github/workflows/avero-timed-narration.yml', '.github/workflows/avero-narration-smoke.yml']
+  pull_request:
+    paths: ['scripts/align_avero_narration.py', '.github/workflows/avero-timed-narration.yml', '.github/workflows/avero-narration-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  decode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install alignment dependencies
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Check WAV decoding before requesting Google narration
+        run: python scripts/align_avero_narration.py --preflight
