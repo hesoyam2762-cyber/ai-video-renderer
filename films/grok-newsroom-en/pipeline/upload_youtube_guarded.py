@@ -127,7 +127,7 @@ def main() -> None:
     session = AuthorizedSession(credentials())
     channel_response = session.get(
         "https://www.googleapis.com/youtube/v3/channels",
-        params={"part": "id,snippet", "mine": "true"},
+        params={"part": "id,snippet,contentDetails", "mine": "true"},
         timeout=45,
     )
     channel_response.raise_for_status()
@@ -160,6 +160,16 @@ def main() -> None:
     else:
         if receipt or args.report.exists():
             raise RuntimeError("An existing upload receipt must be resumed by its video ID")
+        uploads = channel.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
+        if not uploads:
+            raise RuntimeError("Cannot check for an existing upload on the authorized channel")
+        already = session.get("https://www.googleapis.com/youtube/v3/playlistItems",
+            params={"part":"snippet,contentDetails","playlistId":uploads,"maxResults":50}, timeout=45)
+        already.raise_for_status()
+        for recent in already.json().get("items", []):
+            if recent.get("snippet", {}).get("title") == title:
+                vid = recent.get("contentDetails", {}).get("videoId", "unknown")
+                raise RuntimeError(f"Matching existing upload {vid}; verify it before any new insert")
         video = upload(
             session,
             "https://www.googleapis.com/upload/youtube/v3/videos",
@@ -254,13 +264,22 @@ def main() -> None:
 
     captions = []
     if args.captions is not None:
-        caption_response = session.get(
-            "https://www.googleapis.com/youtube/v3/captions",
-            params={"part": "id,snippet", "videoId": video_id},
-            timeout=45,
-        )
-        caption_response.raise_for_status()
-        captions = caption_response.json().get("items", [])
+        cap_deadline = time.monotonic() + 900
+        while True:
+            caption_response = session.get(
+                "https://www.googleapis.com/youtube/v3/captions",
+                params={"part": "id,snippet", "videoId": video_id},
+                timeout=45,
+            )
+            caption_response.raise_for_status()
+            captions = caption_response.json().get("items", [])
+            own = next((x for x in captions if x.get("id") == receipt.get("caption_track_id")), {})
+            state = own.get("snippet", {}).get("status")
+            if state == "serving":
+                break
+            if state == "failed" or time.monotonic() >= cap_deadline:
+                raise RuntimeError("Supplied English caption track is not serving")
+            time.sleep(20)
     snippet = item["snippet"]
     status = item["status"]
     checks = {
@@ -268,16 +287,16 @@ def main() -> None:
         "description_exact": snippet.get("description") == package["description"],
         "tags_exact": sorted(snippet.get("tags", [])) == sorted(package["tags"]),
         "privacy_exact": status.get("privacyStatus") == package.get("privacy_status", "private"),
-        "not_made_for_kids": status.get("madeForKids") is not True,
+        "not_made_for_kids": status.get("selfDeclaredMadeForKids") is False and status.get("madeForKids") is not True,
         "default_language_english": snippet.get("defaultLanguage") == "en",
         "default_audio_language_english": snippet.get("defaultAudioLanguage") == "en",
-        "custom_thumbnail_set": bool(receipt.get("thumbnail_set_response", {}).get("items")) and bool(snippet.get("thumbnails")),
+        "custom_thumbnail_set": bool(receipt.get("thumbnail_set_response", {}).get("items")) and item.get("contentDetails", {}).get("hasCustomThumbnail") is True,
         "synthetic_disclosure_write_echo": receipt.get("synthetic_disclosure_write_echo") is True,
         "processing_succeeded": item.get("processingDetails", {}).get("processingStatus") == "succeeded",
     }
     if args.captions is not None:
         checks["english_captions_present"] = any(
-            track.get("id") == receipt.get("caption_track_id") and track.get("snippet", {}).get("language") == "en" and not track.get("snippet", {}).get("isDraft") for track in captions
+            track.get("id") == receipt.get("caption_track_id") and track.get("snippet", {}).get("language") == "en" and not track.get("snippet", {}).get("isDraft") and track.get("snippet", {}).get("status") == "serving" and track.get("snippet", {}).get("trackKind") != "ASR" for track in captions
         )
     report = {
         **receipt,
