@@ -12,7 +12,7 @@ def count(f):return int(next(x for x in probe(f) if x["codec_type"]=="video")["n
 def ranges(frames):
     if frames < 1:
         raise ValueError("A render needs at least one frame")
-    n=min(frames,20,max(2,math.ceil(frames/(15*FPS))))
+    n=min(frames,20)
     return [dict(index=i,start=i*frames//n,frames=(i+1)*frames//n-i*frames//n) for i in range(n)]
 def shard(src,first,n,out):
     out.parent.mkdir(exist_ok=True,parents=True)
