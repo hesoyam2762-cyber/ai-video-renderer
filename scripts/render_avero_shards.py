@@ -10,7 +10,9 @@ def probe(f):
     return json.loads(get("ffprobe","-v","error","-show_streams","-of","json",f))["streams"]
 def count(f):return int(next(x for x in probe(f) if x["codec_type"]=="video")["nb_frames"])
 def ranges(frames):
-    n=min(20,max(1,math.ceil(frames/(15*FPS))))
+    if frames < 1:
+        raise ValueError("A render needs at least one frame")
+    n=min(frames,20,max(2,math.ceil(frames/(15*FPS))))
     return [dict(index=i,start=i*frames//n,frames=(i+1)*frames//n-i*frames//n) for i in range(n)]
 def shard(src,first,n,out):
     out.parent.mkdir(exist_ok=True,parents=True)
