@@ -1,0 +1,208 @@
+name: Grok production assemble verified master
+on:
+  push:
+    branches: [film/grok-newsroom-en]
+    paths: [.github/workflows/grok-production-final-master.yml]
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: grok-production-final-master
+  cancel-in-progress: false
+jobs:
+  ready:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Confirm every authored 1080p picture section and the continuous soundtrack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > sources.json <<'JSON'
+          [[0,850,48392272552,"grok-opening-v5-recovery-approval","Grok — вступление — по референсам.mp4"],[850,1879,48394574827,"grok-filing-picture-00850-01879","filing-00850-01879.mp4"],[1879,3678,48398087814,"grok-closet-rights-picture-01879-03678","closet-01879-03678.mp4"],[3678,4409,48396342090,"grok-paths-picture-03678-04409","paths-03678-04409.mp4"],[4409,6173,48398423330,"grok-training-rights-picture-04409-06173","training-04409-06173.mp4"],[6173,8171,48397624642,"grok-score-picture-06173-08171","score-06173-08171.mp4"],[8171,9505,48399046149,"grok-remedy-picture-08171-09505","remedy-08171-09505.mp4"],[9505,11554,48399190994,"grok-bartz-picture-09505-11554","bartz-09505-11554.mp4"],[11554,14080,48399478070,"grok-pew-picture-11554-14080","pew-11554-14080.mp4"],[14080,16102,48399729467,"grok-local-picture-14080-16102","local-14080-16102.mp4"],[16102,18319,48399913951,"grok-leverage-picture-16102-18319","leverage-16102-18319.mp4"],[18319,20411,48400196141,"grok-verification-picture-18319-20411","verification-18319-20411.mp4"],[20411,23371,48400320008,"grok-ending-picture-20411-23371","ending-20411-23371.mp4"]]
+          JSON
+          python -u - <<'PY'
+          import json,os,time,urllib.request
+          from pathlib import Path
+          base=f'{os.environ["GITHUB_API_URL"]}/repos/{os.environ["GITHUB_REPOSITORY"]}/actions'
+          headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"}
+          def call(path):
+              with urllib.request.urlopen(urllib.request.Request(base+path,headers=headers),timeout=25) as x:
+                  return json.load(x)
+          records=json.loads(Path("sources.json").read_text())
+          assert records[0][0]==0 and records[-1][1]==23371 and all(a[1]==b[0] for a,b in zip(records,records[1:]))
+          pending={(r,n):[a,b,r,n,f] for a,b,r,n,f in records}
+          pending[(48398504178,"grok-full-audio-mix")]=[-1,-1,48398504178,"grok-full-audio-mix","full-mix.wav"]
+          done=[];deadline=time.monotonic()+39*60
+          while pending and time.monotonic()<deadline:
+              for (r,n),row in list(pending.items()):
+                  try:
+                      ar=call(f"/runs/{r}/artifacts?name={n}&per_page=50")["artifacts"]
+                  except (OSError,ValueError,KeyError):
+                      continue
+                  got=next((x for x in ar if x["name"]==n and not x["expired"]),None)
+                  if got:
+                      done.append(row+[got["id"],got.get("digest")]);del pending[(r,n)]
+                      print("verified source",r,n,got["id"],flush=True)
+              if pending:
+                  print("Waiting on",[(r,n) for r,n in pending],flush=True);time.sleep(60)
+          assert not pending,f"Required inputs not available: {list(pending)}"
+          Path("verified-sources.json").write_text(json.dumps(sorted(done),indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-master-verified-sources
+          path: verified-sources.json
+          if-no-files-found: error
+          retention-days: 10
+  range:
+    needs: ready
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - { index: 0, first: 0, last: 1168 }
+          - { index: 1, first: 1168, last: 2337 }
+          - { index: 2, first: 2337, last: 3505 }
+          - { index: 3, first: 3505, last: 4674 }
+          - { index: 4, first: 4674, last: 5842 }
+          - { index: 5, first: 5842, last: 7011 }
+          - { index: 6, first: 7011, last: 8179 }
+          - { index: 7, first: 8179, last: 9348 }
+          - { index: 8, first: 9348, last: 10516 }
+          - { index: 9, first: 10516, last: 11685 }
+          - { index: 10, first: 11685, last: 12854 }
+          - { index: 11, first: 12854, last: 14022 }
+          - { index: 12, first: 14022, last: 15191 }
+          - { index: 13, first: 15191, last: 16359 }
+          - { index: 14, first: 16359, last: 17528 }
+          - { index: 15, first: 17528, last: 18696 }
+          - { index: 16, first: 18696, last: 19865 }
+          - { index: 17, first: 19865, last: 21033 }
+          - { index: 18, first: 21033, last: 22202 }
+          - { index: 19, first: 22202, last: 23371 }
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-master-verified-sources
+      - name: Encode exact end-exclusive 1080p30 frame range from verified scenes
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+          IDX: ${{ matrix.index }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { timeout 90 sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq && timeout 105 sudo apt-get install -y --no-install-recommends -qq ffmpeg; }
+          cat > collect.py <<'PY'
+          import hashlib,json,os,shutil,subprocess,urllib.request,urllib.error,zipfile
+          from pathlib import Path
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a): return None
+          def collect(id,digest,name,out):
+              api=f'{os.environ["GITHUB_API_URL"]}/repos/{os.environ["GITHUB_REPOSITORY"]}/actions/artifacts/{id}/zip'
+              head={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"}
+              z=Path("source.zip")
+              try:
+                  urllib.request.build_opener(NoRedirect).open(urllib.request.Request(api,headers=head),timeout=30)
+                  raise RuntimeError("Expected artifact transfer redirect")
+              except urllib.error.HTTPError as ex:
+                  if ex.code not in (301,302,303,307,308):raise
+                  link=ex.headers["Location"]
+              if not link.startswith("https://"):raise ValueError("Non-HTTPS artifact transfer")
+              with urllib.request.urlopen(link,timeout=130) as st,z.open("wb") as fd:shutil.copyfileobj(st,fd)
+              if digest and digest.startswith("sha256:"):
+                  assert hashlib.sha256(z.read_bytes()).hexdigest()==digest.split(":",1)[1]
+              with zipfile.ZipFile(z) as ar:
+                  hits=[p for p in ar.namelist() if Path(p).name==name]
+                  assert len(hits)==1,(id,name,hits)
+                  with ar.open(hits[0]) as src,Path(out).open("wb") as fd:shutil.copyfileobj(src,fd)
+              z.unlink()
+          first,last=int(os.environ["FIRST"]),int(os.environ["LAST"]); cursor=first
+          parts=[];Path("renders").mkdir(exist_ok=True)
+          for a,b,r,n,filename,id,digest in json.loads(Path("verified-sources.json").read_text()):
+              x,y=max(a,first),min(b,last)
+              if x>=y:continue
+              assert x==cursor
+              collect(id,digest,filename,"source.mp4")
+              src=json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=width,height,avg_frame_rate,nb_frames","-of","json","source.mp4"]))["streams"][0]
+              assert src["width"]==1920 and src["height"]==1080 and src["avg_frame_rate"]=="30/1" and int(src["nb_frames"])==b-a,(filename,src)
+              out=f"piece-{x:05d}.mp4"
+              subprocess.run(["ffmpeg","-v","error","-y","-threads","3","-i","source.mp4","-map","0:v:0","-vf",f"trim=start_frame={x-a}:end_frame={y-a},setpts=N/(30*TB),format=yuv420p","-an","-r","30","-frames:v",str(y-x),"-c:v","libx264","-preset","fast","-crf","16","-threads","3","-video_track_timescale","90000","-colorspace","bt709","-color_trc","bt709","-color_primaries","bt709",out],check=True)
+              parts.append((out,y-x));cursor=y
+              Path("source.mp4").unlink()
+          assert cursor==last and sum(n for _,n in parts)==last-first
+          Path("concat.txt").write_text("".join(f"file '{p}'\nduration {n/30:.9f}\n" for p,n in parts))
+          target=f"renders/range-{first:05d}-{last:05d}.mp4"
+          subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i","concat.txt","-map","0:v:0","-an","-c","copy","-video_track_timescale","90000",target],check=True)
+          n=int(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=nb_frames","-of","csv=p=0",target]))
+          assert n==last-first,(first,last,n)
+          PY
+          python -u collect.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-master-range-${{ matrix.index }}
+          path: renders/
+          if-no-files-found: error
+          retention-days: 10
+  verify:
+    needs: range
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: grok-master-range-*
+          path: ranges
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-full-audio-mix
+          path: audio
+          run-id: 48398504178
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-master-verified-sources
+      - name: Join exactly 20 ranges, verify master, and create internal QA samples
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { timeout 90 sudo apt-get update -qq && timeout 105 sudo apt-get install -y -qq ffmpeg; }
+          mkdir out
+          python - <<'PY'
+          from pathlib import Path
+          files=sorted(Path("ranges").glob("*.mp4"));cursor=0
+          assert len(files)==20
+          lines=[]
+          for p in files:
+              a,b=map(int,p.stem.split("-")[1:]);assert a==cursor and b>a
+              lines+=[f"file '{p}'",f"duration {(b-a)/30:.9f}"];cursor=b
+          assert cursor==23371
+          Path("concat.txt").write_text(chr(10).join(lines)+chr(10))
+          PY
+          f=out/avero-grok-1080p30-master.mp4
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -i audio/full-mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -video_track_timescale 90000 -movflags +faststart "$f"
+          ffmpeg -v error -xerror -i "$f" -f null -
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,nb_frames,duration -of json "$f" >out/probe.json
+          python - <<'PY'
+          import json
+          v,a=json.load(open("out/probe.json"))["streams"]
+          assert (v["codec_name"],v["width"],v["height"],int(v["nb_frames"]))==("h264",1920,1080,23371),v
+          assert abs(float(v["duration"])-779.033333)<0.14,(v,a)
+          assert a["codec_name"]=="aac" and abs(float(a["duration"])-779.04)<0.04,a
+          assert abs(float(v["duration"])-float(a["duration"]))<0.15,(v,a)
+          PY
+          ffmpeg -hide_banner -nostats -i "$f" -vf "blackdetect=d=.12:pix_th=.045" -af "ebur128=peak=true" -f null - 2>out/audit.log
+          ffmpeg -y -v error -i "$f" -vf "fps=1/10,scale=360:202,tile=6x13" -frames:v 1 out/contact.jpg
+          cp verified-sources.json out/source-receipts.json
+          sha256sum "$f" >out/master-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-full-master-pending-editorial-qa
+          path: out/
+          if-no-files-found: error
+          retention-days: 12
