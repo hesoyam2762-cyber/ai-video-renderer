@@ -6,6 +6,10 @@ on:
       - AVERO timed Google narration
       - Video skeleton - voice, render, deliver
       - AVERO Grok opening - proof render
+      - AVERO Grok opening - phone legibility
+      - AVERO Blender render
+      - Render video in parallel
+      - Publish rendered film to YouTube
       - AVERO API launcher
     types: [requested, in_progress, completed]
     branches: ['film/*']
