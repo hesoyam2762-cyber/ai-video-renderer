@@ -1,0 +1,74 @@
+name: Grok production source lock
+on:
+  push:
+    branches: [film/grok-newsroom-en]
+    paths: [.github/workflows/grok-production-source-lock.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-lock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-newsroom-en-avero-timed-narration
+          run-id: 48366371797
+          github-token: ${{ github.token }}
+          path: raw
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-v5-recovery-approval
+          run-id: 48392272552
+          github-token: ${{ github.token }}
+          path: opening
+      - name: Preserve the approved opening and reconstruct the verified clean Google take
+        run: |
+          set -euo pipefail
+          mkdir source
+          python3 - <<'PY'
+          import hashlib,json,wave,shutil
+          from pathlib import Path
+          raw=Path('raw/voice.wav')
+          got=hashlib.sha256(raw.read_bytes()).hexdigest()
+          assert got=='62429136a4a9ede27e1afebd3f24a6b151a686b5839debad88419fd01f545f84'
+          cuts=[(15.10,247.69),(263.36,567.17),(581.88,824.52)]
+          with wave.open(str(raw),'rb') as r, wave.open('source/voice-clean.wav','wb') as out:
+              hz=r.getframerate()
+              assert hz==24000 and r.getnchannels()==1 and r.getsampwidth()==2
+              out.setparams(r.getparams())
+              for first,last in cuts:
+                  p,q=round(first*hz),round(last*hz)
+                  r.setpos(p)
+                  out.writeframes(r.readframes(q-p))
+          with wave.open('source/voice-clean.wav','rb') as out:
+              assert out.getnframes()==18696960
+          src=Path('opening/Grok — вступление — по референсам.mp4')
+          assert hashlib.sha256(src.read_bytes()).hexdigest()=='66c88aaa8f08957d796cfca52ec3bf7df0df2470175a54e09e7575fda3ae9bc8'
+          shutil.copyfile(src,'source/approved-opening.mp4')
+          timing=json.loads(Path('raw/words.json').read_text())
+          offsets=[]; total=0
+          for first,last in cuts:
+              offsets.append((first,last,total));total+=last-first
+          filtered=[]
+          for w in timing['words']:
+              start,end=w['start'],w['end']
+              for a,b,o in offsets:
+                  if end>a and start<b and (a-.15)<=start:
+                      filtered.append(dict(w,start=round(o+max(0,start-a),3),end=round(o+min(b-a,end-a),3)))
+                      break
+          assert len(filtered)>2300
+          digest=hashlib.sha256(Path('source/voice-clean.wav').read_bytes()).hexdigest()
+          timing.update(voice_sha256=digest,duration_seconds=round(total,3),words=filtered,
+                        timing_provenance='Original Faster-Whisper word timestamps translated by exact PCM edit map; check uncertain cues against clean alignment')
+          Path('source/words-translated.json').write_text(json.dumps(timing),encoding='utf-8')
+          Path('source/lock.json').write_text(json.dumps(dict(opening_frames=850,voice_sha256=digest,duration=round(total,3),source_narration_run=48366371797,opening_run=48392272552),indent=2))
+          print('Sources locked; no re-synthesis and no change to the approved opening.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-locked-production-sources
+          path: source/
+          retention-days: 14
+          if-no-files-found: error
