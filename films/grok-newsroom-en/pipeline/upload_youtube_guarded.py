@@ -63,7 +63,7 @@ def upload(
         extent = response.headers.get("Range")
         if not extent:
             return 0
-        m = re.fullmatch(r"bytes=0-(\\d+)", extent)
+        m = re.fullmatch(r"bytes=0-(\d+)", extent)
         if not m:
             raise RuntimeError("Unexpected server-confirmed byte range")
         result = int(m[1]) + 1
