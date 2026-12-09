@@ -1,0 +1,48 @@
+name: Grok production cached render runtime
+on:
+  push:
+    branches: [film/grok-newsroom-en]
+    paths: [.github/workflows/grok-production-render-runtime.yml]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch Ubuntu render dependencies once
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install --download-only --no-install-recommends -y -qq blender ffmpeg libgl1-mesa-dri libegl1 fonts-dejavu-core xvfb xauth
+          mkdir runtime
+          sudo cp /var/cache/apt/archives/*.deb runtime/
+          sudo chmod a+r runtime/*.deb
+          sha256sum runtime/*.deb >runtime/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-render-runtime-ubuntu-24.04
+          path: runtime/
+          if-no-files-found: error
+          retention-days: 10
+  prove:
+    needs: fetch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-render-runtime-ubuntu-24.04
+          path: runtime
+      - name: Test native Blender Workbench and FFmpeg without contacting apt mirrors
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          sha256sum -c runtime/SHA256SUMS
+          sudo dpkg -i runtime/*.deb
+          command -v blender ffmpeg ffprobe xvfb-run
+          echo 'import bpy; s=bpy.context.scene; s.render.engine="BLENDER_WORKBENCH"; s.render.resolution_x=320; s.render.resolution_y=180; s.render.resolution_percentage=100; s.render.filepath="/tmp/grok-runtime.png"; bpy.ops.render.render(write_still=True)' > gpu-proof.py
+          xvfb-run -a blender -b -t 3 --python-exit-code 1 --python gpu-proof.py
+          test -s /tmp/grok-runtime.png
+          test "$(ffprobe -v error -show_entries stream=width,height -of csv=p=0 /tmp/grok-runtime.png)" = "320,180"
