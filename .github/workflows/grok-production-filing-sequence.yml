@@ -1,0 +1,369 @@
+name: Grok production opening continuation
+on:
+  push:
+    branches: [film/grok-newsroom-en]
+    paths: [.github/workflows/grok-production-filing-sequence.yml]
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: grok-production-filing-sequence
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch and rasterize the verified public court filing
+        run: |
+          set -euo pipefail
+          mkdir -p staged/plates
+          curl -fLSs --retry 2 --max-time 60 'https://storage.courtlistener.com/recap/gov.uscourts.cand.485993/gov.uscourts.cand.485993.1.0.pdf' -o complaint.pdf
+          command -v pdftoppm >/dev/null || { timeout 60 sudo apt-get update -qq && timeout 85 sudo apt-get install -y -qq poppler-utils; }
+          test "$(pdfinfo complaint.pdf | awk '/^Pages:/{print $2}')" = 41
+          pdftoppm -f 1 -l 1 -scale-to 1700 -singlefile -png complaint.pdf staged/plates/complaint-title
+          pdftoppm -f 41 -l 41 -scale-to 1700 -singlefile -png complaint.pdf staged/plates/complaint-p41
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-filing-evidence
+          path: staged/
+          if-no-files-found: error
+          retention-days: 10
+  render:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - { index: 0, first: 850, last: 901 }
+          - { index: 1, first: 901, last: 952 }
+          - { index: 2, first: 952, last: 1004 }
+          - { index: 3, first: 1004, last: 1055 }
+          - { index: 4, first: 1055, last: 1107 }
+          - { index: 5, first: 1107, last: 1158 }
+          - { index: 6, first: 1158, last: 1210 }
+          - { index: 7, first: 1210, last: 1261 }
+          - { index: 8, first: 1261, last: 1313 }
+          - { index: 9, first: 1313, last: 1364 }
+          - { index: 10, first: 1364, last: 1415 }
+          - { index: 11, first: 1415, last: 1467 }
+          - { index: 12, first: 1467, last: 1518 }
+          - { index: 13, first: 1518, last: 1570 }
+          - { index: 14, first: 1570, last: 1621 }
+          - { index: 15, first: 1621, last: 1673 }
+          - { index: 16, first: 1673, last: 1724 }
+          - { index: 17, first: 1724, last: 1776 }
+          - { index: 18, first: 1776, last: 1827 }
+          - { index: 19, first: 1827, last: 1879 }
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-filing-evidence
+          path: work/staged
+      - name: Render authored documentary motion from locked narration frame indices
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          command -v blender >/dev/null && command -v xvfb-run >/dev/null && command -v ffmpeg >/dev/null || { timeout 105 sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=1 update -qq && timeout 180 sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=1 install -y -qq blender ffmpeg libgl1-mesa-dri libegl1 fonts-dejavu-core xvfb xauth; }
+          cat > filing-render.py <<'PY'
+          import os, math, sys, bpy
+          from mathutils import Vector
+          from pathlib import Path
+          p=Path(os.environ.get('GROK_WORK','work')).resolve()
+          out=Path(os.environ.get('GROK_OUT','frames')).resolve();out.mkdir(parents=True,exist_ok=True)
+          first=int(os.environ.get('FIRST','0'));last=int(os.environ.get('LAST',str(first+1)))
+          bounds=[850,1073,1185,1333,1430,1578,1702,1879]
+          def rgb(h):
+           return tuple((v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4) for v in [int(h[i:i+2],16)/255 for i in (0,2,4)])
+          palette=dict(ink='172227', ice='56EDD9', amber='FFBB2D', paper='F5ECDD', cream='FFF8E8', grain='E4D9C6', shadow='D3C0A2', ochre='D6AE74', red='C7402E', deep='08252C', circuit='2B8786', metal='3B7478', desk='606457', deskgrain='737568', desks='354139', screen='F2F1DF', mist='D7E6D8', newstext='72827C', board0='153337', board1='164244', board2='185352', board3='19605B', board4='1B7770')
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          italic='/usr/share/fonts/truetype/dejavu/DejaVuSerif-BoldItalic.ttf'
+          mono='/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf'
+          def ease(x): x=min(1,max(0,x));return x*x*(3-2*x)
+          def mat(c):
+           if c in bpy.data.materials:return bpy.data.materials[c]
+           m=bpy.data.materials.new(c);m.diffuse_color=(*rgb(palette.get(c,c)),1);return m
+          def mesh(name,verts,faces,c,texture=None):
+           m=bpy.data.meshes.new(name);m.from_pydata(verts,[],faces);m.update()
+           o=bpy.data.objects.new(name,m);s.collection.objects.link(o)
+           if texture:m.materials.append(texture)
+           else:m.materials.append(mat(c))
+           return o
+          def poly(c,points,z=0):
+           return mesh(c,[(x,y,z) for x,y in points],[tuple(range(len(points)))],c)
+          def rect(x,y,w,h,z,c,angle=0):
+           o=poly(c,[(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)]);o.location=(x,y,z);o.rotation_euler.z=angle;return o
+          def circle(x,y,r,z,c,n=64):
+           o=poly(c,[(r*math.cos(2*math.pi*i/n),r*math.sin(2*math.pi*i/n)) for i in range(n)]);o.location=(x,y,z);return o
+          def line(a,b,w,z,c):
+           (x,y),(xx,yy)=a,b
+           return rect((x+xx)/2,(y+yy)/2,max(.001,math.hypot(xx-x,yy-y)),w,z,c,math.atan2(yy-y,xx-x))
+          def txt(label,x,y,z,size,c='white',font=bold,maxw=None):
+           t=bpy.data.curves.new(label,'FONT'); t.body=label;t.size=size;t.font=bpy.data.fonts.load(font,check_existing=True)
+           o=bpy.data.objects.new(label,t);s.collection.objects.link(o);o.location=(x,y,z);o.data.materials.append(mat(c))
+           if maxw:
+            bpy.context.view_layer.update()
+            if o.dimensions.x>maxw:o.scale*=maxw/o.dimensions.x
+           return o
+          def move(o,key,base):
+           x,y,z=o.location
+           for f,dx,dy in key:
+            o.location=(x+dx,y+dy,z);o.keyframe_insert('location',frame=base+f+1)
+           o.location=(x,y,z);return o
+          def appear(o,local,base,count=13,d=.7):
+           return move(o,[(max(0,local-1),0,-d),(local+count,0,0)],base)
+          def box_line(points,w,z,c):
+           for a,b in zip(points,points[1:]):line(a,b,w,z,c)
+          def backdrop(k):
+           poly(k,[(-18,-10),(18,-10),(18,10),(-18,10)],-3)
+          def hatch(x,y,n,z,c):
+           for i in range(n):line((x+i*.26,y),(x+i*.26+.32,y+.35),.032,z,c)
+          def setup(i):
+           global s,cam
+           bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene
+           s.render.engine='BLENDER_WORKBENCH';s.display.render_aa='FXAA'
+           sh=s.display.shading;sh.light='FLAT';sh.color_type='TEXTURE' if i in (0,3,4) else 'MATERIAL';sh.show_shadows=False;sh.show_cavity=False;sh.show_object_outline=False;sh.show_specular_highlight=False
+           s.view_settings.view_transform='Standard'
+           s.render.resolution_x=1920;s.render.resolution_y=1080;s.render.resolution_percentage=int(os.getenv('PCT','100'))
+           s.render.fps=30;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA';s.render.image_settings.compression=8
+           s.render.film_transparent=False
+           cd=bpy.data.cameras.new('Editorial camera');cam=bpy.data.objects.new('Editorial camera',cd);s.collection.objects.link(cam);s.camera=cam;cd.type='ORTHO';cd.ortho_scale=16;cam.location=(0,0,22)
+           if i not in (0,3):
+            b=bounds[i];e=bounds[i+1];cd.keyframe_insert('ortho_scale',frame=b+1);cd.ortho_scale=15.67;cd.keyframe_insert('ortho_scale',frame=e)
+          def texture(x,y,w,h,uvbox=(0,0,1,1)):
+           path=p/'staged/plates/complaint-p41.png'
+           im=bpy.data.images.load(str(path),check_existing=True)
+           m=bpy.data.materials.new('Filed complaint: p. 41');m.diffuse_color=(1,1,1,1);m.use_nodes=True
+           n=m.node_tree.nodes.new('ShaderNodeTexImage');n.image=im;m.node_tree.nodes.active=n
+           o=mesh('Unaltered court exhibit',[(-w/2,-h/2,0),(w/2,-h/2,0),(w/2,h/2,0),(-w/2,h/2,0)],[(0,1,2,3)],'paper',m)
+           uv=o.data.uv_layers.new()
+           u,v,U,V=uvbox
+           for loop,co in zip(uv.data,[(u,v),(U,v),(U,V),(u,V)]):loop.uv=co
+           o.location=(x,y,.54);return o
+          def rounded(x,y,w,h,r,z,c):
+           pts=[]
+           for cx,cy,angle in [(w/2-r,h/2-r,0),(-w/2+r,h/2-r,90),(-w/2+r,-h/2+r,180),(w/2-r,-h/2+r,270)]:
+            for j in range(10):
+             th=(angle+j*10)*math.pi/180
+             pts.append((cx+r*math.cos(th),cy+r*math.sin(th)))
+           o=poly(c,pts);o.location=(x,y,z);return o
+          def slide(o,local,base,dx,dy,n=18):
+           move(o,[(0,dx,dy),(local,dx,dy),(local+n,0,0)],base)
+           return o
+          def underline(x,y,w,z,c,base,at,d=18,h=.036):
+           # Scale from its left edge, so the trace physically grows along the surface.
+           o=poly(c,[(0,-h/2),(w,-h/2),(w,h/2),(0,h/2)])
+           o.location=(x,y,z)
+           for k,q in [(0,.001),(at,.001),(at+d,1)]:
+            o.scale.x=q;o.keyframe_insert('scale',frame=base+k+1)
+           return o
+          def arcs(x,y,rx,ry,z,c,b,at,seg=28,w=.031,u0=0,u1=math.tau):
+           for i in range(seg):
+            a=u0+(u1-u0)*i/seg;bb=u0+(u1-u0)*(i+1)/seg
+            o=line((x+rx*math.cos(a),y+ry*math.sin(a)),(x+rx*math.cos(bb),y+ry*math.sin(bb)),w,z,c)
+            start=at+i//2
+            for f,q in [(0,.001),(start,.001),(start+6,1)]:
+             o.scale.x=q;o.keyframe_insert('scale',frame=b+f+1)
+          def overline(label,x,y,w,c='ice'):
+           line((x,y),(x+w,y),.033,.78,c)
+           txt(label,x,y+.18,.79,.25,c,mono)
+          def cropped(col,box,loc,wh,z=.60):
+           o=texture(*loc,*wh,box);o.location.z=z;return o
+          def bg_paper():
+           backdrop('paper')
+           # Fine warm grooves, like a sheet resting on a moving scanner bed.
+           for i in range(26):
+            line((-9, -4.42+i*.346),(9,-4.42+i*.346),.013,-2.62,'grain')
+           poly('shadow',[(-9,-7),(9,-7),(9,-3.93),(-9,-3.22)],-2.55)
+          # Grok full film: first production packet immediately after the immutable opening.
+          def folio(x,y,z,w,h,ang,path,b,entrance=0):
+           s0=rect(x+.17,y-.16,w+.22,h+.22,z-.04,'desks',ang-.025)
+           ed=rect(x,y,w+.15,h+.15,z-.02,'cream',ang)
+           k=texture(x,y,w,h)
+           m=k.data.materials[0]
+           m.node_tree.nodes.active.image=bpy.data.images.load(str(path),check_existing=True)
+           k.location.z=z;k.rotation_euler.z=ang
+           return [s0,ed,k]
+          def mark(o,horiz,vert,b,delay=0,steps=24):
+           slide(o,delay,b,horiz,vert,steps)
+          def paper_env(col='desk'):
+           backdrop(col)
+           for j in range(52):
+            y=-5.7+j*.222
+            line((-9,y),(9,y+.79),.010,-2.62,'deskgrain' if col=='desk' else 'grain')
+          def scene(idx):
+           setup(idx);b=bounds[idx]
+           cd=cam.data;cd.ortho_scale=16
+           def cam_slide(dx=.25,dy=.11):
+            for f,x,y in [(b+1,-dx,-dy),(bounds[idx+1],dx,dy)]:
+             cam.location=(x,y,22);cam.rotation_euler=(y*.02,-x*.018,0)
+             cam.keyframe_insert('location',frame=f);cam.keyframe_insert('rotation_euler',frame=f)
+           if idx==0:
+            paper_env()
+            # Carry the phone and paper position out of the final approved shot.
+            backdrop('desk')
+            phone=[]
+            for z,c,w,h,x,y in [(.37,'desks',3.76,6.62,1.86,.00),(.42,'metal',3.68,6.49,1.73,.10),(.46,'ink',3.50,6.29,1.73,.10),(.48,'screen',3.31,6.08,1.73,.10),(.51,'ink',.92,.17,1.73,2.91),(.53,'mist',2.85,1.04,1.71,1.11),(.55,'ice',2.86,.68,1.71,-2.04)]:
+             phone.append(rounded(x,y,w,h,.15 if h<1.6 else .32,z,c))
+            phone += [txt('ASK THE CHATBOT',.31,2.29,.66,.29,'ink',mono,2.8),txt('What happened?',.49,1.18,.67,.40,'ink',bold,2.5),txt('ANSWER IN CHAT',.44,-2.11,.67,.23,'ink',mono,2.5)]
+            for j,w in enumerate([2.50,2.26,1.56,2.28]):phone.append(rect(.34+w/2,-.03-j*.24,w,.10,.65,'newstext'))
+            for o in phone:move(o,[(0,0,0),(10,0,0),(55,10.4,.22),(220,10.6,.27)],b)
+            page=folio(-3.55,-.4,.15,7.08,6.84,-.09,p/'staged/plates/complaint-title.png',b)
+            for o in page:move(o,[(0,-1.7,-.11),(23,-1.7,-.11),(77,.08,.11),(220,.15,.16)],b)
+            chip=rounded(3.21,2.37,5.91,.73,.11,.73,'amber')
+            mark(chip,7.1,0,b,56,22)
+            mark(txt('DEC   07   2026',.63,2.24,.75,.34,'ink',mono),7.1,0,b,56,22)
+            for j,(label,sub,c) in enumerate([('THE NEW YORK TIMES','PLAINTIFF','cream'),('SPACEX SUPER INTELLIGENCE','DEFENDANT','ice')]):
+             y=1.30-j*1.50
+             mark(txt(label,.54,y,.82,.59,c,bold,6.40),7.9,0,b,81+j*31,24)
+             mark(txt(sub,.57,y-.52,.81,.24,c,mono),7.9,0,b,87+j*31,24)
+            txt('FILED COMPLAINT   /   PAGE 1',-6.86,-3.93,.79,.24,'cream',mono)
+            cam_slide(.14,.08)
+           elif idx==1:
+            backdrop('deep')
+            # A printed rule divides into separate strips and is pulled beneath the edge of a lit data plate.
+            tile=rounded(3.86,-.30,6.26,5.13,.37,.11,'metal')
+            tile.rotation_euler.z=-.22
+            screen=rounded(3.89,-.27,5.98,4.90,.34,.15,'ink');screen.rotation_euler.z=-.22
+            for k in range(3):
+             lay=rounded(3.84+k*.24,-.35-k*.32,6.48,5.29,.39,-.08-k*.12,'board'+str(k))
+             lay.rotation_euler.z=-.22
+            for j in range(12):
+             y=1.30-j*.27
+             x0=-4.57-(j%3)*.2
+             o=rect(x0,y,3.8-(j%4)*.26,.105,.23,'paper',-.08)
+             move(o,[(0,0,0),(25+j*3,0,0),(56+j*3,3.0,.03+j*.04),(101+j*3,7.6,.24+j*.10)],b)
+             for kk in range(7):
+              k=rect(2.40+kk*.44,y+.08+j*.10,.24,.082,.30,'ice' if (j*2+kk)%5 else 'amber')
+              move(k,[(0,0,-6.2),(64+j*3+kk,0,-6.2),(74+j*3+kk,0,0)],b)
+            txt('THE TIMES ALLEGES',-6.91,3.44,.50,.29,'amber',mono)
+            txt('Used to build Grok',-6.95,2.35,.50,1.06,'cream',bold,8.0)
+            txt('ILLUSTRATION OF THE TRAINING CLAIM',-6.91,-3.86,.51,.25,'ice',mono)
+            cam_slide(.51,.21)
+           elif idx==2:
+            backdrop('paper')
+            # A physical threshold blocks the article as a compact answer passes it.
+            for j in range(19):
+             xx=-5.5+(j%2)*2.65; yy=.58-(j//2)*.34-(j%2)*.25
+             rect(xx+1.23,yy,2.40-((j*3)%5)*.11,.13,.24,'newstext',-.074)
+            paper=rect(-2.97,-.25,6.12,6.09,.12,'cream',-.074)
+            txt('THE ARTICLE',-5.73,1.91,.32,.75,'ink',bold)
+            o=rect(-.01,-.14,.095,6.01,.50,'red',-.074)
+            move(o,[(0,8.1,.55),(17,8.1,.55),(43,0,0)],b)
+            q=rounded(3.75,.41,5.42,3.26,.31,.52,'metal')
+            r=rounded(3.78,.44,5.15,3.05,.29,.55,'screen')
+            for o in [q,r,txt('An answer appears',1.45,.90,.63,.63,'ink',bold,4.73),txt('without opening the source',1.46,.21,.63,.39,'ink',bold,4.8)]:
+             move(o,[(0,6.7,-.8),(42,6.7,-.8),(85,0,0),(147,-.38,0)],b)
+            txt('ALLEGATION  /  ILLUSTRATED',-6.90,3.58,.78,.28,'red',mono)
+            cam_slide(.17,.18)
+           elif idx==3:
+            bg_paper()
+            page=folio(3.71,.32,.45,6.61,6.62,.08,p/'staged/plates/complaint-p41.png',b)
+            for o in page:mark(o,5,.9,b,0,25)
+            txt('WHAT THE FILING ASKS FOR',-6.92,3.32,.68,.28,'red',mono)
+            a=[('1','Money damages'),('2','Order to stop alleged infringement')]
+            for i,(n,title) in enumerate(a):
+             y=1.83-i*1.59
+             o=txt(n,-6.95,y,.72,.90,'red',mono); mark(o,-3,0,b,10+i*36,19)
+             o=txt(title,-5.90,y,.74,.66,'ink',bold,6.0);mark(o,-8,0,b,15+i*36,19)
+             underline(-6.9,y-.40,6.12,.74,'ochre',b,27+i*36,17)
+            cam_slide(.43,.11)
+           elif idx==4:
+            backdrop('deep')
+            # The scope is a literal crop of the request, moved to the eye instead of a generic panel.
+            pdf=texture(3.08,.44,8.02,1.94,(.14,1-750/2160,.93,1-560/2160));pdf.rotation_euler.z=-.045
+            frame=rect(3.11,.39,8.23,2.13,.40,'amber',-.045)
+            for o in [pdf,frame]:mark(o,7.6,-.65,b,0,26)
+            txt('3',-6.91,2.44,.71,1.07,'amber',mono)
+            txt('Destruction',-6.91,1.01,.71,1.14,'paper',bold,6.1)
+            txt('request',-6.91,-.01,.71,1.14,'paper')
+            mark(txt('MODELS AND TRAINING DATA THAT',-6.87,-1.66,.72,.29,'ice',mono),-7,0,b,16,24)
+            mark(txt('INCORPORATE TIMES WORKS',-6.87,-2.31,.72,.49,'amber',bold,7.9),-8,0,b,26,22)
+            cam_slide(.18,.20)
+           elif idx==5:
+            paper_env()
+            for j in range(8):
+             rect(.1+j*.047,-.21-j*.041,11.0,5.71,.20-j*.015,'ochre' if j%2 else 'shadow',-.068)
+            fld=rect(.10,-.18,11.01,5.71,.26,'cream',-.068)
+            txt('PLAINTIFF’S REQUEST',-4.60,1.78,.30,.71,'ink',bold,8.5)
+            txt('NOT A COURT ORDER',-4.63,.88,.31,.88,'red',bold,9.08)
+            tag=rect(-.36,-1.38,8.63,.073,.32,'amber',-.065)
+            for o in (tag,):mark(o,-10,0,b,18,24)
+            for j in range(11):
+             rect(-4.37+(j%2)*4.34,-1.71-(j//2)*.17,3.80-((j*3)%4)*.21,.067,.30,'grain',-.06)
+            cam_slide(.35,.15)
+           elif idx==6:
+            paper_env()
+            for j in range(5):rect(.24+.09*j,-.31-.04*j,11.3,5.4,.10+j*.039,'ochre',-.09)
+            lid=rect(0,.15,11.39,5.65,.32,'amber',-.09)
+            lid.rotation_euler.x=-.96;lid.keyframe_insert('rotation_euler',frame=b+1)
+            lid.rotation_euler.x=-.52;lid.keyframe_insert('rotation_euler',frame=b+48)
+            lid.rotation_euler.x=0;lid.keyframe_insert('rotation_euler',frame=b+70)
+            tag=rounded(-2.1,1.12,4,.78,.10,.54,'cream');tag.rotation_euler.z=-.09
+            head=txt('COURT FILING',-3.77,.99,.58,.44,'ink',mono)
+            for o in [tag,head]:
+             move(o,[(0,0,8),(68,0,8),(80,0,0),(174,.12,-.07)],b)
+            cam_slide(.57,.30)
+          for i,(a,b) in enumerate(zip(bounds,bounds[1:])):
+           if max(first,a)>=min(last,b):continue
+           scene(i)
+           for f in range(max(first,a),min(last,b)):
+            if os.getenv('STILL') and f not in [int(v) for v in os.environ['STILL'].split(',')]:continue
+            s.frame_set(f+1);s.render.filepath=str(out/f'{f:04d}.png');bpy.ops.render.render(write_still=True)
+          PY
+          xvfb-run -a blender -b -t 3 --python-exit-code 1 --python filing-render.py >filing.log 2>&1 || { tail -100 filing.log; exit 1; }
+          n="$((LAST-FIRST))"
+          test "$(find frames -name '*.png' | wc -l)" = "$n"
+          mkdir -p ranges
+          printf -v f 'ranges/%05d-%05d.mp4' "$FIRST" "$LAST"
+          ffmpeg -y -v error -framerate 30 -start_number "$FIRST" -i frames/%04d.png -frames:v "$n" -r 30 -an -c:v libx264 -threads 3 -preset fast -crf 17 -pix_fmt yuv420p -colorspace bt709 -color_trc bt709 -color_primaries bt709 "$f"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$f")" = "$n"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-filing-range-${{ matrix.index }}
+          path: ranges/
+          if-no-files-found: error
+          retention-days: 10
+  verify:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: grok-filing-range-*
+          path: ranges
+          merge-multiple: true
+      - name: Verify own ranges and join picture in frame order
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { timeout 80 sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          python - <<'PY'
+          from pathlib import Path
+          prev=850; files=sorted(Path("ranges").glob("*.mp4"))
+          assert len(files)==20
+          for f in files:
+              a,b=map(int,f.stem.split("-"))
+              assert a==prev and b>a
+              prev=b
+          assert prev==1879
+          Path("concat.txt").write_text("".join(f"file '{f}'"+chr(10) for f in files))
+          PY
+          mkdir out
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -map 0:v -c:v copy -movflags +faststart out/filing-00850-01879.mp4
+          ffmpeg -v error -xerror -i out/filing-00850-01879.mp4 -f null -
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 out/filing-00850-01879.mp4)" = 1029
+          ffmpeg -y -v error -i out/filing-00850-01879.mp4 -vf "fps=1/3,scale=480:270,tile=4x3" -frames:v 1 out/filing-contact.jpg
+          sha256sum out/filing-00850-01879.mp4 >out/picture.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-filing-picture-00850-01879
+          path: out/
+          if-no-files-found: error
+          retention-days: 12
