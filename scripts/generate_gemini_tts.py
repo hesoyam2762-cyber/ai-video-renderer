@@ -3,7 +3,8 @@
 
 The input JSON is either an array of section strings or an object containing
 `sections` and an optional `style`. Each section must be logically complete and
-no longer than 1000 whitespace-delimited words.
+no longer than 1000 whitespace-delimited words in legacy mode. The AVERO timed
+workflow groups source sections automatically into complete spoken passages.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ import hashlib
 import io
 import json
 import os
+import re
 from pathlib import Path
 import time
 import urllib.error
@@ -32,7 +34,7 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def read_sections(path: Path) -> tuple[list[str], str]:
+def read_sections(path: Path, *, group_for_avero: bool = False) -> tuple[list[str], str]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     if isinstance(payload, list):
         sections = payload
@@ -52,10 +54,73 @@ def read_sections(path: Path) -> tuple[list[str], str]:
             raise ValueError(f"Section {index} is empty or not text")
         section = value.strip()
         word_count = len(section.split())
-        if word_count > 1000:
+        if not group_for_avero and word_count > 1000:
             raise ValueError(f"Section {index} has {word_count} words; maximum is 1000")
         cleaned.append(section)
-    return cleaned, style
+    return (group_narration_sections(cleaned) if group_for_avero else cleaned), style
+
+
+
+MAX_SPOKEN_WORDS = 1000
+TARGET_BLOCK_FLOOR = 700
+PARAGRAPH_BREAK = re.compile(r"\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*")
+SENTENCE_BREAK = re.compile(r"""(?<=[.!?])\s+(?=["'“‘(\[]?[A-Z0-9])""")
+
+
+def group_narration_sections(sections: list[str]) -> list[str]:
+    """Pack complete ideas under the request cap without rewriting the script."""
+    source = "\n\n".join(sections)
+    sizes = [len(section.split()) for section in sections]
+    total = sum(sizes)
+    minimum = (total + MAX_SPOKEN_WORDS - 1) // MAX_SPOKEN_WORDS
+    if len(sections) == minimum and all(
+        TARGET_BLOCK_FLOOR <= size <= MAX_SPOKEN_WORDS for size in sizes
+    ):
+        return sections
+    boundaries = {0: 0, len(source): 0}
+    offset = 0
+    for section in sections:
+        end = offset + len(section)
+        boundaries[end] = 0
+        local = [0, *(m.end() for m in PARAGRAPH_BREAK.finditer(section)), len(section)]
+        for a, b in zip(local, local[1:]):
+            if a:
+                boundaries.setdefault(offset + a, 3600)
+            paragraph = section[a:b]
+            if len(paragraph.split()) > MAX_SPOKEN_WORDS:
+                for m in SENTENCE_BREAK.finditer(paragraph):
+                    boundaries.setdefault(offset + a + m.end(), 10000)
+        offset = end + 2
+    points = sorted(boundaries)
+    prefix = [0]
+    for a, b in zip(points, points[1:]):
+        prefix.append(prefix[-1] + len(source[a:b].split()))
+    best = [None] * len(points)
+    best[0] = (0, 0, None)
+    for end in range(1, len(points)):
+        for start in range(end - 1, -1, -1):
+            count = prefix[end] - prefix[start]
+            if count > MAX_SPOKEN_WORDS:
+                break
+            if count <= 0 or best[start] is None:
+                continue
+            blocks, cost, _ = best[start]
+            score = (blocks + 1, cost + (MAX_SPOKEN_WORDS - count)**2
+                     + boundaries[points[end]], start)
+            if best[end] is None or score[:2] < best[end][:2]:
+                best[end] = score
+    if best[-1] is None:
+        raise ValueError("No complete thought fits within 1000 spoken words; add a paragraph or sentence boundary.")
+    grouped = []
+    end = len(points) - 1
+    while end:
+        _, _, start = best[end]
+        grouped.append(source[points[start]:points[end]].strip())
+        end = start
+    grouped.reverse()
+    if " ".join(" ".join(grouped).split()) != " ".join(source.split()):
+        raise RuntimeError("Narration grouping would change spoken text")
+    return grouped
 
 
 def request_audio(key: str, model: str, voice: str, style: str, text: str) -> bytes:
@@ -152,6 +217,8 @@ def main() -> int:
     parser.add_argument("--sections", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--metadata", type=Path, required=True)
+    parser.add_argument("--group-around-1000", action="store_true",
+                        help="Pack complete editorial sections into large spoken passages")
     parser.add_argument("--model", default="gemini-3.8-flash-tts")
     parser.add_argument("--voice", default="Algenib")
     args = parser.parse_args()
@@ -160,7 +227,7 @@ def main() -> int:
     if not key:
         raise SystemExit("GEMINI_API_KEY is not set")
 
-    sections, style = read_sections(args.sections)
+    sections, style = read_sections(args.sections, group_for_avero=args.group_around_1000)
     audio_parts: list[bytes] = []
     part_records: list[dict[str, object]] = []
     for index, section in enumerate(sections, start=1):
