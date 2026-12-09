@@ -1,0 +1,46 @@
+name: AVERO production status
+
+on:
+  workflow_run:
+    workflows:
+      - AVERO timed Google narration
+      - Video skeleton - voice, render, deliver
+      - AVERO Grok opening - proof render
+      - AVERO API launcher
+    types: [completed]
+    branches: ['film/*']
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  report:
+    if: github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Record verified stage outcome from the GitHub API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run_id="$(jq -er '.workflow_run.id' "$GITHUB_EVENT_PATH")"
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          endpoint="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$run_id"
+          request(){ curl -fsS --max-time 25 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1"; }
+          request "$endpoint" > run.json
+          request "$endpoint/jobs?per_page=100" > jobs.json
+          request "$endpoint/artifacts?per_page=100" > artifacts.json
+          jq -n --slurpfile run run.json --slurpfile jobs jobs.json --slurpfile artifacts artifacts.json '{run_id:$run[0].id,workflow:$run[0].name,branch:$run[0].head_branch,status:$run[0].status,conclusion:$run[0].conclusion,run_url:$run[0].html_url,jobs:[$jobs[0].jobs[] | {name,status,conclusion,html_url}],artifacts:[$artifacts[0].artifacts[] | {name,id,expired}]}' > avero-status.json
+          jq -r '"### "+.workflow+" — "+.conclusion, ("Run "+(.run_id|tostring)), (.jobs[] | ("- "+.name+": "+(.conclusion // .status)))' avero-status.json >> "$GITHUB_STEP_SUMMARY"
+          result="$(jq -er '.conclusion' avero-status.json)"
+          if [[ "$result" != success ]]; then
+            echo "::warning::AVERO run $run_id ended with $result. Inspect the failed job before a retry."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-production-status
+          path: avero-status.json
+          if-no-files-found: error
+          retention-days: 7
