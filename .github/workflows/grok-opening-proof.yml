@@ -102,7 +102,7 @@ jobs:
           if shot!='relief':
            bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
           s.render.engine='BLENDER_WORKBENCH' if shot!='relief' else 'CYCLES'
-          if shot=='relief': s.cycles.samples=20; s.cycles.use_denoising=True
+          if shot=='relief': s.cycles.samples=24; s.cycles.use_denoising=False
           if shot!='relief':
            sh=s.display.shading; sh.light='STUDIO'; sh.color_type='MATERIAL'; sh.show_shadows=False; sh.show_cavity=True; sh.cavity_type='BOTH'; sh.show_object_outline=False; sh.show_specular_highlight=True; s.display.render_aa='FXAA'
           s.eevee.taa_render_samples=4
@@ -341,11 +341,7 @@ jobs:
           - { key: relief1, shot: relief, first: 44, last: 86 }
           - { key: relief2, shot: relief, first: 87, last: 128 }
           - { key: relief3, shot: relief, first: 129, last: 169 }
-          - { key: feed, shot: feed, first: 1, last: 83 }
           - { key: network, shot: network, first: 1, last: 136 }
-          - { key: answer, shot: answer, first: 1, last: 184 }
-          - { key: press_type, shot: press_type, first: 1, last: 67 }
-          - { key: wardrobe_type, shot: wardrobe_type, first: 1, last: 211 }
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -397,6 +393,30 @@ jobs:
         with:
           name: grok-opening-work
           path: work
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-shot-feed
+          path: work/renders
+          run-id: 48381033990
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-shot-answer
+          path: work/renders
+          run-id: 48381033990
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-shot-press_type
+          path: work/renders
+          run-id: 48381033990
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-shot-wardrobe_type
+          path: work/renders
+          run-id: 48381033990
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           pattern: grok-opening-shot-*
