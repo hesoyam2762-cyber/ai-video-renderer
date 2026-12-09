@@ -1,0 +1,56 @@
+name: Grok production requested 0m28 to 1m03 review
+on:
+  push:
+    branches: [film/grok-newsroom-en]
+    paths: [.github/workflows/grok-production-requested-filing-review.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-filing-picture-00850-01879
+          path: picture
+          run-id: 48394574827
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-locked-production-sources
+          path: locked
+          run-id: 48393880790
+          github-token: ${{ github.token }}
+      - name: Attach the original English soundtrack to the already rendered picture
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { timeout 70 sudo apt-get update -qq && timeout 95 sudo apt-get install -y -qq ffmpeg; }
+          mkdir out
+          v=picture/filing-00850-01879.mp4
+          test "$(sha256sum "$v" | cut -d' ' -f1)" = ce4909bed935a5fe44585aa20a35d66757f2102e26bcd0b2e1140a11e5fd6d08
+          o='out/Grok — 0m28 to 1m03 — review.mp4'
+          ffmpeg -y -v error -i "$v" -ss 28.333333 -i locked/voice-clean.wav -map 0:v:0 -map 1:a:0 -c:v copy -af 'aresample=48000,aformat=channel_layouts=stereo,highpass=f=65,acompressor=threshold=0.18:ratio=2:attack=18:release=145:makeup=1.38,alimiter=limit=0.94:latency=1,afade=t=in:d=0.10' -t 34.3 -c:a aac -b:a 160k -movflags +faststart "$o"
+          if [[ "$(stat -c %s "$o")" -gt 20400000 ]]; then
+            ffmpeg -y -v error -i "$o" -c:v libx264 -preset fast -crf 20 -maxrate 4000k -bufsize 4000k -pix_fmt yuv420p -c:a copy -movflags +faststart "out/chat-copy.mp4"
+            mv out/chat-copy.mp4 "$o"
+          fi
+          ffmpeg -v error -xerror -i "$o" -f null -
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,nb_frames,duration -of json "$o" >out/probe.json
+          python - <<'PY'
+          import json,os
+          d=json.load(open("out/probe.json"))["streams"]
+          assert len(d)==2
+          v,a=d
+          assert (v["codec_name"],v["width"],v["height"],v["avg_frame_rate"],int(v["nb_frames"]))==("h264",1920,1080,"30/1",1029),v
+          assert a["codec_name"]=="aac" and abs(float(a["duration"])-34.3)<.03,a
+          assert os.path.getsize("out/Grok — 0m28 to 1m03 — review.mp4")<20971520
+          PY
+          sha256sum "$o" >out/sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-requested-filing-review-mp4
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
