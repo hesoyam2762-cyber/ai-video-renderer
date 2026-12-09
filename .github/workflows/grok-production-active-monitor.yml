@@ -1,0 +1,71 @@
+name: Grok production active monitor
+on:
+  push:
+    branches: [film/grok-newsroom-en]
+    paths: [.github/workflows/grok-production-active-monitor.yml]
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: grok-production-active-monitor
+  cancel-in-progress: true
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 165
+    steps:
+      - name: Check production runs, jobs and intermediate failures on a 60-second cadence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, time, urllib.parse, urllib.request
+          from pathlib import Path
+          from datetime import datetime, timezone
+          root=f'{os.environ["GITHUB_API_URL"]}/repos/{os.environ["GITHUB_REPOSITORY"]}/actions'
+          qr=urllib.parse.urlencode({"branch":"film/grok-newsroom-en","per_page":50})
+          start=time.monotonic(); deadline=start+157*60
+          previous={}
+          headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"}
+          def get(path):
+              with urllib.request.urlopen(urllib.request.Request(root+path,headers=headers),timeout=14) as f:
+                  return json.load(f)
+          while time.monotonic()<deadline:
+              before=time.monotonic()
+              try:
+                  candidates=get("/runs?"+qr)["workflow_runs"]
+                  runs=[r for r in candidates if (str(r.get("path","")).split("/")[-1].startswith("grok-production-")
+                         and "active-monitor" not in str(r.get("path",""))) or r["name"] in ("Video skeleton - voice, render, deliver","Publish rendered film to YouTube")]
+                  active=[r for r in runs if r["status"]!="completed"]
+                  recent=sorted(runs,key=lambda r:r["id"],reverse=True)[:5]
+                  snapshot=[]
+                  now=datetime.now(timezone.utc).isoformat()
+                  for r in {x["id"]:x for x in active+recent}.values():
+                      states=get(f'/runs/{r["id"]}/jobs?per_page=100')["jobs"]
+                      fingerprint=str((r["status"],r.get("conclusion"),[(j["id"],j["status"],j.get("conclusion"),[(s["name"],s["status"],s.get("conclusion")) for s in j.get("steps",[])]) for j in states]))
+                      old,change=previous.get(r["id"],("",before))
+                      if fingerprint!=old:
+                          print(now,r["id"],r["name"],r["status"],[(j["name"],j["status"],j.get("conclusion")) for j in states])
+                          previous[r["id"]]=(fingerprint,before)
+                          change=before
+                      for j in states:
+                          if j.get("conclusion") in ("failure","startup_failure","timed_out","action_required") and fingerprint!=old:
+                              print(f'::warning::Run {r["id"]}: job {j["id"]} {j["name"]} {j["conclusion"]}; inspect log before recovery.')
+                      age=round(before-change)
+                      if age>=600 and r["status"]!="completed" and age%300<65: print(f'::warning::Run {r["id"]} has no visible step change for {age} seconds.')
+                      snapshot.append({"id":r["id"],"status":r["status"],"conclusion":r.get("conclusion"),"name":r["name"],"last_change_seconds":age})
+                  if not active: print(now,"No running GitHub stage; editorial work may be in progress.")
+                  Path("grok-production-status.json").write_text(json.dumps({"checked_utc":now,"runs":snapshot}))
+                  if any(r["name"]=="Publish rendered film to YouTube" and r["status"]=="completed" and r.get("conclusion")=="success" for r in recent):
+                      break
+              except (OSError,ValueError,KeyError) as e:
+                  print("::warning::Status fetch failed: "+type(e).__name__)
+              time.sleep(max(1,60-(time.monotonic()-before)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grok-production-monitor-receipt
+          path: grok-production-status.json
+          if-no-files-found: warn
+          retention-days: 7
