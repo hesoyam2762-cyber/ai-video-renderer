@@ -1,0 +1,88 @@
+name: Grok production continuous mix
+on:
+  push:
+    branches: [film/grok-newsroom-en]
+    paths: [.github/workflows/grok-production-audio-master.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-locked-production-sources
+          path: locked
+          run-id: 48393880790
+          github-token: ${{ github.token }}
+      - name: Produce and validate the continuous 779.04-second film mix
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { timeout 70 sudo apt-get update -qq && timeout 95 sudo apt-get install -y -qq ffmpeg; }
+          python -c 'import numpy' || python -m pip install --disable-pip-version-check numpy
+          mkdir out
+          cat > score.py <<'PY'
+          import wave,numpy as np
+          from pathlib import Path
+          HZ=24000; TOTAL=779.04; TAU=2*np.pi
+          CUE=[
+           (28.333,62.64,55,.30,.055),(62.64,102.46,65.406,.46,.070),
+           (102.46,146.98,48.999,.35,.043),(146.98,205.78,55,.31,.066),
+           (205.78,232.59,73.416,.41,.080),(232.59,272.37,65.406,.29,.034),
+           (272.37,316.85,49,.33,.041),(316.85,385.15,61.735,.32,.045),
+           (385.15,437.13,55,.44,.060),(437.13,469.33,58.27,.36,.049),
+           (469.33,536.74,65.406,.33,.037),(536.74,576.48,55,.32,.051),
+           (576.48,642.74,61.735,.34,.044),(642.74,680.36,69.296,.28,.060),
+           (680.36,719.80,49,.39,.045),(719.80,747.76,65.406,.27,.030),
+           (747.76,779.04,55,.30,.041)]
+          FX=[(29.08,385,.08),(44.43,242,.21),(62.62,175,.12),(81.65,780,.08),(102.41,451,.11),
+              (146.96,288,.11),(180.36,415,.10),(232.57,208,.13),(272.35,150,.22),
+              (316.83,290,.10),(385.13,370,.13),(410.48,543,.08),(469.31,251,.12),(502.42,184,.16),
+              (536.72,218,.12),(576.45,353,.11),(610.62,508,.12),(642.72,381,.14),
+              (680.34,220,.13),(719.78,528,.11),(747.75,252,.11)]
+          rng=np.random.default_rng(77831)
+          with wave.open('out/original-score.wav','wb') as f:
+           f.setparams((2,2,HZ,0,'NONE','not compressed'))
+           for idx in range(int(np.ceil(TOTAL))):
+            n=min(HZ,round(TOTAL*HZ)-idx*HZ)
+            t=idx+np.arange(n)/HZ
+            left=np.zeros(n);right=np.zeros(n)
+            for a,b,hz,pulse,hf in CUE:
+             if b<idx-1 or a>idx+2:continue
+             u=t-a;m=np.minimum(np.clip(u/1.5,0,1),np.clip((b+.85-t)/1.50,0,1))
+             e=m*(.78+.22*np.sin(TAU*(.060*u+hz/125)))
+             bed=.33*np.sin(TAU*(hz*t+.020*np.sin(u)))+.11*np.sin(TAU*(hz*1.50*t+.036*np.sin(.4*u)))
+             note=.20*np.sin(TAU*hz*2*t+.36*np.sin(.17*u))
+             attack=(u % (1/pulse))
+             rhythm=np.exp(-np.maximum(attack,0)*5.5)*np.minimum(attack/.06,1)
+             left+=e*(bed+.70*note+hf*rhythm*np.sin(TAU*hz*3*t))*.026
+             right+=e*(bed+.68*note*np.cos(.21*u)+hf*rhythm*np.sin(TAU*hz*3.003*t))*.026
+            for at,fo,v in FX:
+             if idx-1>at or idx+1<at:continue
+             u=t-at;a=np.exp(-np.clip(u,0,None)*17)*np.clip(u/.022,0,1)
+             foley=(np.sin(TAU*fo*u)*.73+rng.normal(0,.15,n)) * a * v * .032
+             left+=foley;right+=.84*foley
+            fade=np.clip((TOTAL-t)/2,0,1)
+            f.writeframes((np.stack((left*fade,right*fade),axis=1).clip(-.99,.99)*32767).astype('<i2').tobytes())
+          PY
+          python score.py
+          ffmpeg -y -v error -i locked/approved-opening.mp4 -i locked/voice-clean.wav -i out/original-score.wav \
+            -filter_complex "[0:a]aresample=48000,atrim=end=28.333333,apad=whole_dur=28.333333,afade=t=out:st=28.233333:d=0.1[pre];[1:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=65,acompressor=threshold=0.18:ratio=2:attack=18:release=145:makeup=1.38[voice];[2:a]aresample=48000[bed];[voice][bed]amix=inputs=2:weights='1 1':normalize=0,alimiter=limit=0.94:latency=1,atrim=start=28.333333:end=779.04,asetpts=PTS-STARTPTS,afade=t=in:d=0.10[tail];[pre][tail]concat=n=2:v=0:a=1[a]" \
+            -map '[a]' -c:a pcm_s16le out/full-mix.wav
+          ffprobe -v error -show_entries stream=codec_name,channels,sample_rate,duration -of json out/full-mix.wav >out/audio-probe.json
+          python - <<'PY'
+          import json,math
+          x=json.load(open("out/audio-probe.json"))["streams"][0]
+          assert x["channels"]==2 and x["sample_rate"]=="48000" and abs(float(x["duration"])-779.04)<.03,x
+          PY
+          ffmpeg -hide_banner -nostats -i out/full-mix.wav -af 'ebur128=peak=true' -f null - 2>out/loudness.log
+          sha256sum out/full-mix.wav >out/sha256.txt
+          cp locked/lock.json out/input-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-full-audio-mix
+          path: out/
+          retention-days: 10
+          if-no-files-found: error
