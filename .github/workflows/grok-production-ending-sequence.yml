@@ -1,0 +1,453 @@
+name: Grok production closing watchpoints and editorial receipt
+on:
+  push:
+    branches: [film/grok-newsroom-en]
+    paths: [.github/workflows/grok-production-ending-sequence.yml]
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: grok-production-ending-sequence
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch and rasterize the verified public court filing
+        run: |
+          cat > prepare-closet.sh <<'PREP'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          mkdir -p staged/footage
+          python - <<'PY'
+          import re,json,html,urllib.request
+          from pathlib import Path
+          src={
+           "research":"people-working-on-a-wooden-table-3247",
+           "news":"portrait-of-a-focused-man-reading-the-news-of-the-41210",
+           "fashion":"creative-studio-for-a-fashion-shoot-with-a-photographer-and-50639",
+           "catalog":"professional-woman-working-in-a-photography-studio-44125",
+           "book":"books-open-wide-for-reading-on-a-table-21594",
+           "reporter":"in-front-of-the-radio-studio-microphone-a-mature-woman-52191",
+          }
+          receipts={}
+          for label,slug in src.items():
+           url=f"https://mixkit.co/free-stock-video/{slug}/"
+           req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
+           raw=urllib.request.urlopen(req,timeout=27).read().decode()
+           review=" ".join(html.unescape(re.sub(r"<[^>]*>"," ",raw)).split())
+           if "Free Download - 720p Version for Personal Use only" in review or not re.search(r"commercial or personal use.{0,125}Mixkit Stock Video Free License",review,re.I):
+            raise RuntimeError(f"No commercial permission verified on official item page {label}")
+           objects=[]
+           for dat in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>',raw,re.S):
+            obj=json.loads(dat)
+            objects += obj.get("@graph",[obj])
+           matches=[x for x in objects if x.get("@type")=="VideoObject" and x.get("contentUrl") and slug in x.get("@id",url)]
+           if not matches:
+            matches=[x for x in objects if x.get("@type")=="VideoObject" and x.get("contentUrl")]
+           if len(matches)<1:raise RuntimeError(f"No authorized original rendition for {label}")
+           media=matches[0]["contentUrl"]
+           if not media.startswith("https://assets.mixkit.co/"):raise RuntimeError("Unexpected media origin")
+           req=urllib.request.Request(media,headers={"User-Agent":"Mozilla/5.0"})
+           with urllib.request.urlopen(req,timeout=45) as fd, (Path("staged/footage")/(label+".mp4")).open("wb") as target:
+            while chunk:=fd.read(1024*1024):target.write(chunk)
+           receipts[label]={"license":"https://mixkit.co/license/modal/videoFree/","page":url,"media":media,"title":matches[0].get("name")}
+          Path("staged/rights-receipts.json").write_text(json.dumps(receipts,indent=2))
+          PY
+          sha256sum staged/footage/*.mp4 > staged/source-footage.sha256
+          PREP
+          bash prepare-closet.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-ending-evidence
+          path: staged/
+          if-no-files-found: error
+          retention-days: 10
+  render:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - { index: 0, first: 20411, last: 20559 }
+          - { index: 1, first: 20559, last: 20707 }
+          - { index: 2, first: 20707, last: 20855 }
+          - { index: 3, first: 20855, last: 21003 }
+          - { index: 4, first: 21003, last: 21151 }
+          - { index: 5, first: 21151, last: 21299 }
+          - { index: 6, first: 21299, last: 21447 }
+          - { index: 7, first: 21447, last: 21595 }
+          - { index: 8, first: 21595, last: 21743 }
+          - { index: 9, first: 21743, last: 21891 }
+          - { index: 10, first: 21891, last: 22039 }
+          - { index: 11, first: 22039, last: 22187 }
+          - { index: 12, first: 22187, last: 22335 }
+          - { index: 13, first: 22335, last: 22483 }
+          - { index: 14, first: 22483, last: 22631 }
+          - { index: 15, first: 22631, last: 22779 }
+          - { index: 16, first: 22779, last: 22927 }
+          - { index: 17, first: 22927, last: 23075 }
+          - { index: 18, first: 23075, last: 23223 }
+          - { index: 19, first: 23223, last: 23371 }
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-ending-evidence
+          path: work/staged
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-render-runtime-ubuntu-24.04
+          path: runtime
+          run-id: 48397848558
+          github-token: ${{ github.token }}
+      - name: Render authored documentary motion from locked narration frame indices
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          sha256sum -c runtime/SHA256SUMS >/dev/null
+          sudo dpkg -i runtime/*.deb >/tmp/install-render.log 2>&1 || { tail -100 /tmp/install-render.log; exit 1; }
+          cat > closet-render.py <<'PY'
+          import os, math, sys, bpy
+          from mathutils import Vector
+          from pathlib import Path
+          p=Path(os.environ.get('GROK_WORK','work')).resolve()
+          out=Path(os.environ.get('GROK_OUT','frames')).resolve();out.mkdir(parents=True,exist_ok=True)
+          first=int(os.environ.get('FIRST','0'));last=int(os.environ.get('LAST',str(first+1)))
+          bounds=[20411,20568,20811,21054,21238,21411,21594,21825,22097,22433,22612,22820,23085,23371]
+          def rgb(h):
+           return tuple((v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4) for v in [int(h[i:i+2],16)/255 for i in (0,2,4)])
+          palette=dict(ink='172227', ice='56EDD9', amber='FFBB2D', paper='F5ECDD', cream='FFF8E8', grain='E4D9C6', shadow='D3C0A2', ochre='D6AE74', red='C7402E', deep='08252C', circuit='2B8786', metal='3B7478', desk='606457', deskgrain='737568', desks='354139', screen='F2F1DF', mist='D7E6D8', newstext='72827C', board0='153337', board1='164244', board2='185352', board3='19605B', board4='1B7770')
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          italic='/usr/share/fonts/truetype/dejavu/DejaVuSerif-BoldItalic.ttf'
+          mono='/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf'
+          def ease(x): x=min(1,max(0,x));return x*x*(3-2*x)
+          def mat(c):
+           if c in bpy.data.materials:return bpy.data.materials[c]
+           m=bpy.data.materials.new(c);m.diffuse_color=(*rgb(palette.get(c,c)),1);return m
+          def mesh(name,verts,faces,c,texture=None):
+           m=bpy.data.meshes.new(name);m.from_pydata(verts,[],faces);m.update()
+           o=bpy.data.objects.new(name,m);s.collection.objects.link(o)
+           if texture:m.materials.append(texture)
+           else:m.materials.append(mat(c))
+           return o
+          def poly(c,points,z=0):
+           return mesh(c,[(x,y,z) for x,y in points],[tuple(range(len(points)))],c)
+          def rect(x,y,w,h,z,c,angle=0):
+           o=poly(c,[(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)]);o.location=(x,y,z);o.rotation_euler.z=angle;return o
+          def circle(x,y,r,z,c,n=64):
+           o=poly(c,[(r*math.cos(2*math.pi*i/n),r*math.sin(2*math.pi*i/n)) for i in range(n)]);o.location=(x,y,z);return o
+          def line(a,b,w,z,c):
+           (x,y),(xx,yy)=a,b
+           return rect((x+xx)/2,(y+yy)/2,max(.001,math.hypot(xx-x,yy-y)),w,z,c,math.atan2(yy-y,xx-x))
+          def txt(label,x,y,z,size,c='white',font=bold,maxw=None):
+           t=bpy.data.curves.new(label,'FONT'); t.body=label;t.size=size;t.font=bpy.data.fonts.load(font,check_existing=True)
+           o=bpy.data.objects.new(label,t);s.collection.objects.link(o);o.location=(x,y,z);o.data.materials.append(mat(c))
+           if maxw:
+            bpy.context.view_layer.update()
+            if o.dimensions.x>maxw:o.scale*=maxw/o.dimensions.x
+           return o
+          def move(o,key,base):
+           x,y,z=o.location
+           for f,dx,dy in key:
+            o.location=(x+dx,y+dy,z);o.keyframe_insert('location',frame=base+f+1)
+           o.location=(x,y,z);return o
+          def appear(o,local,base,count=13,d=.7):
+           return move(o,[(max(0,local-1),0,-d),(local+count,0,0)],base)
+          def box_line(points,w,z,c):
+           for a,b in zip(points,points[1:]):line(a,b,w,z,c)
+          def backdrop(k):
+           poly(k,[(-18,-10),(18,-10),(18,10),(-18,10)],-3)
+          def hatch(x,y,n,z,c):
+           for i in range(n):line((x+i*.26,y),(x+i*.26+.32,y+.35),.032,z,c)
+          def setup(i):
+           global s,cam
+           bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene
+           s.render.engine='BLENDER_WORKBENCH';s.display.render_aa='FXAA'
+           sh=s.display.shading;sh.light='FLAT';sh.color_type='TEXTURE' if False else 'MATERIAL';sh.show_shadows=False;sh.show_cavity=False;sh.show_object_outline=False;sh.show_specular_highlight=False
+           s.view_settings.view_transform='Standard'
+           s.render.resolution_x=1920;s.render.resolution_y=1080;s.render.resolution_percentage=int(os.getenv('PCT','100'))
+           s.render.fps=30;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA';s.render.image_settings.compression=8
+           s.render.film_transparent=i in (0,5,6,7,9,11)
+           cd=bpy.data.cameras.new('Editorial camera');cam=bpy.data.objects.new('Editorial camera',cd);s.collection.objects.link(cam);s.camera=cam;cd.type='ORTHO';cd.ortho_scale=16;cam.location=(0,0,22)
+           if i not in (0,3):
+            b=bounds[i];e=bounds[i+1];cd.keyframe_insert('ortho_scale',frame=b+1);cd.ortho_scale=15.67;cd.keyframe_insert('ortho_scale',frame=e)
+          def texture(x,y,w,h,uvbox=(0,0,1,1)):
+           path=p/'staged/plates/complaint-p41.png'
+           im=bpy.data.images.load(str(path),check_existing=True)
+           m=bpy.data.materials.new('Filed complaint: p. 41');m.diffuse_color=(1,1,1,1);m.use_nodes=True
+           n=m.node_tree.nodes.new('ShaderNodeTexImage');n.image=im;m.node_tree.nodes.active=n
+           o=mesh('Unaltered court exhibit',[(-w/2,-h/2,0),(w/2,-h/2,0),(w/2,h/2,0),(-w/2,h/2,0)],[(0,1,2,3)],'paper',m)
+           uv=o.data.uv_layers.new()
+           u,v,U,V=uvbox
+           for loop,co in zip(uv.data,[(u,v),(U,v),(U,V),(u,V)]):loop.uv=co
+           o.location=(x,y,.54);return o
+          def rounded(x,y,w,h,r,z,c):
+           pts=[]
+           for cx,cy,angle in [(w/2-r,h/2-r,0),(-w/2+r,h/2-r,90),(-w/2+r,-h/2+r,180),(w/2-r,-h/2+r,270)]:
+            for j in range(10):
+             th=(angle+j*10)*math.pi/180
+             pts.append((cx+r*math.cos(th),cy+r*math.sin(th)))
+           o=poly(c,pts);o.location=(x,y,z);return o
+          def slide(o,local,base,dx,dy,n=18):
+           move(o,[(0,dx,dy),(local,dx,dy),(local+n,0,0)],base)
+           return o
+          def underline(x,y,w,z,c,base,at,d=18,h=.036):
+           # Scale from its left edge, so the trace physically grows along the surface.
+           o=poly(c,[(0,-h/2),(w,-h/2),(w,h/2),(0,h/2)])
+           o.location=(x,y,z)
+           for k,q in [(0,.001),(at,.001),(at+d,1)]:
+            o.scale.x=q;o.keyframe_insert('scale',frame=base+k+1)
+           return o
+          def arcs(x,y,rx,ry,z,c,b,at,seg=28,w=.031,u0=0,u1=math.tau):
+           for i in range(seg):
+            a=u0+(u1-u0)*i/seg;bb=u0+(u1-u0)*(i+1)/seg
+            o=line((x+rx*math.cos(a),y+ry*math.sin(a)),(x+rx*math.cos(bb),y+ry*math.sin(bb)),w,z,c)
+            start=at+i//2
+            for f,q in [(0,.001),(start,.001),(start+6,1)]:
+             o.scale.x=q;o.keyframe_insert('scale',frame=b+f+1)
+          def overline(label,x,y,w,c='ice'):
+           line((x,y),(x+w,y),.033,.78,c)
+           txt(label,x,y+.18,.79,.25,c,mono)
+          def cropped(col,box,loc,wh,z=.60):
+           o=texture(*loc,*wh,box);o.location.z=z;return o
+          def bg_paper():
+           backdrop('paper')
+           # Fine warm grooves, like a sheet resting on a moving scanner bed.
+           for i in range(26):
+            line((-9, -4.42+i*.346),(9,-4.42+i*.346),.013,-2.62,'grain')
+           poly('shadow',[(-9,-7),(9,-7),(9,-3.93),(-9,-3.22)],-2.55)
+          # Grok full film: first production packet immediately after the immutable opening.
+          def folio(x,y,z,w,h,ang,path,b,entrance=0):
+           s0=rect(x+.17,y-.16,w+.22,h+.22,z-.04,'desks',ang-.025)
+           ed=rect(x,y,w+.15,h+.15,z-.02,'cream',ang)
+           k=texture(x,y,w,h)
+           m=k.data.materials[0]
+           m.node_tree.nodes.active.image=bpy.data.images.load(str(path),check_existing=True)
+           k.location.z=z;k.rotation_euler.z=ang
+           return [s0,ed,k]
+          def mark(o,horiz,vert,b,delay=0,steps=24):
+           slide(o,delay,b,horiz,vert,steps)
+          def paper_env(col='desk'):
+           backdrop(col)
+           for j in range(52):
+            y=-5.7+j*.222
+            line((-9,y),(9,y+.79),.010,-2.62,'deskgrain' if col=='desk' else 'grain')
+          def ellipse(cx,cy,rx,ry,z,c,N=80):
+           return poly(c,[(cx+rx*math.cos(j*2*math.pi/N),cy+ry*math.sin(j*2*math.pi/N)) for j in range(N)],z)
+          def ring(cx,cy,rx,ry,th,z,c,N=72):
+           vs=[]
+           for r in (0,1):
+            for j in range(N):
+             a=math.tau*j/N
+             vs.append((cx+(rx-r*th)*math.cos(a),cy+(ry-r*th*.60)*math.sin(a),z))
+           fs=[(j,(j+1)%N,(j+1)%N+N,j+N) for j in range(N)]
+           return mesh(c,vs,fs,c)
+          def screen(x,y,z,body,width=4.4,height=3.0):
+           out=[rounded(x+.12,y-.12,width+.24,height+.24,.25,z-.15,'desks'),
+                rounded(x,y,width+.15,height+.15,.25,z-.10,'metal'),rounded(x,y,width,height,.22,z-.07,'ink'),
+                rounded(x,y,width-.22,height-.22,.19,z-.03,'screen'),
+                rounded(x,y+.69,width-.66,.49,.11,z+.009,'mist'),
+                txt(body,x-width*.39,y+.62,z+.049,.35,'ink',bold,width*.78)]
+           out += [rect(x-.10+k*.46,y-.69,.33,.06,z+.042,'newstext') for k in range(-2,3)]
+           return out
+          def tag(text,x=-6.93,y=3.63,color='ice'):
+           txt(text,x,y,.81,.28,color,mono)
+          def head(a,x=-6.95,y=2.04,color='cream',width=11.2):
+           return txt(a,x,y,.85,.98,color,bold,width)
+          def reveal(o,b,dx,dy,at=0,d=23):
+           move(o,[(0,dx,dy),(at,dx,dy),(at+d,0,0)],b);return o
+          def real_title(title,sub,j,b,accent='ice'):
+           bx=-3.87 if j%2==0 else 3.78
+           rect(bx,-3.18,7.23,1.36,.42,'deep',-.012)
+           head(title,bx-3.40,-3.04,'cream',6.9)
+           txt(sub,bx-3.37,-3.57,.79,.27,accent,mono,6.8)
+          def bands(x,y,n,w,z,c='newstext',dy=.37):
+           out=[]
+           for j in range(n):
+            a=w-(j*j%7)*w*.028
+            out.append(rect(x+a/2,y-j*dy,a,.075,z,c))
+           return out
+          def scene(i):
+           setup(i);b=bounds[i]
+           if i==0:
+            real_title('Three things to watch','ILLUSTRATIVE FOOTAGE',i,b)
+           elif i==1:
+            paper_env('desk')
+            tag('WATCH 01  /  THE TRAINING EVIDENCE',color='ice')
+            head('What went into the model?',y=2.39,width=14.44)
+            for j in range(13):
+             x=1.84+.10*j;y=-.87+.066*j;z=.21+j*.009
+             p0=rect(x,y,7.27,3.55,z,'paper' if j%4 else 'ochre',-.12)
+             reveal(p0,b,8.10,.24,16+j*4,25)
+            txt('DATASET CONTENTS',-.63,-.44,.70,.37,'red',mono)
+            txt('Not yet established here',-6.93,-3.66,.82,.39,'cream',bold)
+           elif i==2:
+            backdrop('paper')
+            tag('WATCH 02  /  THE CLAIMED OUTPUTS',color='red')
+            head('What happened in those chats?',y=2.40,color='ink',width=14.4)
+            for j,x in enumerate([-3.65,3.72]):
+             sheet=rect(x,-.78,5.95,3.49,.33+j*.08,'cream',-.06+j*.12)
+             for o in [sheet,*bands(x-2.55,.14,7,4.90,.43+j*.08)]:reveal(o,b,-8 if j==0 else 8,.04,10+j*19,31)
+            txt('The article',-6.18,1.28,.72,.44,'red',bold)
+            txt('The answer',1.17,1.28,.72,.44,'red',bold)
+            txt('ILLUSTRATION • NOT A TEXT TRANSCRIPT',-6.93,-3.61,.80,.23,'red',mono)
+           elif i==3:
+            backdrop('deep')
+            tag('WATCH 03  /  POSSIBLE REMEDY',color='amber')
+            head('Model or retrieval?',y=2.47)
+            for j in range(4):
+             o=rounded(-3.86+j*.18,-.69+j*.14,4.94,3.21,.23,.29+j*.07,'board'+str(j))
+             reveal(o,b,-7.2,.19,13+j*6,27)
+            for j in range(7):
+             for k in range(3):
+              o=rect(-5.43+j*.53,-.01-k*.52,.24,.21,.65,'ice' if (j+k)%3 else 'amber')
+              reveal(o,b,-7.2,.19,28+(j+k)*4,18)
+            o=rect(3.84,-.67,4.78,3.40,.41,'cream',.05)
+            reveal(o,b,8.3,.12,22,32)
+            for q in bands(1.76,.04,6,4.03,.54):reveal(q,b,8.3,.12,22,32)
+            txt('WHAT CHANGES?',1.62,-2.83,.80,.33,'amber',mono)
+           elif i==4:
+            backdrop('paper')
+            tag('A SMALL CHANGE YOU’D NOTICE',color='red')
+            head('Move the source into view',y=2.40,color='ink',width=14.48)
+            for z,c,w,h in [(.21,'desks',11.61,4.22),(.27,'metal',11.36,4.10),(.36,'screen',11.07,3.85)]:
+             rounded(.0,-.71,w,h,.28,z,c)
+            rounded(1.14,-.42,7.43,1.21,.22,.52,'mist')
+            txt('Answer',-1.89,-.59,.66,.48,'ink',bold)
+            p0=rounded(2.42,-1.23,4.03,.62,.14,.64,'ice')
+            p1=txt('OPEN THE SOURCE',.67,-1.32,.68,.26,'ink',mono,3.52)
+            for o in [p0,p1]:move(o,[(0,3.94,-2),(37,3.94,-2),(96,0,0),(172,-.10,.04)],b)
+            txt('ILLUSTRATIVE DESIGN',-6.92,-3.65,.80,.23,'red',mono)
+           elif i==5:
+            real_title('See what the answer relies on','ILLUSTRATIVE FOOTAGE',i,b)
+           elif i==6:
+            real_title('Back to the closet','ILLUSTRATIVE FASHION SHOOT',i,b,'amber')
+           elif i==7:
+            real_title('Someone made the catalog','ILLUSTRATIVE FOOTAGE',i,b)
+           elif i==8:
+            paper_env('desk')
+            tag('CONVENIENCE STILL NEEDS WORK',color='ice')
+            head('Find it in seconds',y=2.45)
+            head('after someone does the work.',y=1.33,width=14.50)
+            for j,(x,s,c) in enumerate([(-4.65,'PHOTOGRAPH','ochre'),(.01,'CATALOG','paper'),(4.65,'FIND','mist')]):
+             for o in [rect(x,-1.06,4.21,1.71,.42+j*.034,c,-.07+j*.071),txt(s,x-1.70,-1.19,.61+j*.035,.35,'ink',mono,3.54)]:
+              reveal(o,b,0,-8,18+j*56,27)
+            txt('ILLUSTRATED WORKFLOW',-6.92,-3.64,.81,.26,'ice',mono)
+           elif i==9:
+            real_title('Look for the receipt','ILLUSTRATIVE FOOTAGE',i,b,'amber')
+           elif i==10:
+            backdrop('paper')
+            tag('OPEN IT. CHECK IT.',color='red')
+            head('Does the source support it?',y=2.41,color='ink',width=14.43)
+            for j,(x,lab) in enumerate([(-3.55,'What you were told'),(3.79,'What the source says')]):
+             for obj in [rect(x,-.89,5.82,3.41,.38+j*.09,'cream',-.06+j*.10),txt(lab,x-2.55,-.03,.69+j*.09,.45,'red',bold,5.02),*bands(x-2.54,-.58,5,4.80,.70+j*.09)]:
+              reveal(obj,b,-8 if j==0 else 8,.08,18+j*28,31)
+            txt('One missing detail can change the story.',-6.91,-3.67,.82,.37,'ink',bold)
+           elif i==11:
+            real_title('Who will do the next story?','ILLUSTRATIVE FOOTAGE',i,b)
+           elif i==12:
+            backdrop('deep')
+            tag('THE STORY WORTH FOLLOWING',color='amber')
+            head('Who’s still there',y=2.46)
+            head('to do the reporting?',y=1.39,width=14.45)
+            for j in range(8):
+             o=rect(3.91,-.30-j*.25,5.05-(j%3)*.51,.073,.51,'deskgrain')
+             reveal(o,b,8,0,20+j*4,24)
+            txt('AVERO',-6.89,-3.60,.79,.41,'cream',mono)
+            underline(-6.87,-3.25,4.20,.80,'ice',b,26,38)
+           for f,x,y in [(b+1,-.28,.13),(bounds[i+1],.21,-.13)]:
+            if i not in (0,5,6,7,9,11):
+             cam.location=(x,y,22);cam.rotation_euler=(-.45*y/22,.39*x/22,0)
+             cam.keyframe_insert('location',frame=f);cam.keyframe_insert('rotation_euler',frame=f)
+          for i,(a,b) in enumerate(zip(bounds,bounds[1:])):
+           if max(first,a)>=min(last,b):continue
+           scene(i)
+           for f in range(max(first,a),min(last,b)):
+            if os.getenv('STILL') and f not in [int(v) for v in os.environ['STILL'].split(',')]:continue
+            s.frame_set(f+1);s.render.filepath=str(out/f'{f:04d}.png');bpy.ops.render.render(write_still=True)
+          PY
+          cat > encode-closet.sh <<'ENCODE'
+          #!
+          set -euo pipefail
+          mkdir -p ranges
+          lo="$FIRST"; hi="$LAST"
+          base=(20411 20568 20811 21054 21238 21411 21594 21825 22097 22433 22612 22820 23085 23371)
+          names=(research no no no no news fashion catalog no book no reporter no)
+          offset=(.15 0 0 0 0 .18 .27 .10 0 .12 0 .22 0)
+          cut=(full none none none none full full full none full none full none)
+          for i in {0..12}; do
+           a=${base[$i]}; b=${base[$((i+1))]}
+           start=$(( a>lo ? a : lo )); end=$(( b<hi ? b : hi ))
+           (( start < end )) || continue
+           n=$((end-start))
+           args=(-framerate 30 -start_number "$start" -i frames/%04d.png)
+           filter=()
+           if [[ "${names[$i]}" != no ]]; then
+            st=$(awk "BEGIN{printf \"%.6f\",${offset[$i]}+($start-$a)/30}")
+            args=(-ss "$st" -i "work/staged/footage/${names[$i]}.mp4" "${args[@]}")
+            if [[ "${cut[$i]}" == inset ]]; then
+             prep='pad=1920:1080:616:208:color=0x08252c'
+            else
+             prep='scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,tpad=stop_mode=clone:stop_duration=0.25'
+            fi
+            filter=(-filter_complex_threads 2 -filter_complex "[0:v]fps=30,$prep,setsar=1,eq=contrast=1.05:saturation=1.13[bg];[bg][1:v]overlay=shortest=1:format=auto[v]" -map '[v]')
+           fi
+           printf -v path 'ranges/%05d-%05d.mp4' "$start" "$end"
+           ffmpeg -y -v error "${args[@]}" "${filter[@]}" -frames:v "$n" -r 30 -an -c:v libx264 -threads 3 -preset fast -crf 17 -pix_fmt yuv420p -colorspace bt709 -color_trc bt709 -color_primaries bt709 -movflags +faststart "$path"
+           [[ "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$path")" == "$n" ]]
+          done
+          ENCODE
+          xvfb-run -a blender -b -t 3 --python-exit-code 1 --python closet-render.py >closet.log 2>&1 || { tail -100 closet.log; exit 1; }
+          n="$((LAST-FIRST))"
+          test "$(find frames -name '*.png' | wc -l)" = "$n"
+          bash encode-closet.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-ending-range-${{ matrix.index }}
+          path: ranges/
+          if-no-files-found: error
+          retention-days: 10
+  verify:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: grok-ending-range-*
+          path: ranges
+          merge-multiple: true
+      - name: Verify own ranges and join picture in frame order
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { timeout 80 sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          python - <<'PY'
+          from pathlib import Path
+          prev=20411; files=sorted(Path("ranges").glob("*.mp4"))
+          assert len(files)>=20
+          for f in files:
+              a,b=map(int,f.stem.split("-"))
+              assert a==prev and b>a
+              prev=b
+          assert prev==23371
+          Path("concat.txt").write_text("".join(f"file '{f}'"+chr(10) for f in files))
+          PY
+          mkdir out
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -map 0:v -c:v copy -movflags +faststart out/ending-20411-23371.mp4
+          ffmpeg -v error -xerror -i out/ending-20411-23371.mp4 -f null -
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 out/ending-20411-23371.mp4)" = 2960
+          ffmpeg -y -v error -i out/ending-20411-23371.mp4 -vf "fps=1/3,scale=480:270,tile=4x5" -frames:v 1 out/ending-contact.jpg
+          sha256sum out/ending-20411-23371.mp4 >out/picture.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-ending-picture-20411-23371
+          path: out/
+          if-no-files-found: error
+          retention-days: 12
