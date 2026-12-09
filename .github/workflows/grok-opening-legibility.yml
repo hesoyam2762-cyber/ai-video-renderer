@@ -1,0 +1,129 @@
+name: AVERO Grok opening - phone legibility
+
+on:
+  push:
+    branches: [film/grok-newsroom-en]
+    paths: [.github/workflows/grok-opening-legibility.yml]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: avero-grok-phone-legibility
+  cancel-in-progress: false
+
+jobs:
+  network:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-work
+          path: work
+          run-id: 48382641780
+          github-token: ${{ github.token }}
+      - name: Apply independent phone-size graphic review and render only the changed shot
+        env:
+          GROK_SHOT: network
+          FRAME_FIRST: '1'
+          FRAME_LAST: '136'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender libgl1-mesa-dri libegl1 fonts-dejavu-core xvfb xauth
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('work/staged/grok-opening-fast-proof.py')
+          s=p.read_text()
+          a=s.index("elif shot=='network':")
+          b=s.index("elif shot=='answer':",a)
+          replacement=r'''elif shot=='network':
+           bg();camera(push=.30)
+           cap('Header',"WHAT'S AT STAKE",-5.43,2.52,.38,.31,'warm')
+           cap('Reading order','Two sides. One request.',-5.43,1.64,.38,.66,'light')
+           roles=[(-3.85,'AI COMPANY','SpaceX AI','ice'),(0,'PUBLISHER','The New\nYork Times','warm'),(3.83,'REQUESTED RELIEF','Certain\nmodels','ice')]
+           for i,(x,name,sub,color) in enumerate(roles):
+            p=group(name,x,-.44,.32);f=[1,43,86][i]
+            loc(p,[(max(1,f-1),x,-3.85,.30),(f+10,x,-.44,.32),(frames,x,-.44,.32)])
+            cube('Solid role plate',0,0,0,3.47,2.33,.16,'surface',p,.68)
+            line('Role stripe',-1.66,1.05,1.66,1.05,.14,color,width=.05,p=p)
+            cap('Role heading',name,-1.41,.63,.14,.245,color,p)
+            cap('Role subject with phone-first type',sub,-1.41,.03 if i else -.18,.14,.46,'light',p)
+           motions=[]
+           motions.append(line('Requested-relief direction',1.72,-.44,2.13,-.44,.45,'warm',width=.052))
+           motions.append(line('Direction chevron up',2.03,-.33,2.15,-.44,.45,'warm',width=.052))
+           motions.append(line('Direction chevron down',2.03,-.55,2.15,-.44,.45,'warm',width=.052))
+           for o in motions:sc(o,[(1,.01),(91,.01),(104,1),(frames,1)])
+          '''
+          p.write_text(s[:a]+replacement+s[b:])
+          PY
+          xvfb-run -a blender -b -t 4 --python work/staged/grok-opening-fast-proof.py > render.log 2>&1 || { tail -100 render.log; exit 1; }
+          tail -10 render.log
+          if grep -q '^Traceback' render.log; then cat render.log; exit 1; fi
+          test -s work/renders/network-0001-0136.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-opening-network-legible
+          path: work/renders/network-0001-0136.mp4
+          if-no-files-found: error
+          retention-days: 7
+
+  assemble:
+    needs: network
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check the base render independently until the MP4 exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/48382641780"
+          get(){ curl -fsS --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1"; }
+          for attempt in $(seq 1 36); do
+            if get "$root/artifacts?per_page=100" | jq -e '.artifacts | any(.name=="grok-opening-approval-mp4" and (.expired|not))' >/dev/null; then exit 0; fi
+            outcome="$(get "$root" | jq -r '.conclusion // ""')"
+            if [[ -n "$outcome" && "$outcome" != success ]]; then echo "Base render ended with $outcome; preserve repaired graphic and diagnose base."; exit 1; fi
+            sleep 25
+          done
+          echo "Base artifact not ready within the bounded wait."; exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-approval-mp4
+          path: base
+          run-id: 48382641780
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-network-legible
+          path: improved
+      - name: Insert only the repaired range and verify the approval MP4
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          src="$(find base -type f -name '*.mp4' -print -quit)"
+          fix="$(find improved -type f -name '*.mp4' -print -quit)"
+          test -s "$src"; test -s "$fix"; mkdir -p review
+          ffmpeg -y -v error -i "$src" -i "$fix" -filter_complex '[0:v]split=2[a][c];[a]trim=end_frame=530,setpts=PTS-STARTPTS[a0];[1:v]trim=end_frame=136,setsar=1,format=yuv420p,setpts=PTS-STARTPTS[b0];[c]trim=start_frame=666:end_frame=850,setpts=PTS-STARTPTS[c0];[a0][b0][c0]concat=n=3:v=1:a=0[v]' -map '[v]' -map 0:a:0 -r 30 -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -c:a copy -movflags +faststart 'review/Grok — opening 01.mp4'
+          out='review/Grok — opening 01.mp4'
+          ffmpeg -v error -xerror -i "$out" -f null -
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,nb_frames,duration -of json "$out" > review/final-probe.json
+          python3 - <<'PY'
+          import json
+          s=json.load(open('review/final-probe.json'))['streams']
+          v=next(x for x in s if x['codec_type']=='video');a=next(x for x in s if x['codec_type']=='audio')
+          assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))==(1920,1080,'30/1',850),v
+          assert a['codec_name']=='aac' and abs(float(v['duration'])-float(a['duration']))<.12,(v,a)
+          PY
+          ffmpeg -y -v error -i "$out" -vf 'fps=1/2,scale=384:216,tile=4x4' -frames:v 1 review/contact-review.jpg
+          ffmpeg -nostats -hide_banner -i "$out" -vf 'blackdetect=d=.12:pix_th=.045' -af 'ebur128=peak=true' -f null - 2>review/final-audit.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-opening-approval-phone-verified
+          path: review/
+          if-no-files-found: error
+          retention-days: 7
