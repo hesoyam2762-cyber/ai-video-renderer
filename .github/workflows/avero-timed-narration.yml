@@ -1,6 +1,9 @@
 name: AVERO timed Google narration
 
 on:
+  push:
+    branches: [film/grok-newsroom-en]
+    paths: [.github/workflows/avero-timed-narration.yml]
   workflow_dispatch:
     inputs:
       film:
@@ -11,7 +14,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: avero-timed-narration-${{ inputs.film }}
+  group: avero-timed-narration-${{ inputs.film || 'grok-newsroom-en' }}
   cancel-in-progress: false
 
 jobs:
@@ -19,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      FILM: ${{ inputs.film }}
+      FILM: ${{ inputs.film || 'grok-newsroom-en' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -48,7 +51,7 @@ jobs:
       - name: Save narration before alignment
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.film }}-avero-raw-narration
+          name: ${{ inputs.film || 'grok-newsroom-en' }}-avero-raw-narration
           path: |
             build/voice.wav
             build/narration.json
@@ -60,13 +63,13 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.film }}-avero-alignment-review
+          name: ${{ inputs.film || 'grok-newsroom-en' }}-avero-alignment-review
           path: build/words.json
           if-no-files-found: ignore
           retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.film }}-avero-timed-narration
+          name: ${{ inputs.film || 'grok-newsroom-en' }}-avero-timed-narration
           path: |
             build/voice.wav
             build/narration.json
