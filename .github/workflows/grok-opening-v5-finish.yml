@@ -1,0 +1,75 @@
+name: Grok opening V5 - Assemble verified 20 ranges
+on:
+  push:
+    branches: [film/grok-newsroom-en]
+    paths: [.github/workflows/grok-opening-v5-finish.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-grok-opening-v5-finish
+  cancel-in-progress: false
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-work
+          path: work
+          run-id: 48382641780
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: grok-v5-shard-*
+          path: chunks
+          merge-multiple: true
+          run-id: 48391711176
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-v5-shard-9
+          path: chunks
+          run-id: 48392272552
+          github-token: ${{ github.token }}
+      - name: Verify all frame ranges and assemble with the same continuous original sound mix
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { timeout 70 sudo apt-get update -qq && timeout 85 sudo apt-get install -y -qq ffmpeg; }
+          mkdir result
+          python3 - <<'PY'
+          from pathlib import Path
+          prev=0
+          files=sorted(Path('chunks').glob('*.mp4'))
+          for f in files:
+              a,b=map(int,f.stem.split('-'))
+              assert a==prev and b>a,(a,b,prev)
+              prev=b
+          assert prev==850 and len(files)>=20
+          Path('concat.txt').write_text(''.join(f"file '{f}'\\n" for f in files).replace('\\n','\n'))
+          PY
+          f='result/Grok — вступление — по референсам.mp4'
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -i work/renders/opening-mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -movflags +faststart "$f"
+          ffmpeg -v error -xerror -i "$f" -f null -
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,nb_frames,duration -of json "$f" >result/probe.json
+          python3 - <<'PY'
+          import json
+          v,a=json.load(open('result/probe.json'))['streams']
+          assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))==(1920,1080,'30/1',850),v
+          assert v['codec_name']=='h264' and a['codec_name']=='aac' and abs(float(v['duration'])-float(a['duration']))<.12,(v,a)
+          PY
+          ffmpeg -y -v error -i "$f" -vf "fps=1/2,scale=384:216,tile=4x4" -frames:v 1 result/contact.jpg
+          ffmpeg -hide_banner -nostats -i "$f" -vf "blackdetect=d=.12:pix_th=.045" -af "ebur128=peak=true" -f null - 2>result/audit.log
+          sha256sum "$f" >result/sha256.txt
+          small='result/Grok — первые 28 секунд — по референсам.mp4'
+          ffmpeg -y -v error -i "$f" -map 0:v:0 -map 0:a:0 -c:v libx264 -preset fast -crf 18 -maxrate 4500k -bufsize 4500k -threads 4 -pix_fmt yuv420p -c:a copy -movflags +faststart "$small"
+          test "$(stat -c %s "$small")" -lt 20971520
+          ffmpeg -v error -xerror -i "$small" -f null -
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,nb_frames,duration -of json "$small" >result/chat-probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-opening-v5-finish-approval
+          path: result/
+          retention-days: 7
+          if-no-files-found: error
