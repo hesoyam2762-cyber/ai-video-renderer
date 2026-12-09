@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: avero-timed-narration-${{ inputs.film || github.ref_name }}
+  group: avero-timed-narration-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
