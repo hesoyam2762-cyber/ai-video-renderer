@@ -48,6 +48,9 @@ jobs:
               film = m[1]
               root = Path("films") / film
               payload = json.loads((root / "requests/github-actions.json").read_text())
+              rid = payload.pop("request_id", "")
+              if type(rid) is not str or not re.fullmatch(r"[a-zA-Z0-9._-]{1,64}", rid):
+                  raise SystemExit("Missing or invalid request ID")
               stage = payload.get("stage")
               if not (root / "narration/sections.json").is_file():
                   raise SystemExit("Missing locked narration script")
