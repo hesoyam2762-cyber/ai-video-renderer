@@ -1,0 +1,143 @@
+name: Grok opening - verified faster document render
+
+on:
+  push:
+    branches: [film/grok-newsroom-en]
+    paths: [.github/workflows/grok-opening-document-fast.yml]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: avero-grok-fast-document
+  cancel-in-progress: false
+
+jobs:
+  document:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - { first: 1, last: 43 }
+          - { first: 44, last: 86 }
+          - { first: 87, last: 128 }
+          - { first: 129, last: 169 }
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-work
+          path: work
+          run-id: 48382641780
+          github-token: ${{ github.token }}
+      - name: Render the packed source page with the tested Blender texture mode
+        env:
+          GROK_SHOT: relief
+          FRAME_FIRST: ${{ matrix.first }}
+          FRAME_LAST: ${{ matrix.last }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender libgl1-mesa-dri libegl1 fonts-dejavu-core xvfb xauth
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('work/staged/grok-opening-fast-proof.py')
+          s=p.read_text()
+          a="s.render.engine='BLENDER_WORKBENCH' if shot!='relief' else 'CYCLES'"
+          b="if shot=='relief': s.cycles.samples=24; s.cycles.use_denoising=False"
+          assert a in s and b in s
+          replacement="""s.render.engine='BLENDER_WORKBENCH'
+          if shot=='relief':
+           s.display.render_aa='FXAA'
+           sh=s.display.shading; sh.light='STUDIO'; sh.color_type='TEXTURE'; sh.show_shadows=False; sh.show_cavity=True; sh.show_object_outline=False
+           source=bpy.data.materials['the exact original relief page']
+           source.node_tree.nodes.active=next(n for n in source.node_tree.nodes if n.type=='TEX_IMAGE')"""
+          p.write_text(s.replace(a,replacement).replace(b,""))
+          PY
+          blender -b -t 4 --python work/staged/relief-layout.py
+          xvfb-run -a blender -b work/staged/relief-preflight.blend -t 4 --python work/staged/grok-opening-fast-proof.py 2>&1 | tee render.log
+          if grep -q '^Traceback' render.log; then exit 1; fi
+          mkdir -p out
+          printf -v part 'relief-%04d-%04d.mp4' "$FRAME_FIRST" "$FRAME_LAST"
+          test -s "work/renders/$part"
+          cp "work/renders/$part" out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-fast-document-${{ matrix.first }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+
+  assemble:
+    needs: document
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-work
+          path: work
+          run-id: 48382641780
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-shot-feed
+          path: work/renders
+          run-id: 48381033990
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-shot-wardrobe_type
+          path: work/renders
+          run-id: 48381033990
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-shot-answer
+          path: work/renders
+          run-id: 48381033990
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-shot-press_type
+          path: work/renders
+          run-id: 48381033990
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: grok-opening-network-legible
+          path: work/renders
+          run-id: 48383959970
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: grok-fast-document-*
+          path: work/renders
+          merge-multiple: true
+      - name: Assemble verified frames, original pictures and continuous mix
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          (
+            cd work/renders
+            for f in relief-0001-0043.mp4 relief-0044-0086.mp4 relief-0087-0128.mp4 relief-0129-0169.mp4; do printf "file '%s'\n" "$f"; done > relief-list.txt
+            ffmpeg -y -v error -f concat -safe 0 -i relief-list.txt -an -c:v copy relief-0001-0169.mp4
+          )
+          curl -fLSs --retry 2 --max-time 60 -o work/staged/plates/wardrobe-source.mp4 'https://videos.pexels.com/video-files/5743177/5743177-uhd_4096_2160_25fps.mp4'
+          curl -fLSs --retry 2 --max-time 85 -o work/staged/plates/press-source.mp4 'https://videos.pexels.com/video-files/29975893/12863418_3840_2160_24fps.mp4'
+          bash work/staged/assemble_grok_opening.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grok-opening-approval-phone-verified
+          path: |
+            work/renders/Grok — opening 01.mp4
+            work/renders/contact-review.jpg
+            work/renders/final-audit.log
+            work/renders/final-probe.json
+          if-no-files-found: error
+          retention-days: 7
