@@ -7,7 +7,7 @@ on:
       - Video skeleton - voice, render, deliver
       - AVERO Grok opening - proof render
       - AVERO API launcher
-    types: [completed]
+    types: [requested, in_progress, completed]
     branches: ['film/*']
 
 permissions:
@@ -15,8 +15,81 @@ permissions:
   contents: read
 
 jobs:
+  watch:
+    if: github.event.workflow_run.head_repository.full_name == github.repository && (github.event.action == 'requested' || (github.event.action == 'in_progress' && github.event.workflow_run.run_attempt > 1))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    concurrency:
+      group: avero-watch-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+      cancel-in-progress: false
+    steps:
+      - name: Watch the running stage every 60 seconds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, time, urllib.error, urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+          ev=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["workflow_run"]
+          rid=int(ev["id"]); repo=os.environ["GITHUB_REPOSITORY"]
+          endpoint=f'{os.environ["GITHUB_API_URL"]}/repos/{repo}/actions/runs/{rid}'
+          headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"}
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=15) as f:
+                  return json.load(f)
+          seen=None; last_change=time.monotonic(); began=last_change; warned=set(); last=None; outcome=0
+          deadline=began+110*60
+          while time.monotonic()<deadline:
+              before=time.monotonic()
+              try:
+                  run=get(endpoint); jobs=get(endpoint+"/jobs?per_page=100")["jobs"]
+              except (OSError,ValueError,KeyError) as err:
+                  print(f"Status read failed: {type(err).__name__}; checking again.")
+                  if time.monotonic()-last_change>=5*60 and "api_unavailable" not in warned:
+                      print("::warning::GitHub API status unavailable for five minutes.")
+                      warned.add("api_unavailable")
+                  time.sleep(max(1,60-(time.monotonic()-before))); continue
+              states=[(j["id"],j["name"],j["status"],j.get("conclusion"),[(s["number"],s["status"],s.get("conclusion")) for s in j.get("steps") or []]) for j in jobs]
+              fingerprint=(run["status"],run.get("conclusion"),states)
+              if fingerprint!=seen:
+                  seen=fingerprint; last_change=time.monotonic();warned.clear()
+                  print(datetime.now(timezone.utc).isoformat(),run["status"],[(j[1],j[2],j[3]) for j in states])
+              missing=int(time.monotonic()-last_change)
+              last=dict(run_id=rid,run_url=run["html_url"],status=run["status"],conclusion=run.get("conclusion"),last_change_seconds=missing,jobs=[dict(id=j[0],name=j[1],status=j[2],conclusion=j[3],steps=j[4]) for j in states])
+              Path("avero-live-status.json").write_text(json.dumps(last,indent=2))
+              bad=[j[1] for j in states if j[3] in ("failure","timed_out","startup_failure","action_required")]
+              if bad and "stage_failure" not in warned:
+                  print(f"::warning::Failed jobs detected before the full run completed: {', '.join(bad)}")
+                  warned.add("stage_failure")
+                  with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as summary:
+                      summary.write(f"Run {rid}: at least one stage failed while other stages may still be active. Inspect its log before any retry.\n")
+              if run["status"]=="completed":
+                  outcome=0; break
+              if run["status"] in ("queued","waiting","pending","requested") and missing>=12*60 and "queue" not in warned:
+                  print("::warning::Run has stayed in queue for 12 minutes without change.")
+                  warned.add("queue")
+              if run["status"]=="in_progress" and missing>=18*60 and "stale" not in warned:
+                  print("::warning::No status or step change for 18 minutes; inspect current job and its timeout.")
+                  warned.add("stale")
+              time.sleep(max(1,60-(time.monotonic()-before)))
+          else:
+              print(f"::warning::Run {rid} still not terminal after the watchdog window; inspect before restarting.")
+              outcome=1
+          if last is None:
+              Path("avero-live-status.json").write_text(json.dumps({"run_id":rid,"status":"unknown"}))
+          raise SystemExit(outcome)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: avero-watchdog-status
+          path: avero-live-status.json
+          if-no-files-found: warn
+          retention-days: 7
+
   report:
-    if: github.event.workflow_run.head_repository.full_name == github.repository
+    if: github.event.action == 'completed' && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
