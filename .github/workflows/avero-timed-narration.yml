@@ -2,8 +2,8 @@ name: AVERO timed Google narration
 
 on:
   push:
-    branches: [film/grok-newsroom-en]
-    paths: [.github/workflows/avero-timed-narration.yml]
+    branches: ['film/*']
+    paths: ['films/*/narration/request-run.txt']
   workflow_dispatch:
     inputs:
       film:
@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: avero-timed-narration-${{ inputs.film || 'grok-newsroom-en' }}
+  group: avero-timed-narration-${{ inputs.film || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -22,7 +22,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      FILM: ${{ inputs.film || 'grok-newsroom-en' }}
+      FILM: ${{ inputs.film }}
+      WORKFLOW_EVENT: ${{ github.event_name }}
+      WORKFLOW_REF: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -31,8 +33,16 @@ jobs:
       - name: Validate input path
         run: |
           set -euo pipefail
+          if [[ "$WORKFLOW_EVENT" == push ]]; then
+            [[ "$WORKFLOW_REF" == film/* ]]
+            FILM="${WORKFLOW_REF#film/}"
+          fi
           [[ "$FILM" =~ ^[a-z0-9][a-z0-9-]{0,80}$ ]]
           test -s "films/$FILM/narration/sections.json"
+          if [[ "$WORKFLOW_EVENT" == push ]]; then
+            test -s "films/$FILM/narration/request-run.txt"
+          fi
+          echo "FILM=$FILM" >> "$GITHUB_ENV"
       - name: Install alignment dependencies
         run: |
           set -euo pipefail
@@ -64,7 +74,7 @@ jobs:
       - name: Save narration before alignment
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.film || 'grok-newsroom-en' }}-avero-raw-narration
+          name: ${{ env.FILM }}-avero-raw-narration
           path: |
             build/voice.wav
             build/narration.json
@@ -76,13 +86,13 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.film || 'grok-newsroom-en' }}-avero-alignment-review
+          name: ${{ env.FILM }}-avero-alignment-review
           path: build/words.json
           if-no-files-found: ignore
           retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.film || 'grok-newsroom-en' }}-avero-timed-narration
+          name: ${{ env.FILM }}-avero-timed-narration
           path: |
             build/voice.wav
             build/narration.json
