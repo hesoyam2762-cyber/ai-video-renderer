@@ -105,6 +105,10 @@ def request_audio(key: str, model: str, voice: str, style: str, text: str) -> by
                 raise RuntimeError("Gemini response is not a WAV file")
             return audio
         except (urllib.error.URLError, urllib.error.HTTPError, RuntimeError, ValueError) as exc:
+            if isinstance(exc, urllib.error.HTTPError) and exc.code == 429:
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                hint = f"; retry after {retry_after}" if retry_after and retry_after.isdigit() else ""
+                raise RuntimeError(f"Gemini TTS rate limit (HTTP 429){hint}; existing audio checkpoints retained") from exc
             last_error = exc
             if attempt < 3:
                 time.sleep(2 ** (attempt - 1))
@@ -152,19 +156,42 @@ def main() -> int:
     parser.add_argument("--sections", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--metadata", type=Path, required=True)
+    parser.add_argument("--checkpoints", type=Path)
     parser.add_argument("--model", default="gemini-3.8-flash-tts")
     parser.add_argument("--voice", default="Algenib")
     args = parser.parse_args()
 
     key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
-        raise SystemExit("GEMINI_API_KEY is not set")
 
     sections, style = read_sections(args.sections)
     audio_parts: list[bytes] = []
     part_records: list[dict[str, object]] = []
     for index, section in enumerate(sections, start=1):
-        audio = request_audio(key, args.model, args.voice, style, section)
+        identity = sha256(json.dumps([args.model, args.voice, style, section], ensure_ascii=False).encode("utf-8"))
+        checkpoint = (args.checkpoints / f"{index:03d}-{identity}.wav") if args.checkpoints else None
+        audio = None
+        if checkpoint and checkpoint.is_file():
+            try:
+                cached = checkpoint.read_bytes()
+                _, _, cached_duration = wav_info(cached)
+                if cached_duration > 0:
+                    audio = cached
+                    print(f"Restored validated audio checkpoint for section {index}", flush=True)
+            except (OSError, EOFError, wave.Error):
+                pass
+        if audio is None:
+            if not key:
+                raise SystemExit("GEMINI_API_KEY is not set")
+            audio = request_audio(key, args.model, args.voice, style, section)
+            _, _, duration = wav_info(audio)
+            if not duration:
+                raise RuntimeError(f"Empty audio in part {index}")
+            if checkpoint:
+                checkpoint.parent.mkdir(parents=True, exist_ok=True)
+                temporary = checkpoint.with_suffix(".tmp")
+                temporary.write_bytes(audio)
+                temporary.replace(checkpoint)
+            print(f"Generated and verified audio for section {index}", flush=True)
         _, _, duration = wav_info(audio)
         audio_parts.append(audio)
         part_records.append(
