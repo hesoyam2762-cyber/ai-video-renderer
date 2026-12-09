@@ -43,11 +43,24 @@ jobs:
           python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
       - name: Check WAV decoding before requesting Google narration
         run: python scripts/align_avero_narration.py --preflight
+      - name: Restore completed narration sections
+        uses: actions/cache/restore@v4
+        with:
+          path: build/tts-checkpoints
+          key: avero-tts-v1-${{ env.FILM }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            avero-tts-v1-${{ env.FILM }}-
       - name: Generate the locked Google Gemini Algenib voice
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python scripts/generate_gemini_tts.py --sections "films/$FILM/narration/sections.json" --output build/voice.wav --metadata build/narration.json --voice Algenib
+          python scripts/generate_gemini_tts.py --sections "films/$FILM/narration/sections.json" --output build/voice.wav --metadata build/narration.json --voice Algenib --checkpoints build/tts-checkpoints
+      - name: Save completed narration sections
+        if: ${{ !cancelled() && hashFiles('build/tts-checkpoints/*.wav') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: build/tts-checkpoints
+          key: avero-tts-v1-${{ env.FILM }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Save narration before alignment
         uses: actions/upload-artifact@v4
         with:
