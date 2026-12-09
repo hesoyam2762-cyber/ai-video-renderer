@@ -361,10 +361,9 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libgl1-mesa-dri libegl1 libxi6 libxrender1 libxxf86vm1 libxkbcommon0 fonts-dejavu-core xvfb xauth
-          curl -fLSs --retry 2 --max-time 140 -o blender.tar.xz https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
-          tar -xf blender.tar.xz
-          BL="./blender-4.3.2-linux-x64/blender"
+          sudo apt-get install -y -qq blender libgl1-mesa-dri libegl1 libxi6 libxrender1 libxxf86vm1 libxkbcommon0 fonts-dejavu-core xvfb xauth
+          BL="$(command -v blender)"
+          "$BL" --version | head -n 1
           if [[ "$GROK_SHOT" == relief ]]; then
             "$BL" -b -t 4 --python work/staged/relief-layout.py
             "$BL" -b work/staged/relief-preflight.blend -t 4 --python work/staged/grok-opening-fast-proof.py > render.log 2>&1 || { tail -80 render.log; exit 1; }
