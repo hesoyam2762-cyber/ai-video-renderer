@@ -54,6 +54,8 @@ jobs:
           filtered=[]
           for w in timing['words']:
               start,end=w['start'],w['end']
+              if start is None or end is None:
+                  continue
               for a,b,o in offsets:
                   if end>a and start<b and (a-.15)<=start:
                       filtered.append(dict(w,start=round(o+max(0,start-a),3),end=round(o+min(b-a,end-a),3)))
