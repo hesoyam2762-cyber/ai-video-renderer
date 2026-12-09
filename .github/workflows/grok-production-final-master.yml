@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: grok-production-final-master
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   ready:
     runs-on: ubuntu-24.04
@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > sources.json <<'JSON'
-          [[0,850,48392272552,"grok-opening-v5-recovery-approval","Grok — вступление — по референсам.mp4"],[850,1879,48394574827,"grok-filing-picture-00850-01879","filing-00850-01879.mp4"],[1879,3678,48398087814,"grok-closet-rights-picture-01879-03678","closet-01879-03678.mp4"],[3678,4409,48396342090,"grok-paths-picture-03678-04409","paths-03678-04409.mp4"],[4409,6173,48398423330,"grok-training-rights-picture-04409-06173","training-04409-06173.mp4"],[6173,8171,48397624642,"grok-score-picture-06173-08171","score-06173-08171.mp4"],[8171,9505,48399046149,"grok-remedy-picture-08171-09505","remedy-08171-09505.mp4"],[9505,11554,48399190994,"grok-bartz-picture-09505-11554","bartz-09505-11554.mp4"],[11554,14080,48399478070,"grok-pew-picture-11554-14080","pew-11554-14080.mp4"],[14080,16102,48399729467,"grok-local-picture-14080-16102","local-14080-16102.mp4"],[16102,18319,48399913951,"grok-leverage-picture-16102-18319","leverage-16102-18319.mp4"],[18319,20411,48400196141,"grok-verification-picture-18319-20411","verification-18319-20411.mp4"],[20411,23371,48400320008,"grok-ending-picture-20411-23371","ending-20411-23371.mp4"]]
+          [[0,850,48392272552,"grok-opening-v5-recovery-approval","Grok — вступление — по референсам.mp4"],[850,1879,48394574827,"grok-filing-picture-00850-01879","filing-00850-01879.mp4"],[1879,3678,48398087814,"grok-closet-rights-picture-01879-03678","closet-01879-03678.mp4"],[3678,4409,48396342090,"grok-paths-picture-03678-04409","paths-03678-04409.mp4"],[4409,6173,48398423330,"grok-training-rights-picture-04409-06173","training-04409-06173.mp4"],[6173,8171,48401146948,"grok-score-recovery-picture-06173-08171","score-06173-08171.mp4"],[8171,9505,48399046149,"grok-remedy-picture-08171-09505","remedy-08171-09505.mp4"],[9505,11554,48399190994,"grok-bartz-picture-09505-11554","bartz-09505-11554.mp4"],[11554,14080,48399478070,"grok-pew-picture-11554-14080","pew-11554-14080.mp4"],[14080,16102,48399729467,"grok-local-picture-14080-16102","local-14080-16102.mp4"],[16102,18319,48401117079,"grok-leverage-recovery-picture-16102-18319","leverage-16102-18319.mp4"],[18319,20411,48400196141,"grok-verification-picture-18319-20411","verification-18319-20411.mp4"],[20411,23371,48400320008,"grok-ending-picture-20411-23371","ending-20411-23371.mp4"]]
           JSON
           python -u - <<'PY'
           import json,os,time,urllib.request
