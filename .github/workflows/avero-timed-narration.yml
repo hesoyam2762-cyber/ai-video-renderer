@@ -45,8 +45,25 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python scripts/generate_gemini_tts.py --sections "films/$FILM/narration/sections.json" --output build/voice.wav --metadata build/narration.json --voice Algenib
+      - name: Save narration before alignment
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.film }}-avero-raw-narration
+          path: |
+            build/voice.wav
+            build/narration.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Align the actual spoken words to the locked script
         run: python scripts/align_avero_narration.py build/voice.wav "films/$FILM/narration/sections.json" build/words.json
+      - name: Save alignment diagnostics if alignment needs review
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.film }}-avero-alignment-review
+          path: build/words.json
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.film }}-avero-timed-narration
