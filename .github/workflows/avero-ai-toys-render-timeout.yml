@@ -1,0 +1,125 @@
+name: AVERO AI Toys / recovery of two timed-out Blender ranges
+on:
+  push:
+    branches: [film/ai-toys-full-en]
+    paths: [.github/workflows/avero-ai-toys-render-timeout.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-ai-toys-visual-timeout-recovery
+  cancel-in-progress: false
+jobs:
+  render:
+    name: frames / ${{ matrix.shard }}.${{ matrix.split }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [5,13]
+        split: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate frame plan
+        run: python films/ai-toys-full-en/verify_ranges.py films/ai-toys-full-en/timeline.json ${{ matrix.shard }}
+      - name: Select bounded subrange
+        run: |
+          set -euo pipefail
+          count=$((LAST-FIRST+1))
+          k=${{ matrix.split }}
+          lo=$((FIRST+count*k/8))
+          hi=$((FIRST-1+count*(k+1)/8))
+          printf 'FIRST=%d\nLAST=%d\n' "$lo" "$hi" >> "$GITHUB_ENV"
+      - name: Pin Blender and stage licensed assets
+        env:
+          AVERO_ROOT: ${{ github.workspace }}/films/ai-toys-full-en
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri ffmpeg fonts-dejavu-core poppler-utils
+          path=Blender4.3/blender-4.3.2-linux-x64.tar.xz
+          ok=0
+          for mirror in https://download.blender.org/release https://ftp.halifax.rwth-aachen.de/blender/release https://mirrors.dotsrc.org/blender/release; do
+            if curl -LfsS --retry 2 --max-time 120 "$mirror/$path" -o /tmp/blender.tar.xz && printf '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  /tmp/blender.tar.xz\n' | sha256sum --check; then ok=1; break; fi
+          done
+          test "$ok" = 1
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          python "$AVERO_ROOT/prepare_visuals.py"
+      - name: Render only assigned frames
+        env:
+          AVERO_ROOT: ${{ github.workspace }}/films/ai-toys-full-en
+          SAMPLES: '4'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          OUTPUT: frames/f_
+        run: |
+          set -euo pipefail
+          mkdir -p frames range
+          xvfb-run -a /tmp/blender-4.3.2-linux-x64/blender -b --factory-startup --threads 3 --python-exit-code 1 --python "$AVERO_ROOT/render_part.py" | tee /tmp/blender-render.log
+          expected=$((LAST - FIRST + 1))
+          test "$(find frames -name 'f_*.png' | wc -l)" -eq "$expected"
+          ffmpeg -hide_banner -loglevel error -y -framerate 30 -start_number "$FIRST" -i 'frames/f_%04d.png' -frames:v "$expected" -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -video_track_timescale 30000 -movflags +faststart "range/vis-${SHARD}.mp4"
+          count="$(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 "range/vis-${SHARD}.mp4")"
+          test "$count" = "$expected"
+          printf '{"shard": "%s", "first_frame": %s, "last_frame": %s, "frames": %s}\n' "$SHARD" "$FIRST" "$LAST" "$count" > "range/vis-${SHARD}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: subpicture-${{ matrix.shard }}-${{ matrix.split }}
+          path: range/
+          if-no-files-found: error
+          retention-days: 7
+  merge:
+    name: Reassemble two original frame ranges
+    needs: [render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: subpicture-*
+          path: parts
+      - name: Verify the frame sequence before joining
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq ffmpeg
+          python - <<'PY'
+          import json, pathlib, subprocess
+          p=pathlib.Path
+          for i in [5,13]:
+              s=f'{i:02d}'
+              start=22239*i//20+1
+              end=22239*(i+1)//20
+              expected=start
+              files=[]
+              for k in range(8):
+                  root=p(f'parts/subpicture-{i}-{k}')
+                  clip=(root/f'vis-{s}.mp4').resolve()
+                  m=json.loads((root/f'vis-{s}.json').read_text())
+                  assert m['first_frame']==expected and m['frames']==m['last_frame']-m['first_frame']+1
+                  expected=m['last_frame']+1
+                  files.append("file '"+str(clip)+"'\n")
+              assert expected==end+1
+              plan=p(f'list-{s}.txt')
+              plan.write_text(''.join(files))
+              out=p(f'joined-{i}')
+              out.mkdir()
+              clip=out/f'vis-{s}.mp4'
+              subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(plan),'-c','copy','-video_track_timescale','30000','-movflags','+faststart',str(clip)],check=True)
+              count=int(subprocess.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=nb_frames','-of','csv=p=0',str(clip)]))
+              assert count==end-start+1
+              clip.with_suffix('.json').write_text(json.dumps({'shard':s,'first_frame':start,'last_frame':end,'frames':count}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: picture-5
+          path: joined-5/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: picture-13
+          path: joined-13/
+          if-no-files-found: error
+          retention-days: 7
