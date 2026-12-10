@@ -162,6 +162,12 @@ if __name__=='__main__':
   if sample:
    s.render.image_settings.file_format='PNG';s.render.filepath=str(D/'parts'/f'{idx:02d}-{shot["mode"]}.png')
    bpy.ops.render.render(write_still=True)
-  else:bpy.ops.render.render(animation=True)
+  else:
+   bpy.ops.render.render(animation=True)
+   target=D/'parts'/f'{key}.mp4'
+   if not target.is_file():
+    patterns=[p for p in (D/'parts').glob(key+'*') if p.is_file()]
+    if len(patterns)!=1: raise RuntimeError(f'Unexpected Blender movie filenames: {patterns}')
+    patterns[0].replace(target)
   audit.append([lo,hi,shot['id'],shot['mode']])
  Path('parts/index.json').write_text(json.dumps(audit))
