@@ -18,9 +18,8 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, time, urllib.parse, urllib.request, collections
-          evt = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
-          isrender = any('requests/render.json' in f for c in evt.get('commits',[]) for f in c.get('added',[])+c.get('modified',[]))
-          stage = 'AVERO AI power Blender' if isrender else 'AVERO AI power corrected Ohio Google narration'
+          target = 48658573779
+          stage = 'AVERO AI power Blender'
           last = {}
           api = 'https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY'] + '/actions/'
           h = {'Authorization': 'Bearer '+os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'}
@@ -28,8 +27,9 @@ jobs:
               with urllib.request.urlopen(urllib.request.Request(api+path, headers=h), timeout=25) as x: return json.load(x)
           for attempt in range(69):
               try:
-                  runs = get('runs?'+urllib.parse.urlencode({'branch':'film/ai-power-bill','per_page':30}))['workflow_runs']
-                  row = next((r for r in runs if r['name']==stage and (not isrender or r['head_sha']==os.environ['GITHUB_SHA'])),None)
+                  row = get(f'runs/{target}')
+                  if row.get('name')!=stage or row.get('head_branch')!='film/ai-power-bill':
+                      raise SystemExit('Incorrect render target')
                   if not row:
                       print('Waiting for dispatch: '+stage, flush=True)
                   else:
