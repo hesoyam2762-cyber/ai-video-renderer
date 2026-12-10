@@ -8,7 +8,7 @@ permissions:
   actions: read
 concurrency:
   group: avero-ai-toys-intro-combine
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   combine:
     runs-on: ubuntu-24.04
@@ -22,11 +22,11 @@ jobs:
           set -euo pipefail
           for i in $(seq 1 20); do
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/48495650509" > first.json
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/48497468614" > recovery.json
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/48500143114" > recovery.json
             cat first.json recovery.json | jq -c '{id,status,conclusion}'
             if jq -e '.status == "completed"' first.json >/dev/null && jq -e '.status == "completed"' recovery.json >/dev/null; then
               gh api "repos/$GITHUB_REPOSITORY/actions/runs/48495650509/artifacts?per_page=100" > first-artifacts.json
-              gh api "repos/$GITHUB_REPOSITORY/actions/runs/48497468614/artifacts?per_page=100" > recovery-artifacts.json
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/48500143114/artifacts?per_page=100" > recovery-artifacts.json
               python3 - <<'PY'
           import json, pathlib
           first={x['name'] for x in json.load(open('first-artifacts.json'))['artifacts'] if not x['expired']}
@@ -51,7 +51,7 @@ jobs:
         with:
           name: segment-19
           path: recovery
-          run-id: 48497468614
+          run-id: 48500143114
           github-token: ${{ github.token }}
       - name: Assemble and verify
         run: |
