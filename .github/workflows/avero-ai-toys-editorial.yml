@@ -1,0 +1,40 @@
+name: AVERO AI Toys / concrete visual revision
+on:
+  push:
+    branches: [film/ai-toys-full-en]
+    paths: [.github/workflows/avero-ai-toys-editorial.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  finish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48539959251
+          name: ai-toys-master
+          path: base
+      - name: Apply source-checked visual cuts and validate exact timing
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg fonts-dejavu-core
+          python films/ai-toys-full-en/editorial_patch.py "$(find base -name '*.mp4' -print -quit)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-toys-master
+          path: output/*1080p.mp4
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-toys-chat-parts
+          path: |
+            output/*Part*.mp4
+            output/picture-validation.json
+          if-no-files-found: error
+          retention-days: 7
