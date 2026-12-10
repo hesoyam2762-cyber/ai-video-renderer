@@ -26,8 +26,8 @@ jobs:
             sudo apt-get -o Acquire::Retries=2 -qq update
             sudo apt-get -o Acquire::Retries=2 -qq install --no-install-recommends -y ffmpeg
           fi
-          python scripts/align_avero_narration.py --preflight
           python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+          python scripts/align_avero_narration.py --preflight
           mkdir -p clean
           python films/ai-power-bill/edit/trim_locked_take.py raw/voice.wav clean/voice.wav > clean/narration.json
           python scripts/align_avero_narration.py clean/voice.wav films/ai-power-bill/narration/sections.json clean/words.json
