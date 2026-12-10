@@ -171,6 +171,8 @@ def request_audio(key: str, model: str, voice: str, style: str, text: str) -> by
             return audio
         except (urllib.error.URLError, urllib.error.HTTPError, RuntimeError, ValueError) as exc:
             last_error = exc
+            if isinstance(exc, urllib.error.HTTPError) and exc.code in (400, 401, 403, 404, 429):
+                raise RuntimeError(f'Google TTS returned HTTP {exc.code}; existing takes retained') from None
             if attempt < 3:
                 time.sleep(2 ** (attempt - 1))
     raise RuntimeError(f"Gemini TTS failed after 3 attempts: {last_error}")
@@ -230,9 +232,21 @@ def main() -> int:
     sections, style = read_sections(args.sections, group_for_avero=args.group_around_1000)
     audio_parts: list[bytes] = []
     part_records: list[dict[str, object]] = []
+    checkpoints = args.output.parent / 'takes'
+    checkpoints.mkdir(parents=True, exist_ok=True)
     for index, section in enumerate(sections, start=1):
-        audio = request_audio(key, args.model, args.voice, style, section)
-        _, _, duration = wav_info(audio)
+        identity = sha256(json.dumps([args.model, args.voice, style, section], ensure_ascii=False).encode())
+        take = checkpoints / f'{index:02d}-{identity}.wav'
+        if take.exists():
+            audio = take.read_bytes()
+            _, _, duration = wav_info(audio)
+        else:
+            audio = request_audio(key, args.model, args.voice, style, section)
+            _, _, duration = wav_info(audio)
+            temp = take.with_suffix('.tmp')
+            temp.write_bytes(audio)
+            temp.replace(take)
+        print(f'Validated take {index}: {duration:.2f} seconds', flush=True)
         audio_parts.append(audio)
         part_records.append(
             {
