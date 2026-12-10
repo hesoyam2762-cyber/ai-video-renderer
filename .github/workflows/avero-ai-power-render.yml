@@ -1,0 +1,136 @@
+name: AVERO AI power Blender
+on:
+  push:
+    branches: ['film/ai-power-bill']
+    paths: ['films/ai-power-bill/requests/render.json']
+permissions:
+  contents: read
+  actions: read
+env:
+  FILM: ai-power-bill
+  SRC: films/ai-power-bill/edit
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      sample: ${{ steps.request.outputs.sample }}
+      audio: ${{ steps.request.outputs.audio }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: request
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads(Path('films/ai-power-bill/requests/render.json').read_text())
+          assert r['mode'] in ('sample','master')
+          assert isinstance(r['audio_run'], int) and r['audio_run'] > 48653287618
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write(f"sample={int(r['mode']=='sample')}\naudio={r['audio_run']}\n")
+          PY
+  frames:
+    needs: setup
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      AVERO_SAMPLE: ${{ needs.setup.outputs.sample }}
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.setup.outputs.audio }}
+          name: ai-power-bill-avero-timed-narration
+          path: ${{ env.SRC }}/narration
+      - name: Install same Ubuntu Blender build on each worker
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -qq update
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -qq -y --no-install-recommends install blender xvfb xauth fonts-dejavu-core ffmpeg
+          blender -v | sed -n '1,3p'
+      - name: Validate exact cues and fetch only plates for this range
+        working-directory: ${{ env.SRC }}
+        run: |
+          python3 timing.py narration timing.json
+          python3 fetch_media.py "$PART"
+      - name: Render exact logical range with Blender
+        working-directory: ${{ env.SRC }}
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          MESA_GL_VERSION_OVERRIDE: '4.3'
+        run: |
+          xvfb-run -a blender -b --threads 3 --python-exit-code 17 --python blender_render.py -- "$PART"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: power-range-${{ matrix.part }}
+          path: ${{ env.SRC }}/parts
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
+  join:
+    needs: [setup, frames]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: power-range-*
+          path: ${{ env.SRC }}/all
+      - name: Assemble pre-animation reference stills
+        if: needs.setup.outputs.sample == '1'
+        working-directory: ${{ env.SRC }}
+        run: |
+          mkdir -p samples
+          find all -name '*.png' -exec cp {} samples/ \;
+          test "$(find samples -name '*.png' | wc -l)" -eq 20
+      - uses: actions/upload-artifact@v4
+        if: needs.setup.outputs.sample == '1'
+        with:
+          name: power-art-direction-stills
+          path: ${{ env.SRC }}/samples
+      - uses: actions/download-artifact@v4
+        if: needs.setup.outputs.sample == '0'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.setup.outputs.audio }}
+          name: ai-power-bill-avero-timed-narration
+          path: ${{ env.SRC }}/narration
+      - name: Check counts, preserve original mix, and make delivery files
+        if: needs.setup.outputs.sample == '0'
+        working-directory: ${{ env.SRC }}
+        run: |
+          sudo apt-get -o Acquire::Retries=2 -qq update
+          sudo apt-get -o Acquire::Retries=2 -qq install --no-install-recommends -y ffmpeg python3-numpy
+          mkdir -p render
+          for i in {1..20}; do mv "all/power-range-$i" "render/$i"; done
+          cp ../narration/sections.json .
+          python3 timing.py narration timing.json
+          /usr/bin/python3 finish.py
+      - uses: actions/upload-artifact@v4
+        if: needs.setup.outputs.sample == '0'
+        with:
+          name: AVERO-AI-Power-final-master
+          path: ${{ env.SRC }}/delivery/AVERO-AI-Power-Master.mp4
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: needs.setup.outputs.sample == '0'
+        with:
+          name: AVERO-AI-Power-chat-delivery
+          path: |
+            ${{ env.SRC }}/delivery/*-of-05.mp4
+            ${{ env.SRC }}/delivery/*.srt
+            ${{ env.SRC }}/delivery/*.json
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
