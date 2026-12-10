@@ -1,0 +1,48 @@
+name: AVERO AI power contact proof
+on:
+  push:
+    branches: ['film/ai-power-bill']
+    paths: ['.github/workflows/avero-ai-power-sample-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  photos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48655186121
+          pattern: power-range-*
+          path: art
+      - run: |
+          python3 -m pip install --disable-pip-version-check Pillow
+          python3 - <<'PY'
+          import base64, io, re
+          from pathlib import Path
+          from PIL import Image,ImageOps,ImageDraw
+          files=sorted(Path('art').rglob('*.png'),key=lambda p:p.name)
+          assert len(files)>=15
+          for n in range(0,len(files),6):
+              ss=files[n:n+6]
+              sheet=Image.new('RGB',(640,(len(ss)+1)//2*198),(10,22,47))
+              draw=ImageDraw.Draw(sheet)
+              for i,p in enumerate(ss):
+                  x,y=(i%2)*320,(i//2)*198
+                  src=ImageOps.contain(Image.open(p).convert('RGB'),(320,180))
+                  sheet.paste(src,(x,y))
+                  draw.text((x+4,y+182),p.stem,fill='white')
+              a=io.BytesIO()
+              sheet.save(a,'JPEG',quality=70,optimize=True)
+              b=base64.b64encode(a.getvalue()).decode()
+              for i in range(0,len(b),3000):
+                 print(f'AVERO_SAMPLE_{n}_{i//3000:03d}:'+b[i:i+3000])
+              sheet.save(f'contact-{n}.jpg',quality=80,optimize=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: power-visual-contacts
+          path: contact-*.jpg
+          if-no-files-found: error
