@@ -12,14 +12,13 @@ jobs:
     timeout-minutes: 85
     env:
       GH_TOKEN: ${{ github.token }}
-      EVENT_FILE: ${{ github.event_path }}
     steps:
       - name: Monitor stage and jobs over GitHub API
         shell: bash
         run: |
           python3 - <<'PY'
           import json, os, time, urllib.parse, urllib.request, collections
-          evt = json.load(open(os.environ["EVENT_FILE"]))
+          evt = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
           isrender = any('requests/render.json' in f for c in evt.get('commits',[]) for f in c.get('added',[])+c.get('modified',[]))
           stage = 'AVERO AI power Blender' if isrender else 'AVERO timed Google narration'
           last = {}
