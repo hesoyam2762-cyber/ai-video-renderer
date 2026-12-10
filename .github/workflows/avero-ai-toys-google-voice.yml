@@ -1,0 +1,101 @@
+name: AVERO AI Toys opening - Google narration
+
+on:
+  push:
+    branches: [film/ai-toys-intro-en]
+    paths: ['films/ai-toys-intro-en/narration/request-run.txt']
+  workflow_dispatch:
+    inputs:
+      film:
+        description: Film directory under films/
+        required: true
+        type: string
+
+permissions:
+  contents: read
+concurrency:
+  group: avero-timed-narration-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      FILM: ${{ inputs.film }}
+      WORKFLOW_EVENT: ${{ github.event_name }}
+      WORKFLOW_REF: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate input path
+        run: |
+          set -euo pipefail
+          if [[ "$WORKFLOW_EVENT" == push ]]; then
+            [[ "$WORKFLOW_REF" == film/* ]]
+            FILM="${WORKFLOW_REF#film/}"
+          fi
+          [[ "$FILM" =~ ^[a-z0-9][a-z0-9-]{0,80}$ ]]
+          test -s "films/$FILM/narration/sections.json"
+          if [[ "$WORKFLOW_EVENT" == push ]]; then
+            test -s "films/$FILM/narration/request-run.txt"
+          fi
+          echo "FILM=$FILM" >> "$GITHUB_ENV"
+      - name: Install alignment dependencies
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Check WAV decoding before requesting Google narration
+        run: python films/ai-toys-intro-en/narration/align.py --preflight
+      - name: Restore completed narration sections
+        uses: actions/cache/restore@v4
+        with:
+          path: build/tts-checkpoints
+          key: avero-tts-v1-${{ env.FILM }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            avero-tts-v1-${{ env.FILM }}-
+      - name: Generate the locked Google Gemini Algenib voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python films/ai-toys-intro-en/narration/generate.py --sections "films/$FILM/narration/sections.json" --output build/voice.wav --metadata build/narration.json --voice Algenib --checkpoints build/tts-checkpoints
+      - name: Save completed narration sections
+        if: ${{ !cancelled() && hashFiles('build/tts-checkpoints/*.wav') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: build/tts-checkpoints
+          key: avero-tts-v1-${{ env.FILM }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Save narration before alignment
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.FILM }}-avero-raw-narration
+          path: |
+            build/voice.wav
+            build/narration.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Align the actual spoken words to the locked script
+        run: python films/ai-toys-intro-en/narration/align.py build/voice.wav "films/$FILM/narration/sections.json" build/words.json
+      - name: Save alignment diagnostics if alignment needs review
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.FILM }}-avero-alignment-review
+          path: build/words.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.FILM }}-avero-timed-narration
+          path: |
+            build/voice.wav
+            build/narration.json
+            build/words.json
+          if-no-files-found: error
+          retention-days: 7
