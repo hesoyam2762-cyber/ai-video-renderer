@@ -9,15 +9,17 @@ cue=json.loads(Path('cue.json').read_text())
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
 s=bpy.context.scene
 s.render.engine='BLENDER_EEVEE_NEXT' if (4,2,0)<=bpy.app.version<(5,0,0) else 'BLENDER_EEVEE'
-if hasattr(s,'eevee') and hasattr(s.eevee,'taa_render_samples'): s.eevee.taa_render_samples=4
+if hasattr(s,'eevee') and hasattr(s.eevee,'taa_render_samples'): s.eevee.taa_render_samples=8
 s.render.resolution_x=1920;s.render.resolution_y=1080;s.render.resolution_percentage=50 if os.environ.get('AVERO_PREVIEW')=='1' else 100
 s.render.fps=30;s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=93
 s.render.use_persistent_data=True
-s.view_settings.view_transform='AgX';s.view_settings.exposure=.29
+s.view_settings.view_transform='AgX';s.view_settings.exposure=-.20
+try: s.view_settings.look='AgX - Medium High Contrast'
+except Exception: pass
 s.world.use_nodes=True
 world=s.world.node_tree.nodes.get('Background')
 world.inputs[0].default_value=(.24,.34,.66,1)
-world.inputs[1].default_value=.31
+world.inputs[1].default_value=.24
 def linear(h):
  a=[int(h[i:i+2],16)/255 for i in (0,2,4)]
  return tuple(x/12.92 if x<.04045 else ((x+.055)/1.055)**2.4 for x in a)
@@ -32,15 +34,16 @@ def make(n,h,rough=.3,metal=0.,coat=.3,emi=0.):
 def acrylic(n,h):
  m=make(n,h,.15,.07,.45,.07)
  p=m.node_tree.nodes.get('Principled BSDF')
- p.inputs['Alpha'].default_value=.23
- if hasattr(m,'surface_render_method'): m.surface_render_method='DITHERED'
+ p.inputs['Alpha'].default_value=.12
+ if hasattr(m,'surface_render_method'): m.surface_render_method='BLENDED'
  elif hasattr(m,'blend_method'):m.blend_method='HASHED'
  return m
 BLUE=make('Cobalt enamel','1944ED',.26,.14,.53,.06)
 DEE=make('Cobalt shadow','092074',.30,.2)
-FLOOR=make('Ultramarine stage','194BF2',.30,.14,.52,.11)
+FLOOR=make('Ultramarine stage','1238F0',.69,.035,.065,.09)
+FLOOR.node_tree.nodes.get('Principled BSDF').inputs['Specular IOR Level'].default_value=.15
 AZ=make('Pale technical blue','507CF2',.24,.24,.55)
-ICE=make('Porcelain tile','F2F3FF',.28,.04,.48,.09)
+ICE=make('Porcelain tile','F5F5FF',.43,.01,.20,.045)
 INK=make('Ink textile','101933',.34,.0,.12)
 MINT=make('Quiet mint silicone','99EDC8',.36,.0,.28,.14)
 OR=make('Active vermilion enamel','FF731F',.26,.01,.47,.23)
@@ -100,11 +103,12 @@ def tile(n,w,m=ICE):
  box('tile body',0,0,0,w,.91,.86,m,.105,a)
  box('rear mechanical base',0,.23,-.503,w-.20,.82,.22,DEE,.045,a)
  box('top marking',0,0,.433,w*.55,.025,.013,STEEL,.001,a)
- text(n,0,-.469,.005,w*.87,INK,.51,par=a)
+ text(n,0,-.494,.005,w*.91,INK,.73,par=a)
  return a
 def lid(n,cx,cy,w,d,rise):
  # Open front edge, with broad acrylic surfaces and an opaque highlight rim.
  box(n+' roof',cx,cy,rise,w,d,.065,GL,.034)
+ for yy in (cy-d/2,cy+d/2):box(n+' solid optical lip',cx,yy,rise,w,.055,.045,AZ,.025)
  for dx in [-1,1]:
   box(n+' side',cx+dx*(w/2-.052),cy,rise/2,.085,d,rise,GL,.035)
   box(n+' highlight',cx+dx*(w/2-.046),cy-d/2,rise*.55,.032,.032,rise*.9,STEEL,.013)
@@ -148,12 +152,17 @@ for i,(a,x0,xf) in enumerate(subjects):
  go(a,t_break+.28+i*.065,x0+(xf-x0)*.62,0,1.04 if i in (3,4) else .99)
  go(a,t_break+.65+i*.075,xf,0,.86)
  go(a,26.9,xf,0,.86)
-# A single band physically clips over the syllable tiles in the first state and moves away on the split.
-join=box('joining transparent seal',.16,-.478,.87,2.55,.055,.92,GL,.032)
-key(join,0,location=(.16,-.478,.87))
-key(join,t_break-.07,location=(.16,-.478,.87))
-key(join,t_break+.73,location=(.16,-.478,2.6))
-hide(join,0,t_break+.74)
+# One opaque word-face physically conceals the underlying seam until the split.
+join=root('Intact word face CHASHKU')
+box('unbroken porcelain surface',0,-.538,0,2.50,.095,.805,ICE,.086,join)
+text('ЧАШКУ',0,-.598,.005,2.24,INK,.68,par=join)
+go(join,0,-.19,0,.86)
+go(join,1.30,.16,0,.86)
+go(join,t_break-.08,.16,0,.86)
+go(join,t_break+.10,.16,-.055,.905)
+go(join,t_break+.43,.16,-.12,1.92)
+go(join,t_break+.68,.16,.13,2.68)
+hide(join,0,t_break+.69)
 blank=box('empty destination socket',5.93,0,.51,2.19,.91,.20,DARK,.16)
 for x in (4.91,6.95):
  box('slot guide',x,0,.62,.10,.95,.23,OR,.035)
@@ -181,31 +190,32 @@ more=tile('…',.76,ICE)
 go(more,22.26,9.12,0,.86);go(more,22.69,8.39,0,.86)
 hide(more,22.25,27.05)
 # Story titles are precision printing on the stage, not substitute screens.
-text('AVERO',-7.28,1.48,.275,2.33,ICE,.47,True)
-lab=text('КАК МОДЕЛЬ ПРОДОЛЖАЕТ ФРАЗУ',-.90,1.51,.275,6.94,ICE,.33,True)
+brand=text('AVERO',-6.42,-1.19,.015,2.33,ICE,.55,True)
+hide(brand,0,t_score)
+lab=text('КАК МОДЕЛЬ ПРОДОЛЖАЕТ ФРАЗУ',-.46,-1.39,.015,6.94,ICE,.43,True)
 hide(lab,0,t_break)
-lab=text('СТРОКА РАЗБИВАЕТСЯ НА ЧАСТИ',-1.10,1.49,.275,7.30,ICE,.37,True)
+lab=text('СТРОКА РАЗБИВАЕТСЯ НА ЧАСТИ',-1.10,-1.39,.015,7.30,ICE,.46,True)
 hide(lab,t_break+.62,t_score)
 lab=text('ИЛЛЮСТРАЦИЯ ВАРИАНТОВ',3.76,-4.25,.04,5.9,ICE,.29,True,is_mono=True)
 hide(lab,t_score+.30,t_choose+.50)
-lab=text('СЛЕДУЮЩИЙ ТОКЕН',4.75,1.51,.275,5.35,ICE,.37,True)
+lab=text('СЛЕДУЮЩИЙ ТОКЕН',3.85,-.96,.015,5.35,ICE,.41,True)
 hide(lab,t_choose+.63,24.10)
-lab=text('СЛЕДУЮЩИЙ ШАГ СЧИТАЕТСЯ ЗАНОВО',2.37,1.55,.27,8.75,ICE,.33,True)
+lab=text('СЛЕДУЮЩИЙ ШАГ СЧИТАЕТСЯ ЗАНОВО',-.15,-1.54,.015,8.75,ICE,.46,True)
 hide(lab,24.10,26.98)
 # Separate verification track: the output is present, but no check light is asserted.
 plate=box('verification test plate',2.63,-3.18,.245,6.85,1.1,.32,DEE,.105)
 text('ПРАВДИВОСТЬ?',2.58,-3.18,.416,5.68,ICE,.50,True)
 checkobjs=[plate]+[o for o in s.objects if o.type=='FONT' and o.data.body=='ПРАВДИВОСТЬ?']
 for o in checkobjs:hide(o,27.0)
-eye=text('ВЫБРАНО  ≠  ПРОВЕРЕНО',.72,1.72,.274,8.7,ICE,.37,True)
+eye=text('ВЫБРАНО  ≠  ПРОВЕРЕНО',.72,-1.24,.015,8.7,ICE,.50,True)
 hide(eye,27.10)
 lamp=cyl('independent question lamp',6.56,-3.08,.32,.20,.43,OR)
 hide(lamp,27.06)
 
-light('overhead softbox',(-1,-6,9),(0,0,0),1850,(.82,.9,1),9,'RECTANGLE',5)
-light('side softbox',(7,-2,7),(3,-1,0),1250,(1,.86,.72),7,'RECTANGLE',3.8)
-light('blue back strip',(-3,4,6),(0,0,0),1900,(.32,.50,1),6,'RECTANGLE',2.0)
-light('right edge',(10,5,4),(5,-1,0),620,(.74,1,1),5)
+light('overhead softbox',(-1,-6,9),(0,0,0),1220,(.84,.92,1),9,'RECTANGLE',5)
+light('side softbox',(7,-2,7),(3,-1,0),870,(1,.89,.75),7,'RECTANGLE',3.8)
+light('blue back strip',(-3,4,6),(0,0,0),1180,(.36,.52,1),6,'RECTANGLE',2.0)
+light('right edge',(10,5,4),(5,-1,0),490,(.78,1,1),5)
 camdata=bpy.data.cameras.new('AVERO travelling camera');cam=bpy.data.objects.new('Camera',camdata);s.collection.objects.link(cam);s.camera=cam
 camdata.type='ORTHO';aim=root('Camera anti-topple')
 c=cam.constraints.new('TRACK_TO'); c.target=aim;c.track_axis='TRACK_NEGATIVE_Z';c.up_axis='UP_Y'
