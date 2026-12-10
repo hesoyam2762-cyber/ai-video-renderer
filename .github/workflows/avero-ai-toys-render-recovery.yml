@@ -1,0 +1,87 @@
+name: AVERO AI Toys / recovery of failed Blender ranges
+on:
+  push:
+    branches: [film/ai-toys-full-en]
+    paths: [.github/workflows/avero-ai-toys-render-recovery.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-ai-toys-visual-recovery
+  cancel-in-progress: false
+jobs:
+  render:
+    name: frames / ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [4,8,9,11,15,19]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate frame plan
+        run: python films/ai-toys-full-en/verify_ranges.py films/ai-toys-full-en/timeline.json ${{ matrix.shard }}
+      - name: Pin Blender and stage licensed assets
+        env:
+          AVERO_ROOT: ${{ github.workspace }}/films/ai-toys-full-en
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri ffmpeg fonts-dejavu-core poppler-utils
+          path=Blender4.3/blender-4.3.2-linux-x64.tar.xz
+          ok=0
+          for mirror in https://download.blender.org/release https://ftp.halifax.rwth-aachen.de/blender/release https://mirrors.dotsrc.org/blender/release; do
+            if curl -LfsS --retry 2 --max-time 120 "$mirror/$path" -o /tmp/blender.tar.xz && printf '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  /tmp/blender.tar.xz\n' | sha256sum --check; then ok=1; break; fi
+          done
+          test "$ok" = 1
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          python "$AVERO_ROOT/prepare_visuals.py"
+      - name: Render only assigned frames
+        env:
+          AVERO_ROOT: ${{ github.workspace }}/films/ai-toys-full-en
+          SAMPLES: '4'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          OUTPUT: frames/f_
+        run: |
+          set -euo pipefail
+          mkdir -p frames range
+          xvfb-run -a /tmp/blender-4.3.2-linux-x64/blender -b --factory-startup --threads 3 --python-exit-code 1 --python "$AVERO_ROOT/render_part.py" | tee /tmp/blender-render.log
+          expected=$((LAST - FIRST + 1))
+          test "$(find frames -name 'f_*.png' | wc -l)" -eq "$expected"
+          ffmpeg -hide_banner -loglevel error -y -framerate 30 -start_number "$FIRST" -i 'frames/f_%04d.png' -frames:v "$expected" -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -video_track_timescale 30000 -movflags +faststart "range/vis-${SHARD}.mp4"
+          count="$(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 "range/vis-${SHARD}.mp4")"
+          test "$count" = "$expected"
+          printf '{"shard": "%s", "first_frame": %s, "last_frame": %s, "frames": %s}\n' "$SHARD" "$FIRST" "$LAST" "$count" > "range/vis-${SHARD}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: picture-${{ matrix.shard }}
+          path: range/
+          if-no-files-found: error
+          retention-days: 7
+  watch:
+    name: Watch recovery ranges every 120 seconds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Poll job state without waiting for completion
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 57); do
+            if ! gh api --paginate --slurp "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=50" > jobs.json; then
+              echo '::warning::GitHub status API temporarily unavailable'
+              sleep 120; continue
+            fi
+            jq -r '[.[].jobs[] | select(.name | startswith("frames / "))] | group_by(.status)[] | "\(.[0].status): \(length)"' jobs.json
+            jq -r '.[].jobs[] | select(.name | startswith("frames / ")) | select(.conclusion != null and .conclusion != "success") | "::warning::\(.name) \(.conclusion)"' jobs.json
+            if test "$(jq '[.[].jobs[] | select(.name | startswith("frames / ")) | select(.status=="completed")] | length' jobs.json)" = 6; then
+              test "$(jq '[.[].jobs[] | select(.name | startswith("frames / ")) | select(.conclusion=="success")] | length' jobs.json)" = 6
+              exit
+            fi
+            sleep 120
+          done
+          echo '::error::One or more ranges did not finish in the observation window'
+          exit 1
