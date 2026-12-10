@@ -254,6 +254,9 @@ def build(g, mode, start, end):
 
     elif mode=='requests':
         cam(15,(0,0,.48),1.3)
+        box('One shared zero ruler spans the two dates',(-.25,-2.14,.235),(9.30,.075,.05),'ice',.018)
+        for k in range(19):
+            box('Etched zero ruler tick',(-4.75+.5*k,-2.14,.265),(.017,.20 if k%4==0 else .09,.011),'grey',.002)
         for x,head,cap,d,h,c,t0 in [(-2.71,'REQUESTS','Before tariff approval','30,000 MW',2.15,orange,.20),
                                     (2.25,'SIGNED CONTRACTS','February 2026 update','5,642 MW',2.15*(5642/30000),mint,.45)]:
             page(x,.3,.18,4,3.8)
@@ -261,9 +264,9 @@ def build(g, mode, start, end):
             p=box('Magnitude on a shared MW scale',(x-.81,.11,.25+h*.5),(.48,.69,h),c,.035)
             g.scale(p,[(0,(1,1,.001)),(t0,(1,1,.001)),(t0+.21,(1,1,1))])
             g.move(p,[(0,(x-.81,.11,.25)),(t0,(x-.81,.11,.25)),(t0+.21,(x-.81,.11,.25+h*.5))])
-            word(head,(x-1.67,-1.24,.47),.19,ink)
-            word(d,(x-.7,-.49,.62),.29,ink)
-            word(cap,(x-1.67,-1.61,.34),.15,ink)
+            word(head,(x-1.72,-1.24,.47),.235,ink)
+            word(d,(x-1.10,-.49,.62),.40,ink)
+            word(cap,(x-1.72,-1.61,.38),.187,ink)
         label('AEP OHIO  /  DIFFERENT STATUSES AND DATES',-7.15,3.3,.29,'ice')
         label('THE GAP IS NOT A CANCELLATION COUNT',-7.1,-3.72,.25,orange)
 
