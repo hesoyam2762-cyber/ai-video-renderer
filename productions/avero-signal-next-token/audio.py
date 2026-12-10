@@ -13,17 +13,19 @@ if duration>29.0:
  run('ffmpeg','-hide_banner','-loglevel','error','-y','-i',raw,'-af',f'atempo={duration/28.3:.5f}','-ar',str(rate),'-ac','1','timed.wav')
 else:
  run('ffmpeg','-hide_banner','-loglevel','error','-y','-i',raw,'-ar',str(rate),'-ac','1','timed.wav')
-model=WhisperModel('base',device='cpu',compute_type='int8')
-segments,info=model.transcribe('timed.wav',language='ru',word_timestamps=True,beam_size=4,vad_filter=False)
-words=[{'word':w.word.strip(),'start':w.start,'end':w.end} for seg in segments for w in (seg.words or [])]
-assert len(words)>50, len(words)
-print('WHISPER:', ' '.join(x['word'] for x in words),flush=True)
 wanted=[('coffee',r'кофе',1,5),('tokens',r'разбива',5,10),('scores',r'оценива',10,16),('choice',r'выбира',16,23),('final',r'ответ',23,30)]
 textref=re.findall(r'[а-яё]+', (src/'voice.txt').read_text().lower())
 from difflib import SequenceMatcher
-hyp=[v for x in words for v in re.findall(r'[а-яё]+',x['word'].lower())]
-sim=SequenceMatcher(None,[w.replace('ё','е') for w in textref],[w.replace('ё','е') for w in hyp]).ratio()
-assert sim>.80, (sim,hyp)
+for mdl in ['small','medium']:
+ model=WhisperModel(mdl,device='cpu',compute_type='int8',cpu_threads=4)
+ segments,info=model.transcribe('timed.wav',language='ru',word_timestamps=True,beam_size=5,vad_filter=False,initial_prompt='Языковая модель, токен, токены, контекст, нейросеть.')
+ words=[{'word':w.word.strip(),'start':w.start,'end':w.end} for seg in segments for w in (seg.words or [])]
+ hyp=[v for x in words for v in re.findall(r'[а-яё]+',x['word'].lower())]
+ sim=SequenceMatcher(None,[w.replace('ё','е') for w in textref],[w.replace('ё','е') for w in hyp]).ratio()
+ print('WHISPER',mdl,sim,' '.join(hyp),flush=True)
+ if sim >= .87 and all(any(re.search(pat,x['word'],re.I) for x in words) for _,pat,_,_ in wanted): break
+ del model
+assert sim>=.87 and len(words)>50, (sim,hyp)
 cue={}
 for tag,pat,l,h in wanted:
  hit=next((x for x in words if x['start']>=l-.8 and x['start']<=h+1.4 and re.search(pat,x['word'],re.I)),None)
