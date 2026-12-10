@@ -1,0 +1,99 @@
+name: AVERO AI power corrected Ohio Google narration
+on:
+  push:
+    branches: ['film/ai-power-bill']
+    paths: ['.github/workflows/avero-ai-power-correct-ohio.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  correct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48653287618
+          name: ai-power-bill-avero-timed-narration
+          path: raw
+      - name: Prepare verified WAV decoding and aligner
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -o Acquire::Retries=2 -qq update
+            sudo apt-get -o Acquire::Retries=2 -qq install --no-install-recommends -y ffmpeg
+          fi
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+          python scripts/align_avero_narration.py --preflight
+      - name: Re-synthesize the middle act only, retaining the exact Algenib takes for acts one and three
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p takes
+          python - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from generate_gemini_tts import DEFAULT_STYLE, request_audio, wav_info
+          body=json.loads(Path('films/ai-power-bill/narration/sections.json').read_text())[1]
+          assert 800 <= len(body.split()) <= 1000
+          data=request_audio(os.environ['GEMINI_API_KEY'],'gemini-3.8-flash-tts','Algenib',DEFAULT_STYLE,body)
+          wav_info(data)
+          Path('takes/ohio-original.wav').write_bytes(data)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-power-bill-corrected-middle-take
+          path: takes
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Verify the opening, remove any spoken directions, and join the same Google voice
+        run: |
+          python - <<'PY'
+          import sys, re, io, json, wave, hashlib
+          from pathlib import Path
+          from faster_whisper import WhisperModel
+          sys.path.insert(0,'scripts')
+          from align_avero_narration import decode_pcm
+          middle=Path('takes/ohio-original.wav')
+          mdl=WhisperModel('small.en',device='cpu',compute_type='int8',cpu_threads=4)
+          pcm=decode_pcm(middle)
+          seg,_=mdl.transcribe(pcm[:16000*38],language='en',word_timestamps=True,condition_on_previous_text=False,beam_size=5)
+          found=[]
+          for frame in seg:
+              found.extend((re.sub(r'[^a-z]','',w.word.lower()),float(w.start),float(w.end)) for w in frame.words)
+          matches=[i for i in range(len(found)-1) if found[i][0]=='in' and found[i+1][0]=='july']
+          if len(matches)!=1: raise SystemExit('Could not unambiguously locate the scripted In July opening')
+          i=matches[0]
+          start=max(0.,found[i][1]-.12,found[i-1][2]+.025 if i else 0.)
+          assert start<25
+          raw=Path('raw/voice.wav').read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=='ab8d97fa6ed90c2666025c29945ca7c10fd70f9fc44388e7d2c5a7b98968bf91'
+          clean=Path('clean');clean.mkdir()
+          with wave.open(io.BytesIO(raw),'rb') as previous, wave.open(str(middle),'rb') as take, wave.open(str(clean/'voice.wav'),'wb') as out:
+              q=previous.getparams();t=take.getparams()
+              assert (q.nchannels,q.sampwidth,q.framerate)==(t.nchannels,t.sampwidth,t.framerate)==(1,2,24000)
+              d=q.framerate
+              out.setparams(q)
+              out.writeframes(previous.readframes(round(292.004*d)))
+              take.setpos(round(start*d));out.writeframes(take.readframes(take.getnframes()-take.tell()))
+              previous.setpos(round(610.90*d));out.writeframes(previous.readframes(q.nframes-previous.tell()))
+          meta={'model':'gemini-3.8-flash-tts','voice':'Algenib','preserved_acts':[1,3],'regenerated_act':2,
+                'corrected_take_trim_seconds':start,'opening_whisper':found[:40],
+                'voice_sha256':hashlib.sha256((clean/'voice.wav').read_bytes()).hexdigest()}
+          (clean/'narration.json').write_text(json.dumps(meta,indent=2))
+          print('The scripted second act begins at',round(start,3))
+          PY
+          python scripts/align_avero_narration.py clean/voice.wav films/ai-power-bill/narration/sections.json clean/words.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-power-bill-avero-timed-narration
+          path: clean
+          if-no-files-found: error
+          retention-days: 7
