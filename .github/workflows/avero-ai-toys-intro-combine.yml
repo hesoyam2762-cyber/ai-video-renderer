@@ -22,12 +22,12 @@ jobs:
           set -euo pipefail
           for i in $(seq 1 20); do
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/48501932186" > first.json
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/48500143114" > recovery.json
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/48503594445" > recovery.json
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/48502317515" > layout.json
             cat first.json recovery.json layout.json | jq -c '{id,status,conclusion}'
             if jq -e '.status == "completed"' first.json >/dev/null && jq -e '.status == "completed"' recovery.json >/dev/null && jq -e '.status == "completed"' layout.json >/dev/null; then
               gh api "repos/$GITHUB_REPOSITORY/actions/runs/48501932186/artifacts?per_page=100" > first-artifacts.json
-              gh api "repos/$GITHUB_REPOSITORY/actions/runs/48500143114/artifacts?per_page=100" > recovery-artifacts.json
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/48503594445/artifacts?per_page=100" > recovery-artifacts.json
               gh api "repos/$GITHUB_REPOSITORY/actions/runs/48502317515/artifacts?per_page=100" > layout-artifacts.json
               python3 - <<'PY'
           import json, pathlib
@@ -36,7 +36,8 @@ jobs:
           wanted={f'segment-{i:02}' for i in range(1,21)}
           layout={x['name'] for x in json.load(open('layout-artifacts.json'))['artifacts'] if not x['expired']}
           fixed={'segment-01','segment-02','segment-03'}
-          missing=(wanted-(first|second|layout))|(fixed-layout)
+          ending={'segment-17','segment-18','segment-19','segment-20'}
+          missing=(wanted-(first|second|layout))|(fixed-layout)|(ending-second)
           if missing: raise SystemExit('Missing render artifacts: '+', '.join(sorted(missing)))
           pathlib.Path('ready').touch()
           PY
@@ -59,9 +60,9 @@ jobs:
           github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
-          name: segment-19
+          pattern: segment-*
           path: recovery
-          run-id: 48500143114
+          run-id: 48503594445
           github-token: ${{ github.token }}
       - name: Assemble and verify
         run: |
@@ -72,7 +73,7 @@ jobs:
           for i in $(seq -w 1 20); do
             seg="originals/segment-${i}/segment.mp4"
             if [[ "$i" = 01 || "$i" = 02 || "$i" = 03 ]]; then seg="layout/segment-${i}/segment.mp4"; fi
-            if [[ "$i" = 19 && ! -f "$seg" ]]; then seg="recovery/segment.mp4"; fi
+            if [[ "$i" = 17 || "$i" = 18 || "$i" = 19 || "$i" = 20 ]]; then seg="recovery/segment-${i}/segment.mp4"; fi
             test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$seg")" -eq 45
             printf "file '%s'\n" "$seg" >> segments.ffconcat
           done
