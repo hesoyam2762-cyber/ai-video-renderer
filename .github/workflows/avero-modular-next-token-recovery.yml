@@ -1,0 +1,154 @@
+name: AVERO Modular Mechanism - reviewed assembly
+on:
+  push:
+    branches: ['film/modular-next-token-30s']
+    paths: ['.github/workflows/avero-modular-next-token-recovery.yml']
+env:
+  AVERO_PREVIEW: '0'
+  LIBGL_ALWAYS_SOFTWARE: '1'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover recorded voiceover and checked word cues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16425454973/zip" > previous-audio.zip
+          unzip -o previous-audio.zip cue.json mix.wav alignment.json
+          python3 -c 'import json; d=json.load(open("alignment.json")); assert d["match"]>=.90 and len(d["words"])>50'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signal-audio
+          path: |
+            cue.json
+            mix.wav
+            alignment.json
+          if-no-files-found: error
+          retention-days: 7
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        seg: [9,10,11,12,13,14,15,16,17,18,19,20]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: signal-audio
+      - name: Setup Blender
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq blender ffmpeg xvfb fonts-dejavu-core
+          mkdir -p fonts frames
+          curl --retry 2 -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf" -o fonts/manrope-var.ttf || true
+          if test -s fonts/manrope-var.ttf; then
+            sudo apt-get install -y -qq fonttools || true
+            /usr/bin/fonttools varLib.instancer fonts/manrope-var.ttf wght=800 -o fonts/manrope.ttf || true
+          fi
+          blender -v | head -n 2
+      - name: Render exactly 45 frames in Blender
+        run: |
+          set -euo pipefail
+          xvfb-run -a blender -b --python-exit-code 17 --python productions/avero-modular-next-token/modular.py -- ${{ matrix.seg }}
+          test "$(find frames -maxdepth 1 -type f -name 'f*.jpg' | wc -l)" -eq 45
+          start=$(( (${{ matrix.seg }}-1)*45+1 ))
+          ffmpeg -threads 2 -loglevel error -framerate 30 -start_number "$start" -i frames/f%04d.jpg -frames:v 45 -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g 45 "seg-${{ matrix.seg }}.mp4"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "seg-${{ matrix.seg }}.mp4")" -eq 45
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signal-range-${{ matrix.seg }}
+          path: seg-${{ matrix.seg }}.mp4
+          retention-days: 2
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 46
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Poll run jobs every 120 seconds
+        shell: bash
+        run: |
+          set -euo pipefail
+          for check in $(seq 1 23); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > jobs.json
+            jq -r '.jobs[]|select(.name!="monitor")|[.name,.status,.conclusion//"-"]|@tsv' jobs.json
+            state=$(jq -r '.jobs[]|select(.name=="assemble")|.status' jobs.json)
+            if [[ "$state" == completed ]]; then exit 0; fi
+            if jq -e 'any(.jobs[]; .conclusion=="failure" or .conclusion=="cancelled" or .conclusion=="timed_out")' jobs.json > /dev/null; then
+              echo "::warning::Detected a failed or stopped job before assembly"
+            fi
+            if jq -e 'any(.jobs[]; .name!="monitor" and (.status=="queued" or .status=="in_progress") and (((.started_at // .created_at)|fromdateiso8601) < (now-1200)))' jobs.json >/dev/null; then
+              echo "::warning::Job still idle or running after 20 minutes; inspect for a stall"
+            fi
+            sleep 120
+          done
+          echo "::error::Render or assembly failed to reach terminal status in the monitoring window"
+          exit 1
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: signal-range-*
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: signal-audio
+      - name: Reuse checked frames 1 through 360 from the first 1080p run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for check in $(seq 1 11); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/48605766865/artifacts?per_page=100" > preserved.json
+            missing=0
+            for i in $(seq 1 8); do
+              if ! jq -e --arg x "signal-range-$i" '.artifacts | any(.name==$x and .expired==false)' preserved.json >/dev/null; then missing=$((missing+1)); fi
+            done
+            if [[ "$missing" -eq 0 ]]; then break; fi
+            echo "Waiting for $missing preserved ranges"
+            sleep 120
+          done
+          for i in $(seq 1 8); do
+            a=$(jq -er --arg x "signal-range-$i" '.artifacts[] | select(.name==$x and .expired==false) | .id' preserved.json)
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$a/zip" > "preserved-$i.zip"
+            unzip -p "preserved-$i.zip" "seg-$i.mp4" > "seg-$i.mp4"
+            test -s "seg-$i.mp4"
+          done
+      - name: Verify and assemble one MP4
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq ffmpeg
+          for i in $(seq 1 20); do
+            test -s "seg-$i.mp4"
+            test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "seg-$i.mp4")" -eq 45
+            printf "file 'seg-%s.mp4'\n" "$i"
+          done > list.txt
+          ffmpeg -loglevel error -f concat -safe 0 -i list.txt -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -t 30 -movflags +faststart AVERO-Modular-Mechanism.mp4
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 AVERO-Modular-Mechanism.mp4)" -eq 900
+          mkdir -p qc
+          ffprobe -v error -show_streams -show_format -of json AVERO-Modular-Mechanism.mp4 > qc/ffprobe.json
+          ffmpeg -v info -i AVERO-Modular-Mechanism.mp4 -af ebur128=peak=true -vf blackdetect=d=0.1:pix_th=0.10 -f null - 2>qc/quality.log
+          for t in 1 4 7 11 15 19 23 27 29; do ffmpeg -loglevel error -ss "$t" -i AVERO-Modular-Mechanism.mp4 -frames:v 1 -vf scale=480:270 "qc/$t.jpg"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-modular-mechanism
+          path: |
+            AVERO-Modular-Mechanism.mp4
+            qc
+            alignment.json
+          retention-days: 7
