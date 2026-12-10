@@ -1,0 +1,89 @@
+name: AVERO AI Toys full Google narration
+on:
+  push:
+    branches: [film/ai-toys-full-en]
+    paths: ['films/ai-toys-full-en/narration/sections.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-ai-toys-full-voice
+  cancel-in-progress: false
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Preflight exact script and audio decoding
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update; sudo apt-get -y -qq install ffmpeg; }
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2
+          python films/ai-toys-full-en/narration/align.py --preflight
+          jq -e '(.sections|length)==3 and (.full_sections|length)==4' films/ai-toys-full-en/narration/sections.json >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-toys-intro-en-avero-timed-narration
+          run-id: 48508290813
+          github-token: ${{ github.token }}
+          path: approved
+      - name: Validate approved Algenib opening before making new requests
+        run: |
+          jq -e '.voice == "Algenib" and .model == "gemini-3.8-flash-tts"' approved/source-narration.json >/dev/null
+          jq -e '.words[0].word=="a" and .words[-1].word=="room" and ([.words[] | select(.start == null)]|length)==0' approved/words.json >/dev/null
+      - uses: actions/cache/restore@v4
+        with:
+          path: build/tts-checkpoints
+          key: ai-toys-algenib-full-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ai-toys-algenib-full-v1-
+      - name: Generate the remainder in three complete section blocks, exact text only
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python films/ai-toys-full-en/narration/generate.py --sections films/ai-toys-full-en/narration/sections.json --output build/remainder.wav --metadata build/narration.json --voice Algenib --checkpoints build/tts-checkpoints
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() && hashFiles('build/tts-checkpoints/*.wav') != '' }}
+        with:
+          path: build/tts-checkpoints
+          key: ai-toys-algenib-full-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && hashFiles('build/tts-checkpoints/*.wav') != '' }}
+        with:
+          name: ai-toys-google-voice-checkpoints
+          path: build/tts-checkpoints/
+          retention-days: 7
+      - name: Preserve the approved take and join one continuous narration
+        run: |
+          set -euo pipefail
+          jq '{sections:.full_sections}' films/ai-toys-full-en/narration/sections.json >build/complete-sections.json
+          ffmpeg -y -v error -i approved/voice.wav -i build/remainder.wav -filter_complex "[0:a]aresample=24000,aformat=channel_layouts=mono,apad=whole_dur=30[a];[1:a]aresample=24000,aformat=channel_layouts=mono[b];[a][b]concat=n=2:v=0:a=1" -c:a pcm_s16le build/full-voice.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-toys-google-full-raw
+          path: |
+            build/full-voice.wav
+            build/narration.json
+            build/complete-sections.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Time the entire continuous voice with Whisper
+        run: python films/ai-toys-full-en/narration/align.py build/full-voice.wav build/complete-sections.json build/full-words.json
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ai-toys-google-full-alignment-review
+          path: build/full-words.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-toys-google-full-locked
+          path: |
+            build/full-voice.wav
+            build/narration.json
+            build/full-words.json
+          if-no-files-found: error
+          retention-days: 7
