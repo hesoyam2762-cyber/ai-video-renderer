@@ -217,7 +217,7 @@ def build(g,mode,start=None,end=None):
 
     elif mode=='check':
         g.bg('navy');g.cam((6,-10,11),(0,0,.16),13.3)
-        base('Whose name goes on the bill?')
+        T('Whose name goes on the bill?',-7.10,4.07,.54,'white')
         B('Table linen',(0,.09,-.23),(11,6,.24),'paper',.15)
         plate(.50,.15,0)
         B('Table setting fork',(-1.30,.24,.21),(.13,1.21,.09),'steel',.024)
@@ -234,7 +234,7 @@ def build(g,mode,start=None,end=None):
 
     elif mode=='closing':
         g.footage();g.cam((6,-12,8),(0,0,.19),17)
-        base('Follow the wire')
+        T('Follow the wire',-7.10,3.54,.56,(.009,.017,.041))
         pts=[(1.0,-2.83,.24),(2.08,-2.53,.24),(3.40,-1.86,.24),(4.15,-.38,.24),(4.35,1.23,.24)]
         track('Single service route',pts,'copper',.039)
         mark=B('One route, one live point',pts[0],(.16,.20,.16),'mint',.052)
@@ -242,7 +242,7 @@ def build(g,mode,start=None,end=None):
         for k in range(3):
             hh=1.05-.19*k;x=3.12+k*.65;y=-1.84+k*.90
             pole(x,y,z=.20,col='ice',h=hh)
-        T('Who paid to put it there?',-7.05,-3.59,.37,'ice')
+        T('Who paid to put it there?',-7.05,-3.59,.40,(.009,.017,.041))
     else:
         raise ValueError(f'Unsupported final-section mode: {mode}')
 
