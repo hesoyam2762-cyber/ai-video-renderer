@@ -1,0 +1,85 @@
+name: AVERO intro - Closing phone-safe layout
+on:
+  push:
+    branches: [film/ai-toys-intro-en]
+    paths: [.github/workflows/avero-ai-toys-intro-legible-d.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-ai-toys-intro-legible-d-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        run: |
+          python3 - <<'PY'
+          import json, os
+          n=900
+          ranges=[dict(index=f'{i+1:02}',first=i*n//20+1,last=(i+1)*n//20) for i in range(16,20)]
+          assert {r['index'] for r in ranges} == {'17','18','19','20'}
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('matrix='+json.dumps({'include':ranges})+'\n')
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y xvfb libgl1-mesa-dri ffmpeg fonts-dejavu-core
+          if curl -LfsS --retry 2 --max-time 100 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz; then
+            tar -xf /tmp/blender.tar.xz -C /tmp
+            echo "AVERO_BLENDER=/tmp/blender-4.3.2-linux-x64/blender" >> "$GITHUB_ENV"
+          else
+            sudo apt-get -y -qq install blender
+            echo "AVERO_BLENDER=$(command -v blender)" >> "$GITHUB_ENV"
+          fi
+          sudo apt-get -y -qq install xauth
+      - name: Render and validate expected frame count
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        run: |
+          set -euo pipefail
+          export AVERO_ROOT="$PWD/films/ai-toys-intro"
+          mkdir -p frames "$AVERO_ROOT/assets"
+          for id in 12912513 14425900 14425901 28917809; do
+            curl -fsSL --retry 3 "https://images.pexels.com/photos/$id/pexels-photo-$id.jpeg?auto=compress&cs=tinysrgb&w=1920" -o "$AVERO_ROOT/assets/$id.jpg"
+          done
+          python3 - <<'PY'
+          import pathlib, os
+          p=pathlib.Path(os.environ['AVERO_ROOT'])/'intro.py'
+          s=p.read_text()
+          s=s.replace("s.render.engine='BLENDER_EEVEE_NEXT'", """try: s.render.engine='BLENDER_EEVEE_NEXT'
+          except TypeError: s.render.engine='BLENDER_EEVEE'
+          if not hasattr(s.eevee, 'taa_render_samples'): raise RuntimeError('cannot control Eevee sample count')
+          s.eevee.taa_render_samples=6
+          s.eevee.taa_samples=6
+          print('AVERO Eevee render samples:',s.eevee.taa_render_samples)
+          """)
+          s=s.replace("Who’s talking\\\\nto your kid?',68.2,.43,.075,.49", "Who’s\\\\ntalking to\\\\nyour kid?',68.88,.77,.075,.44")
+          s=s.replace("'ILLUSTRATIVE IMAGE',68.25,-1.96,.07,.145", "'ILLUSTRATIVE IMAGE',68.88,-1.67,.07,.145")
+          s=s.replace("camera('D — empty bedside',72,.1,11.5,50)", "camera('D — empty bedside',72,.1,11.5,47)")
+          p.write_text(s)
+          PY
+          xvfb-run -a "$AVERO_BLENDER" -b --factory-startup --threads 3 --python-exit-code 1 --python "$AVERO_ROOT/intro.py"
+          xvfb-run -a "$AVERO_BLENDER" -b "$AVERO_ROOT/avero-ai-toy-intro.blend" -t 3 -o "$PWD/frames/frame_" -s "$FIRST" -e "$LAST" -a
+          test "$(find frames -maxdepth 1 -name 'frame_*.png' | wc -l)" -eq "$((LAST-FIRST+1))"
+          ffmpeg -y -v error -framerate 30 -start_number "$FIRST" -i frames/frame_%04d.png -c:v libx264 -crf 15 -preset fast -pix_fmt yuv420p -movflags +faststart segment.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.index }}
+          path: segment.mp4
+          retention-days: 3
