@@ -1,0 +1,74 @@
+name: AVERO AI Toys / validated master and chat cuts
+on:
+  push:
+    branches: [film/ai-toys-full-en]
+    paths: [.github/workflows/avero-ai-toys-assemble-master.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  master:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48508343625
+          name: avero-ai-toys-google-intro
+          path: approved
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48512821924
+          name: ai-toys-google-full-locked
+          path: locked-voice
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48515691868
+          pattern: picture-*
+          path: ranges/initial
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48516168795
+          pattern: picture-*
+          path: ranges/repaired
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48534199710
+          pattern: picture-*
+          path: ranges/repaired/extra
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate picture and finish sound and presentation files
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg
+          python -m pip install numpy scipy
+          p=films/ai-toys-full-en
+          mkdir -p locked
+          cp "$(find locked-voice -name full-voice.wav -print -quit)" locked/full-voice.wav
+          cp "$(find approved -name avero-ai-toys-google-intro.mp4 -print -quit)" avero-ai-toys-google-intro.mp4
+          cp "$p"/make_mix.py "$p"/finish_audio.sh "$p"/timeline.json .
+          bash finish_audio.sh
+          python "$p/assemble_picture.py" timeline.json ranges avero-ai-toys-google-intro.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-toys-master
+          path: output/*1080p.mp4
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-toys-chat-parts
+          path: |
+            output/*Part*.mp4
+            output/picture-validation.json
+          if-no-files-found: error
+          retention-days: 7
