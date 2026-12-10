@@ -22,11 +22,10 @@ jobs:
           sudo apt-get -qq update
           sudo apt-get install -y -qq ffmpeg
           python -m pip install piper-tts faster-whisper numpy
-          hf=https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/dmitri/medium/ru_RU-dmitri-medium.onnx
-          curl --retry 4 -fsSL "$hf" -o voice.onnx
-          curl --retry 4 -fsSL "$hf.json" -o voice.onnx.json
-          python -m piper -m voice.onnx -f take.wav < productions/avero-signal-next-token/voice.txt
-          python -P productions/avero-signal-next-token/audio.py
+          GH_TOKEN=${{ github.token }} gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16424912250/zip" > saved-take.zip
+          unzip -p saved-take.zip take.wav > take.wav
+          test -s take.wav
+          HF_HUB_DISABLE_XET=1 python -P productions/avero-signal-next-token/audio.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
