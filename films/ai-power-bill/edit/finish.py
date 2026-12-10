@@ -40,13 +40,13 @@ with wave.open('score.wav','wb') as w:
   for n,ch in enumerate(chords):
    envelope=.5+.5*np.cos((t/48-n*.25)*2*np.pi)
    for j,hz in enumerate(ch):
-    ttl+=(.00093*(j+1)**-.5)*envelope*np.sin(2*np.pi*hz*t+.18*np.sin(t*.7+j))
+    ttl+=(.0115*(j+1)**-.5)*envelope*np.sin(2*np.pi*hz*t+.18*np.sin(t*.7+j))
   ttl *= env*(.83+.17*np.cos(t*2*np.pi/7))
   for ts in events:
    delta=t-ts
    ok=(delta>=0)&(delta<.44)
-   ttl+=ok*.009*np.exp(np.minimum(0,-16*delta))*np.sin(2*np.pi*(178*delta-35*delta**2))
-  right=ttl*.91+.0005*env*np.sin(2*np.pi*196*t+.1)
+   ttl+=ok*.022*np.exp(np.minimum(0,-16*delta))*np.sin(2*np.pi*(178*delta-35*delta**2))
+  right=ttl*.91+.0031*env*np.sin(2*np.pi*196*t+.1)
   f=np.clip(np.column_stack([ttl,right])*32767,-32760,32760).astype('<i2')
   w.writeframes(f.tobytes())
 
@@ -54,7 +54,7 @@ with open('concat.txt','w') as f:
  for x in chunks:f.write(f"file '{x}'\n")
 master=out/'AVERO-AI-Power-Master.mp4'
 run('ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i','concat.txt','-i',str(ANO/'voice.wav'),'-i','score.wav',
-    '-filter_complex','[1:a]dynaudnorm=f=250:g=13:m=3:p=0.8,volume=1.04,apad[voice];[2:a]volume=1.0[bed];[voice][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.91:level=0[a]',
+    '-filter_complex','[1:a]aresample=48000,dynaudnorm=f=250:g=13:m=2:p=0.8,volume=1.04,apad,aformat=channel_layouts=stereo,asplit=2[voice][key];[2:a]aresample=48000,volume=1.0[bed];[bed][key]sidechaincompress=threshold=0.035:ratio=3:attack=42:release=460[music];[voice][music]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.87:level=0:latency=1[a]',
     '-map','0:v:0','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',f'{D:.7f}',str(master))
 v,a=probe(master)
 assert int(v['nb_frames'])==N and abs(float(a['duration'])-D)<.06
