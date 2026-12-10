@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           for i in $(seq 1 12); do
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/48507069373" >google.json
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/48507463945" >google.json
             jq -c '{status,conclusion}' google.json
             if jq -e '.status == "completed"' google.json >/dev/null; then
               jq -e '.conclusion == "success"' google.json >/dev/null
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: ai-toys-intro-en-avero-timed-narration
-          run-id: 48507069373
+          run-id: 48507463945
           github-token: ${{ github.token }}
           path: mix-work/google
       - id: beats
