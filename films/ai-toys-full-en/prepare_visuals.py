@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Stage public licensed or government source media at frame-accurate CFR."""
-import json, os, subprocess as sp, tempfile
+import base64, json, os, subprocess as sp, tempfile
 from pathlib import Path
 from urllib.parse import urlparse
 root=Path(os.environ['AVERO_ROOT'])
@@ -18,6 +18,13 @@ with tempfile.TemporaryDirectory() as td:
         assert urlparse(url).hostname in {'assets.mixkit.co','vod.senate.ca.gov','www.blackburn.senate.gov','www.ftc.gov'}, url
         outfile=dest/name
         if kind=='pdf':
+            cached=root/'source-documents.json'
+            if cached.exists():
+                entry=json.loads(cached.read_text()).get(name)
+                if entry:
+                    jpeg=Path(td)/f'{outfile.stem}.jpg'; jpeg.write_bytes(base64.b64decode(entry['jpeg_base64'],validate=True))
+                    run('ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(jpeg),'-frames:v','1',str(outfile))
+                    continue
             temp=str(Path(td)/'source.pdf')
             run('curl','-fLsS','--retry','3','--max-time','90',url,'-o',temp)
             run('pdftoppm','-png','-scale-to','1400','-f','1','-l','1','-singlefile',temp,str(outfile.with_suffix('')))
