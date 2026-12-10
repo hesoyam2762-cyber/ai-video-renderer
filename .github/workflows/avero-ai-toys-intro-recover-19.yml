@@ -51,6 +51,13 @@ jobs:
           for id in 12912513 14425900 14425901 28917809; do
             curl -fsSL --retry 3 "https://images.pexels.com/photos/$id/pexels-photo-$id.jpeg?auto=compress&cs=tinysrgb&w=1920" -o "$AVERO_ROOT/assets/$id.jpg"
           done
+          python3 - <<'PY'
+          import pathlib, os
+          p=pathlib.Path(os.environ['AVERO_ROOT'])/'intro.py'
+          s=p.read_text()
+          s=s.replace("s.render.engine='BLENDER_EEVEE_NEXT'", "try: s.render.engine='BLENDER_EEVEE_NEXT'\nexcept TypeError: s.render.engine='BLENDER_EEVEE'")
+          p.write_text(s)
+          PY
           xvfb-run -a blender -b --factory-startup --threads 3 --python-exit-code 1 --python "$AVERO_ROOT/intro.py"
           xvfb-run -a blender -b "$AVERO_ROOT/avero-ai-toy-intro.blend" -t 3 -o "$PWD/frames/frame_" -s "$FIRST" -e "$LAST" -a
           test "$(find frames -maxdepth 1 -name 'frame_*.png' | wc -l)" -eq "$((LAST-FIRST+1))"
