@@ -1,0 +1,144 @@
+name: AVERO AI Toys opening - Google timed 20 range render
+on:
+  push:
+    branches: [film/ai-toys-intro-en]
+    paths: [.github/workflows/avero-ai-toys-google-opening.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-ai-toys-google-approval-v2
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.beats.outputs.matrix }}
+      frames: ${{ steps.beats.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Watch the locked Google take
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/48507069373" >google.json
+            jq -c '{status,conclusion}' google.json
+            if jq -e '.status == "completed"' google.json >/dev/null; then
+              jq -e '.conclusion == "success"' google.json >/dev/null
+              touch voice-ready
+              break
+            fi
+            sleep 120
+          done
+          test -f voice-ready
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-toys-intro-en-avero-timed-narration
+          run-id: 48507069373
+          github-token: ${{ github.token }}
+          path: mix-work/google
+      - id: beats
+        run: |
+          python3 -m pip install -q numpy
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update; sudo apt-get -y -qq install ffmpeg; }
+          python3 films/ai-toys-intro-en/prepare_google_opening.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-toys-google-opening-timeline
+          path: mix-work/voice/
+          retention-days: 7
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-toys-google-opening-timeline
+          path: mix-work/voice
+      - name: Install Blender and render the assigned frames
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        run: |
+          set -euo pipefail
+          export AVERO_ROOT="$PWD/mix-work"
+          mkdir -p frames "$AVERO_ROOT/assets"
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri ffmpeg fonts-dejavu-core
+          if curl -LfsS --retry 2 --max-time 100 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz; then
+            tar -xf /tmp/blender.tar.xz -C /tmp
+            BLENDER=/tmp/blender-4.3.2-linux-x64/blender
+          else
+            sudo apt-get -y -qq install blender
+            BLENDER="$(command -v blender)"
+          fi
+          "$BLENDER" --version | head -1
+          for id in 12912513 14425900 14425901 28917809; do
+            curl -fsSL --retry 3 "https://images.pexels.com/photos/$id/pexels-photo-$id.jpeg?auto=compress&cs=tinysrgb&w=1920" -o "$AVERO_ROOT/assets/$id.jpg"
+          done
+          xvfb-run -a "$BLENDER" -b --factory-startup --threads 3 --python-exit-code 1 --python films/ai-toys-intro-en/google_intro.py
+          xvfb-run -a "$BLENDER" -b "$AVERO_ROOT/avero-ai-toy-intro.blend" -t 3 -o "$PWD/frames/frame_" -s "$FIRST" -e "$LAST" -a
+          test "$(find frames -maxdepth 1 -name 'frame_*.png' | wc -l)" -eq "$((LAST-FIRST+1))"
+          ffmpeg -y -v error -framerate 30 -start_number "$FIRST" -i frames/frame_%04d.png -c:v libx264 -crf 18 -preset fast -maxrate 4M -bufsize 4M -pix_fmt yuv420p -movflags +faststart segment.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-segment-${{ matrix.index }}
+          path: segment.mp4
+          retention-days: 5
+  assemble:
+    needs: [plan,render]
+    runs-on: ubuntu-24.04
+    env:
+      TOTAL_FRAMES: ${{ needs.plan.outputs.frames }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: google-segment-*
+          path: results
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-toys-google-opening-timeline
+          path: mix-work
+      - name: Assemble and verify 1080p MP4, sound and exact ranges
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update; sudo apt-get -y -qq install ffmpeg; }
+          mkdir -p result
+          : > segments.ffconcat
+          for i in $(seq 1 20); do
+            label="$(printf '%02d' "$i")"
+            seg="results/google-segment-$label/segment.mp4"
+            expected=$((i*TOTAL_FRAMES/20-(i-1)*TOTAL_FRAMES/20))
+            test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$seg")" -eq "$expected"
+            printf "file '%s'\n" "$seg" >> segments.ffconcat
+          done
+          out=result/avero-ai-toys-google-intro.mp4
+          ffmpeg -y -v error -f concat -safe 0 -i segments.ffconcat -i mix-work/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -movflags +faststart "$out"
+          ffmpeg -v error -xerror -i "$out" -f null -
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,nb_frames,duration -of json "$out" >result/probe.json
+          python3 - <<'PY'
+          import json, os
+          n=int(os.environ["TOTAL_FRAMES"])
+          v,a=json.load(open('result/probe.json'))['streams']
+          assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))==(1920,1080,'30/1',n),v
+          assert a['codec_name']=='aac' and abs(float(a['duration'])-n/30)<.12,a
+          PY
+          test "$(stat -c %s "$out")" -lt 20971520
+          ffmpeg -v error -y -i "$out" -vf "fps=1/2,scale=384:216,tile=4x5" -frames:v 1 result/contact.jpg
+          ffmpeg -hide_banner -nostats -i "$out" -vf "blackdetect=d=.12:pix_th=.045" -af "ebur128=peak=true" -f null - 2>result/audit.log
+          cp mix-work/beats.json result/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-ai-toys-google-intro
+          path: result/
+          retention-days: 7
