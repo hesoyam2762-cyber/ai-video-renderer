@@ -1,8 +1,13 @@
-import json,re,sys,math,unicodedata,bisect
+import json,re,sys,math,unicodedata,bisect,hashlib
 from pathlib import Path
 src=Path(sys.argv[1])
 output=Path(sys.argv[2])
 d=json.loads((src/'words.json').read_text())
+assert hashlib.sha256((src/'voice.wav').read_bytes()).hexdigest()==d['voice_sha256'], 'Locked WAV differs from Whisper take'
+expected=Path('../narration/sections.json')
+if expected.is_file():
+ assert hashlib.sha256(expected.read_bytes()).hexdigest()==d['script_sha256'], 'This Whisper artifact does not match the corrected production script'
+assert d['match_ratio']>=.95, 'Whisper validation is below threshold'
 rows=d['words']
 allwords=[w['word'] for w in rows]
 def tokenize(t):
