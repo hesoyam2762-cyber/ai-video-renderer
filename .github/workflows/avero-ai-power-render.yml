@@ -29,6 +29,28 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               f.write(f"sample={int(r['mode']=='sample')}\naudio={r['audio_run']}\n")
           PY
+      - name: Wait for exact cleaned Google narration and timing artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUDIO_ID: ${{ steps.request.outputs.audio }}
+        run: |
+          python3 - <<'PY'
+          import json,os,time,urllib.request
+          p='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+os.environ['AUDIO_ID']
+          def get(url):
+              h={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'}
+              with urllib.request.urlopen(urllib.request.Request(url,headers=h),timeout=15) as x:
+                  return json.load(x)
+          for _ in range(30):
+              r=get(p)
+              if r['status']=='completed':
+                  if r['conclusion']!='success':raise SystemExit('Cleaned narration not validated')
+                  if not any(a['name']=='ai-power-bill-avero-timed-narration' for a in get(p+'/artifacts')['artifacts']):
+                      raise SystemExit('Missing pinned narration artifact')
+                  break
+              time.sleep(10)
+          else: raise SystemExit('Narration was not ready within five minutes')
+          PY
   frames:
     needs: setup
     strategy:
