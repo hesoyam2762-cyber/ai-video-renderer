@@ -1,0 +1,41 @@
+name: AVERO AI Toys opening - clean exact Google take
+on:
+  push:
+    branches: [film/ai-toys-intro-en]
+    paths: [.github/workflows/avero-ai-toys-google-voice-recover.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-toys-intro-en-avero-raw-narration
+          run-id: 48507069373
+          github-token: ${{ github.token }}
+          path: raw
+      - name: Remove only spoken production instructions, then re-align the clean words
+        run: |
+          set -euo pipefail
+          mkdir -p clean
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update; sudo apt-get -y -qq install ffmpeg; }
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2
+          jq -e '.voice == "Algenib" and .model == "gemini-3.8-flash-tts" and .final_sha256 == "e2402ffb5354119c012b2791bec7f3c0cd802f869072ddf08d396bdbe0f6afc3"' raw/narration.json >/dev/null
+          echo "e2402ffb5354119c012b2791bec7f3c0cd802f869072ddf08d396bdbe0f6afc3  raw/voice.wav" | sha256sum -c
+          ffmpeg -y -v error -ss 13.04 -i raw/voice.wav -c:a pcm_s16le clean/voice.wav
+          python films/ai-toys-intro-en/narration/align.py clean/voice.wav films/ai-toys-intro-en/narration/sections.json clean/words.json
+          jq -e '.match_ratio >= .98 and .words[0].start < 0.6 and .words[-1].word == "room" and .words[-1].end > 27' clean/words.json >/dev/null
+          cp raw/narration.json clean/source-narration.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-toys-intro-en-avero-timed-narration
+          path: clean/
+          if-no-files-found: error
+          retention-days: 7
