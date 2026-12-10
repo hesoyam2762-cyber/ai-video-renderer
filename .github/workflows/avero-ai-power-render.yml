@@ -16,6 +16,7 @@ jobs:
     outputs:
       sample: ${{ steps.request.outputs.sample }}
       audio: ${{ steps.request.outputs.audio }}
+      repair: ${{ steps.request.outputs.repair }}
     steps:
       - uses: actions/checkout@v5
       - id: request
@@ -26,8 +27,9 @@ jobs:
           r=json.loads(Path('films/ai-power-bill/requests/render.json').read_text())
           assert r['mode'] in ('sample','master')
           assert isinstance(r['audio_run'], int) and r['audio_run'] > 48653287618
+          if 'repair_run' in r: assert r['mode']=='master' and r['repair_run']==48658573779
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              f.write(f"sample={int(r['mode']=='sample')}\naudio={r['audio_run']}\n")
+              f.write(f"sample={int(r['mode']=='sample')}\naudio={r['audio_run']}\nrepair={r.get('repair_run',0)}\n")
           PY
       - name: Wait for exact cleaned Google narration and timing artifact
         env:
@@ -63,6 +65,7 @@ jobs:
     env:
       AVERO_SAMPLE: ${{ needs.setup.outputs.sample }}
       PART: ${{ matrix.part }}
+      AVERO_REPAIR: ${{ needs.setup.outputs.repair != '0' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
@@ -71,7 +74,28 @@ jobs:
           run-id: ${{ needs.setup.outputs.audio }}
           name: ai-power-bill-avero-timed-narration
           path: ${{ env.SRC }}/narration
+      - name: Restore exact verified range from original edit
+        if: needs.setup.outputs.repair != '0'
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.setup.outputs.repair }}
+          name: power-range-${{ matrix.part }}
+          path: ${{ env.SRC }}/baseline
+      - name: Derive whether this range intersects any corrected shot
+        id: choice
+        working-directory: ${{ env.SRC }}
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          modes={'ohio','ohio_order','virginia','watchdog','shared','auction','questions','floor'}
+          keep=os.environ['AVERO_REPAIR']=='1' and not any(m in modes for _,_,_,m in json.loads(Path('baseline/index.json').read_text()))
+          if keep: Path('baseline').rename('parts')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('keep='+str(int(keep))+'\n')
+          PY
       - name: Install same Ubuntu Blender build on each worker
+        if: steps.choice.outputs.keep != '1'
         shell: bash
         run: |
           set -euxo pipefail
@@ -87,11 +111,13 @@ jobs:
           fi
           blender -v | sed -n '1,3p'
       - name: Validate exact cues and fetch only plates for this range
+        if: steps.choice.outputs.keep != '1'
         working-directory: ${{ env.SRC }}
         run: |
           python3 timing.py narration timing.json
           python3 fetch_media.py "$PART"
       - name: Render exact logical range with Blender
+        if: steps.choice.outputs.keep != '1'
         working-directory: ${{ env.SRC }}
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'

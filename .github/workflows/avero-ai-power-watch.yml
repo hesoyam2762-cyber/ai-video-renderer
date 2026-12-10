@@ -18,7 +18,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, time, urllib.parse, urllib.request, collections
-          target = 48658573779
+          target = None
           stage = 'AVERO AI power Blender'
           last = {}
           api = 'https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY'] + '/actions/'
@@ -27,6 +27,11 @@ jobs:
               with urllib.request.urlopen(urllib.request.Request(api+path, headers=h), timeout=25) as x: return json.load(x)
           for attempt in range(69):
               try:
+                  if target is None:
+                      rows=get('runs?'+urllib.parse.urlencode({'head_sha':os.environ['GITHUB_SHA'],'event':'push','per_page':30}))['workflow_runs']
+                      hits=[x['id'] for x in rows if x['name']==stage and x['head_branch']=='film/ai-power-bill']
+                      if not hits: print('Waiting for exact same-commit render dispatch',flush=True);time.sleep(120);continue
+                      target=hits[0]
                   row = get(f'runs/{target}')
                   if row.get('name')!=stage or row.get('head_branch')!='film/ai-power-bill':
                       raise SystemExit('Incorrect render target')

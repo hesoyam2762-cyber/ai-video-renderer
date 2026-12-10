@@ -69,7 +69,7 @@ def floor(g):
     _p(g,'Capacity gap low',(0,y-.61,0),(0,y-.84,0),'ice',.023)
     _p(g,'Capacity gap high',(3.25,y-.61,0),(3.25,y-.84,0),'ice',.023)
     _in(g,_p(g,'Capacity gap bracket',(0,y-.85,0),(3.25,y-.85,0),'ice',.025),.53)
-    g.label('Post-ramp example; recent billed demand can raise the floor',-5,-2.61,.27,'ice')
+    g.label('Post-ramp example; recent billed demand can raise the floor',-5,-3.56,.36,'ice')
 
 def fork(g):
     g.footage()

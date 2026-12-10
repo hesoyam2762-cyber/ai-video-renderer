@@ -154,19 +154,30 @@ def init():
   ob=bpy.data.objects.new(title,data);s.collection.objects.link(ob);ob.location=xyz;ob.rotation_euler=(-ob.location).to_track_quat('-Z','Y').to_euler()
  return s
 if __name__=='__main__':
- import part1_art,part2_art,part3_art
+ import part1_art,part2_art,part3_art,final_art
  idx=int(sys.argv[sys.argv.index('--')+1]); tim=json.loads(Path('timing.json').read_text())
  count=tim['frames']; first=count*(idx-1)//20; end=count*idx//20
  sample=os.getenv('AVERO_SAMPLE')=='1'
  if sample:
   first=int(tim['samples'][idx-1]);end=first+1
+ repair=os.getenv("AVERO_REPAIR")=="1"
+ baseline=Path("baseline")
+ from shutil import copy2
  audit=[]
  for shot in tim['scene_plan']:
   lo=max(first,shot['start']); hi=min(end,shot['end'])
   if hi<=lo: continue
   mode=shot['mode']
+  if repair and mode not in final_art.MODES:
+   old=json.loads((baseline/'index.json').read_text())
+   for a,b,_,_ in [v for v in old if v[2]==shot['id']]:
+    os.makedirs('parts',exist_ok=True)
+    name=f"{a:07d}_{b:07d}.mp4"
+    copy2(baseline/name,Path('parts')/name)
+    audit.append([a,b,shot['id'],mode])
+   continue
   # Real hardware first; use a geometrically related standalone model, not a floating board on a photograph.
-  real_fraction={'reserve':.42,'transformer':.35,'sites':.29,'racks':.25,'cancel':.34,'crane':.43,'localmap':.36,'delivery':.42,'forces':.65}.get(mode)
+  real_fraction={'reserve':.42,'transformer':.35,'sites':.29,'racks':.25,'cancel':.34,'crane':.43,'localmap':.36,'delivery':.42,'forces':.65,'shared':.26,'questions':.27}.get(mode)
   intervals=[(lo,hi,'model' if mode=='bill' else 'legacy')]
   if real_fraction is not None:
    switch=shot['start']+round((shot['end']-shot['start'])*real_fraction)
@@ -180,7 +191,10 @@ if __name__=='__main__':
     g.cam((0,0,20),scale=16);g.footage();g.video(path,lo+1,hi-lo)
    else:
     module=(part1_art if shot['id']<16 else part2_art if shot['id']<29 else part3_art)
-    module.build(g,mode,shot['start']+1,shot['end'])
+    if mode in final_art.MODES:
+     final_art.build(g,mode)
+    else:
+     module.build(g,mode,shot['start']+1,shot['end'])
     if phase=='model':
      g.plate=False
     elif shot['asset']!='0' and path.exists():
