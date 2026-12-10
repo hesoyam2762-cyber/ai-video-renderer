@@ -1,0 +1,55 @@
+name: AVERO AI power two-minute watch
+on:
+  push:
+    branches: ['film/ai-power-bill']
+    paths: ['.github/workflows/avero-ai-power-watch.yml', 'films/ai-power-bill/requests/render.json']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EVENT_FILE: ${{ github.event_path }}
+    steps:
+      - name: Monitor stage and jobs over GitHub API
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.parse, urllib.request, collections
+          evt = json.load(open(os.environ["EVENT_FILE"]))
+          isrender = any('requests/render.json' in f for c in evt.get('commits',[]) for f in c.get('added',[])+c.get('modified',[]))
+          stage = 'AVERO AI power Blender' if isrender else 'AVERO timed Google narration'
+          last = {}
+          api = 'https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY'] + '/actions/'
+          h = {'Authorization': 'Bearer '+os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'}
+          def get(path):
+              with urllib.request.urlopen(urllib.request.Request(api+path, headers=h), timeout=25) as x: return json.load(x)
+          for attempt in range(40):
+              try:
+                  runs = get('runs?'+urllib.parse.urlencode({'branch':'film/ai-power-bill','per_page':30}))['workflow_runs']
+                  row = next((r for r in runs if r['name']==stage),None)
+                  if not row:
+                      print('Waiting for dispatch: '+stage, flush=True)
+                  else:
+                      jobs = get(f"runs/{row['id']}/jobs?per_page=100")['jobs']
+                      counts = collections.Counter()
+                      for j in jobs:
+                          state = (j['status'], j['conclusion'], next((s['name'] for s in j.get('steps',[]) if s['status']=='in_progress'),None))
+                          counts[str(state[:2])] += 1
+                          jid = j['id']
+                          since = last.get(jid,(None,attempt))
+                          if since[0] != state: last[jid] = (state,attempt)
+                          elif state[0] != 'completed' and attempt-since[1] >= 5:
+                              print(f"::warning::Job {jid} unchanged for {(attempt-since[1])*2} minutes: {state}")
+                          if state[1] in ('failure','timed_out','cancelled'):
+                              print(f"::warning::Job {jid} {j['name']} {state[1]}")
+                      print(row['id'],row['status'],row['conclusion'],dict(counts),flush=True)
+                      if row['status']=='completed': raise SystemExit(0 if row['conclusion']=='success' else 1)
+              except Exception as e:
+                  print('Refresh failed: '+str(e), flush=True)
+              time.sleep(120)
+          raise SystemExit('Stage did not complete during watchdog window')
+          PY
