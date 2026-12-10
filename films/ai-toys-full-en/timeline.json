@@ -1,0 +1,1012 @@
+{
+  "shots": [
+    {
+      "layout": "physical",
+      "headline": "What the box sells",
+      "sub": "A toy box hides the software",
+      "evidence": "box",
+      "source_label": "MIXKIT • ILLUSTRATIVE PACKING FOOTAGE",
+      "asset": "package-tape.mp4",
+      "scene": 2,
+      "start_frame": 900,
+      "end_frame_exclusive": 1204
+    },
+    {
+      "layout": "footage",
+      "headline": "You can see the app",
+      "sub": "Ordinary phone use · illustration",
+      "evidence": "phone",
+      "source_label": "MIXKIT • ILLUSTRATIVE PHONE USE",
+      "asset": "hand-phone.mp4",
+      "scene": 2,
+      "start_frame": 1204,
+      "end_frame_exclusive": 1511
+    },
+    {
+      "layout": "product",
+      "headline": "Voice Box 2",
+      "sub": "The removable module inside Gabbo Gen 2",
+      "evidence": "Voice Box 2",
+      "source_label": "Curio Gabbo Gen 2",
+      "scene": 2,
+      "start_frame": 1511,
+      "end_frame_exclusive": 1709
+    },
+    {
+      "layout": "physical",
+      "headline": "A face, not an app",
+      "sub": "Ordinary plush · illustration",
+      "evidence": "plush",
+      "source_label": "ILLUSTRATIVE RECONSTRUCTION",
+      "scene": 2,
+      "start_frame": 1709,
+      "end_frame_exclusive": 1798
+    },
+    {
+      "layout": "physical",
+      "headline": "One bedtime request",
+      "sub": "Fictional example",
+      "evidence": "dinosaur gift",
+      "source_label": "Original illustrative set",
+      "scene": 3,
+      "start_frame": 1798,
+      "end_frame_exclusive": 2035
+    },
+    {
+      "layout": "comparison",
+      "headline": "Recorded lines",
+      "sub": "Selected in advance",
+      "evidence": "box / voice",
+      "source_label": "Original illustrative set",
+      "scene": 3,
+      "start_frame": 2035,
+      "end_frame_exclusive": 2158
+    },
+    {
+      "layout": "physical",
+      "headline": "A story made on the spot",
+      "sub": "Laundry footage · fictional story",
+      "evidence": "wash drum",
+      "source_label": "ILLUSTRATIVE RECONSTRUCTION",
+      "scene": 3,
+      "start_frame": 2158,
+      "end_frame_exclusive": 2611
+    },
+    {
+      "layout": "physical",
+      "headline": "Why does the moon follow us?",
+      "sub": "Fictional example",
+      "evidence": "moon drum",
+      "source_label": "Original illustrative set",
+      "scene": 3,
+      "start_frame": 2611,
+      "end_frame_exclusive": 2710
+    },
+    {
+      "layout": "physical",
+      "headline": "No fixed reply list",
+      "sub": "Generated content can vary",
+      "evidence": "wash drum",
+      "source_label": "Curio product FAQ",
+      "scene": 4,
+      "start_frame": 2710,
+      "end_frame_exclusive": 2938
+    },
+    {
+      "layout": "sequence",
+      "headline": "A reply can lose the thread",
+      "sub": "Question / interpretation / reply",
+      "evidence": "voice",
+      "source_label": "Curio product FAQ",
+      "scene": 4,
+      "start_frame": 2938,
+      "end_frame_exclusive": 3120
+    },
+    {
+      "layout": "comparison",
+      "headline": "Demo vs. everyday conversation",
+      "sub": "Illustration, not a lab result",
+      "evidence": "phone / box",
+      "source_label": "Curio product FAQ",
+      "scene": 4,
+      "start_frame": 3120,
+      "end_frame_exclusive": 3381
+    },
+    {
+      "layout": "document",
+      "headline": "Independent testing",
+      "sub": "Trouble in Toyland 2026",
+      "evidence": "report",
+      "source_label": "Curio product FAQ",
+      "scene": 4,
+      "start_frame": 3381,
+      "end_frame_exclusive": 3463
+    },
+    {
+      "layout": "document",
+      "headline": "An open letter to Amazon and eBay",
+      "sub": "November 2026",
+      "evidence": "letter",
+      "source_label": "PIRG, Trouble in Toyland 2026",
+      "scene": 5,
+      "start_frame": 3463,
+      "end_frame_exclusive": 3744
+    },
+    {
+      "layout": "document",
+      "headline": "December 2: Amazon delistings",
+      "sub": "Fairplay and U.S. PIRG Education Fund",
+      "evidence": "dated release",
+      "source_label": "PIRG, Trouble in Toyland 2026",
+      "scene": 5,
+      "start_frame": 3744,
+      "end_frame_exclusive": 4072
+    },
+    {
+      "layout": "comparison",
+      "headline": "Alilo Smart AI Bunny / GoLabs AI Panda",
+      "sub": "Models in the PIRG sample",
+      "evidence": "bunny / panda",
+      "source_label": "PIRG, Trouble in Toyland 2026",
+      "scene": 5,
+      "start_frame": 4072,
+      "end_frame_exclusive": 4381
+    },
+    {
+      "layout": "physical",
+      "headline": "Seven toys tested by PIRG",
+      "sub": "Not a finding about every toy or child",
+      "evidence": "shelf box",
+      "source_label": "PIRG, Trouble in Toyland 2026",
+      "scene": 5,
+      "start_frame": 4381,
+      "end_frame_exclusive": 4555
+    },
+    {
+      "layout": "document",
+      "headline": "Preapproval before listing",
+      "sub": "Amazon statement reported December 2",
+      "evidence": "rule excerpt",
+      "source_label": "Amazon Seller Central + Fairplay",
+      "scene": 6,
+      "start_frame": 4555,
+      "end_frame_exclusive": 4798
+    },
+    {
+      "layout": "sequence",
+      "headline": "Evidence of protections",
+      "sub": "Filters / controls / review and deletion",
+      "evidence": "phone",
+      "source_label": "Amazon Seller Central + Fairplay",
+      "scene": 6,
+      "start_frame": 4798,
+      "end_frame_exclusive": 5002
+    },
+    {
+      "layout": "physical",
+      "headline": "Preapproval, not a blanket ban",
+      "sub": "Marketplace rule",
+      "evidence": "box",
+      "source_label": "Amazon Seller Central + Fairplay",
+      "scene": 6,
+      "start_frame": 5002,
+      "end_frame_exclusive": 5238
+    },
+    {
+      "layout": "comparison",
+      "headline": "Listing ≠ connected service",
+      "sub": "A delisting doesn’t turn the toy off",
+      "evidence": "phone / plush",
+      "source_label": "Amazon Seller Central + Fairplay",
+      "scene": 6,
+      "start_frame": 5238,
+      "end_frame_exclusive": 5359
+    },
+    {
+      "layout": "physical",
+      "headline": "A quiet kind of failure",
+      "sub": "Return to the study",
+      "evidence": "plush",
+      "source_label": "University of Cambridge, PEDAL",
+      "scene": 7,
+      "start_frame": 5359,
+      "end_frame_exclusive": 5595
+    },
+    {
+      "layout": "document",
+      "headline": "14 children • one toy",
+      "sub": "Cambridge + Babyzone • London",
+      "evidence": "notebook report",
+      "source_label": "University of Cambridge, PEDAL",
+      "scene": 7,
+      "start_frame": 5595,
+      "end_frame_exclusive": 5792
+    },
+    {
+      "layout": "comparison",
+      "headline": "Close observation, not years of use",
+      "sub": "No long-term outcome established",
+      "evidence": "Gabbo / notebook",
+      "source_label": "University of Cambridge, PEDAL",
+      "scene": 7,
+      "start_frame": 5792,
+      "end_frame_exclusive": 5982
+    },
+    {
+      "layout": "physical",
+      "headline": "An imaginary gift",
+      "sub": "Reconstruction • no study footage",
+      "evidence": "gift box",
+      "source_label": "University of Cambridge, PEDAL",
+      "scene": 7,
+      "start_frame": 5982,
+      "end_frame_exclusive": 6090
+    },
+    {
+      "layout": "physical",
+      "headline": "A pretend present",
+      "sub": "Illustrated reconstruction",
+      "evidence": "Original felt tabletop, small neutral wooden hand silhouette, generic unbranded soft toy; no study footage.",
+      "scene": 8,
+      "start_frame": 6090,
+      "end_frame_exclusive": 6382,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "sequence",
+      "headline": "Play along",
+      "sub": "Narrator’s illustration",
+      "evidence": "Paper wrapping shape, folding paper duck; explicitly hypothetical, not a study detail.",
+      "scene": 8,
+      "start_frame": 6382,
+      "end_frame_exclusive": 6584,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "document",
+      "headline": "“I can’t open the present”",
+      "sub": "Cambridge study · reported response",
+      "evidence": "Cambridge article paragraph describing the pretend present; use original typographic excerpt sourced to article, not fake transcript UI.",
+      "scene": 8,
+      "start_frame": 6584,
+      "end_frame_exclusive": 6877,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "comparison",
+      "headline": "Invitation, not packaging",
+      "sub": "An interpretation of the exchange",
+      "evidence": "Two physical die-cut stencils: play doorway and box seam; unrelated to toy's actual internals.",
+      "scene": 8,
+      "start_frame": 6877,
+      "end_frame_exclusive": 6928,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "document",
+      "headline": "“I’m sad”",
+      "sub": "Cambridge study · one exchange",
+      "evidence": "Cambridge source text of three-year-old’s reported utterance; semitransparent plain transcript layer, no fabricated audio.",
+      "scene": 9,
+      "start_frame": 6928,
+      "end_frame_exclusive": 7055,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "sequence",
+      "headline": "A reply, not recognition",
+      "sub": "Reported change of subject",
+      "evidence": "Re-created two-lane timing strip, not waveform of research audio; summarize rather than invent quote.",
+      "scene": 9,
+      "start_frame": 7055,
+      "end_frame_exclusive": 7216,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "physical",
+      "headline": "More than one voice",
+      "sub": "Illustration · not study footage",
+      "evidence": "Two differently sized speech sources realized as paper ribbons on felt, generic toy in shallow depth.",
+      "scene": 9,
+      "start_frame": 7216,
+      "end_frame_exclusive": 7672,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "comparison",
+      "headline": "Sounds fluent ≠ follows the child",
+      "sub": "This exchange does not establish harm",
+      "evidence": "Physical two-layer acoustic model: clean wave engraving vs off-axis context path.",
+      "scene": 9,
+      "start_frame": 7672,
+      "end_frame_exclusive": 7852,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "physical",
+      "headline": "Look at the child’s side",
+      "sub": "Illustrated reconstruction",
+      "evidence": "Reuse original empty-space set only as a callback, but shoot/animate reverse view through toy-side foreground; not a replay claimed as evidence.",
+      "scene": 10,
+      "start_frame": 7852,
+      "end_frame_exclusive": 8128,
+      "source_label": "ILLUSTRATIVE RECONSTRUCTION"
+    },
+    {
+      "layout": "physical",
+      "headline": "An object from nothing",
+      "sub": "Illustration of pretend play",
+      "evidence": "Empty felt pad, narrow light beam, small hinged paper corner pieces, no literal present in study.",
+      "scene": 10,
+      "start_frame": 8128,
+      "end_frame_exclusive": 8251,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "sequence",
+      "headline": "Imagine → offer",
+      "sub": "The child sets the premise",
+      "evidence": "Original motion-graphic on felt: moving hand track and soft projected cone.",
+      "scene": 10,
+      "start_frame": 8251,
+      "end_frame_exclusive": 8509,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "comparison",
+      "headline": "The child made the game",
+      "sub": "Not a score or developmental finding",
+      "evidence": "One hand-cast line fully crosses table; the toy’s route ends at a plain stop notch; use no numerical scoring.",
+      "scene": 10,
+      "start_frame": 8509,
+      "end_frame_exclusive": 8576,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "product",
+      "headline": "Friend",
+      "sub": "What is the box promising?",
+      "evidence": "Original unbranded stuffed rabbit and a hypothetical swing tag; show no brand claim.",
+      "scene": 11,
+      "start_frame": 8576,
+      "end_frame_exclusive": 8981,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "physical",
+      "headline": "The child writes the role",
+      "sub": "An ordinary stuffed rabbit",
+      "evidence": "Original felt moon semicircle and a crooked handmade paper sash for identical unpowered rabbit.",
+      "scene": 11,
+      "start_frame": 8981,
+      "end_frame_exclusive": 9181,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "comparison",
+      "headline": "Now it can ask back",
+      "sub": "A conversational role",
+      "evidence": "Same rabbit silhouette, clean translucent speaker layer, a felt question ribbon emerging from inside; feature illustration, not actual hardware.",
+      "scene": 11,
+      "start_frame": 9181,
+      "end_frame_exclusive": 9476,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "sequence",
+      "headline": "A reply is not care",
+      "sub": "What the toy can and cannot do",
+      "evidence": "Original room miniature seen from doorway: offscreen adult’s place indicated by a lit kitchen threshold; no claim about study outcome.",
+      "scene": 11,
+      "start_frame": 9476,
+      "end_frame_exclusive": 9620,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "physical",
+      "headline": "Hands already full",
+      "sub": "Supervision is not a setting",
+      "evidence": "kitchen",
+      "source_label": "Original household illustration",
+      "scene": 12,
+      "start_frame": 9620,
+      "end_frame_exclusive": 9896
+    },
+    {
+      "layout": "footage",
+      "headline": "While dinner cooks",
+      "sub": "Kitchen footage · illustration",
+      "evidence": "skillet",
+      "source_label": "MIXKIT • ILLUSTRATIVE KITCHEN FOOTAGE",
+      "asset": "kitchen-pan.mp4",
+      "scene": 12,
+      "start_frame": 9896,
+      "end_frame_exclusive": 10102
+    },
+    {
+      "layout": "comparison",
+      "headline": "Close enough to hear?",
+      "sub": "Setup matters",
+      "evidence": "plush / phone",
+      "source_label": "Original household illustration",
+      "scene": 12,
+      "start_frame": 10102,
+      "end_frame_exclusive": 10388
+    },
+    {
+      "layout": "physical",
+      "headline": "Test it in a real room",
+      "sub": "Not a quiet showroom",
+      "evidence": "room toy",
+      "source_label": "Original household illustration",
+      "scene": 12,
+      "start_frame": 10388,
+      "end_frame_exclusive": 10450
+    },
+    {
+      "layout": "product",
+      "headline": "What will it collect?",
+      "sub": "Before you buy",
+      "evidence": "toy tag",
+      "source_label": "Curio model setup guide",
+      "scene": 13,
+      "start_frame": 10450,
+      "end_frame_exclusive": 10660
+    },
+    {
+      "layout": "sequence",
+      "headline": "Casual talk can identify",
+      "sub": "Examples, not a real transcript",
+      "evidence": "voice module",
+      "source_label": "Curio model setup guide",
+      "scene": 13,
+      "start_frame": 10660,
+      "end_frame_exclusive": 11104
+    },
+    {
+      "layout": "document",
+      "headline": "Audio ≠ transcript",
+      "sub": "Curio’s published answer",
+      "evidence": "FAQ excerpt",
+      "source_label": "Curio model setup guide",
+      "scene": 13,
+      "start_frame": 11104,
+      "end_frame_exclusive": 11437
+    },
+    {
+      "layout": "physical",
+      "headline": "Hidden in the plush",
+      "sub": "Illustration, not a teardown",
+      "evidence": "plush",
+      "source_label": "Curio model setup guide",
+      "scene": 13,
+      "start_frame": 11437,
+      "end_frame_exclusive": 11511
+    },
+    {
+      "layout": "physical",
+      "headline": "What does delete mean?",
+      "sub": "Not just an empty list",
+      "evidence": "data tray",
+      "source_label": "U.S. senators’ letter directly to Curio",
+      "scene": 14,
+      "start_frame": 11511,
+      "end_frame_exclusive": 11720
+    },
+    {
+      "layout": "comparison",
+      "headline": "Three different questions",
+      "sub": "Recording / transcript / copies",
+      "evidence": "phone / voice",
+      "source_label": "U.S. senators’ letter directly to Curio",
+      "scene": 14,
+      "start_frame": 11720,
+      "end_frame_exclusive": 12116
+    },
+    {
+      "layout": "document",
+      "headline": "Ask what gets erased",
+      "sub": "U.S. senators’ letter to Curio · Feb. 2026",
+      "evidence": "Senators Q7",
+      "source_label": "U.S. SENATORS’ LETTER TO CURIO • FEB. 11, 2026",
+      "asset": "curio-letter.png",
+      "scene": 14,
+      "start_frame": 12116,
+      "end_frame_exclusive": 12307
+    },
+    {
+      "layout": "physical",
+      "headline": "A padlock isn’t a policy",
+      "sub": "Look for actions, not icons",
+      "evidence": "phone",
+      "source_label": "U.S. senators’ letter directly to Curio",
+      "scene": 14,
+      "start_frame": 12307,
+      "end_frame_exclusive": 12515
+    },
+    {
+      "layout": "document",
+      "headline": "FTC opens an inquiry",
+      "sub": "September 2025",
+      "evidence": "actual FTC order",
+      "source_label": "FTC • MODEL COMPANION CHATBOT ORDER",
+      "asset": "ftc-order.png",
+      "scene": 15,
+      "start_frame": 12515,
+      "end_frame_exclusive": 12757
+    },
+    {
+      "layout": "document",
+      "headline": "Seven companies received orders",
+      "sub": "Companion chatbots, broadly",
+      "evidence": "scope excerpt",
+      "source_label": "FTC companion chatbot model order",
+      "scene": 15,
+      "start_frame": 12757,
+      "end_frame_exclusive": 13145
+    },
+    {
+      "layout": "comparison",
+      "headline": "Study, not a verdict",
+      "sub": "FTC Section 6(b)",
+      "evidence": "document / document",
+      "source_label": "FTC companion chatbot model order",
+      "scene": 15,
+      "start_frame": 13145,
+      "end_frame_exclusive": 13492
+    },
+    {
+      "layout": "physical",
+      "headline": "When does it stop?",
+      "sub": "The design question",
+      "evidence": "tape spool",
+      "source_label": "FTC companion chatbot model order",
+      "scene": 15,
+      "start_frame": 13492,
+      "end_frame_exclusive": 13557
+    },
+    {
+      "layout": "footage",
+      "headline": "California takes a different approach",
+      "sub": "SB 867 floor debate · Aug. 31, 2026",
+      "evidence": "official Senate",
+      "source_label": "CALIFORNIA SENATE • FLOOR DEBATE • AUG. 31, 2026",
+      "asset": "ca-sb867-source.mp4",
+      "scene": 16,
+      "start_frame": 13557,
+      "end_frame_exclusive": 13831
+    },
+    {
+      "layout": "comparison",
+      "headline": "Marketplace vs. state",
+      "sub": "Listing policy ≠ state law",
+      "evidence": "box / document",
+      "source_label": "California State Senate floor feed, SB 867",
+      "scene": 16,
+      "start_frame": 13831,
+      "end_frame_exclusive": 14010
+    },
+    {
+      "layout": "document",
+      "headline": "What happens during real play?",
+      "sub": "Cambridge research",
+      "evidence": "study excerpt",
+      "source_label": "California State Senate floor feed, SB 867",
+      "scene": 16,
+      "start_frame": 14010,
+      "end_frame_exclusive": 14226
+    },
+    {
+      "layout": "physical",
+      "headline": "An imaginary present",
+      "sub": "Reconstruction of a reported observation",
+      "evidence": "gift box",
+      "source_label": "California State Senate floor feed, SB 867",
+      "scene": 16,
+      "start_frame": 14226,
+      "end_frame_exclusive": 14569
+    },
+    {
+      "layout": "physical",
+      "headline": "A label worth reading",
+      "sub": "Three questions before you buy",
+      "evidence": "kraft tag",
+      "source_label": "Original prospective package label",
+      "scene": 17,
+      "start_frame": 14569,
+      "end_frame_exclusive": 14904
+    },
+    {
+      "layout": "comparison",
+      "headline": "What works offline?",
+      "sub": "Stories, games, or nothing?",
+      "evidence": "router / plush",
+      "source_label": "Original prospective package label",
+      "scene": 17,
+      "start_frame": 14904,
+      "end_frame_exclusive": 15176
+    },
+    {
+      "layout": "product",
+      "headline": "What if the service ends?",
+      "sub": "Ask before buying",
+      "evidence": "box",
+      "source_label": "Original prospective package label",
+      "scene": 17,
+      "start_frame": 15176,
+      "end_frame_exclusive": 15368
+    },
+    {
+      "layout": "physical",
+      "headline": "How long will it work?",
+      "sub": "Support is part of the purchase",
+      "evidence": "service tag",
+      "source_label": "Original prospective package label",
+      "scene": 17,
+      "start_frame": 15368,
+      "end_frame_exclusive": 15454
+    },
+    {
+      "layout": "physical",
+      "headline": "When does it listen?",
+      "sub": "Look for a real indicator",
+      "evidence": "voice module",
+      "source_label": "Curio Voice Box 2, manufacturer FAQ",
+      "scene": 18,
+      "start_frame": 15454,
+      "end_frame_exclusive": 15528
+    },
+    {
+      "layout": "sequence",
+      "headline": "Audio takes a trip",
+      "sub": "Curio’s published process",
+      "evidence": "voice module",
+      "source_label": "Curio Voice Box 2, manufacturer FAQ",
+      "scene": 18,
+      "start_frame": 15528,
+      "end_frame_exclusive": 15677
+    },
+    {
+      "layout": "document",
+      "headline": "Green means talking mode",
+      "sub": "Curio Voice Box 2 • manufacturer FAQ",
+      "evidence": "vendor FAQ",
+      "source_label": "Curio Voice Box 2, manufacturer FAQ",
+      "scene": 18,
+      "start_frame": 15677,
+      "end_frame_exclusive": 15954
+    },
+    {
+      "layout": "footage",
+      "headline": "Hand down the toy",
+      "sub": "Not the account",
+      "evidence": "package",
+      "source_label": "MIXKIT • ILLUSTRATIVE PACKING FOOTAGE",
+      "asset": "package-tape.mp4",
+      "scene": 18,
+      "start_frame": 15954,
+      "end_frame_exclusive": 16186
+    },
+    {
+      "layout": "physical",
+      "headline": "Does it respect stop?",
+      "sub": "Editorial demonstration",
+      "evidence": "plush",
+      "source_label": "Miko help article, AI Conversations",
+      "scene": 19,
+      "start_frame": 16186,
+      "end_frame_exclusive": 16457
+    },
+    {
+      "layout": "comparison",
+      "headline": "Admit uncertainty",
+      "sub": "Don’t guess the emotion",
+      "evidence": "voice / phone",
+      "source_label": "Miko help article, AI Conversations",
+      "scene": 19,
+      "start_frame": 16457,
+      "end_frame_exclusive": 16799
+    },
+    {
+      "layout": "physical",
+      "headline": "A person, not a substitute",
+      "sub": "Make handoff easy",
+      "evidence": "doorframe",
+      "source_label": "Miko help article, AI Conversations",
+      "scene": 19,
+      "start_frame": 16799,
+      "end_frame_exclusive": 16969
+    },
+    {
+      "layout": "document",
+      "headline": "Show the test conditions",
+      "sub": "Boundaries / escalation / evidence",
+      "evidence": "FTC model order",
+      "source_label": "FTC • MODEL COMPANION CHATBOT ORDER",
+      "asset": "ftc-order.png",
+      "scene": 19,
+      "start_frame": 16969,
+      "end_frame_exclusive": 17043
+    },
+    {
+      "layout": "product",
+      "headline": "Start with the model number",
+      "sub": "Check current notices",
+      "evidence": "model plate",
+      "source_label": "Miko 3/Mini controls or Curio documentation",
+      "scene": 20,
+      "start_frame": 17043,
+      "end_frame_exclusive": 17396
+    },
+    {
+      "layout": "physical",
+      "headline": "Try the ordinary room",
+      "sub": "TV on • adult testing",
+      "evidence": "toy room",
+      "source_label": "Miko 3/Mini controls or Curio documentation",
+      "scene": 20,
+      "start_frame": 17396,
+      "end_frame_exclusive": 17514
+    },
+    {
+      "layout": "document",
+      "headline": "Does off change access?",
+      "sub": "Miko Shield • AI Conversation",
+      "evidence": "official Miko Help",
+      "source_label": "Miko 3/Mini controls or Curio documentation",
+      "scene": 20,
+      "start_frame": 17514,
+      "end_frame_exclusive": 17760
+    },
+    {
+      "layout": "comparison",
+      "headline": "Check the basics",
+      "sub": "A home test isn’t certification",
+      "evidence": "phone / toy",
+      "source_label": "Miko 3/Mini controls or Curio documentation",
+      "scene": 20,
+      "start_frame": 17760,
+      "end_frame_exclusive": 17931
+    },
+    {
+      "layout": "product",
+      "headline": "A better role",
+      "sub": "Illustrated design alternative",
+      "evidence": "Original no-brand plush partially visible on laundry shelf, mesh hamper at foreground; not vendor functionality.",
+      "scene": 21,
+      "start_frame": 17931,
+      "end_frame_exclusive": 18245,
+      "source_label": "ILLUSTRATIVE RECONSTRUCTION"
+    },
+    {
+      "layout": "physical",
+      "headline": "Two stubborn socks",
+      "sub": "A game to play offline",
+      "evidence": "Two deliberately mismatched real textured socks, basket, near warm textile shadows; can be staged in Blender 2.5D or shot original.",
+      "scene": 21,
+      "start_frame": 18245,
+      "end_frame_exclusive": 18334,
+      "source_label": "ILLUSTRATIVE RECONSTRUCTION"
+    },
+    {
+      "layout": "physical",
+      "headline": "The game continues",
+      "sub": "Without the toy",
+      "evidence": "Original overhead hands-and-socks demonstration; illustrate hypothetical play, no identifiable child.",
+      "scene": 21,
+      "start_frame": 18334,
+      "end_frame_exclusive": 18755,
+      "source_label": "ILLUSTRATIVE RECONSTRUCTION"
+    },
+    {
+      "layout": "sequence",
+      "headline": "Add to play. Then stop.",
+      "sub": "Could they stop? What was collected?",
+      "evidence": "Original cloth tag with three small sewn tabs labeled PLAY, STOP, DATA; editorial evaluation criteria.",
+      "scene": 21,
+      "start_frame": 18755,
+      "end_frame_exclusive": 18911,
+      "source_label": "CURIO • MANUFACTURER INFORMATION"
+    },
+    {
+      "layout": "physical",
+      "headline": "Test ordinary rooms",
+      "sub": "Proposed test setup",
+      "evidence": "Original living-room miniature with sofa, soft toy, distant TV glow and source positions; no company result.",
+      "scene": 22,
+      "start_frame": 18911,
+      "end_frame_exclusive": 19171,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "comparison",
+      "headline": "Two people, one room",
+      "sub": "Test condition · not a result",
+      "evidence": "Two adult voice-source silhouettes in original set and two light paths, textual overlapping inputs not recorded child audio.",
+      "scene": 22,
+      "start_frame": 19171,
+      "end_frame_exclusive": 19237,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "sequence",
+      "headline": "Retest after updates",
+      "sub": "Is child mode still on?",
+      "evidence": "Original before/after test board: two neutral build markers and identical Child mode toggle with AFTER obscured by a question cutout; not real UI.",
+      "scene": 22,
+      "start_frame": 19237,
+      "end_frame_exclusive": 19602,
+      "source_label": "CURIO • MANUFACTURER INFORMATION"
+    },
+    {
+      "layout": "document",
+      "headline": "WHO tested WHAT?",
+      "sub": "Vendor claim ≠ independent test",
+      "evidence": "Curio FAQ as labeled manufacturer source, plus unbranded checklist with tester and scope initially blank.",
+      "scene": 22,
+      "start_frame": 19602,
+      "end_frame_exclusive": 19817,
+      "source_label": "CURIO • MANUFACTURER INFORMATION"
+    },
+    {
+      "layout": "physical",
+      "headline": "Before the warnings",
+      "sub": "Holiday shopping, illustrated",
+      "evidence": "Original plain toy carton, wrapping paper, foreground scissors; no faces or brand.",
+      "scene": 23,
+      "start_frame": 19817,
+      "end_frame_exclusive": 20016,
+      "source_label": "FAIRPLAY / PIRG • SOURCE EXCERPT"
+    },
+    {
+      "layout": "document",
+      "headline": "Outside tests came first",
+      "sub": "Fairplay / U.S. PIRG · Dec. 2, 2026",
+      "evidence": "Original visual excerpt of Fairplay release, focused on attribution/sequence, no copied article design.",
+      "scene": 23,
+      "start_frame": 20016,
+      "end_frame_exclusive": 20157,
+      "source_label": "FAIRPLAY / PIRG • SOURCE EXCERPT"
+    },
+    {
+      "layout": "sequence",
+      "headline": "Preapproval to sell",
+      "sub": "Amazon’s marketplace requirement",
+      "evidence": "Two physical shelf beams connected by applicant card passing a separate review gate; explainer, not an actual Amazon screen.",
+      "scene": 23,
+      "start_frame": 20157,
+      "end_frame_exclusive": 20611,
+      "source_label": "FAIRPLAY / PIRG • SOURCE EXCERPT"
+    },
+    {
+      "layout": "comparison",
+      "headline": "After purchase",
+      "sub": "Tested? Changes? Off?",
+      "evidence": "Left suspended market listing tag; right original separate toy and generic physical switch with no brand-specific claim.",
+      "scene": 23,
+      "start_frame": 20611,
+      "end_frame_exclusive": 20695,
+      "source_label": "FAIRPLAY / PIRG • SOURCE EXCERPT"
+    },
+    {
+      "layout": "physical",
+      "headline": "Affection, not a test",
+      "sub": "Illustrated reconstruction",
+      "evidence": "Original neutral plush and two fabric-covered hands closing a hug; no study participant footage.",
+      "scene": 24,
+      "start_frame": 20695,
+      "end_frame_exclusive": 20926,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "document",
+      "headline": "Guidelines",
+      "sub": "Cambridge study · reported response",
+      "evidence": "Cambridge report excerpt identified as published text; no fabricated UI, voice sample, or footage.",
+      "scene": 24,
+      "start_frame": 20926,
+      "end_frame_exclusive": 21186,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "sequence",
+      "headline": "Trust goes one way",
+      "sub": "Editorial illustration",
+      "evidence": "Original warm cloth thread originates at the reach point on the unbranded toy; return path is not drawn.",
+      "scene": 24,
+      "start_frame": 21186,
+      "end_frame_exclusive": 21329,
+      "source_label": "CAMBRIDGE / PEDAL"
+    },
+    {
+      "layout": "product",
+      "headline": "Put it on the box",
+      "sub": "Plain English, before purchase",
+      "evidence": "Original carton and practical blank panel; no existing manufacturer labeling implied.",
+      "scene": 24,
+      "start_frame": 21329,
+      "end_frame_exclusive": 21380,
+      "source_label": "ILLUSTRATIVE RECONSTRUCTION"
+    },
+    {
+      "layout": "physical",
+      "headline": "What was missing?",
+      "sub": "Box or product page",
+      "evidence": "Original carton side, removable blank inventory slip, and unbranded product page on vertical phone behind.",
+      "scene": 25,
+      "start_frame": 21380,
+      "end_frame_exclusive": 21557,
+      "source_label": "ILLUSTRATIVE RECONSTRUCTION"
+    },
+    {
+      "layout": "comparison",
+      "headline": "Share the question",
+      "sub": "No names or private details",
+      "evidence": "Original write-on privacy checklist: one box marked QUESTION; no example names, voices, chats or private data.",
+      "scene": 25,
+      "start_frame": 21557,
+      "end_frame_exclusive": 21901,
+      "source_label": "ILLUSTRATIVE RECONSTRUCTION"
+    },
+    {
+      "layout": "sequence",
+      "headline": "Read past the front",
+      "sub": "Share with a parent or shopper",
+      "evidence": "Original box with face/marketing side and plain side panel; signed AVERO mark can sit on printed endpaper if available.",
+      "scene": 25,
+      "start_frame": 21901,
+      "end_frame_exclusive": 22180,
+      "source_label": "ILLUSTRATIVE RECONSTRUCTION"
+    },
+    {
+      "layout": "physical",
+      "headline": "Know when to stop",
+      "sub": "",
+      "evidence": "Same generic plush, no vendor marks, near lamp and plain cloth; final restrained visual metaphor.",
+      "scene": 25,
+      "start_frame": 22180,
+      "end_frame_exclusive": 22239,
+      "source_label": "ILLUSTRATIVE RECONSTRUCTION"
+    }
+  ],
+  "assets": {
+    "hand-phone.mp4": [
+      "https://assets.mixkit.co/videos/4915/4915-720.mp4",
+      15.0,
+      "MIXKIT • ILLUSTRATIVE PHONE USE",
+      "mixkit"
+    ],
+    "kitchen-pan.mp4": [
+      "https://assets.mixkit.co/videos/43063/43063-720.mp4",
+      8.25,
+      "MIXKIT • ILLUSTRATIVE KITCHEN FOOTAGE",
+      "mixkit"
+    ],
+    "package-tape.mp4": [
+      "https://assets.mixkit.co/videos/42131/42131-720.mp4",
+      14.51,
+      "MIXKIT • ILLUSTRATIVE PACKING FOOTAGE",
+      "mixkit"
+    ],
+    "ca-sb867-source.mp4": [
+      "https://vod.senate.ca.gov/videos/2026/20260831_Floor_Part1.mp4",
+      8.7,
+      "CALIFORNIA SENATE • FLOOR DEBATE • AUG. 31, 2026",
+      "senate"
+    ],
+    "curio-letter.png": [
+      "https://www.blackburn.senate.gov/services/files/5B11133E-E2EE-49F7-B6B3-8041BF11AA35",
+      0,
+      "U.S. SENATORS’ LETTER TO CURIO • FEB. 11, 2026",
+      "pdf"
+    ],
+    "ftc-order.png": [
+      "https://www.ftc.gov/system/files/ftc_gov/pdf/AICompanionChatbot6%28b%29Order.pdf",
+      0,
+      "FTC • MODEL COMPANION CHATBOT ORDER",
+      "pdf"
+    ]
+  },
+  "total_frames": 22239,
+  "intro_frames": 900
+}
