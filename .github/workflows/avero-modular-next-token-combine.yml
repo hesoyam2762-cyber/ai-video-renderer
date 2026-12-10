@@ -1,0 +1,66 @@
+name: AVERO Modular Mechanism - combine verified ranges
+on:
+  push:
+    branches: ['film/modular-next-token-30s']
+    paths: ['.github/workflows/avero-modular-next-token-combine.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Collect exact reviewed ranges with 120-second independent polling
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qc
+          for check in $(seq 1 11); do
+            for run in 48605766865 48606194423 48608474645; do
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > "$run.json"
+            done
+            missing=0
+            for s in $(seq 1 20); do
+              if test -s "seg-$s.mp4"; then continue; fi
+              if [[ "$s" -le 8 ]]; then files=(48605766865.json); else files=(48606194423.json 48608474645.json); fi
+              a=$(jq -sr --arg n "signal-range-$s" '[.[].artifacts[] | select(.name==$n and .expired==false)][0].id // empty' "${files[@]}")
+              if [[ -z "$a" ]]; then echo "Missing range $s"; missing=$((missing+1)); continue; fi
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$a/zip" > "range-$s.zip"
+              unzip -p "range-$s.zip" "seg-$s.mp4" > "seg-$s.mp4"
+              test -s "seg-$s.mp4"
+              echo "$s $a" >> qc/input_artifacts.txt
+            done
+            if [[ "$missing" -eq 0 ]]; then break; fi
+            sleep 120
+          done
+          test "$missing" -eq 0
+          a=$(jq -er '.artifacts[] | select(.name=="signal-audio" and .expired==false) | .id' 48606194423.json)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$a/zip" > mix.zip
+          unzip -o mix.zip mix.wav alignment.json cue.json
+      - name: Verify and assemble one MP4
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq ffmpeg
+          for i in $(seq 1 20); do
+            test -s "seg-$i.mp4"
+            test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "seg-$i.mp4")" -eq 45
+            printf "file 'seg-%s.mp4'\n" "$i"
+          done > list.txt
+          ffmpeg -loglevel error -f concat -safe 0 -i list.txt -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -t 30 -movflags +faststart AVERO-Modular-Mechanism.mp4
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 AVERO-Modular-Mechanism.mp4)" -eq 900
+          mkdir -p qc
+          ffprobe -v error -show_streams -show_format -of json AVERO-Modular-Mechanism.mp4 > qc/ffprobe.json
+          ffmpeg -v info -i AVERO-Modular-Mechanism.mp4 -af ebur128=peak=true -vf blackdetect=d=0.1:pix_th=0.10 -f null - 2>qc/quality.log
+          for t in 1 4 7 11 15 19 23 27 29; do ffmpeg -loglevel error -ss "$t" -i AVERO-Modular-Mechanism.mp4 -frames:v 1 -vf scale=480:270 "qc/$t.jpg"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-modular-combined
+          path: |
+            AVERO-Modular-Mechanism.mp4
+            qc
+            alignment.json
+          retention-days: 7
