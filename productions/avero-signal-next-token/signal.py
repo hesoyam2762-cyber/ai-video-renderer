@@ -80,6 +80,8 @@ def limit(objs,start,end):
    a.hide_render=True;a.keyframe_insert('hide_render',frame=0)
    if not fa:
     a.hide_render=False;a.keyframe_insert('hide_render',frame=round(start*30)+1)
+  elif not a.get('delayed_entrance',False):
+   a.hide_render=False;a.keyframe_insert('hide_render',frame=1)
   a.hide_render=True;a.keyframe_insert('hide_render',frame=round(end*30)+1)
   a.hide_render=False
 t1,t2,t3,t4=[cue[k] for k in ('tokens','scores','choice','final')]
