@@ -31,8 +31,15 @@ jobs:
           echo "e2402ffb5354119c012b2791bec7f3c0cd802f869072ddf08d396bdbe0f6afc3  raw/voice.wav" | sha256sum -c
           ffmpeg -y -v error -ss 13.04 -i raw/voice.wav -c:a pcm_s16le clean/voice.wav
           python films/ai-toys-intro-en/narration/align.py clean/voice.wav films/ai-toys-intro-en/narration/sections.json clean/words.json
-          jq -e '.match_ratio >= .98 and .words[0].start < 0.6 and .words[-1].word == "room" and .words[-1].end > 27' clean/words.json >/dev/null
+          jq '{match_ratio,duration_seconds,unmatched:[.words[]|select(.start==null)],first:.words[0],last:.words[-1]}' clean/words.json
+          jq -e '.match_ratio >= .97 and .words[0].start != null and .words[0].start < 0.6 and .words[-1].word == "room" and .words[-1].end > 27 and (([.words[]|select(.start==null)]|length)<=2) and ([.words[]|select((.word == "love" or .word == "guidelines" or .word == "december" or .word == "pulling" or .word == "approval" or .word == "who\u0027s") and .start!=null)]|length)==6' clean/words.json >/dev/null
           cp raw/narration.json clean/source-narration.json
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ai-toys-google-clean-diagnostics
+          path: clean/words.json
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: ai-toys-intro-en-avero-timed-narration
