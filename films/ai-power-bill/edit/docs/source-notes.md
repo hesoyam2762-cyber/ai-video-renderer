@@ -7,3 +7,5 @@
 - Virginia JLARC, current cost allocation, modeled future grid cost, fiscal revenues, jobs: https://jlarc.virginia.gov/landing-2024-data-centers-in-virginia.asp
 - PJM July 2026 auction for future 2028/29 delivery, cap and load forecast caveats: https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/
 - Stock illustrations, not claimed as footage of named sites, unless explicitly source-verified. Pexels published license https://www.pexels.com/license/ . No source reference media use in film. Primary short evidence excerpts only, rest original figures; numerical examples explicitly hypothetical.
+
+- Controlling Ohio tariff, P.U.C.O. No. 22, Schedule DCT sheet 223-4: https://dam.assets.ohio.gov/image/upload/puco.ohio.gov/empliibrary/files/docketing/tariffs/Electric/Ohio%20Power%20dba%20AEP%20Ohio/PUCO%2022.pdf#page=116 . The after-ramp contract floor in the 100 MW example is 57.5 + (100 − 75) = 82.5 MW, below the contract-formula cap; a separate billed-demand history test may raise billing demand. Virginia's different 85% and 60% minimums are unchanged.
