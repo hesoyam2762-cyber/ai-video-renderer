@@ -1,0 +1,37 @@
+name: AVERO AI Toys full visuals - representative Blender stills
+on:
+  push:
+    branches: [film/ai-toys-full-en]
+    paths: [.github/workflows/avero-ai-toys-full-bench.yml]
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        samples: [1,2]
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          SAMPLES: ${{ matrix.samples }}
+          OUTPUT: stills
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri ffmpeg fonts-dejavu-core
+          curl -LfsS --retry 2 --max-time 100 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          xvfb-run -a /tmp/blender-4.3.2-linux-x64/blender -b --factory-startup --threads 3 --python-exit-code 1 --python films/ai-toys-full-en/bench_scene02.py | tee bench.log
+          grep AVERO_FRAME_SECONDS bench.log > timings.txt
+          test "$(wc -l < timings.txt)" -eq 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voicebox-stills-s${{ matrix.samples }}
+          path: |
+            stills/
+            timings.txt
+          retention-days: 7
