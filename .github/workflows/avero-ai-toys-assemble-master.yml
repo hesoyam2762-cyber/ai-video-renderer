@@ -1,4 +1,4 @@
-name: AVERO AI Toys / validated master and chat cuts
+name: AVERO AI Toys / master with validated frame clock
 on:
   push:
     branches: [film/ai-toys-full-en]
