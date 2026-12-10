@@ -65,8 +65,8 @@ def floor(g):
     _shown(g,'50 MW metered peak',(-1.6,.33,.15),.35,'mint',.47)
     _shown(g,'82.5 MW contract floor',(2.16,-1.87,.15),.32,'orange',.60)
     _p(g,'Capacity gap low',(0,y-.61,0),(0,y-.84,0),'ice',.023)
-    _p(g,'Capacity gap high',(3.25,y-.61,0),(3.5,y-.84,0),'ice',.023)
-    _in(g,_p(g,'Capacity gap bracket',(0,y-.85,0),(3.5,y-.85,0),'ice',.025),.53)
+    _p(g,'Capacity gap high',(3.25,y-.61,0),(3.25,y-.84,0),'ice',.023)
+    _in(g,_p(g,'Capacity gap bracket',(0,y-.85,0),(3.25,y-.85,0),'ice',.025),.53)
     g.label('Post-ramp example; recent billed demand can raise the floor',-5,-2.61,.27,'ice')
 
 def fork(g):
