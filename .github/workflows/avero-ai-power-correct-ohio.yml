@@ -10,6 +10,9 @@ jobs:
   correct:
     runs-on: ubuntu-24.04
     timeout-minutes: 32
+    permissions:
+      contents: read
+      actions: write
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -21,14 +24,36 @@ jobs:
           run-id: 48653287618
           name: ai-power-bill-avero-timed-narration
           path: raw
+      - name: Supersede only the old stuck package install, never a started Google request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,time,urllib.request
+          p='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/48656307638'
+          def req(url,method='GET'):
+              h={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'}
+              with urllib.request.urlopen(urllib.request.Request(url,method=method,headers=h),timeout=15) as x:
+                  return json.load(x) if method=='GET' else x.status
+          old=req(p)
+          jobs=req(p+'/jobs')['jobs']
+          t=next((s for j in jobs for s in j.get('steps',[]) if s['name'].startswith('Re-synthesize the middle act')),None)
+          if t and t['status'] in ('completed','in_progress') and t.get('conclusion') not in ('skipped','cancelled'):
+              raise SystemExit('Earlier run reached the TTS step; preserve it and do not call Google twice')
+          if old['status']!='completed':
+              req(p+'/cancel','POST')
+              for i in range(25):
+                  time.sleep(4)
+                  if req(p)['status']=='completed': break
+              else: raise SystemExit('Earlier run is not confirmed cancelled')
+          PY
       - name: Prepare verified WAV decoding and aligner
         run: |
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get -o Acquire::Retries=2 -qq update
-            sudo apt-get -o Acquire::Retries=2 -qq install --no-install-recommends -y ffmpeg
-          fi
-          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
-          python scripts/align_avero_narration.py --preflight
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 imageio-ffmpeg==0.6.0 requests
+          mkdir -p "$RUNNER_TEMP/avero-bin"
+          ln -sf "$(python -c 'from imageio_ffmpeg import get_ffmpeg_exe; print(get_ffmpeg_exe())')" "$RUNNER_TEMP/avero-bin/ffmpeg"
+          echo "$RUNNER_TEMP/avero-bin" >> "$GITHUB_PATH"
+          PATH="$RUNNER_TEMP/avero-bin:$PATH" python scripts/align_avero_narration.py --preflight
       - name: Re-synthesize the middle act only, retaining the exact Algenib takes for acts one and three
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
