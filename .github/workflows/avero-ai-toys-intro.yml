@@ -1,0 +1,96 @@
+name: AVERO intro - Blender 20 ranges
+on:
+  push:
+    branches: [film/ai-toys-intro-en]
+    paths: ['films/ai-toys-intro/READY']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-ai-toys-intro-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        run: |
+          python3 - <<'PY'
+          import json, os
+          n=900
+          ranges=[dict(index=f'{i+1:02}',first=i*n//20+1,last=(i+1)*n//20) for i in range(20)]
+          assert [x for a in ranges for x in range(a['first'],a['last']+1)]==list(range(1,n+1))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('matrix='+json.dumps({'include':ranges})+'\n')
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y xvfb libgl1-mesa-dri ffmpeg fonts-dejavu-core
+          curl -LfsS --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+      - name: Render and validate expected frame count
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        run: |
+          set -euo pipefail
+          export AVERO_ROOT="$PWD/films/ai-toys-intro"
+          mkdir -p frames "$AVERO_ROOT/assets"
+          for id in 12912513 14425900 14425901 28917809; do
+            curl -fsSL --retry 3 "https://images.pexels.com/photos/$id/pexels-photo-$id.jpeg?auto=compress&cs=tinysrgb&w=1920" -o "$AVERO_ROOT/assets/$id.jpg"
+          done
+          xvfb-run -a /tmp/blender-4.3.2-linux-x64/blender -b --factory-startup --threads 3 --python "$AVERO_ROOT/intro.py"
+          xvfb-run -a /tmp/blender-4.3.2-linux-x64/blender -b "$AVERO_ROOT/avero-ai-toy-intro.blend" -t 3 -o "$PWD/frames/frame_" -s "$FIRST" -e "$LAST" -a
+          test "$(find frames -maxdepth 1 -name 'frame_*.png' | wc -l)" -eq "$((LAST-FIRST+1))"
+          ffmpeg -y -v error -framerate 30 -start_number "$FIRST" -i frames/frame_%04d.png -c:v libx264 -crf 15 -preset fast -pix_fmt yuv420p -movflags +faststart segment.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.index }}
+          path: segment.mp4
+          retention-days: 3
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segment-*
+          path: results
+      - run: |
+          set -euo pipefail
+          sudo apt-get -qq update && sudo apt-get install -y ffmpeg
+          : > segments.ffconcat
+          for i in $(seq -w 1 20); do
+            seg="results/segment-${i}/segment.mp4"
+            test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$seg")" -eq 45
+            printf "file '%s'\n" "$seg" >> segments.ffconcat
+          done
+          ffmpeg -v error -f concat -safe 0 -i segments.ffconcat -i films/ai-toys-intro/mix.opus -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -t 30 -movflags +faststart avero-ai-toys-intro.mp4
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 avero-ai-toys-intro.mp4)" -eq 900
+          ffmpeg -v error -xerror -i avero-ai-toys-intro.mp4 -f null -
+          ffmpeg -v error -i avero-ai-toys-intro.mp4 -vf "fps=1/2,scale=384:216,tile=4x4" -frames:v 1 contact.jpg
+          ffmpeg -hide_banner -nostats -i avero-ai-toys-intro.mp4 -vf "blackdetect=d=.12:pix_th=.045" -af "ebur128=peak=true" -f null - 2>audit.log
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,nb_frames,duration -of json avero-ai-toys-intro.mp4 >probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-ai-toys-intro
+          path: |
+            avero-ai-toys-intro.mp4
+            contact.jpg
+            audit.log
+            probe.json
+          retention-days: 3
