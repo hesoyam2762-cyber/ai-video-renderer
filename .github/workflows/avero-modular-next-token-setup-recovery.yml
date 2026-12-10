@@ -1,0 +1,74 @@
+name: AVERO Modular Mechanism - stuck setup recovery
+on:
+  push:
+    branches: ['film/modular-next-token-30s']
+    paths: ['.github/workflows/avero-modular-next-token-setup-recovery.yml']
+env:
+  AVERO_PREVIEW: '0'
+  LIBGL_ALWAYS_SOFTWARE: '1'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover recorded voiceover and checked word cues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16425454973/zip" > previous-audio.zip
+          unzip -o previous-audio.zip cue.json mix.wav alignment.json
+          python3 -c 'import json; d=json.load(open("alignment.json")); assert d["match"]>=.90 and len(d["words"])>50'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signal-audio
+          path: |
+            cue.json
+            mix.wav
+            alignment.json
+          if-no-files-found: error
+          retention-days: 7
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        seg: [9,11,13,14,17,20]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: signal-audio
+      - name: Setup Blender
+        run: |
+          set -euo pipefail
+          echo 'Acquire::Retries "1"; Acquire::http::Timeout "15"; Acquire::https::Timeout "15"; Acquire::ForceIPv4 "true";' | sudo tee /etc/apt/apt.conf.d/99avero-fast-network
+          sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' /etc/apt/sources.list.d/ubuntu.sources
+          sudo timeout 80 apt-get -qq update
+          sudo timeout 130 apt-get install -y -qq blender ffmpeg xvfb fonts-dejavu-core fonttools
+          mkdir -p fonts frames
+          curl --retry 2 --connect-timeout 8 --max-time 25 -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf" -o fonts/manrope-var.ttf || true
+          if test -s fonts/manrope-var.ttf; then
+            /usr/bin/fonttools varLib.instancer fonts/manrope-var.ttf wght=800 -o fonts/manrope.ttf || true
+          fi
+          blender -v | head -n 2
+      - name: Render exactly 45 frames in Blender
+        run: |
+          set -euo pipefail
+          xvfb-run -a blender -b --python-exit-code 17 --python productions/avero-modular-next-token/modular.py -- ${{ matrix.seg }}
+          test "$(find frames -maxdepth 1 -type f -name 'f*.jpg' | wc -l)" -eq 45
+          start=$(( (${{ matrix.seg }}-1)*45+1 ))
+          ffmpeg -threads 2 -loglevel error -framerate 30 -start_number "$start" -i frames/f%04d.jpg -frames:v 45 -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g 45 "seg-${{ matrix.seg }}.mp4"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "seg-${{ matrix.seg }}.mp4")" -eq 45
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signal-range-${{ matrix.seg }}
+          path: seg-${{ matrix.seg }}.mp4
+          retention-days: 2
