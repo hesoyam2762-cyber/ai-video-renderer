@@ -4,7 +4,7 @@ on:
     branches: ['film/modular-next-token-30s']
     paths: ['.github/workflows/avero-modular-next-token.yml']
 env:
-  AVERO_PREVIEW: '1'
+  AVERO_PREVIEW: '0'
   LIBGL_ALWAYS_SOFTWARE: '1'
 permissions:
   contents: read
