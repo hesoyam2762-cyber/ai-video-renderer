@@ -1,0 +1,62 @@
+name: AVERO intro - recover range 19
+on:
+  push:
+    branches: [film/ai-toys-intro-en]
+    paths: [.github/workflows/avero-ai-toys-intro-recover-19.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-ai-toys-intro-recover-19-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        run: |
+          python3 - <<'PY'
+          import json, os
+          n=900
+          ranges=[dict(index=f'{i+1:02}',first=i*n//20+1,last=(i+1)*n//20) for i in [18]]
+          assert ranges == [{'index':'19','first':811,'last':855}]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('matrix='+json.dumps({'include':ranges})+'\n')
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y xvfb libgl1-mesa-dri ffmpeg fonts-dejavu-core
+          sudo apt-get install -y -qq blender xauth
+      - name: Render and validate expected frame count
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        run: |
+          set -euo pipefail
+          export AVERO_ROOT="$PWD/films/ai-toys-intro"
+          mkdir -p frames "$AVERO_ROOT/assets"
+          for id in 12912513 14425900 14425901 28917809; do
+            curl -fsSL --retry 3 "https://images.pexels.com/photos/$id/pexels-photo-$id.jpeg?auto=compress&cs=tinysrgb&w=1920" -o "$AVERO_ROOT/assets/$id.jpg"
+          done
+          xvfb-run -a blender -b --factory-startup --threads 3 --python-exit-code 1 --python "$AVERO_ROOT/intro.py"
+          xvfb-run -a blender -b "$AVERO_ROOT/avero-ai-toy-intro.blend" -t 3 -o "$PWD/frames/frame_" -s "$FIRST" -e "$LAST" -a
+          test "$(find frames -maxdepth 1 -name 'frame_*.png' | wc -l)" -eq "$((LAST-FIRST+1))"
+          ffmpeg -y -v error -framerate 30 -start_number "$FIRST" -i frames/frame_%04d.png -c:v libx264 -crf 15 -preset fast -pix_fmt yuv420p -movflags +faststart segment.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.index }}
+          path: segment.mp4
+          retention-days: 3
