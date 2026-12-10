@@ -30,6 +30,19 @@ def material(v, emission=False):
   n.inputs['Emission Strength'].default_value=.65
  return m
 
+def font_material(v):
+ rgb=color(v)
+ k='avero-font-'+str(v)
+ old=bpy.data.materials.get(k)
+ if old: return old
+ m=bpy.data.materials.new(k);m.use_nodes=True
+ n=m.node_tree.nodes;n.clear()
+ e=n.new('ShaderNodeEmission');e.inputs[0].default_value=(*rgb,1)
+ e.inputs[1].default_value=1.65 if max(rgb)>.27 else 1.0
+ out=n.new('ShaderNodeOutputMaterial')
+ m.node_tree.links.new(e.outputs[0],out.inputs[0])
+ return m
+
 class Graphics:
  palette=PAL
  def __init__(self,shot):
@@ -65,10 +78,16 @@ class Graphics:
   if font: cv.font=font
   ob=bpy.data.objects.new(text[:60],cv);self.s.collection.objects.link(ob);ob.location=loc
   if face:ob.rotation_euler=self.s.camera.rotation_euler
-  return self.apply(ob,color,True)
+  ob.data.materials.append(font_material(color))
+  return ob
  def label(self,text,x,y,size,color='white'):
   c=self.s.camera; q=c.rotation_euler.to_quaternion(); ds=c.data.ortho_scale/16
   pos=c.location+q@Vector((x*ds,y*ds,-3))
+  if isinstance(color,str) and color in ('black','navy','grey','steel','copper'): color='ice'
+  usable=max(.40,7.65-x)
+  size=min(size*(1.18 if size<.48 else 1.06),usable/max(1,len(text)*.54))
+  shadow=c.location+q@Vector(((x+.015)*ds,(y-.026)*ds,-3.015))
+  self.txt(text,shadow,size*ds,'black',face=True)
   return self.txt(text,pos,size*ds,color,face=True)
  def time(self,p):return self.start+min(self.duration-1,max(0,round(p*(self.duration-1))))
  def anim(self,o,attr,keys):
@@ -128,9 +147,9 @@ def init():
  s.render.ffmpeg.codec='H264';s.render.ffmpeg.constant_rate_factor='HIGH'
  s.render.ffmpeg.ffmpeg_preset='GOOD';s.render.ffmpeg.gopsize=30;s.render.ffmpeg.audio_codec='NONE'
  for title,xyz,energy,c,size in [
-   ('Neutral key',(-4,-6,10),2000,(.89,.94,1),6),
-   ('Blue soft fill',(5,-1,6),750,(.39,.62,1),7),
-   ('Warm separation',(1,5,7),2000,(1,.68,.44),5)]:
+   ('Neutral key',(-4,-6,10),1550,(.88,.94,1),7),
+   ('Blue soft fill',(5,-1,6),610,(.35,.61,1),8),
+   ('Warm separation',(1,5,7),1050,(1,.74,.54),6)]:
   data=bpy.data.lights.new(title,'AREA');data.energy=energy;data.color=c;data.shape='DISK';data.size=size
   ob=bpy.data.objects.new(title,data);s.collection.objects.link(ob);ob.location=xyz;ob.rotation_euler=(-ob.location).to_track_quat('-Z','Y').to_euler()
  return s
