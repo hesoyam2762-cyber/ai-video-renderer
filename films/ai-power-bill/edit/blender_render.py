@@ -164,29 +164,44 @@ if __name__=='__main__':
  for shot in tim['scene_plan']:
   lo=max(first,shot['start']); hi=min(end,shot['end'])
   if hi<=lo: continue
-  s=init();g=Graphics(shot)
-  module=(part1_art if shot['id']<16 else part2_art if shot['id']<29 else part3_art)
-  module.build(g,shot['mode'],shot['start']+1,shot['end'])
+  mode=shot['mode']
+  # Real hardware first; use a geometrically related standalone model, not a floating board on a photograph.
+  real_fraction={'reserve':.42,'transformer':.35,'sites':.29,'racks':.25,'cancel':.34,'crane':.43,'localmap':.36,'delivery':.42,'forces':.65}.get(mode)
+  intervals=[(lo,hi,'model' if mode=='bill' else 'legacy')]
+  if real_fraction is not None:
+   switch=shot['start']+round((shot['end']-shot['start'])*real_fraction)
+   intervals=[(lo,min(hi,switch),'real'),(max(lo,switch),hi,'model')]
   path=Path(f"media/shot-{shot['id']:02d}/f00001.jpg")
-  if shot['asset']!='0' and path.exists():
-   g.footage();g.video(path,lo+1,hi-lo)
-  g.setup_ground()
-  s.frame_start=lo+1;s.frame_end=hi
-  s.frame_set(lo+1)
-  key=f"{lo:07d}_{hi:07d}"
-  s.render.use_file_extension=False
-  os.makedirs('parts',exist_ok=True)
-  s.render.filepath=str(D/'parts'/f'{key}.mp4')
-  print(f'AVERO {key}: {shot["mode"]}',flush=True)
-  if sample:
-   s.render.image_settings.file_format='PNG';s.render.filepath=str(D/'parts'/f'{idx:02d}-{shot["mode"]}.png')
-   bpy.ops.render.render(write_still=True)
-  else:
-   bpy.ops.render.render(animation=True)
-   target=D/'parts'/f'{key}.mp4'
-   if not target.is_file():
-    patterns=[p for p in (D/'parts').glob(key+'*') if p.is_file()]
-    if len(patterns)!=1: raise RuntimeError(f'Unexpected Blender movie filenames: {patterns}')
-    patterns[0].replace(target)
-  audit.append([lo,hi,shot['id'],shot['mode']])
+  for a,b,phase in intervals:
+   if b<=a:continue
+   s=init();g=Graphics(shot)
+   if phase=='real':
+    if not path.exists():raise RuntimeError('Missing rights-checked source plate '+str(path))
+    g.cam((0,0,20),scale=16);g.footage();g.video(path,lo+1,hi-lo)
+   else:
+    module=(part1_art if shot['id']<16 else part2_art if shot['id']<29 else part3_art)
+    module.build(g,mode,shot['start']+1,shot['end'])
+    if phase=='model':
+     g.plate=False
+    elif shot['asset']!='0' and path.exists():
+     g.footage();g.video(path,lo+1,hi-lo)
+    g.setup_ground()
+   s.frame_start=a+1;s.frame_end=b
+   s.frame_set(a+1)
+   key=f"{a:07d}_{b:07d}"
+   s.render.use_file_extension=False
+   os.makedirs('parts',exist_ok=True)
+   s.render.filepath=str(D/'parts'/f'{key}.mp4')
+   print(f'AVERO {key}: {mode} / {phase}',flush=True)
+   if sample:
+    s.render.image_settings.file_format='PNG';s.render.filepath=str(D/'parts'/f'{idx:02d}-{mode}.png')
+    bpy.ops.render.render(write_still=True)
+   else:
+    bpy.ops.render.render(animation=True)
+    target=D/'parts'/f'{key}.mp4'
+    if not target.is_file():
+     patterns=[p for p in (D/'parts').glob(key+'*') if p.is_file()]
+     if len(patterns)!=1: raise RuntimeError(f'Unexpected Blender movie filenames: {patterns}')
+     patterns[0].replace(target)
+   audit.append([a,b,shot['id'],mode])
  Path('parts/index.json').write_text(json.dumps(audit))
