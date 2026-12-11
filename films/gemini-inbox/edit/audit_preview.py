@@ -5,7 +5,7 @@ a={k:float(v['start']) for k,v in d['anchors'].items()}
 n=math.ceil((float(d['intro_end'])+.42)*30)
 def cut(ts):return max(0,math.ceil(ts*30))
 bounds=[0,cut(max(.8,a['spreadsheet']-.52)),cut(max(a['spreadsheet']+.48,a['promise']-.70)),cut(a['hypothetical']+.57),cut(max(a['hypothetical']+2.57,a['rival']-.72))]
-bounds.append(cut(max(bounds[4]/30+1.9,a['send']-2.15)));bounds.append(n)
+bounds.append(cut(max(bounds[4]/30+1.9,a['send']-2.15)));bounds.append(cut(a['epilogue']-.18));bounds.append(n)
 assert all(x<y for x,y in zip(bounds,bounds[1:])),bounds
 beats=[
  ('Illustrative live shot; request in foreground; neutral light','Live-action hand motion; editorial caption stays static','Blue Dot 00:25.3–29.3; front-hand occlusion remains intact; no claim of screen perspective tracking','Opening, no transition','Office tone and voice'),
@@ -13,7 +13,8 @@ beats=[
  ('Draft plus separated, blocked Send key','Archived estimate physically travels; the amber mark becomes an underline','Lux 00:58.88–00:59.04; same element carries across environments','Match by the old-estimate chip; no sent state','Tiny mechanism contact under promise'),
  ('Dated source summary; its paper remains fixed','Cloud apps appear at independently staggered times while source stays legible','HK 21:59.16; source anchors the changing background','Hard sentence-boundary cut; literal scenario becomes labeled evidence','Bed dips at evidence pivot; voice stays continuous'),
  ('Eligible shared work; physically separate model selectors','Amber pin moves to Claude only at Anthropic; YouTube audience sees opt-in result','Lux 18:54; amber follows real contours and the second route','Cut to close shot of independent choice; not a screenshot or global toggle','Quiet rail texture under named action'),
- ('Final unsent state and physical gate','Signal advances but stops visibly short before SEND. No click, no email sent','Blue Dot 00:25.3–29.3; foreground occlusion and real relative depth','Continuity from amber routing to the closed gate','Tiny stop thud instead of send chime; no new dialogue after last word')]
+ ('Final unsent state and physical gate','Signal advances but stops visibly short before SEND. No click, no email sent','Blue Dot 00:25.3–29.3; foreground occlusion and real relative depth','Continuity from amber routing to the closed gate','Tiny stop thud instead of send chime'),
+ ('Back to the illustrative desk at 4:50 Friday; clock over differently cropped live-action plate','Context returns to a practical deadline; no invented customer details','HK 00:01.44, broader mechanism returns to its first human subject','Hard cut after the question and natural speech pause','Ambient office tone continues until end')]
 prefix=p/'edit-second-map.csv'
 with prefix.open('w') as f:
  w=csv.writer(f);w.writerow(['frame / first frame zero','start_s','source speech with verified start/end','visible / before-after','action','reference','edit or reveal','sound'])

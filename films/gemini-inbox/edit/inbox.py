@@ -169,6 +169,13 @@ txt('SEND',2.56,-.35,1.03,.39,white,True)
 tip=cyl('Signal stops on near side',.84,-1.13,.64,.14,.19,amber)
 box('Physical gate',1.54,-1.13,.56,.10,.50,.30,copper,.025)
 
+group='epilogue'
+clock=box('Desk clock casing',-3.54,-1.28,.53,5.75,2.52,.40,br,.33)
+box('Clock recess',-3.54,-1.28,.77,5.51,2.30,.11,bg,.25)
+txt('4:50',-5.73,-1.59,.88,1.14,white,True)
+day=txt('FRIDAY',-5.70,-2.16,.88,.36,white,True)
+box('Desk clock amber standby',-1.42,-.57,.82,.39,.075,.08,amber,.022)
+txt('ILLUSTRATIVE SCENARIO',-5.70,-.58,.88,.23,gray,True)
 outp=root/'frames';outp.mkdir(exist_ok=True)
 P=lambda *p:tuple(p)
 def look(pos,target):cam.location=pos;aim(cam,target)
@@ -192,7 +199,7 @@ for f in range(lo,hi):
  elif tm<sh2:
   shot='draft';p=ramp(t['promise']-.23,.75,tm);tag.location.x=.14-1.50*p;tag.location.z=.48-.23*p;tagt.location.x=-1.40-1.50*p;tagt.location.z=.57-.23*p
   tag.location.y=.42-.05*p;tagt.location.y=.31-.05*p; under.scale.x=.03+.97*p
-  look((1.6-1.15*p,-2.19,17.3-.35*p),(-.18,0,0))
+  look((1.15-.67*p,-2.12,18.55-.35*p),(.52,.20,0))
  elif tm<sh3:
   shot='proof';p=ramp(t['december']-.25,1.04,tm)
   look((-.6+.78*p,-1.72+.65*p,18.25-.64*p),(0,.2,0))
@@ -200,14 +207,19 @@ for f in range(lo,hi):
    z=ramp(t['announced']+.45*(j//2),.48,tm);o.location.x=(5.56 if j%2==0 else 4.83)+1.55*(1-z)
  elif tm<sh4:
   shot='switch';p=ramp(t['anthropic']-.33,.98,tm);pin.location.x=.03+4.77*p;pin.location.y=-.23-.56*p
-  look((1.18-.96*p,-2.61+.82*p,17.4-.58*p),(0,0,0))
- else:
+  look((1.03-.82*p,-2.45+.73*p,19.1-.48*p),(0,.22,0))
+ elif tm<t['epilogue']-.18:
   shot='send';p=ramp(t['send']-.65,.66,tm);tip.location.x=.68+.62*p
-  look((.98+.43*p,-2.75,16.3-.52*p),(.15,.16,0))
+  look((.70+.39*p,-2.55,18.6-.47*p),(.15,.33,0))
+ else:
+  shot='epilogue';j=round(30*(4.15+(tm-t['epilogue'])*.87));file=root/'plate'/f'p{j:04d}.jpg'
+  im.image=bpy.data.images.load(str(file),check_existing=True)
+  glow=ramp(t['friday']-.35,.55,tm);day.location.y=-2.16-.05*(1-glow);day.hide_viewport=False
+  look((.18,0,20.7),(0,0,0))
  for gn,objs in g.items():
-  visible=gn in ('fixed',shot)
-  for o in objs:o.hide_render=not visible
+  visible=gn in ('fixed',shot) or (shot=='epilogue' and gn=='live')
+  for o in objs:o.hide_render=not visible or (shot=='epilogue' and gn=='live' and o is not plate)
  s.frame_set(f);s.render.filepath=str(outp/f'f{f:05d}.jpg')
  bpy.ops.render.render(write_still=True)
- if shot=='live' and im.image.users <= 1:
+ if shot in ('live','epilogue') and im.image.users <= 1:
   old=im.image;im.image=None;bpy.data.images.remove(old)

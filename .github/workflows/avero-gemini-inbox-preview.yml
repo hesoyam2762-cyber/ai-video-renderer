@@ -16,17 +16,17 @@ jobs:
       n: ${{ steps.config.outputs.n }}
     steps:
       - uses: actions/checkout@v5
-      - name: Wait for the mapped artifact from this exact commit
+      - name: Wait for the original audio recovery
         id: read
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
+          id=$(jq -er .narration_run "$EDIT/render.json")
           for i in $(seq 1 36); do
-            v=$(gh api "/repos/$GITHUB_REPOSITORY/actions/workflows/avero-gemini-inbox-align.yml/runs?head_sha=$GITHUB_SHA")
-            id=$(echo "$v" | jq -r '.workflow_runs[0].id // empty')
-            status=$(echo "$v" | jq -r '.workflow_runs[0].status // "queued"')
-            conclusion=$(echo "$v" | jq -r '.workflow_runs[0].conclusion // empty')
+            v=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$id")
+            status=$(echo "$v" | jq -r '.status')
+            conclusion=$(echo "$v" | jq -r '.conclusion // empty')
             if [ "$conclusion" = "success" ]; then echo "run=$id" >> "$GITHUB_OUTPUT"; exit 0; fi
             if [ "$status" = "completed" ]; then echo "Timing run ended: $conclusion" >&2; exit 31; fi
             sleep 12
@@ -41,6 +41,7 @@ jobs:
       - name: Lock sample to whole final sentence
         id: config
         run: |
+          python "$EDIT/extend_intro.py" work "$EDIT/opening-spot-check.json"
           python "$EDIT/audit_preview.py" work
           python "$EDIT/bed.py" work
           ffmpeg -y -v error -i work/voice.wav -t "$(jq -er .speech_trim work/intro-cues.json)" work/opening-voice.wav
@@ -52,7 +53,7 @@ jobs:
           curl --retry 4 --max-time 120 -fL 'https://www.pexels.com/download/video/31183719/' -o laptop-source.mp4
           echo 'c8ca2910be6838de041b6d4f9c6c9dadc025d63f6db77f5c07cc2a3e0f5c301c  laptop-source.mp4' | sha256sum -c
           mkdir -p work/plate
-          ffmpeg -y -v error -threads 2 -i laptop-source.mp4 -t 7 -vf 'fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080' -q:v 3 -start_number 0 work/plate/p%04d.jpg
+          ffmpeg -y -v error -threads 2 -i laptop-source.mp4 -t 9.45 -vf 'fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080' -q:v 3 -start_number 0 work/plate/p%04d.jpg
       - uses: actions/upload-artifact@v4
         with:
           name: gemini-opening-setup
