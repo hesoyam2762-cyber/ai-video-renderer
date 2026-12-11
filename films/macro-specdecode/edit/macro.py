@@ -24,8 +24,8 @@ def tick(word,after=0,offset=0):
  z=next((x for x in w if x['index']>=after and x['word']==word and x['start'] is not None),None)
  if not z:raise ValueError('Missing spoken anchor '+word)
  return max(1,min(900,round(float(z['start'])*30)+1+offset))
-draft=tick('small',7,-4);verify=tick('checks',23,-4);accepted=tick('accepted',31);rejected=tick('rejected',35);discard=tick('throws',39);benefit=tick('enough',45,-6);end=tick('speculative',53,-1)
-assert 35<draft<verify<accepted<rejected<discard<benefit<end<880
+draft=tick('small',7,-4);verify=tick('checks',23,-4);accepted=tick('accepted',31);rejected=tick('rejected',35);discard=tick('throws',39);benefit=tick('enough',45,-6);proof=tick('proofreader',51,-5);end=tick('speculative',53,-1)
+assert 35<draft<verify<accepted<rejected<discard<benefit<proof<end<891
 def lin(h):
  v=[int(h[i:i+2],16)/255 for i in [0,2,4]]
  return tuple(x/12.92 if x<.04045 else ((x+.055)/1.055)**2.4 for x in v)
@@ -105,7 +105,7 @@ def label(v,x,y,z=.8,sz=.36,m=aux):return text(v,x,y,z,sz,m)
 room(0,'AVERO / MACRO','Two models. A faster answer?')
 chip(-3.75,-.10,.77,'SMALL');chip(3.43,-.10,1.30,'LARGE')
 draw(curve('One curved connector, not code execution',[(-3.6,.37,.45),(-1.28,.93,.45),(.95,.12,.47),(3.36,.41,.62)],amber,.041),7,36)
-label('SPECULATIVE DECODING',-6.75,-3.30,.9,.29)
+label('ILLUSTRATIVE MODEL',-6.75,-3.30,.9,.26)
 room(1,'01 / DRAFT','Write several pieces ahead')
 chip(-4.9,.05,.80)
 pts=[(-3.9,.15,.41),(-2.75,.71,.44),(-1.32,.66,.45),(0,.2,.44),(4.9,.2,.44)]
@@ -164,11 +164,22 @@ draw(p0,benefit+1,benefit+34)
 for j in range(4):
  p=disk('Aligned points on same pass',-1.85+1.86*j,-.91,.41,.10,.08,steel);pop(p,benefit+7+j*7,4)
 o=text('IF ENOUGH OF THE DRAFT IS ACCEPTED',-6.37,-2.14,.86,.31,aux);pop(o,benefit+12,9)
-o=text('SPECULATIVE DECODING',-6.37,-3.22,.88,.42,ink);pop(o,end,8)
+# A different physical action carries the concrete analogy: a proofing head
+# runs across one whole line as a strip settles into a single output tray.
+room(5,'AVERO / MACRO','Check a line, not letter by letter')
+box('Grounded brushed oxide output bed',.35,-.18,.0,(10.6,2.1,.42),coal,.19)
+box('Pale proof strip',.20,-.19,.26,(9.99,1.26,.15),steel,.13)
+for j in range(13):
+ x=-4.15+j*.69
+ box('Glyph impression',x,-.18,.35,(.40,.11+.07*(j%3),.038),dark,.018)
+bar=box('Copper proofing head',-4.23,-.19,.58,(.12,1.53,.22),copper,.052)
+move(bar,[(proof,(-4.23,-.19,.58)),(proof+12,(-4.23,-.19,.58)),(min(proof+64,end-7),(4.65,-.19,.58))])
+o=text('THE LARGE MODEL HAS THE FINAL SAY',-6.38,-2.14,.86,.37,aux);pop(o,min(proof+68,end-9),8)
+o=text('SPECULATIVE DECODING',-6.38,-3.23,.90,.48,ink);pop(o,end,7)
 
 camD=B.data.cameras.new('AVERO orthographic camera');CAM=B.data.objects.new('AVERO camera',camD);S.collection.objects.link(CAM);S.camera=CAM;camD.type='ORTHO';camD.ortho_scale=15.0
 CAM.rotation_euler=(-CAMERA_VEC).to_track_quat('-Z','Y').to_euler()
-stops=[1,draft,verify,accepted-4,benefit]
+stops=[1,draft,verify,accepted-4,benefit,proof]
 # Every machine evaluates the same absolute frame and the same camera/motion curves.
 for i,y in enumerate(stops):
  v=Vector((i*26.,0,.45))+CAMERA_VEC;CAM.location=v;CAM.keyframe_insert(data_path='location',frame=y)
