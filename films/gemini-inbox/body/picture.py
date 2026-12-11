@@ -35,7 +35,7 @@ ink=paint('Dense letterpress ink',(.012,.024,.044),0,.70)
 warn=paint('Copper ink',(.355,.068,.017),0,.69)
 green=paint('Status green',(.040,.45,.135),.13,.29,.28)
 fonts=[bpy.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'),bpy.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf')]
-per=[]; moves=[]
+per=[]; moves=[]; holds=[]
 def keep(o):per.append(o);return o
 def geom(n,op,pos,dim,m,b):
  op(location=pos);o=keep(bpy.context.object);o.name=n
@@ -176,12 +176,14 @@ def arranged(q):
    for j,(x,t) in enumerate(zip(xs,tags)):
     if mode=='gates':
      latch=box('Vertical barrier',x,-.55,.61,.135,1.15,.84,ochre,.03)
-     if q['title']=='TWO CHECKS':move(latch,.19+j*.24,.34,(0,.75,.30))
+     if q['title']=='TWO CHECKS':holds.append((latch,None,j))
      disk('Ground hub',x,-.55,.08,.56,.14,steel)
      text(t,x,1.1,.28,.40,cool,False,5.48,True)
     else:anc(x,-.43,t,cyan if j==0 else (amber if j==n-1 else cool))
    q0=disk('Single moving workpiece',start-.48,-.45,.62,.20,.14,amber)
-   move(q0,.18,.38,(end-start-(.76 if mode=='gates' else .23),-.16,0))
+   if q['title']=='TWO CHECKS':
+    holds.append((q0,start,end))
+   else:move(q0,.18,.38,(end-start-(.76 if mode=='gates' else .23),-.16,0))
   else:
    for j,(x,tag) in enumerate(zip(xs,tags)):
     shape=anc(x,-.12,tag,cyan if j==0 else amber)
@@ -257,7 +259,7 @@ for f in range_frames:
  assert q['mode']!='approved'
  if idx!=last:
   for o in per:bpy.data.objects.remove(o,do_unlink=True)
-  per=[];moves=[];arranged(q);last=idx
+  per=[];moves=[];holds=[];arranged(q);last=idx
  u=(f-q['frame'])/q['frames']; v=ease(u)
  motion=q['motion'];mode=q['mode']
  cam.rotation_euler=(0,0,0);x=y=0;z=21.4
@@ -279,6 +281,13 @@ for f in range_frames:
   value=ease((u-delay)/dur)
   if back:value-=1
   o.location=base+delta*value;o.rotation_euler.z=rot+spin*value
+ for obj, first, second in holds:
+  if first is None:
+   val=ease((u-(.28 if second==0 else .75))/.11);obj.location.y=-.55+.70*val;obj.location.z=.61+.22*val;continue
+  # Dispatch never occurs on this beat: stop before each actual latch.
+  x0=first-.86; a0=first-.29; b0=second-.30; c0=second+.39
+  obj.location.x=x0+(a0-x0)*ease((u-.04)/.14)+(b0-a0)*ease((u-.35)/.29)+(c0-b0)*ease((u-.81)/.10)
+  obj.location.y=-.43-.13*ease((u-.35)/.29)
  plate.hide_render=mode!='live'
  if mode=='live':
   key,offset,requested=q['items'];start=round(float(offset)*25);lenf=catalog.get(key,0)

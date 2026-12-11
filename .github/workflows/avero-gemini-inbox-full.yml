@@ -3,6 +3,9 @@ on:
   push:
     branches: ['film/gemini-inbox-2026-12-11']
     paths: ['films/gemini-inbox/body/render.json']
+concurrency:
+  group: avero-gemini-inbox-full
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read
@@ -10,12 +13,24 @@ env:
   EDIT: films/gemini-inbox/body
 jobs:
   setup:
+    permissions:
+      contents: read
+      actions: write
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
       n: ${{ steps.check.outputs.n }}
     steps:
       - uses: actions/checkout@v5
+      - name: Stop superseded draft render for this film only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          old=48775175752
+          meta=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$old")
+          if echo "$meta"|jq -e '.head_branch=="film/gemini-inbox-2026-12-11" and .head_sha=="5763e43cf011dd27919ad521ddc4c1552bc070cb" and .status!="completed"' >/dev/null; then
+            gh api -X POST "/repos/$GITHUB_REPOSITORY/actions/runs/$old/cancel" || true
+          fi
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
