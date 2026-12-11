@@ -136,7 +136,7 @@ jobs:
           PY
           mkdir -p result
           T=$(python -c 'import json;print(json.load(open("work/preview-timeline.json"))["frame_count"]/30)')
-          ffmpeg -v error -f concat -safe 0 -i chunks/concat.txt -i work/opening-voice.wav -i work/original-bed.wav -t "$T" -map 0:v:0 -filter_complex '[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0[v];[v][2:a]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.93:level=false:latency=true[a]' -map '[a]' -c:v copy -c:a aac -b:a 192k -movflags +faststart result/AVERO-Gemini-opening.mp4
+          ffmpeg -v error -f concat -safe 0 -i chunks/concat.txt -i work/opening-voice.wav -i work/original-bed.wav -t "$T" -map 0:v:0 -vf 'setpts=N/(30*TB)' -r 30 -fps_mode cfr -filter_complex '[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0[v];[v][2:a]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.93:level=false:latency=true[a]' -map '[a]' -c:v libx264 -threads 4 -preset fast -crf 16 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart result/AVERO-Gemini-opening.mp4
           python "$EDIT/audit_preview.py" work result/AVERO-Gemini-opening.mp4
           ffmpeg -hide_banner -nostats -i result/AVERO-Gemini-opening.mp4 -vn -af loudnorm=print_format=json -f null - 2> result/loudness.txt
           cp work/{edit-second-map.csv,preview-timeline.json,voice-audit.json} result/
