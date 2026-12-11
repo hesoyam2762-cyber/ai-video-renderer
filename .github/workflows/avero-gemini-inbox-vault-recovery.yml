@@ -1,0 +1,197 @@
+name: AVERO Gemini Inbox - Vault correction recovery
+on:
+  push:
+    branches: ['film/gemini-inbox-2026-12-11']
+    paths: ['.github/workflows/avero-gemini-inbox-vault-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  EDIT: films/gemini-inbox/body
+jobs:
+  correct:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {range: 14, lo: 15341, end: 15641}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48775359081
+          name: gemini-full-audio-and-edit
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48775359081
+          name: gemini-full-range-${{ matrix.range }}
+          path: original
+      - name: Prepare Blender and headless GL
+        run: |
+          sudo timeout 750 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender xvfb xauth fonts-dejavu-core ffmpeg || {
+            sudo find /etc/apt/sources.list.d -name '*.sources' -exec sed -i 's|http://azure.archive.ubuntu.com/ubuntu/|http://archive.ubuntu.com/ubuntu/|g' {} +
+            sudo timeout 450 apt-get update
+            sudo timeout 750 apt-get install -y --no-install-recommends blender xvfb xauth fonts-dejavu-core ffmpeg
+          }
+          blender --version | head -1
+      - name: Replace only affected frames in Blender and retain range boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          j=${{ matrix.range }}
+          lo=${{ matrix.lo }}
+          end=${{ matrix.end }}
+          name=$(printf 'range-%02d' "$j")
+          IFS=, read -r idx base limit < "original/$name.csv"
+          test "$idx" = "$j"
+          test "$lo" -gt "$base"
+          test "$end" -lt "$limit"
+          export OMP_NUM_THREADS=3 LP_NUM_THREADS=4 LIBGL_ALWAYS_SOFTWARE=1
+          game=${XDG_RUNTIME_DIR:-/tmp/blender-runtime}
+          mkdir -p "$game"; chmod 700 "$game"; export XDG_RUNTIME_DIR="$game"
+          python "$EDIT/supervise.py" work/frames xvfb-run -a -s '-screen 0 1280x720x24' blender -b -t 4 --python-exit-code 17 -P "$EDIT/picture.py" -- work "$lo" "$end"
+          [[ $(find work/frames -name 'f*.jpg' | wc -l) = "$((end-lo))" ]]
+          mkdir -p corrected
+          ffmpeg -v error -threads 2 -i "original/$name.mp4" -framerate 30 -start_number "$lo" -i work/frames/f%05d.jpg -filter_complex_threads 2 -filter_complex "[0:v]trim=end_frame=$((lo-base)),setpts=PTS-STARTPTS[a];[1:v]trim=end_frame=$((end-lo)),format=yuv420p,setpts=PTS-STARTPTS[b];[0:v]trim=start_frame=$((end-base)),setpts=PTS-STARTPTS[c];[a][b][c]concat=n=3:v=1:a=0[v]" -map '[v]' -r 30 -frames:v "$((limit-base))" -c:v libx264 -threads 4 -preset fast -crf 18 -pix_fmt yuv420p -g 60 -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an "corrected/$name.mp4"
+          cp "original/$name.csv" corrected/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-corrected-range-${{ matrix.range }}
+          path: corrected
+          if-no-files-found: error
+          retention-days: 10
+  assemble:
+    needs: correct
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48775359081
+          name: gemini-full-audio-and-edit
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48761912610
+          name: gemini-opening-verified-1080p
+          path: approved
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48775359081
+          pattern: gemini-full-range-*
+          merge-multiple: true
+          path: chunks
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gemini-corrected-range-*
+          merge-multiple: true
+          path: corrected
+      - name: Wait for the unchanged Business Starter correction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 32); do
+            state=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/48801251061/jobs" --jq '.jobs[] | select(.id==150039553741) | .conclusion // "pending"')
+            echo "Business Starter: $state"
+            case "$state" in
+              success) exit 0 ;;
+              failure|cancelled|timed_out|skipped) exit 1 ;;
+            esac
+            sleep 30
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48801251061
+          name: gemini-corrected-range-6
+          path: corrected
+      - name: Restore corrected ranges in the original 20-range layout
+        run: |
+          test -s corrected/range-06.mp4
+          test -s corrected/range-14.mp4
+          cp corrected/range-* chunks/
+      - name: Install Ubuntu FFmpeg tools
+        run: |
+          command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || {
+            sudo timeout 150 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends ffmpeg || {
+              sudo find /etc/apt/sources.list.d -name '*.sources' -exec sed -i 's|http://azure.archive.ubuntu.com/ubuntu/|http://archive.ubuntu.com/ubuntu/|g' {} +
+              sudo timeout 120 apt-get update
+              sudo timeout 180 apt-get install -y --no-install-recommends ffmpeg
+            }
+          }
+      - name: Assemble master, 5 parts, SRT and quality checkpoint
+        run: |
+          set -euo pipefail
+          mv approved/AVERO-Gemini-opening.mp4 work/approved.mp4
+          python "$EDIT/music.py" work
+          python "$EDIT/assemble.py"
+          ffmpeg -hide_banner -nostats -i result/AVERO-Gemini-full.mp4 -vn -af loudnorm=print_format=json -f null - 2> result/loudness.txt
+          cp work/{AVERO-Gemini.en.srt,timeline.json,second-map.csv,voice-audit.json} result/
+          sha256sum result/*.mp4 | tee result/checksums.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-full-master-verified
+          path: result/AVERO-Gemini-full.mp4
+          if-no-files-found: error
+          retention-days: 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-full-five-parts
+          path: result/AVERO-Gemini-??-of-05.mp4
+          if-no-files-found: error
+          retention-days: 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-full-qa
+          path: |
+            result/AVERO-Gemini.en.srt
+            result/timeline.json
+            result/second-map.csv
+            result/voice-audit.json
+            result/checksums.txt
+            result/loudness.txt
+          if-no-files-found: error
+          retention-days: 10
+  watchdog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: GitHub job health checks every 120 seconds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          errors=0
+          inactive=0
+          for i in $(seq 1 173); do
+            if ! jobs=$(gh api --paginate --slurp "/repos/$REPO/actions/runs/$RUN_ID/jobs?filter=latest&per_page=100"); then
+              errors=$((errors+1))
+              test "$errors" -lt 3 || exit 21
+              sleep 120; continue
+            fi
+            errors=0
+            status=$(echo "$jobs"|jq -r '[.[].jobs[] | select(.name != "watchdog") | {name,status,conclusion,steps:[.steps[]|{number,status,conclusion}]}]|sort_by(.name)')
+            echo "Scan $i at $(date -u +%T): $(echo "$status"|jq -c '[group_by(.status)[] | {status:.[0].status,n:length}]')"
+            echo "$status"|jq -e 'any(.[]; .name=="assemble" and .conclusion=="success")' >/dev/null && exit 0
+            if echo "$status"|jq -e 'any(.[]; .conclusion=="failure" or .conclusion=="cancelled" or .conclusion=="timed_out")' >/dev/null; then
+              echo "$status"|jq -c '.[]|select(.conclusion=="failure" or .conclusion=="cancelled" or .conclusion=="timed_out")'
+              exit 22
+            fi
+            if echo "$status"|jq -e 'any(.[]; .status=="in_progress")' >/dev/null; then inactive=0; else inactive=$((inactive+1)); fi
+            if [ "$inactive" -ge 10 ]; then echo "::error::Pipeline has no active runner for 20 minutes"; exit 23; fi
+            sleep 120
+          done
+          exit 24
