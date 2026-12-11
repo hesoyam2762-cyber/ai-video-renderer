@@ -198,7 +198,7 @@ for f in range(lo,hi):
   look((-.55+1.0*v,-3.1+.77*v,18.7-.98*v),(-.32,.08,0))
  elif tm<sh2:
   shot='draft';p=ramp(t['promise']-.23,.75,tm);tag.location.x=.14-1.50*p;tag.location.z=.48-.23*p;tagt.location.x=-1.40-1.50*p;tagt.location.z=.57-.23*p
-  tag.location.y=.42-.05*p;tagt.location.y=.31-.05*p; under.scale.x=.03+.97*p
+  tag.location.y=.88-1.89*p;tagt.location.y=.77-1.89*p; under.scale.x=.03+.97*p
   look((1.15-.67*p,-2.12,18.55-.35*p),(.52,.20,0))
  elif tm<sh3:
   shot='proof';p=ramp(t['december']-.25,1.04,tm)
@@ -215,7 +215,7 @@ for f in range(lo,hi):
   shot='epilogue';j=round(30*(4.15+(tm-t['epilogue'])*.87));file=root/'plate'/f'p{j:04d}.jpg'
   im.image=bpy.data.images.load(str(file),check_existing=True)
   glow=ramp(t['friday']-.35,.55,tm);day.location.y=-2.16-.05*(1-glow);day.hide_viewport=False
-  look((.18,0,20.7),(0,0,0))
+  look((0,0,20.7),(0,0,0))
  for gn,objs in g.items():
   visible=gn in ('fixed',shot) or (shot=='epilogue' and gn=='live')
   for o in objs:o.hide_render=not visible or (shot=='epilogue' and gn=='live' and o is not plate)
