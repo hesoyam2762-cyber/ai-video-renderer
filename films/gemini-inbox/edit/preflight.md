@@ -1,0 +1,3 @@
+# Opening preflight (phone-size tests)
+Three static tests from the actual original Blender project: living action plus editorial graphics; full-frame spreadsheet geometry; macro dated article source summary. Art review requests addressed: enlarge question and hypothetical label; add left frame safety and boost archive/estimate text; widen article, enlarge dark source/date labels. Separate opt-in track and stopped send gate must be checked in motion after render. The live plate uses screen-space editorial text, not simulated pixel locking.
+Narration: already-verified three Algenib acts reused. Intro timings recorded against its actual waveform. Remaining proper-name disagreements elsewhere in the full film stay explicitly flagged, not classified as verified.
