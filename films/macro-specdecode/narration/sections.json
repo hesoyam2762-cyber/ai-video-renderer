@@ -1,1 +1,2 @@
 {"style":"Read only the script below, in an American English technology documentary voice. Natural, quick and clear, one continuous take. Do not speak these instructions.","sections":["Two AI models can answer faster than one. A small model drafts several tokens, the little pieces that make up text. The big model checks them in one pass. It keeps the accepted start, corrects the first rejected piece, and throws away the rest. If enough survives, the big model needs fewer passes. That is speculative decoding."]}
+
