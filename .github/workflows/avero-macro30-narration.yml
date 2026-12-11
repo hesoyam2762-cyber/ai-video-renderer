@@ -26,6 +26,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python scripts/generate_gemini_tts.py --sections films/macro-specdecode/narration/sections.json --output locked/voice.wav --metadata locked/narration.json --voice Algenib --group-around-1000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macro-specdecode-google-source
+          path: locked
+          if-no-files-found: error
+          retention-days: 7
       - name: Check spoken words and runtime
         run: |
           python scripts/align_avero_narration.py locked/voice.wav films/macro-specdecode/narration/sections.json locked/words.json

@@ -1,0 +1,147 @@
+name: AVERO Macro30 Blender
+on:
+  push:
+    branches: ['film/macro-specdecode']
+    paths: ['films/macro-specdecode/edit/render.json']
+permissions:
+  contents: read
+  actions: read
+env:
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  FILM: macro-specdecode
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      audio: ${{ steps.request.outputs.audio }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: request
+        run: |
+          python - <<'PY'
+          import json,os
+          r=json.load(open('films/macro-specdecode/edit/render.json'))
+          assert r['narration_run'] > 48752630913
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('audio='+str(r['narration_run'])+'\n')
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.request.outputs.audio }}
+          name: macro-specdecode-avero-timed-narration
+      - name: Validate exact audio, monotonic word cues and script
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          p='films/macro-specdecode/narration/sections.json';d=json.load(open('words.json'))
+          assert hashlib.sha256(open(p,'rb').read()).hexdigest()==d['script_sha256']
+          assert hashlib.sha256(open('voice.wav','rb').read()).hexdigest()==d['voice_sha256']
+          assert d['match_ratio']>=.95 and d['duration_seconds'] <= 29.8
+          words=[w for w in d['words'] if w['start'] is not None]
+          assert all(a['start']<=b['start'] for a,b in zip(words,words[1:]))
+          assert len(words)>=54
+          PY
+  frames:
+    needs: setup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        seg: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.setup.outputs.audio }}
+          name: macro-specdecode-avero-timed-narration
+      - name: Install Blender and standardized H264 encoding
+        shell: bash
+        run: |
+          set -euxo pipefail
+          install_tools() {
+            apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=14 -o DPkg::Lock::Timeout=25 -qq update &&
+              apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=14 -o DPkg::Lock::Timeout=25 -qq -y --no-install-recommends install blender xvfb xauth fonts-dejavu-core ffmpeg
+          }
+          if ! sudo timeout --kill-after=15s 150s bash -c "$(declare -f install_tools); install_tools"; then
+            sudo dpkg --configure -a
+            sudo sed -i -E 's#https?://([a-z0-9.-]+\.)?archive\.ubuntu\.com/ubuntu#http://azure.archive.ubuntu.com/ubuntu#g' /etc/apt/sources.list.d/ubuntu.sources
+            sudo timeout --kill-after=15s 180s bash -c "$(declare -f install_tools); install_tools"
+          fi
+          blender -v | sed -n '1,3p'
+      - name: Render exact logical range with Blender
+        run: |
+          set -euo pipefail
+          xvfb-run -a blender -b --threads 3 --python-exit-code 17 --python films/macro-specdecode/edit/macro.py -- ${{ matrix.seg }}
+          test "$(find frames -maxdepth 1 -type f -name 'f*.jpg' | wc -l)" -eq 45
+          start=$(( (${{ matrix.seg }}-1)*45+1 ))
+          ffmpeg -threads 2 -v error -framerate 30 -start_number "$start" -i frames/f%04d.jpg -frames:v 45 -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g 45 "seg-${{ matrix.seg }}.mp4"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "seg-${{ matrix.seg }}.mp4")" -eq 45
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macro-range-${{ matrix.seg }}
+          path: seg-${{ matrix.seg }}.mp4
+          retention-days: 7
+  join:
+    needs: [setup, frames]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: macro-range-*
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.setup.outputs.audio }}
+          name: macro-specdecode-avero-timed-narration
+      - name: Join and verify one 30-second Master
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffprobe; then sudo apt-get -qq update; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          for i in $(seq 1 20); do
+            test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "seg-$i.mp4")" -eq 45
+            printf "file 'seg-%s.mp4'\n" "$i"
+          done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -i voice.wav -f lavfi -i "aevalsrc=(0.045*sin(2*PI*55*t)+0.018*sin(2*PI*82.41*t))*(0.62+0.38*cos(2*PI*0.25*t)):s=48000:d=30" -filter_complex "[1:a]dynaudnorm=f=250:g=7:p=0.73,apad=whole_dur=30[vox];[2:a]afade=d=0.60,afade=t=out:st=28.7:d=1.3[bed];[vox][bed]amix=inputs=2:weights='1 0.65':normalize=0,alimiter=limit=0.90[a]" -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 160k -t 30 -movflags +faststart AVERO-Macro-Speculative-Decoding.mp4
+          mkdir -p qc
+          ffprobe -v error -show_streams -show_format -of json AVERO-Macro-Speculative-Decoding.mp4 > qc/ffprobe.json
+          python - <<'PY'
+          import json
+          v,a=json.load(open('qc/ffprobe.json'))['streams']
+          assert (v['width'],v['height'],v['nb_frames'],v['r_frame_rate'])==(1920,1080,'900','30/1')
+          assert abs(float(a['duration'])-30)<.04 and a['codec_name']=='aac'
+          PY
+          ffmpeg -threads 2 -v info -xerror -i AVERO-Macro-Speculative-Decoding.mp4 -af ebur128=peak=true -vf blackdetect=d=0.1:pix_th=0.08 -f null - 2>qc/quality.log
+          for t in 1 3 6 9 12 15 18 21 24 27 29; do ffmpeg -v error -ss "$t" -i AVERO-Macro-Speculative-Decoding.mp4 -frames:v 1 -vf scale=480:270 "qc/$t.jpg"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-macro-specdecode
+          path: |
+            AVERO-Macro-Speculative-Decoding.mp4
+            qc
+            words.json
+            films/macro-specdecode/edit/sources.md
+          retention-days: 7
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Watch every 120 seconds
+        run: |
+          set -eu
+          for i in $(seq 1 18); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > jobs.json
+            jq -r '.jobs[]|select(.name!="monitor")|[.name,.status,.conclusion//"-"]|@tsv' jobs.json
+            if jq -e 'any(.jobs[]; .name!="monitor" and (.conclusion=="failure" or .conclusion=="timed_out"))' jobs.json >/dev/null; then echo '::warning::Failure found; use only failed job retry'; fi
+            if jq -e 'any(.jobs[]; .name=="join" and .status=="completed")' jobs.json >/dev/null; then exit 0; fi
+            sleep 120
+          done
