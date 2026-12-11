@@ -1,0 +1,39 @@
+name: AVERO Macro30 Google narration
+on:
+  push:
+    branches: ['film/macro-specdecode']
+    paths: ['films/macro-specdecode/narration/sections.json']
+permissions:
+  contents: read
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+          python scripts/align_avero_narration.py --preflight
+      - name: Record exact text in Algenib
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scripts/generate_gemini_tts.py --sections films/macro-specdecode/narration/sections.json --output locked/voice.wav --metadata locked/narration.json --voice Algenib --group-around-1000
+      - name: Check spoken words and runtime
+        run: |
+          python scripts/align_avero_narration.py locked/voice.wav films/macro-specdecode/narration/sections.json locked/words.json
+          python - <<'PY'
+          import json
+          s=json.load(open('locked/words.json'))
+          print([(w['word'],w['start'],w['end']) for w in s['words']])
+          assert 16 < s['duration_seconds'] <= 29.8
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macro-specdecode-avero-timed-narration
+          path: locked
+          if-no-files-found: error
+          retention-days: 7
