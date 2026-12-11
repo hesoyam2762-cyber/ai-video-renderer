@@ -25,6 +25,21 @@ jobs:
           assert r['narration_run'] > 48752630913
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('audio='+str(r['narration_run'])+'\n')
           PY
+      - name: Wait for the pinned Google take
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOCKED: ${{ steps.request.outputs.audio }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 32); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$LOCKED" --jq '.status + ":" + (.conclusion // "")')
+            case "$state" in
+              completed:success) exit 0 ;;
+              completed:*) echo "::error::Pinned narration did not pass"; exit 1 ;;
+            esac
+            sleep 10
+          done
+          exit 1
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
