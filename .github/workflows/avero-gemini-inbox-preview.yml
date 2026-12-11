@@ -50,7 +50,7 @@ jobs:
       - name: Acquire original licensed shot and prepare image plate
         run: |
           set -euxo pipefail
-          curl --retry 4 --max-time 120 -fL 'https://www.pexels.com/download/video/31183719/' -o laptop-source.mp4
+          curl --retry 4 --max-time 120 -fL 'https://videos.pexels.com/video-files/31183719/13321627_4096_2160_50fps.mp4' -o laptop-source.mp4
           echo 'c8ca2910be6838de041b6d4f9c6c9dadc025d63f6db77f5c07cc2a3e0f5c301c  laptop-source.mp4' | sha256sum -c
           mkdir -p work/plate
           ffmpeg -y -v error -threads 2 -i laptop-source.mp4 -t 9.45 -vf 'fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080' -q:v 3 -start_number 0 work/plate/p%04d.jpg

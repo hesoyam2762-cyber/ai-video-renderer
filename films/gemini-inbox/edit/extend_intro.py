@@ -15,7 +15,7 @@ d['opening']=q[:90]
 d['intro_end']=q[89]['end']
 d['speech_trim']=29.15
 with wave.open(str(p/'voice.wav'),'rb') as wav:
- rate=wav.getframerate();wav.setpos(round((d['speech_trim']-.025)*rate));tail=array.array('h',wav.read(round(.05*rate)));assert tail and max(map(abs,tail))<128
+ rate=wav.getframerate();wav.setpos(round((d['speech_trim']-.025)*rate));tail=array.array('h',wav.readframes(round(.05*rate)));assert tail and max(map(abs,tail))<128
 for k in list(d['anchors']):
  d['anchors'][k]=next(x for x in q if x['word']==k)
 d['anchors'].update({'epilogue':q[69],'friday':q[81],'update':q[86]})
