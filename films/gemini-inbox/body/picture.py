@@ -119,7 +119,11 @@ def arranged(q):
     amount=re.match(r'(\$[0-9,]+) (.*)',word); headline,label=amount.groups()
     pp=paper(x,-.03,5.57,4.56,label.upper(),[],cyan if j==0 else amber,j==1)
     text(headline,x,-.32,.37,.92,cool if j==1 else ink,True,4.8,True)
-   else:pp=paper(x,-.12,5.62,4.2,('WORKSPACE' if j==0 else 'TEAM AGENT DATA') if mode=='vault' else ('01','02')[j],[word],cyan if j==0 else amber,j==1)
+   elif mode=='vault':
+    pp=paper(x,-.12,5.62,4.2,('TEAM AGENT CHATS & DATA' if j==0 else 'TEAM AGENT DATA'),[word],cyan if j==0 else amber,j==1)
+   elif q['title']=='GRADUAL ROLLOUT' and j==1:
+    pp=paper(x,-.12,5.62,4.2,'INITIAL ROLLOUT',['Business Starter','Standalone only','Web and mobile'],amber,True)
+   else:pp=paper(x,-.12,5.62,4.2,('01','02')[j],[word],cyan if j==0 else amber,j==1)
    spine=box('Independent condition',x,-2.59,.19,4.16,.085,.08,cyan if j==0 else amber,.022)
    move(spine,.16+j*.15,.38,(.22,0,0),from_offset=True)
   box('No shared axis drift',0,-.2,.10,.07,4.68,.06,steel2,.022)
