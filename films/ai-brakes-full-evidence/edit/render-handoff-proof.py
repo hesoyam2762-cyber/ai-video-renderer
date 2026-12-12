@@ -13,7 +13,7 @@ seg=int(sys.argv[sys.argv.index('--')+1]);assert 1<=seg<=20
 lo=900+(seg-1)*8
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 s=bpy.context.scene
-s.render.engine='CYCLES';s.cycles.samples=6;s.cycles.max_bounces=2
+s.render.engine='CYCLES';s.cycles.samples=6;s.cycles.max_bounces=2;s.cycles.use_denoising=False
 s.render.resolution_x=1920;s.render.resolution_y=1080;s.render.resolution_percentage=100
 s.render.fps=30;s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=93
 s.view_settings.view_transform='Standard'
