@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "frame_count": 930,
+  "shots": [
+    {
+      "id": "market",
+      "start_frame": 0,
+      "end_frame": 230,
+      "kind": "external_video",
+      "what_viewer_sees": "A moving aerial carries a date, an iris into Nasdaq MarketSite, the daily series, then a stationary headline.",
+      "why_this_matches": "The final trading day falls 586.24 points. A reported concern is introduced without assigning an exact share of the fall to it.",
+      "visual_signature": "city-index-to-headline",
+      "anchors": [
+        {
+          "frame": 13,
+          "word_index": 1,
+          "word": "friday"
+        },
+        {
+          "frame": 61,
+          "word_index": 5,
+          "word": "nasdaq"
+        },
+        {
+          "frame": 74,
+          "word_index": 6,
+          "word": "lost"
+        },
+        {
+          "frame": 85,
+          "word_index": 7,
+          "word": "five"
+        },
+        {
+          "frame": 126,
+          "word_index": 12,
+          "word": "points"
+        },
+        {
+          "frame": 163,
+          "word_index": 13,
+          "word": "one"
+        },
+        {
+          "frame": 184,
+          "word_index": 17,
+          "word": "news"
+        },
+        {
+          "frame": 221,
+          "word_index": 19,
+          "word": "company"
+        }
+      ],
+      "sources": [
+        {
+          "origin": "external_video",
+          "source_id": "city-index-to-headline",
+          "sha256": "cbe57e16fa522ed33616a34234b5a785ae62844a0c7e72f48dd8e6c9ec0ca833",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Aerial_views_at_night_of_Times_Square%2C_Midtown_Manhattan%2C_Times_Square_Tower%2C_One_Times_Square%2C_One_Five_One%2C_New_York_City%2C_USA.webm",
+          "license": "CC BY 3.0",
+          "credit": "the Dronalist"
+        }
+      ]
+    },
+    {
+      "id": "maker",
+      "start_frame": 230,
+      "end_frame": 315,
+      "kind": "motion",
+      "what_viewer_sees": "The device crosses the headline, then reflected light moves along the screen showing the ChatGPT mark.",
+      "why_this_matches": "The illustration identifies the product and its maker before the revenue claim.",
+      "visual_signature": "glass-crossing-print",
+      "anchors": [
+        {
+          "frame": 241,
+          "word_index": 21,
+          "word": "chatgpt"
+        },
+        {
+          "frame": 283,
+          "word_index": 23,
+          "word": "reportedly"
+        }
+      ],
+      "motion": {
+        "method": "layered_2_5d",
+        "design_id": "maker",
+        "motion_signature": "glass-crossing-print",
+        "layers": [
+          "desk",
+          "device",
+          "rim",
+          "lettering",
+          "reflection"
+        ]
+      }
+    },
+    {
+      "id": "estimate",
+      "start_frame": 315,
+      "end_frame": 427,
+      "kind": "motion",
+      "what_viewer_sees": "The OpenAI mark reappears on a ledger. The November annualized estimate resolves in two beats.",
+      "why_this_matches": "Money arriving at a pace is an estimated run rate. The period and source remain attached to the amount.",
+      "visual_signature": "ledger-ink-reveal",
+      "anchors": [
+        {
+          "frame": 315,
+          "word_index": 26,
+          "word": "money"
+        },
+        {
+          "frame": 335,
+          "word_index": 29,
+          "word": "pace"
+        },
+        {
+          "frame": 349,
+          "word_index": 31,
+          "word": "fifty"
+        },
+        {
+          "frame": 357,
+          "word_index": 32,
+          "word": "billion"
+        },
+        {
+          "frame": 390,
+          "word_index": 35,
+          "word": "year"
+        }
+      ],
+      "motion": {
+        "method": "layered_2_5d",
+        "design_id": "estimate",
+        "motion_signature": "ledger-ink-reveal",
+        "layers": [
+          "desk",
+          "leaves",
+          "binding",
+          "cover",
+          "ink"
+        ]
+      }
+    },
+    {
+      "id": "magnitude",
+      "start_frame": 427,
+      "end_frame": 489,
+      "kind": "motion",
+      "what_viewer_sees": "The same amount fills the cover with all ten zeroes in view.",
+      "why_this_matches": "The narrator pauses for a joke about the scale of the problem.",
+      "visual_signature": "expanded-decimal",
+      "anchors": [
+        {
+          "frame": 428,
+          "word_index": 36,
+          "word": "i'd"
+        },
+        {
+          "frame": 452,
+          "word_index": 41,
+          "word": "problem"
+        }
+      ],
+      "motion": {
+        "method": "layered_2_5d",
+        "design_id": "magnitude",
+        "motion_signature": "expanded-decimal",
+        "layers": [
+          "desk",
+          "binding",
+          "page",
+          "numeral"
+        ]
+      }
+    },
+    {
+      "id": "filing",
+      "start_frame": 489,
+      "end_frame": 582,
+      "kind": "motion",
+      "what_viewer_sees": "The page clears to show the SEC filing date and NVIDIA Corporation.",
+      "why_this_matches": "The company name is underlined with the spoken name. The date separates this filing from Friday\u2019s trading.",
+      "visual_signature": "page-lift-and-name",
+      "anchors": [
+        {
+          "frame": 494,
+          "word_index": 42,
+          "word": "then"
+        },
+        {
+          "frame": 509,
+          "word_index": 46,
+          "word": "fine"
+        },
+        {
+          "frame": 533,
+          "word_index": 50,
+          "word": "filing"
+        },
+        {
+          "frame": 551,
+          "word_index": 52,
+          "word": "nvidia"
+        }
+      ],
+      "motion": {
+        "method": "layered_2_5d",
+        "design_id": "filing",
+        "motion_signature": "page-lift-and-name",
+        "layers": [
+          "desk",
+          "paper-stack",
+          "sec-type",
+          "dateline",
+          "underline"
+        ]
+      }
+    },
+    {
+      "id": "hardware",
+      "start_frame": 582,
+      "end_frame": 645,
+      "kind": "external_video",
+      "what_viewer_sees": "The physical NVIDIA RTX 5090 fills the frame and is marked Illustration.",
+      "why_this_matches": "The shot identifies NVIDIA hardware without claiming this graphics card is the equipment ordered for Ohio.",
+      "visual_signature": "nvidia-hardware",
+      "anchors": [
+        {
+          "frame": 584,
+          "word_index": 53,
+          "word": "somehow"
+        },
+        {
+          "frame": 614,
+          "word_index": 57,
+          "word": "sells"
+        },
+        {
+          "frame": 622,
+          "word_index": 58,
+          "word": "chips"
+        }
+      ],
+      "sources": [
+        {
+          "origin": "external_video",
+          "source_id": "nvidia-hardware",
+          "sha256": "a2666f4e7357249582adf367893541e7b45187f607a2cb95f76375beb675daa8",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/B-Rolls_NVIDIA_GeForce_RTX_5090_FE_%28by_ZMASLO%29_5nj1qLazPlk.webm",
+          "license": "CC BY 3.0",
+          "credit": "ZMASLO"
+        }
+      ]
+    },
+    {
+      "id": "conditions",
+      "start_frame": 645,
+      "end_frame": 761,
+      "kind": "motion",
+      "what_viewer_sees": "Underlines track the lease and power payment clause and then certain tenant defaults.",
+      "why_this_matches": "Only defined portions of those payments are covered under specified conditions.",
+      "visual_signature": "tracked-ink",
+      "anchors": [
+        {
+          "frame": 648,
+          "word_index": 60,
+          "word": "agreed"
+        },
+        {
+          "frame": 660,
+          "word_index": 62,
+          "word": "cover"
+        },
+        {
+          "frame": 692,
+          "word_index": 67,
+          "word": "rent"
+        },
+        {
+          "frame": 701,
+          "word_index": 68,
+          "word": "if"
+        },
+        {
+          "frame": 731,
+          "word_index": 71,
+          "word": "wrong"
+        }
+      ],
+      "motion": {
+        "method": "layered_2_5d",
+        "design_id": "conditions",
+        "motion_signature": "tracked-ink",
+        "layers": [
+          "paper",
+          "ink",
+          "lease-line",
+          "default-line",
+          "source"
+        ]
+      }
+    },
+    {
+      "id": "location",
+      "start_frame": 761,
+      "end_frame": 858,
+      "kind": "motion",
+      "what_viewer_sees": "An aerial of the PORTS site remains visible as a relief map opens over it and locates Pike County.",
+      "why_this_matches": "The geographic locator connects the terms in the filing with a specific place in Ohio.",
+      "visual_signature": "relief-iris",
+      "anchors": [
+        {
+          "frame": 771,
+          "word_index": 73,
+          "word": "ohio"
+        },
+        {
+          "frame": 836,
+          "word_index": 77,
+          "word": "lease"
+        },
+        {
+          "frame": 848,
+          "word_index": 79,
+          "word": "ohio"
+        }
+      ],
+      "motion": {
+        "method": "layered_2_5d",
+        "design_id": "location",
+        "motion_signature": "relief-iris",
+        "layers": [
+          "archive",
+          "geography",
+          "locator",
+          "site-credit"
+        ]
+      }
+    },
+    {
+      "id": "question",
+      "start_frame": 858,
+      "end_frame": 930,
+      "kind": "motion",
+      "what_viewer_sees": "The map recedes to make room for a 401(k) question.",
+      "why_this_matches": "The opening ends on a question about exposure through fund holdings.",
+      "visual_signature": "geography-to-holder",
+      "anchors": [
+        {
+          "frame": 860,
+          "word_index": 80,
+          "word": "have"
+        },
+        {
+          "frame": 886,
+          "word_index": 84,
+          "word": "your"
+        },
+        {
+          "frame": 889,
+          "word_index": 85,
+          "word": "retirement"
+        },
+        {
+          "frame": 901,
+          "word_index": 86,
+          "word": "account"
+        }
+      ],
+      "motion": {
+        "method": "layered_2_5d",
+        "design_id": "question",
+        "motion_signature": "geography-to-holder",
+        "layers": [
+          "site",
+          "aerial-shade",
+          "inset",
+          "question"
+        ]
+      }
+    }
+  ]
+}

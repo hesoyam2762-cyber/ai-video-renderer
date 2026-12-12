@@ -103,7 +103,7 @@ def market(src,day,panel,x,y,r,zoom,path,loss):
   if i==4:circle(p,mat(amber),u+(U-u)*k,v+(V-v)*k,12,4)
  ink(p,'loss',929,363,1021,181,3,loss)
 def desk():
- screen(rig(z=-240),mat('desk.jpg'))
+ screen(rig(z=-1200),mat('desk.jpg'))
 def leaves(p,w,h,depth):
  for x,y,d,c in [(20,27,depth+5,'050B11'),(3,3,depth,'151A20')]:
   rect(p,c,-w/2+x,-h/2+y,w,h,-d)
@@ -198,17 +198,16 @@ def cover(t):
  leaves(p,2240,1640,44)
  quad(p,mat('cover.jpg',sheen=(-.1+.94*k,.4,.047,-.36)),-1120,-820,2240,1640)
  if m:rect(p,amber,-982,-157,1390*m,9,1)
- q=rig(144,81,450)
- quad(q,mat('filed.jpg'),86,894,840,84)
+ quad(p,mat('filed.jpg'),-1000,63,1288,129,2)
  # travelling shadow of an upper sheet leaving the stack
  if t<16.8:
-  f=rig(1000,510-1510*ease(t,16.30,16.8),460,1.05,(-8,-6,9))
+  f=rig(1000,510-1510*ease(t,16.30,16.8),900,1.05,(-8,-6,9))
   rect(f,'342E2D',-1180,-785,2320,1625,-55)
   quad(f,mat('stock.jpg'),-1180,-790,2320,1625)
 def ohio(t):
- k=ease(t,25.32,31.14);a=ease(t,26.42,27.28);e=ease(t,28.57,29.52)
+ k=ease(t,25.32,31.14);a=ease(t,26.42,27.28);e=ease(t,28.50,29.34)
  p=rig(960-35*k,540,0,1)
- m=mat('ports.jpg',[('ohiotag.png',1.101*(1-e)),('end.png',1.093*e)])
+ m=mat('ports.jpg',[('ohiotag.png',1.101*(1-ease(t,28.46,28.84))),('end.png',1.093*e)])
  tex=next(n for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image.name.startswith('ports'))
  nt=m.node_tree;uv=nt.nodes.new('ShaderNodeTexCoord');vec=nt.nodes.new('ShaderNodeMapping')
  sx=.758+.222*k;sy=sx*.6771;vec.inputs[3].default_value=(sx,sy,1)
@@ -217,7 +216,7 @@ def ohio(t):
  quad(p,m,-1000,-562.5,2000,1125)
  r=rig(0,0,10)
  lens(r,'map.jpg',1338-851*e,528,455*a-57*e,1,1.16+.04*e,a)
- if e>.24:ink(r,'endlabel',942,230,960,620,2,ease(t,28.98,29.71))
+ if e>.24:ink(r,'endlabel',942,230,960,620,2,ease(t,29.29,29.64))
 def nyc(f):return '/tmp/NYC%04d.jpg'%f
 def picture(f):
  t=f/30

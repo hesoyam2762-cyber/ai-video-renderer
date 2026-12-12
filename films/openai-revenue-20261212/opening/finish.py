@@ -22,9 +22,9 @@ Path('order').write_text(''.join(lines))
 target='AVERO-OpenAI-Opening.mp4'
 mix="[1:a]atrim=end=31,asetpts=PTS-STARTPTS,aresample=48000,pan=stereo|c0=0.707*c0|c1=0.707*c0,highpass=f=58,volume=6dB[v];[2:a]volume=1.2dB[m];[v][m]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.85:attack=4:release=65:level=false:latency=true[a]"
 credit='Times Square, the Dronalist and RTX 5090, ZMASLO (CC BY 3.0). Nasdaq Tower May 2026, Nielsoncaetanosalmeron (CC BY 4.0). Cropped and composited. Sources and licenses at https://github.com/hesoyam2762-cyber/ai-video-renderer/blob/'+os.environ['GITHUB_SHA']+'/films/openai-revenue-20261212/opening/SOURCES.md'
-sp.check_call(['ffmpeg','-loglevel','warning','-f','concat','-safe','0','-i','order','-i',str(voice),'-i','score.flac','-filter_complex',mix,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','224k','-movflags','+faststart','-metadata','comment='+credit,'-metadata:s:a:0','language=eng','-video_track_timescale','90000',target])
+sp.check_call(['ffmpeg','-loglevel','warning','-f','concat','-safe','0','-i','order','-i',str(voice),'-i','score.flac','-filter_complex',mix,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','224k','-movflags','+faststart','-metadata','comment='+credit,'-metadata:s:a:0','language=eng','-video_track_timescale','3000',target])
 pts=[float(l.split(',')[0]) for l in run('ffprobe','-v','error','-select_streams','v','-show_packets','-show_entries','packet=pts_time','-of','csv=p=0',target).splitlines()]
-assert len(pts)==930 and all(abs(t-i/30)<.0001 for i,t in enumerate(pts))
+assert len(pts)==930 and all(abs(t-i/30)<.000001 for i,t in enumerate(pts))
 frames=[l.rsplit(',',1)[1] for l in run('ffmpeg','-v','error','-i',target,'-map','0:v','-f','framemd5','-').splitlines() if not l.startswith('#')]
 assert len(set(frames))==930
 print('930 distinct frames, 20 contiguous ranges. Locked English narration.')
