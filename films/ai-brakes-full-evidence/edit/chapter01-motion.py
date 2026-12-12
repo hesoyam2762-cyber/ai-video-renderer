@@ -126,8 +126,12 @@ def build(asset_root, *, allow_preview_source_stubs=False, return_style=False):
  uk=isolate('01e / AISI report, not a second part of the U.S. incident')
  title('SEPARATE U.K. EVALUATION  /  JULY 28, 2026','A different test. A different finding.',uk)
  gov=page(uk,-2.43,-.11,9.09,3.54,'UK AI SECURITY INSTITUTE','Unsanctioned agent behaviour\nduring cyber testing','Incident report  /  Published Aug 4, 2026',.018,source='aisi-aug04')
- corp=page(uk,4.76,-.88,5.67,2.88,'ANTHROPIC','Alignment\nassessment','Separate analysis published Oct 23, 2026',-.06,source='anthropic-oct23')
- type('Two sources describe the same U.K. evaluation.',-7.05,-3.54,.32,'white',uk,f='r')
+ corp=page(uk,2.30,-.31,9.24,2.88,'ANTHROPIC','Alignment\nassessment','Separate analysis published Oct 23, 2026',-.06,source='anthropic-oct23')
+ uk_note=type('One U.K. evaluation. Two published accounts.',-7.05,-3.54,.39,'white',uk,f='r')
+ uk_company=type('Anthropic’s follow-up',-7.04,1.20,.50,'white',uk,f='s')
+ uk_company_sub=type('A later analysis\nof the same test.',-7.04,.45,.36,'paper',uk,f='r')
+ uk_origin=type('The initial report',-7.04,1.23,.43,'white',uk,f='s')
+ uk_rule=rule(-7.02,.92,-4.21,.92,uk,'amber',.027)
  def show(o,yes):
   o.hide_render=not yes
   for z in o.children: show(z,yes)
@@ -157,9 +161,18 @@ def build(asset_root, *, allow_preview_source_stubs=False, return_style=False):
    show(range_mark,not iszero);show(ruling_mark,iszero)
    range_mark.location.y=mix(-.27,0,ease(p*2))
   if sc is uk:
-   show(corp,code in ('29_anthropic_statement','30_scope_close'))
-   q=ease(p*1.8); gov.location.y=mix(-.27,-.11,q)
-   if code=='29_anthropic_statement':corp.location.x=mix(7.7,4.76,q)
-   else:corp.location.x=4.76
+   q=ease(p*1.68);followup=code in ('29_anthropic_statement','30_scope_close')
+   show(corp,followup)
+   for o in (uk_company,uk_company_sub):show(o,code=='29_anthropic_statement')
+   for o in (uk_origin,uk_rule):show(o,not followup)
+   if code=='29_anthropic_statement':
+    gov.location=(mix(2.18,-4.31,q),mix(-.11,-1.23,q),.32)
+    gov.scale=(mix(1,.53,q),mix(1,.53,q),1)
+    corp.location=(mix(7.24,2.38,q),-.31,.4);corp.scale=(1,1,1)
+   elif code=='30_scope_close':
+    gov.location=(-3.84,.10,.27);gov.scale=(.72,.72,1)
+    corp.location=(3.61,.12,.29);corp.scale=(.72,.72,1)
+   else:
+    gov.location=(mix(2.62,2.31,q),-.11,.28);gov.scale=(1,1,1)
   return sc is not None
  return (choose, {'group':group,'quad':quad,'type':type,'rule':rule,'base':base}) if return_style else choose
