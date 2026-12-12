@@ -14,7 +14,7 @@ env:
 jobs:
   setup:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 95
     outputs:
       n: ${{ steps.check.outputs.n }}
       mode: ${{ steps.check.outputs.mode }}
@@ -59,6 +59,15 @@ jobs:
         with:
           name: waymo-full-source-audit
           path: work/media-audit.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: waymo-full-partial-verified-assets
+          path: |
+            work/assets
+            work/credits.json
+          retention-days: 7
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
