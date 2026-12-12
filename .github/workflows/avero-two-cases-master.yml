@@ -76,7 +76,65 @@ jobs:
           SEG: ${{ matrix.seg }}
         run: |
           set -euo pipefail
-          blender -b --threads 3 --python-exit-code 17 --python "$FILM/render-edit-chapter.py" -- render all assets assets/footage-prepared.json "$SEG" 2>&1 | tee "blender-$SEG.log" | grep --line-buffered -E 'PERSHOT_PROGRESS|Error|Traceback|SCENES WITH EXACT GATES'
+          python -u - "$FILM" "$SEG" <<'PY'
+          import collections, os, queue, signal, subprocess, sys, threading, time
+          film, seg = sys.argv[1:]
+          proc = subprocess.Popen(
+              ['stdbuf','-oL','-eL','blender','-b','--threads','3',
+               '--python-exit-code','17','--python',film+'/render-edit-chapter.py',
+               '--','render','all','assets','assets/footage-prepared.json',seg],
+              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+              errors='replace', start_new_session=True)
+          q = queue.Queue()
+          def read():
+              for line in proc.stdout:
+                  q.put(line)
+              q.put(None)
+          threading.Thread(target=read, daemon=True).start()
+          last = time.monotonic()
+          check = last+120
+          previous = -1
+          recent = collections.deque(maxlen=32)
+          with open(f'blender-{seg}.log','w',encoding='utf-8') as log:
+              while True:
+                  try:
+                      line = q.get(timeout=2)
+                  except queue.Empty:
+                      line = ''
+                  if line is None:
+                      break
+                  if line:
+                      log.write(line)
+                      recent.append(line)
+                      if line.startswith('PERSHOT_PROGRESS '):
+                          try:
+                              frame=int(line.split()[1])
+                              if frame > previous:
+                                  last,previous=time.monotonic(),frame
+                          except (IndexError, ValueError):
+                              pass
+                      if any(x in line for x in ('PERSHOT_PROGRESS','Error','Traceback','SCENES WITH EXACT GATES')):
+                          print(line,end='')
+                      if line.startswith('PERSHOT_PROGRESS '):
+                          log.flush()
+                  now=time.monotonic()
+                  if now >= check:
+                      print(f'Frame heartbeat: range {seg}, last committed frame marker {previous}, unchanged for {int(now-last)}s')
+                      check=now+120
+                      if now-last >= 600:
+                          print('::error::No advancing Blender picture frame marker for at least 600s')
+                          os.killpg(proc.pid, signal.SIGTERM)
+                          try:
+                              proc.wait(timeout=10)
+                          except subprocess.TimeoutExpired:
+                              os.killpg(proc.pid, signal.SIGKILL)
+                              proc.wait()
+                          sys.exit(124)
+              status=proc.wait()
+              if status:
+                  print(''.join(recent),end='')
+                  sys.exit(status)
+          PY
           start=$((LO+BODY*(SEG-1)/20));end=$((LO+BODY*SEG/20));n=$((end-start))
           test "$(jq -r '.start' frames/coverage.json)" -eq "$start"
           test "$(jq -r '.end_exclusive' frames/coverage.json)" -eq "$end"
