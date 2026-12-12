@@ -4,6 +4,11 @@ import shutil, re, sys
 import concurrent.futures, json
 from playwright.sync_api import sync_playwright
 S={
+ 'coxon-exact': ('https://www.axios.com/2026/09/09/anthropic-researcher-ai-warning-interview','Anthropic whistleblower'),
+ 'pacing-frontier': ('https://www.pacingthefrontier.com/','Pacing the Frontier'),
+ 'metr-accel': ('https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/','Independent Assessment'),
+ 'amodei-nov30': ('https://darioamodei.com/post/we-must-pace-the-frontier-part-2','We Must Pace the Frontier'),
+ 'openai-nov30': ('https://openai.com/index/people-must-remain-in-control-of-the-future/','People must remain in control'),
  'openai-aug26': ('https://openai.com/index/hugging-face-incident-and-the-road-ahead/','Hugging Face incident'),
  'amodei-sep12': ('https://darioamodei.com/post/we-must-pace-the-frontier','We Must Pace the Frontier'),
  'aisi-aug04': ('https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing','Incident Report'),
