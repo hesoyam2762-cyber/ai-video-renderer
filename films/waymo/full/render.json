@@ -1,10 +1,13 @@
 {
   "film": "waymo",
-  "mode": "stills",
+  "mode": "render",
   "narration_run": 48923344325,
   "approved_opening_run": 48935656895,
   "approval": "Owner requested continue at 09:18 +03:00; latest Macro v3 visual reference. Stills and licensed asset audit only until separate technical and art pass.",
-  "revision": "macro-v3-full-preflight-07",
+  "revision": "macro-v3-waymo-master-01",
   "previous_preflight": 48952032421,
-  "prepared_run": 48947250302
+  "prepared_run": 48947250302,
+  "preflight_run": 48952493009,
+  "preflight_artifact": 16607836792,
+  "art_gate": "Exact preflight 07: independently verified target stills at phone size; real-time post-render review remains."
 }
