@@ -49,7 +49,7 @@ def build(source_root, style, placements, timestamps):
         if row['classification']=='illustration':
             assert 'ILLUSTRATION' in row['provenance'].upper()
         else:
-            assert row['classification']=='official_archive'
+            assert row['classification'] in ('official_archive','location_archive')
         shots[key]=(g,plane,row)
     def vis(o,y):
         o.hide_render=not y
