@@ -1,0 +1,81 @@
+name: AVERO Waymo locked narration
+on:
+  push:
+    branches: ['film/waymo-2026-12-12']
+    paths: ['films/waymo/narration/sections.json']
+permissions:
+  contents: read
+  actions: read
+env:
+  NARR: films/waymo/narration
+jobs:
+  voice:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        act: [1,2,3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Record this complete block in Google Algenib
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p locked
+          python scripts/generate_gemini_tts.py --sections "$NARR/act-${{ matrix.act }}.json" --output locked/act-${{ matrix.act }}.wav --metadata locked/act-${{ matrix.act }}.json --voice Algenib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: waymo-google-act-${{ matrix.act }}
+          path: locked
+          if-no-files-found: error
+          retention-days: 10
+  align:
+    needs: voice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: waymo-google-act-*
+          merge-multiple: true
+          path: locked
+      - name: Install audio checks without apt package setup delay
+        run: |
+          python -m pip install faster-whisper==1.1.1 huggingface-hub==0.36.2 requests imageio-ffmpeg==0.6.0
+          mkdir -p "$RUNNER_TEMP/avero-bin"
+          ln -sf "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" "$RUNNER_TEMP/avero-bin/ffmpeg"
+          export PATH="$RUNNER_TEMP/avero-bin:$PATH"
+          echo "$RUNNER_TEMP/avero-bin" >> "$GITHUB_PATH"
+          python scripts/align_avero_narration.py --preflight
+      - name: Normalize matched levels and join without altering cadence
+        run: |
+          python films/waymo/narration/join_voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: waymo-continuous-unlocked
+          path: locked/voice.wav
+          retention-days: 10
+      - name: Measure exact words with Whisper
+        run: |
+          set -e
+          python scripts/align_avero_narration.py locked/voice.wav "$NARR/sections.json" locked/words.json
+          python films/waymo/narration/audit_voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: waymo-avero-timed-narration
+          path: |
+            locked/voice.wav
+            locked/words.json
+            locked/intro-cues.json
+            locked/voice-audit.json
+          if-no-files-found: error
+          retention-days: 10
