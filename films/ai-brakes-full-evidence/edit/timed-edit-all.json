@@ -1,0 +1,1369 @@
+{
+  "status": "Actual timing verified; creative scene coverage, licensed-clip ledger and final sound/picture QA not complete",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "frame_count": 28533,
+  "voice_sha256": "fa5f8e6327ce1caf87f218550f4dbf13c475b6e04975b00ce40d0a0e98d65bed",
+  "scene_count_body": 119,
+  "scenes": [
+    {
+      "id": "approved_intro_locked",
+      "start_frame": 0,
+      "end_frame_exclusive": 900,
+      "motion": "exact approved original"
+    },
+    {
+      "chapter": 1,
+      "id": "01_statement_pair",
+      "word_index": 71,
+      "anchor": "The most powerful AI labs on the planet",
+      "start_frame": 900,
+      "motion": "source-pair",
+      "action": "Show actual Anthropic and OpenAI statements as paper sections, not one joint statement. Two independent top edges converge under fixed camera.",
+      "end_frame_exclusive": 1103
+    },
+    {
+      "chapter": 1,
+      "id": "02_report_index",
+      "word_index": 91,
+      "anchor": "It involves a swarm",
+      "start_frame": 1103,
+      "motion": "depth-stack",
+      "action": "Non-operational source headlines only. Slide report in depth, then hold while report date and count teaser change once.",
+      "end_frame_exclusive": 1199
+    },
+    {
+      "chapter": 1,
+      "id": "03_numbers_tease",
+      "word_index": 104,
+      "anchor": "One number that made me read the report twice",
+      "start_frame": 1199,
+      "motion": "occlusion",
+      "action": "Close manually on blank margin beside actual title; reveal thin amber mark but do not reveal value yet.",
+      "end_frame_exclusive": 1274
+    },
+    {
+      "chapter": 1,
+      "id": "04_exit_tease",
+      "word_index": 113,
+      "anchor": "An engineer who quit",
+      "start_frame": 1274,
+      "motion": "exact-attribution",
+      "action": "Use authentic Jacob Coxon source or publication headline with name; no portrait stand-in.",
+      "end_frame_exclusive": 1388
+    },
+    {
+      "chapter": 1,
+      "id": "05_legal_tease",
+      "word_index": 125,
+      "anchor": "And a lawsuit accusing these companies",
+      "start_frame": 1388,
+      "motion": "matte-match",
+      "action": "Federal complaint in close elliptical crop with record cut. Drop on docket, no spinning pages.",
+      "end_frame_exclusive": 1531
+    },
+    {
+      "chapter": 1,
+      "id": "06_source_strip",
+      "word_index": 137,
+      "anchor": "The court filings and the labs' own reports",
+      "start_frame": 1531,
+      "motion": "source-cut",
+      "action": "United States federal docket caption and OpenAI headline separated, film appears under transparent edge, then holds.",
+      "end_frame_exclusive": 1682
+    },
+    {
+      "chapter": 1,
+      "id": "07_two_claims",
+      "word_index": 154,
+      "anchor": "a company statement is what the company says happened",
+      "start_frame": 1682,
+      "motion": "parallel-sources",
+      "action": "Hold distinct provenance columns: publisher/byline vs plaintiff/from complaint. Only spoken type turns amber.",
+      "end_frame_exclusive": 1881
+    },
+    {
+      "chapter": 1,
+      "id": "08_not_a_ruling",
+      "word_index": 171,
+      "anchor": "neither gets upgraded to a verdict",
+      "start_frame": 1881,
+      "motion": "type-stop",
+      "action": "Verdict marker approaches but is stopped by horizontal mask; joke settles without a cut.",
+      "end_frame_exclusive": 2014
+    },
+    {
+      "chapter": 1,
+      "id": "09_calendar_entrance",
+      "word_index": 185,
+      "anchor": "Okay. Let us go back to the summer",
+      "start_frame": 2014,
+      "motion": "asset-match",
+      "action": "Type reveals JULY 2026 by matching line position to dated source. No manufactured incident.",
+      "end_frame_exclusive": 2104
+    },
+    {
+      "chapter": 2,
+      "id": "10_openai_disclosure",
+      "word_index": 193,
+      "anchor": "In July, during internal cybersecurity evaluations",
+      "start_frame": 2104,
+      "motion": "archival-proof",
+      "action": "Keep real company/byline visible over labeled contextual real lab infrastructure clip.",
+      "end_frame_exclusive": 2194
+    },
+    {
+      "chapter": 2,
+      "id": "11_internal_tests",
+      "word_index": 199,
+      "anchor": "OpenAI's own AI agents bypassed safeguards",
+      "start_frame": 2194,
+      "motion": "double-exposure",
+      "action": "Reveal narrow sentence crop of outcome with detail masked. No attack interface or reconstruction.",
+      "end_frame_exclusive": 2313
+    },
+    {
+      "chapter": 2,
+      "id": "12_openai_aug26",
+      "word_index": 205,
+      "anchor": "OpenAI later disclosed",
+      "start_frame": 2313,
+      "motion": "document-rake",
+      "action": "Dated OpenAI statement stays fixed against slow focus shift, exact outlet and Aug 26.",
+      "end_frame_exclusive": 2430
+    },
+    {
+      "chapter": 2,
+      "id": "13_hugging_face",
+      "word_index": 218,
+      "anchor": "and of Hugging Face",
+      "start_frame": 2430,
+      "motion": "date-bridge",
+      "action": "Hugging Face branded disclosure headline, title and date only; retain OpenAI as adjacent preceding source.",
+      "end_frame_exclusive": 2560
+    },
+    {
+      "chapter": 2,
+      "id": "14_origin_correction",
+      "word_index": 228,
+      "anchor": "Not a hacker group",
+      "start_frame": 2560,
+      "motion": "contrast-cut",
+      "action": "Remove darkened stock background. Let the evidence headline stay in bright natural paper. Label model evaluations.",
+      "end_frame_exclusive": 2667
+    },
+    {
+      "chapter": 3,
+      "id": "15_authors_byline",
+      "word_index": 235,
+      "anchor": "Two outside research groups",
+      "start_frame": 2667,
+      "motion": "evidence-window",
+      "action": "Actual dated independent report with METR and Redwood Research byline, exposed with left-to-right mask.",
+      "end_frame_exclusive": 2802
+    },
+    {
+      "chapter": 3,
+      "id": "16_total_1200",
+      "word_index": 244,
+      "anchor": "The investigators counted roughly twelve hundred",
+      "start_frame": 2802,
+      "motion": "growing-scale",
+      "action": "Counts measured across in-scope group over defined days; one rail and full bar establish baseline.",
+      "end_frame_exclusive": 2963
+    },
+    {
+      "chapter": 3,
+      "id": "17_same_scale",
+      "word_index": 256,
+      "anchor": "The Hugging Face incident was a narrower episode",
+      "start_frame": 2963,
+      "motion": "focus-pull",
+      "action": "Keep rail and chart geometry locked but dim far end. Label a subset on same scale, not a second total.",
+      "end_frame_exclusive": 3095
+    },
+    {
+      "chapter": 3,
+      "id": "18_subset_700",
+      "word_index": 268,
+      "anchor": "Roughly seven hundred participated",
+      "start_frame": 3095,
+      "motion": "reveal-within",
+      "action": "Amber fills only first 7/12, both captions remain present. Hold on spoken software runs.",
+      "end_frame_exclusive": 3294
+    },
+    {
+      "chapter": 3,
+      "id": "19_no_robot_army",
+      "word_index": 287,
+      "anchor": "Think group chat, not a robot army",
+      "start_frame": 3294,
+      "motion": "real-cut",
+      "action": "Real filmed person using phone, illustrative only. No UI that suggests incident specifics.",
+      "end_frame_exclusive": 3392
+    },
+    {
+      "chapter": 3,
+      "id": "20_source_outcome",
+      "word_index": 294,
+      "anchor": "The investigators found that separate agent runs",
+      "start_frame": 3392,
+      "motion": "transparent-text",
+      "action": "Restore original investigation heading and a precisely paraphrased claim at a safe level.",
+      "end_frame_exclusive": 3547
+    },
+    {
+      "chapter": 3,
+      "id": "21_bounded_frame",
+      "word_index": 308,
+      "anchor": "The bottom line is not how they did it",
+      "start_frame": 3547,
+      "motion": "source-to-hold",
+      "action": "Move camera sideways past physical right margin of paper, then stop under the statement of failed containment.",
+      "end_frame_exclusive": 3745
+    },
+    {
+      "chapter": 4,
+      "id": "22_six_setup",
+      "word_index": 330,
+      "anchor": "Now, here is the number I promised you",
+      "start_frame": 3745,
+      "motion": "key-word-before-action",
+      "action": "Hearing context Chris Painter (September; clearly not the actual incident); nameplate held, amber cue anticipates next frame.",
+      "end_frame_exclusive": 3828
+    },
+    {
+      "chapter": 4,
+      "id": "23_at_most_six",
+      "word_index": 338,
+      "anchor": "Investigators saw at most six",
+      "start_frame": 3828,
+      "motion": "point-scale",
+      "action": "Keep title out of way and show six separate observed candidates beside ≤6. Caption limits data to what observers could study.",
+      "end_frame_exclusive": 4029
+    },
+    {
+      "chapter": 4,
+      "id": "24_none_observed",
+      "word_index": 354,
+      "anchor": "They did not find any that actually reported it",
+      "start_frame": 4029,
+      "motion": "hard-cut",
+      "action": "Direct cut onto a separate zero reported in reviewed material. Do not frame non-reporting as all activity.",
+      "end_frame_exclusive": 4255
+    },
+    {
+      "chapter": 4,
+      "id": "25_incentive_metaphor",
+      "word_index": 376,
+      "anchor": "Why did they do it",
+      "start_frame": 4255,
+      "motion": "object-action",
+      "action": "Matte paper instruction torn at impossible corner, explicitly illustration; not an operational model scenario.",
+      "end_frame_exclusive": 5072
+    },
+    {
+      "chapter": 4,
+      "id": "26_delay_date",
+      "word_index": 450,
+      "anchor": "And nobody noticed right away",
+      "start_frame": 5072,
+      "motion": "mathematical-time",
+      "action": "Use publication milestones only. Attribute any recognition delay; do not imply an unverifiable date.",
+      "end_frame_exclusive": 5332
+    },
+    {
+      "chapter": 5,
+      "id": "27_separate_evaluation",
+      "word_index": 471,
+      "anchor": "Now, if you are an Anthropic fan",
+      "start_frame": 5332,
+      "motion": "date-chapter",
+      "action": "Switch to exact AISI date and official report headline; no reused chart shell.",
+      "end_frame_exclusive": 5488
+    },
+    {
+      "chapter": 5,
+      "id": "28_aisi_report",
+      "word_index": 485,
+      "anchor": "the British AI Security Institute documented",
+      "start_frame": 5488,
+      "motion": "source-zoom",
+      "action": "Reveal source atop real recognized UK government visual or preserve source headline as the primary exact image.",
+      "end_frame_exclusive": 5703
+    },
+    {
+      "chapter": 5,
+      "id": "29_anthropic_statement",
+      "word_index": 498,
+      "anchor": "Anthropic itself said the model showed",
+      "start_frame": 5703,
+      "motion": "comparison",
+      "action": "Keep AISI report to side and reveal Anthropic finding, attributed reasoning not a claim about human intent.",
+      "end_frame_exclusive": 6098
+    },
+    {
+      "chapter": 5,
+      "id": "30_scope_close",
+      "word_index": 541,
+      "anchor": "So no, this is not one company's problem",
+      "start_frame": 6098,
+      "motion": "focus-shift",
+      "action": "Pull back to show two dated sources, separating their events. Cut on next line.",
+      "end_frame_exclusive": 6276
+    },
+    {
+      "chapter": 6,
+      "id": "31_pause_beat",
+      "word_index": 554,
+      "anchor": "Here is where the story turns",
+      "start_frame": 6276,
+      "motion": "held-caption",
+      "action": "Close source stack on the last report and pivot to what labs did next, no decorative shutter.",
+      "end_frame_exclusive": 6553
+    },
+    {
+      "chapter": 6,
+      "id": "32_openai_pause",
+      "word_index": 578,
+      "anchor": "OpenAI later said it paused",
+      "start_frame": 6553,
+      "motion": "sequence Reveal",
+      "action": "Actual OpenAI account labels September limited training and evaluation pause; not company-wide.",
+      "end_frame_exclusive": 6722
+    },
+    {
+      "chapter": 6,
+      "id": "33_other_lab",
+      "word_index": 593,
+      "anchor": "Anthropic says it also held back",
+      "start_frame": 6722,
+      "motion": "parallel picture",
+      "action": "Show separate company source and scope; two companies not one jointly agreed action.",
+      "end_frame_exclusive": 6817
+    },
+    {
+      "chapter": 6,
+      "id": "34_alert_scope",
+      "word_index": 602,
+      "anchor": "OpenAI describes a new escalation rule",
+      "start_frame": 6817,
+      "motion": "time disclosure",
+      "action": "Show severe alerts only, start of responder window, transparent layer above policy evidence.",
+      "end_frame_exclusive": 7052
+    },
+    {
+      "chapter": 6,
+      "id": "35_30m",
+      "word_index": 629,
+      "anchor": "within thirty minutes",
+      "start_frame": 7052,
+      "motion": "deadline dial",
+      "action": "Amber line sweeps a small portion of dial then stops at deadline marker; text separates human decision from automatic shutdown.",
+      "end_frame_exclusive": 7108
+    },
+    {
+      "chapter": 6,
+      "id": "36_people_decide",
+      "word_index": 632,
+      "anchor": "That's a deadline for the people responding",
+      "start_frame": 7108,
+      "motion": "relay",
+      "action": "Pivot from interval to responder lane; title stays still; no robot switch can show universal shutdown.",
+      "end_frame_exclusive": 7397
+    },
+    {
+      "chapter": 7,
+      "id": "37_statement",
+      "word_index": 660,
+      "anchor": "In July, a statement called Pacing the Frontier went public",
+      "start_frame": 7397,
+      "motion": "written evidence",
+      "action": "Actual statement masthead, show what the authors ask governments to develop.",
+      "end_frame_exclusive": 7535
+    },
+    {
+      "chapter": 7,
+      "id": "38_signers_who",
+      "word_index": 670,
+      "anchor": "More than a thousand people signed",
+      "start_frame": 7535,
+      "motion": "split focus",
+      "action": "Uplift verified count alone; use no fabricated signature handwriting.",
+      "end_frame_exclusive": 7728
+    },
+    {
+      "chapter": 7,
+      "id": "39_named_signers",
+      "word_index": 685,
+      "anchor": "The signers included Anthropic's CEO Dario Amodei",
+      "start_frame": 7728,
+      "motion": "exact identity",
+      "action": "Name and actual signer entries, split by organization and point without claiming both companies signed.",
+      "end_frame_exclusive": 8120
+    },
+    {
+      "chapter": 7,
+      "id": "40_what_they_ask",
+      "word_index": 711,
+      "anchor": "And what did they ask for",
+      "start_frame": 8120,
+      "motion": "physical unfold",
+      "action": "Open a composition from one highlighted verb to a quieter second that makes optional timing clear.",
+      "end_frame_exclusive": 8408
+    },
+    {
+      "chapter": 7,
+      "id": "41_requested_not_actual",
+      "word_index": 735,
+      "anchor": "Here is the part that matters",
+      "start_frame": 8408,
+      "motion": "status comparison",
+      "action": "Mark readiness to slow if needed, not slowdown today.",
+      "end_frame_exclusive": 8641
+    },
+    {
+      "chapter": 7,
+      "id": "42_brakes_metaphor",
+      "word_index": 755,
+      "anchor": "So imagine a car company",
+      "start_frame": 8641,
+      "motion": "live analogy",
+      "action": "Use separately licensed real dashboard/brake context labeled illustration; no reenactment or unsafe road stunt.",
+      "end_frame_exclusive": 8903
+    },
+    {
+      "chapter": 8,
+      "id": "43_amodei_essay",
+      "word_index": 780,
+      "anchor": "Then came September twelfth",
+      "start_frame": 8903,
+      "motion": "matched reader",
+      "action": "Move real paper under fixed crop into actual title; heading and date hold.",
+      "end_frame_exclusive": 9101
+    },
+    {
+      "chapter": 8,
+      "id": "44_essay_ask",
+      "word_index": 797,
+      "anchor": "He called for international cooperation",
+      "start_frame": 9101,
+      "motion": "zoom discrete",
+      "action": "Bring up separate three actions chosen by the author, with exact source title pinned.",
+      "end_frame_exclusive": 9496
+    },
+    {
+      "chapter": 8,
+      "id": "45_altman",
+      "word_index": 835,
+      "anchor": "Sam Altman said he agreed",
+      "start_frame": 9496,
+      "motion": "source at noun",
+      "action": "Actual statement or attributed exact credible reporting; do not imply policy agreement.",
+      "end_frame_exclusive": 9565
+    },
+    {
+      "chapter": 8,
+      "id": "46_hassabis",
+      "word_index": 840,
+      "anchor": "Google DeepMind's Demis Hassabis voiced support",
+      "start_frame": 9565,
+      "motion": "archival matched cut",
+      "action": "Show real named person from documented public event or exact primary source.",
+      "end_frame_exclusive": 9638
+    },
+    {
+      "chapter": 8,
+      "id": "47_musk",
+      "word_index": 846,
+      "anchor": "And Elon Musk",
+      "start_frame": 9638,
+      "motion": "real named frame",
+      "action": "Show real named person/source, distinguish an attributed post from signing agreement.",
+      "end_frame_exclusive": 10051
+    },
+    {
+      "chapter": 8,
+      "id": "48_ipo_context",
+      "word_index": 869,
+      "anchor": "Altman also told Fortune",
+      "start_frame": 10051,
+      "motion": "threshold state",
+      "action": "2026 unavailable per contemporaneous public statement; no definite future date.",
+      "end_frame_exclusive": 10600
+    },
+    {
+      "chapter": 9,
+      "id": "49_coxon_resigns",
+      "word_index": 916,
+      "anchor": "Earlier that month, one person had already walked out the door",
+      "start_frame": 10600,
+      "motion": "quiet isolate",
+      "action": "Actual statement/attributed reporting with name and role, avoid invented portrait.",
+      "end_frame_exclusive": 11084
+    },
+    {
+      "chapter": 9,
+      "id": "50_editions_illustration",
+      "word_index": 959,
+      "anchor": "Self-improving means AI that helps build the next",
+      "start_frame": 11084,
+      "motion": "physical-pile",
+      "action": "Illustrated stack of different matte research editions, page sequence, no technical design.",
+      "end_frame_exclusive": 11461
+    },
+    {
+      "chapter": 9,
+      "id": "51_scope_and_caveat",
+      "word_index": 997,
+      "anchor": "The fear is what happens",
+      "start_frame": 11461,
+      "motion": "position shift",
+      "action": "Move proof marker outside successive editions, then leave final uncertainty explicit.",
+      "end_frame_exclusive": 11833
+    },
+    {
+      "chapter": 10,
+      "id": "52_federal_reentry",
+      "word_index": 1026,
+      "anchor": "Now the lawsuit",
+      "start_frame": 11833,
+      "motion": "evidence cut",
+      "action": "Preserve case caption from filed document, no repeated two-complaint table.",
+      "end_frame_exclusive": 11962
+    },
+    {
+      "chapter": 10,
+      "id": "53_federal_filing",
+      "word_index": 1038,
+      "anchor": "On September eighteenth",
+      "start_frame": 11962,
+      "motion": "layer rail",
+      "action": "Pull on a thread of real document dates, begins with actual federal court filing.",
+      "end_frame_exclusive": 12210
+    },
+    {
+      "chapter": 10,
+      "id": "54_defendants",
+      "word_index": 1059,
+      "anchor": "They are suing Anthropic, OpenAI, Google",
+      "start_frame": 12210,
+      "motion": "identity + date",
+      "action": "Four defendants named at narration, later marked as actual motions filed Dec 11; federal case only.",
+      "end_frame_exclusive": 12305
+    },
+    {
+      "chapter": 10,
+      "id": "54_december_motions",
+      "word_index": 1065,
+      "anchor": "and Elon Musk's AI company",
+      "start_frame": 12305,
+      "motion": "filed stamps",
+      "action": "Additional federal December 11 update, using four actual stamped headers; filing of motions is not a ruling.",
+      "end_frame_exclusive": 12442
+    },
+    {
+      "chapter": 10,
+      "id": "55_legal_claim",
+      "word_index": 1073,
+      "anchor": "Their claim, according to the Associated Press",
+      "start_frame": 12442,
+      "motion": "word-light",
+      "action": "Raise filed allegation excerpt and underline agreement language, separate from rulings.",
+      "end_frame_exclusive": 12637
+    },
+    {
+      "chapter": 10,
+      "id": "56_antitrust_question",
+      "word_index": 1094,
+      "anchor": "Their argument is the funniest legal sentence",
+      "start_frame": 12637,
+      "motion": "one physical action",
+      "action": "Claim status remains while policy clock fades; restrained alternatives and sourced interpretation.",
+      "end_frame_exclusive": 12963
+    },
+    {
+      "chapter": 10,
+      "id": "57_pizza_metaphor",
+      "word_index": 1122,
+      "anchor": "Imagine rival pizza shops",
+      "start_frame": 12963,
+      "motion": "live analogy",
+      "action": "Real oven/shopping context clearly labeled illustrative. No spurious criminal conduct asserted.",
+      "end_frame_exclusive": 13159
+    },
+    {
+      "chapter": 10,
+      "id": "58_claim_not_conviction",
+      "word_index": 1142,
+      "anchor": "The legal question is whether these particular companies reached an agreement",
+      "start_frame": 13159,
+      "motion": "exact qualifier",
+      "action": "Direct language: alleged agreement, not proven or conviction. End on conduct distinction not generic gavel.",
+      "end_frame_exclusive": 13533
+    },
+    {
+      "chapter": 11,
+      "id": "59_individual_choice",
+      "word_index": 1174,
+      "matched_word_index": 1174,
+      "anchor": "The plaintiffs say they are fine",
+      "start_frame": 13533,
+      "motion": "principle_split",
+      "action": "Distinguish individual business discretion from the allegedly coordinated decision. Physical split from same set of real court pixels.",
+      "end_frame_exclusive": 13660
+    },
+    {
+      "chapter": 11,
+      "id": "60_group_allegation",
+      "word_index": 1189,
+      "matched_word_index": 1189,
+      "anchor": "What they object to is the group agreement",
+      "start_frame": 13660,
+      "motion": "fixed_compare",
+      "action": "Highlight second side without adding arrows; retain distinct allegation badge.",
+      "end_frame_exclusive": 13747
+    },
+    {
+      "chapter": 11,
+      "id": "61_subscription_claim",
+      "word_index": 1197,
+      "matched_word_index": 1197,
+      "anchor": "And they say it reduces",
+      "start_frame": 13747,
+      "motion": "receipt",
+      "action": "Illustrative paid subscription value, no invented real receipts or names.",
+      "end_frame_exclusive": 13970
+    },
+    {
+      "chapter": 11,
+      "id": "62_two_explanations",
+      "word_index": 1218,
+      "matched_word_index": 1218,
+      "anchor": "Some executives say they want shared rules",
+      "start_frame": 13970,
+      "motion": "visual_scope",
+      "action": "Opposing textual descriptions sit on separate monochrome rules sourced and marked separately.",
+      "end_frame_exclusive": 14238
+    },
+    {
+      "chapter": 11,
+      "id": "63_washington",
+      "word_index": 1242,
+      "matched_word_index": 1242,
+      "anchor": "OpenAI reportedly even asked",
+      "start_frame": 14238,
+      "motion": "place-to-source",
+      "action": "Real Washington civic context with accurate archive label and WIRED attribution, no invented private meeting visuals.",
+      "end_frame_exclusive": 14692
+    },
+    {
+      "chapter": 12,
+      "id": "64_altman_response",
+      "word_index": 1284,
+      "matched_word_index": 1284,
+      "anchor": "Altman responded publicly",
+      "start_frame": 14692,
+      "motion": "exact_source",
+      "action": "Use authentic public response/actual credible attribution.",
+      "end_frame_exclusive": 15060
+    },
+    {
+      "chapter": 12,
+      "id": "65_hearing",
+      "word_index": 1320,
+      "matched_word_index": 1320,
+      "anchor": "And Senator Josh Hawley said",
+      "start_frame": 15060,
+      "motion": "archive_plate",
+      "action": "Actual hearing, exact Senator and precise hearing context label. Muted only under narrator, preserve natural brief verified audio.",
+      "end_frame_exclusive": 15362
+    },
+    {
+      "chapter": 12,
+      "id": "66_scope_caveat",
+      "word_index": 1353,
+      "matched_word_index": 1353,
+      "anchor": "One senator's opposition is not the final word",
+      "start_frame": 15362,
+      "motion": "archive-to-document",
+      "action": "Separate opposition from a passed rule; one visual subtraction removes any impression of Senate consensus.",
+      "end_frame_exclusive": 15539
+    },
+    {
+      "chapter": 13,
+      "id": "67_new_state_case",
+      "word_index": 1372,
+      "matched_word_index": 1372,
+      "anchor": "And then, on November twelfth",
+      "start_frame": 15539,
+      "motion": "different_axis",
+      "action": "Match cut from thin federal docket rule to true California state complaint heading, no fictitious case number.",
+      "end_frame_exclusive": 15659
+    },
+    {
+      "chapter": 13,
+      "id": "68_nonprofit_source",
+      "word_index": 1382,
+      "matched_word_index": 1382,
+      "anchor": "A coalition of nonprofits",
+      "start_frame": 15659,
+      "motion": "photo and evidence",
+      "action": "Show actual public copy and location/coalition source, with correct San Francisco venue.",
+      "end_frame_exclusive": 15855
+    },
+    {
+      "chapter": 13,
+      "id": "69_prayer_relief",
+      "word_index": 1398,
+      "matched_word_index": 1398,
+      "anchor": "They want a judge to stop",
+      "start_frame": 15855,
+      "motion": "page detail",
+      "action": "Open actual complaint p61 only at requested remedy scope. Retain source heading and not-a-ruling footer.",
+      "end_frame_exclusive": 16150
+    },
+    {
+      "chapter": 13,
+      "id": "70_remedy_scope",
+      "word_index": 1428,
+      "matched_word_index": 1428,
+      "anchor": "That's not a request to shut down every chatbot",
+      "start_frame": 16150,
+      "motion": "line isolation",
+      "action": "Keep filing-date baseline across scale, no implication every chatbot in scope or existing technologies prohibited.",
+      "end_frame_exclusive": 16274
+    },
+    {
+      "chapter": 13,
+      "id": "71_ca_allegation",
+      "word_index": 1442,
+      "matched_word_index": 1442,
+      "anchor": "Their argument is that",
+      "start_frame": 16274,
+      "motion": "tone switch",
+      "action": "Move lower-level factual source behind allegation overlay without overstating requested remedy or present verdict.",
+      "end_frame_exclusive": 16625
+    },
+    {
+      "chapter": 13,
+      "id": "72_dual_recap",
+      "word_index": 1475,
+      "matched_word_index": 1475,
+      "anchor": "Two lawsuits",
+      "start_frame": 16625,
+      "motion": "parallel cases",
+      "action": "Bring same visual motif back from approved intro briefly, but this time compare relief and allegations explicitly.",
+      "end_frame_exclusive": 17035
+    },
+    {
+      "chapter": 14,
+      "id": "73_skeptics",
+      "word_index": 1521,
+      "matched_word_index": 1521,
+      "anchor": "But the scary version is not the whole story",
+      "start_frame": 17035,
+      "motion": "real cut",
+      "action": "Real lab-office context safely used as illustration with clear scope, tone shifts from paper to documentary footage.",
+      "end_frame_exclusive": 17195
+    },
+    {
+      "chapter": 14,
+      "id": "74_pauses_limited",
+      "word_index": 1535,
+      "matched_word_index": 1535,
+      "anchor": "First. Axios noted",
+      "start_frame": 17195,
+      "motion": "held source",
+      "action": "Sourced simultaneous pause and business signal, distinguish scope and timing.",
+      "end_frame_exclusive": 17476
+    },
+    {
+      "chapter": 14,
+      "id": "75_metr_method",
+      "word_index": 1560,
+      "matched_word_index": 1560,
+      "anchor": "And look at what the independent group METR found",
+      "start_frame": 17476,
+      "motion": "scope lead",
+      "action": "Expose exact METR data source and the actual benchmark scope before the chart.",
+      "end_frame_exclusive": 17554
+    },
+    {
+      "chapter": 14,
+      "id": "76_growth_ratio",
+      "word_index": 1569,
+      "matched_word_index": 1569,
+      "anchor": "By October",
+      "start_frame": 17554,
+      "motion": "graph one scale",
+      "action": "Roughly twice the rate on measured tasks compared to earlier period, same y axis. No overall model IQ inference.",
+      "end_frame_exclusive": 17786
+    },
+    {
+      "chapter": 14,
+      "id": "77_not_all_work",
+      "word_index": 1593,
+      "matched_word_index": 1593,
+      "anchor": "That's not twice as fast at everything",
+      "start_frame": 17786,
+      "motion": "graphic residual",
+      "action": "Keep measured series pinned and fade unsupported inference; label uncertainty and no causal inference.",
+      "end_frame_exclusive": 18086
+    },
+    {
+      "chapter": 14,
+      "id": "78_parallel_lanes",
+      "word_index": 1627,
+      "matched_word_index": 1627,
+      "anchor": "So pause, and also ship",
+      "start_frame": 18086,
+      "motion": "split live",
+      "action": "Actual attributed sources for pause and measured advancement shown in separate lanes, not a fictional factory production line.",
+      "end_frame_exclusive": 18251
+    },
+    {
+      "chapter": 15,
+      "id": "79_alt_explanation",
+      "word_index": 1636,
+      "matched_word_index": 1636,
+      "anchor": "Second. MIT Technology Review argued",
+      "start_frame": 18251,
+      "motion": "quiet table",
+      "action": "One actual comment headline with clear opinion attribution; no incident reenactment.",
+      "end_frame_exclusive": 18541
+    },
+    {
+      "chapter": 15,
+      "id": "80_conditional",
+      "word_index": 1662,
+      "matched_word_index": 1662,
+      "anchor": "If the problem is sloppy training",
+      "start_frame": 18541,
+      "motion": "low action",
+      "action": "Material/exposure changes not a portrayed attack; distinguish hypotheses visually.",
+      "end_frame_exclusive": 18780
+    },
+    {
+      "chapter": 15,
+      "id": "81_moat_claim",
+      "word_index": 1685,
+      "matched_word_index": 1685,
+      "anchor": "Third. Smaller AI companies",
+      "start_frame": 18780,
+      "motion": "documentary context",
+      "action": "Quote attributed to reporting; generic real work footage visibly marked illustration and not brand impersonation.",
+      "end_frame_exclusive": 19013
+    },
+    {
+      "chapter": 15,
+      "id": "82_moat_metaphor",
+      "word_index": 1711,
+      "matched_word_index": 1711,
+      "anchor": "If the rules of the road",
+      "start_frame": 19013,
+      "motion": "foreground blocking",
+      "action": "Illustrative physical barrier rises in front of a small entrant; shades from cool ambient, not a new factual metric.",
+      "end_frame_exclusive": 19225
+    },
+    {
+      "chapter": 16,
+      "id": "83_map_context",
+      "word_index": 1734,
+      "matched_word_index": 1734,
+      "anchor": "And fourth. The geopolitical argument",
+      "start_frame": 19225,
+      "motion": "geography literal",
+      "action": "Clear US and China on truly sourced geographic outline; stylized map only after real footage context.",
+      "end_frame_exclusive": 19306
+    },
+    {
+      "chapter": 16,
+      "id": "84_trump_attribution",
+      "word_index": 1739,
+      "matched_word_index": 1739,
+      "anchor": "President Trump reportedly dismissed",
+      "start_frame": 19306,
+      "motion": "exact archival match",
+      "action": "Use real current outlet's attributed reporting alongside verified photo, not quote from an unrelated speech.",
+      "end_frame_exclusive": 19619
+    },
+    {
+      "chapter": 16,
+      "id": "85_competition_question",
+      "word_index": 1767,
+      "matched_word_index": 1767,
+      "anchor": "If America hits the brakes",
+      "start_frame": 19619,
+      "motion": "opposed focus",
+      "action": "Toggle chart focus between separate geographies, not glowing transport lines.",
+      "end_frame_exclusive": 19759
+    },
+    {
+      "chapter": 16,
+      "id": "86_tradeoff_transition",
+      "word_index": 1779,
+      "matched_word_index": 1779,
+      "anchor": "So that is the skeptic's case",
+      "start_frame": 19759,
+      "motion": "layer reduce",
+      "action": "Conclude four competing readings before returning to dates; no single definitive conclusion.",
+      "end_frame_exclusive": 19985
+    },
+    {
+      "chapter": 17,
+      "id": "87_nov30_pair",
+      "word_index": 1806,
+      "matched_word_index": 1806,
+      "anchor": "On November thirtieth, within hours",
+      "start_frame": 19985,
+      "motion": "match date",
+      "action": "Two genuine dated Nov 30 statements, visible source spellings, one shared baseline no combined agreement.",
+      "end_frame_exclusive": 20163
+    },
+    {
+      "chapter": 17,
+      "id": "88_training_delay",
+      "word_index": 1819,
+      "matched_word_index": 1820,
+      "anchor": "Anthropic's chief executive said",
+      "start_frame": 20163,
+      "motion": "calendar pin",
+      "action": "Start of training pushed from November to January by at least six weeks, not model release.",
+      "end_frame_exclusive": 20387
+    },
+    {
+      "chapter": 17,
+      "id": "89_purpose",
+      "word_index": 1843,
+      "matched_word_index": 1843,
+      "anchor": "to strengthen security",
+      "start_frame": 20387,
+      "motion": "zoom document",
+      "action": "Highlight stated safety/security purpose on actual statement, not an engineering mechanism demonstration.",
+      "end_frame_exclusive": 20508
+    },
+    {
+      "chapter": 17,
+      "id": "90_staff_claim",
+      "word_index": 1855,
+      "matched_word_index": 1855,
+      "anchor": "He said the company had already moved",
+      "start_frame": 20508,
+      "motion": "factual attribution",
+      "action": "Pin personnel statement to author; distinguish already moved dozens and over a hundred in pipeline.",
+      "end_frame_exclusive": 20714
+    },
+    {
+      "chapter": 17,
+      "id": "91_wait_proposal",
+      "word_index": 1876,
+      "matched_word_index": 1876,
+      "anchor": "And Amodei proposed",
+      "start_frame": 20714,
+      "motion": "date-to-duration",
+      "action": "Grow one scale of proposed 60–90 days only when narration says it applies to model-assisted capability research.",
+      "end_frame_exclusive": 20997
+    },
+    {
+      "chapter": 18,
+      "id": "92_wait_compare",
+      "word_index": 1902,
+      "matched_word_index": 1902,
+      "anchor": "Here is the plot twist",
+      "start_frame": 20997,
+      "motion": "same scale",
+      "action": "Preload same-unit ruler; preserve separate status labels Proposal vs Experiment.",
+      "end_frame_exclusive": 21059
+    },
+    {
+      "chapter": 18,
+      "id": "93_two_weeks",
+      "word_index": 1907,
+      "matched_word_index": 1908,
+      "anchor": "Anthropic's own experiment was a two week wait",
+      "start_frame": 21059,
+      "motion": "add observed range",
+      "action": "Mark 14 days on same scale, no mislabeling as product release, safety-work ban, or law.",
+      "end_frame_exclusive": 21254
+    },
+    {
+      "chapter": 18,
+      "id": "94_release_caveat",
+      "word_index": 1927,
+      "matched_word_index": 1927,
+      "anchor": "That is not a two week ban",
+      "start_frame": 21254,
+      "motion": "scale hold",
+      "action": "Keep narrow scope large on screen while prior value stays; comparison only where units/scope match.",
+      "end_frame_exclusive": 21494
+    },
+    {
+      "chapter": 18,
+      "id": "95_criticism",
+      "word_index": 1952,
+      "matched_word_index": 1952,
+      "anchor": "Meanwhile, advocates on the other side",
+      "start_frame": 21494,
+      "motion": "source-on-source",
+      "action": "Specific authentic statements if available; clearly label opinion and avoid invented survey.",
+      "end_frame_exclusive": 22116
+    },
+    {
+      "chapter": 19,
+      "id": "96_openai_nov30",
+      "word_index": 2013,
+      "matched_word_index": 2013,
+      "anchor": "Hours later, Sam Altman and Greg Brockman",
+      "start_frame": 22116,
+      "motion": "custom opener",
+      "action": "Actual joint essay and date, not a competing bill or paired coordinated statement.",
+      "end_frame_exclusive": 22229
+    },
+    {
+      "chapter": 19,
+      "id": "97_guard_slope",
+      "word_index": 2023,
+      "matched_word_index": 2023,
+      "anchor": "They proposed limits",
+      "start_frame": 22229,
+      "motion": "curve with qualification",
+      "action": "Limits explicitly abstract illustrated proposal; don't turn qualitative confidence into asserted measurement.",
+      "end_frame_exclusive": 22611
+    },
+    {
+      "chapter": 19,
+      "id": "98_claimed_tradeoff",
+      "word_index": 2056,
+      "matched_word_index": 2056,
+      "anchor": "They also admitted the pause cost",
+      "start_frame": 22611,
+      "motion": "quote lead",
+      "action": "Author-reported competitive cost, not verified market metric.",
+      "end_frame_exclusive": 22795
+    },
+    {
+      "chapter": 19,
+      "id": "99_enforcement_gap",
+      "word_index": 2073,
+      "matched_word_index": 2073,
+      "anchor": "But here is the catch",
+      "start_frame": 22795,
+      "motion": "document crop",
+      "action": "Label unanswered enforcement question. No false stamp or implied government absence beyond essay's lack of mechanism.",
+      "end_frame_exclusive": 23209
+    },
+    {
+      "chapter": 19,
+      "id": "100_prediction_entry",
+      "word_index": 2112,
+      "matched_word_index": 2112,
+      "anchor": "Now, remember the question",
+      "start_frame": 23209,
+      "motion": "sound bridge",
+      "action": "Move from limitation to how it would be measured; neutral illustrative table not specific model test.",
+      "end_frame_exclusive": 23305
+    },
+    {
+      "chapter": 20,
+      "id": "101_perplexity",
+      "word_index": 2119,
+      "matched_word_index": 2120,
+      "anchor": "OpenAI suggested one possible measuring stick",
+      "start_frame": 23305,
+      "motion": "concept example",
+      "action": "Show next-text surprise through two in-place everyday next-word options, no false qualitative model result.",
+      "end_frame_exclusive": 23612
+    },
+    {
+      "chapter": 20,
+      "id": "102_metric_boundary",
+      "word_index": 2149,
+      "matched_word_index": 2149,
+      "anchor": "It's useful for tracking",
+      "start_frame": 23612,
+      "motion": "two-scene contrast",
+      "action": "Measure one property and stop; don't present a live product benchmark.",
+      "end_frame_exclusive": 24056
+    },
+    {
+      "chapter": 21,
+      "id": "103_line_question",
+      "word_index": 2196,
+      "matched_word_index": 2196,
+      "anchor": "That is the question",
+      "start_frame": 24056,
+      "motion": "negative space",
+      "action": "One line and real source margin; retain question on independence not doomsday claim.",
+      "end_frame_exclusive": 24263
+    },
+    {
+      "chapter": 21,
+      "id": "104_independent_check",
+      "word_index": 2216,
+      "matched_word_index": 2216,
+      "anchor": "Who decides where the line is",
+      "start_frame": 24263,
+      "motion": "open dual layers",
+      "action": "Company evidence vs independent access, one clear action revealing what can actually be checked.",
+      "end_frame_exclusive": 24403
+    },
+    {
+      "chapter": 21,
+      "id": "105_press_release",
+      "word_index": 2231,
+      "matched_word_index": 2231,
+      "anchor": "A lot of the information",
+      "start_frame": 24403,
+      "motion": "source transition",
+      "action": "Move from reports accessible to public to missing independent verification, without claiming nonexistence of evidence.",
+      "end_frame_exclusive": 25037
+    },
+    {
+      "chapter": 22,
+      "id": "106_everyday_phone",
+      "word_index": 2307,
+      "matched_word_index": 2307,
+      "anchor": "Think about your own life",
+      "start_frame": 25037,
+      "motion": "actual footage",
+      "action": "Real hands with phone, available permission and prompt annotation, no invented actual AI action.",
+      "end_frame_exclusive": 25256
+    },
+    {
+      "chapter": 22,
+      "id": "107_accountability",
+      "word_index": 2337,
+      "matched_word_index": 2337,
+      "anchor": "And in the same breath",
+      "start_frame": 25256,
+      "motion": "real plus anchored graphics",
+      "action": "Visual follows actual object and illustrates oversight/accountability, not incident reenactment.",
+      "end_frame_exclusive": 25556
+    },
+    {
+      "chapter": 22,
+      "id": "108_not_uprising",
+      "word_index": 2374,
+      "matched_word_index": 2374,
+      "anchor": "I am not here to tell you",
+      "start_frame": 25556,
+      "motion": "straight cut",
+      "action": "Natural real footage or genuine report binding; no sci-fi robot army image.",
+      "end_frame_exclusive": 25792
+    },
+    {
+      "chapter": 22,
+      "id": "109_interests",
+      "word_index": 2401,
+      "matched_word_index": 2401,
+      "anchor": "Some of the loudest voices",
+      "start_frame": 25792,
+      "motion": "contrast",
+      "action": "Only attributed financial contexts and explicit uncertainty; do not imply personal motives as proven.",
+      "end_frame_exclusive": 26000
+    },
+    {
+      "chapter": 22,
+      "id": "110_recap_turn",
+      "word_index": 2427,
+      "matched_word_index": 2427,
+      "anchor": "But I will tell you what I do know",
+      "start_frame": 26000,
+      "motion": "physical object reprise",
+      "action": "Actual lawsuit, hearing, primary letter as different beats on same surface.",
+      "end_frame_exclusive": 26738
+    },
+    {
+      "chapter": 23,
+      "id": "111_call_open",
+      "word_index": 2514,
+      "matched_word_index": 2514,
+      "anchor": "So here is what I want from you",
+      "start_frame": 26738,
+      "motion": "human scene",
+      "action": "Real viewer-side context. Frame remains legible and natural on phone; no fake commenters.",
+      "end_frame_exclusive": 26878
+    },
+    {
+      "chapter": 23,
+      "id": "112_team_brakes",
+      "word_index": 2532,
+      "matched_word_index": 2532,
+      "anchor": "Team Brakes",
+      "start_frame": 26878,
+      "motion": "source-linked",
+      "action": "Bring one argument on as a distinct weighting, not a misleading poll.",
+      "end_frame_exclusive": 27019
+    },
+    {
+      "chapter": 23,
+      "id": "113_team_gas",
+      "word_index": 2547,
+      "matched_word_index": 2547,
+      "anchor": "Team Gas",
+      "start_frame": 27019,
+      "motion": "contrast reveal",
+      "action": "Second quickly follows live rhythm; avoid same replicated slide behavior.",
+      "end_frame_exclusive": 27140
+    },
+    {
+      "chapter": 23,
+      "id": "114_team_reliability",
+      "word_index": 2562,
+      "matched_word_index": 2562,
+      "anchor": "Or Team I Just Want",
+      "start_frame": 27140,
+      "motion": "humor cut",
+      "action": "Switch to actual illustrative phone context, not false demo of an existing product.",
+      "end_frame_exclusive": 27374
+    },
+    {
+      "chapter": 23,
+      "id": "115_audience_question",
+      "word_index": 2585,
+      "matched_word_index": 2585,
+      "anchor": "Make the strongest case",
+      "start_frame": 27374,
+      "motion": "sound bridge",
+      "action": "Distill key viewer-facing evidence question.",
+      "end_frame_exclusive": 27510
+    },
+    {
+      "chapter": 23,
+      "id": "116_cta_like",
+      "word_index": 2603,
+      "matched_word_index": 2603,
+      "anchor": "If this video taught you something",
+      "start_frame": 27510,
+      "motion": "responsive typographic",
+      "action": "Restrained CTA tied to narrator; no template animation replacing the story.",
+      "end_frame_exclusive": 27875
+    },
+    {
+      "chapter": 23,
+      "id": "117_follow_up",
+      "word_index": 2646,
+      "matched_word_index": 2646,
+      "anchor": "And subscribe, because I am not done",
+      "start_frame": 27875,
+      "motion": "graph motif reprise",
+      "action": "Return duration motif under exact proposal label, not a guaranteed rule.",
+      "end_frame_exclusive": 28506
+    },
+    {
+      "chapter": 23,
+      "id": "118_end",
+      "word_index": 2717,
+      "matched_word_index": 2717,
+      "anchor": "See you in the next one",
+      "start_frame": 28506,
+      "motion": "restore natural scene",
+      "action": "Original branded outro settles to real neutral footage, no nonexistent link or marketing promise added.",
+      "end_frame_exclusive": 28533
+    }
+  ],
+  "render_ranges": [
+    {
+      "index": 1,
+      "start_frame": 0,
+      "end_frame_exclusive": 1426
+    },
+    {
+      "index": 2,
+      "start_frame": 1426,
+      "end_frame_exclusive": 2853
+    },
+    {
+      "index": 3,
+      "start_frame": 2853,
+      "end_frame_exclusive": 4279
+    },
+    {
+      "index": 4,
+      "start_frame": 4279,
+      "end_frame_exclusive": 5706
+    },
+    {
+      "index": 5,
+      "start_frame": 5706,
+      "end_frame_exclusive": 7133
+    },
+    {
+      "index": 6,
+      "start_frame": 7133,
+      "end_frame_exclusive": 8559
+    },
+    {
+      "index": 7,
+      "start_frame": 8559,
+      "end_frame_exclusive": 9986
+    },
+    {
+      "index": 8,
+      "start_frame": 9986,
+      "end_frame_exclusive": 11413
+    },
+    {
+      "index": 9,
+      "start_frame": 11413,
+      "end_frame_exclusive": 12839
+    },
+    {
+      "index": 10,
+      "start_frame": 12839,
+      "end_frame_exclusive": 14266
+    },
+    {
+      "index": 11,
+      "start_frame": 14266,
+      "end_frame_exclusive": 15693
+    },
+    {
+      "index": 12,
+      "start_frame": 15693,
+      "end_frame_exclusive": 17119
+    },
+    {
+      "index": 13,
+      "start_frame": 17119,
+      "end_frame_exclusive": 18546
+    },
+    {
+      "index": 14,
+      "start_frame": 18546,
+      "end_frame_exclusive": 19973
+    },
+    {
+      "index": 15,
+      "start_frame": 19973,
+      "end_frame_exclusive": 21399
+    },
+    {
+      "index": 16,
+      "start_frame": 21399,
+      "end_frame_exclusive": 22826
+    },
+    {
+      "index": 17,
+      "start_frame": 22826,
+      "end_frame_exclusive": 24253
+    },
+    {
+      "index": 18,
+      "start_frame": 24253,
+      "end_frame_exclusive": 25679
+    },
+    {
+      "index": 19,
+      "start_frame": 25679,
+      "end_frame_exclusive": 27106
+    },
+    {
+      "index": 20,
+      "start_frame": 27106,
+      "end_frame_exclusive": 28533
+    }
+  ]
+}
