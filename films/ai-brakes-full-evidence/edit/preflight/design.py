@@ -1,6 +1,7 @@
 """Still-frame preflight only. No local video renders."""
 from pathlib import Path
-src=Path('../repo/films/ai-brakes-court-evidence/edit/court_evidence.py').read_text()
+import os
+src=Path(os.environ.get('AVERO_OPENING_SCENE','../repo/films/ai-brakes-court-evidence/edit/court_evidence.py')).read_text()
 exec(src[:src.index('imgs={n:')])
 fonts={k:bpy.data.fonts.load(str(A/('IBMPlexSans-'+v+'.ttf'))) for k,v in [('s','SemiBold'),('m','Medium'),('r','Regular')]}
 s.render.image_settings.file_format='PNG'
@@ -44,10 +45,10 @@ plane('subset in warm ink',p-x,.48,(p+x)/2,.08,.08,tx('amber-scale'))
 l(p,.07,p,.92,.026,'amber'); dot(p,.92,1.3,ms['amber'],.036)
 t('~700',p,.98,.55,'amber','s',align='RIGHT')
 t('~1,200',6.9,.98,.55,'white','s',align='RIGHT')
-t('Hugging Face incident',x,-.98,.33,'amber','m')
+t('Hugging Face incident',x,-.98,.38,'amber','m')
 t('All observed unauthorized activity',p+.22,-.98,.31,'white','r')
 t('Counts refer to runs, not separate products. Rounded.',x,-2.58,.39,'white','r')
-t('Source: METR and Redwood Research',x,-3.57,.26,'edge','m')
+t('Source: METR and Redwood Research',x,-3.57,.31,'edge','m')
 corner(-7.18,.66,1,-1);corner(6.99,-.48,-1,1)
 snap('02-nested-counts.png')
 reset()
@@ -62,5 +63,5 @@ for i in range(13,0,-1):
 plane('paper edge',w,h,0,0,-.026,ms['paper'],g)
 plane('genuine requested-relief crop',w,h,0,0,.001,tx('state-relief'),g)
 t('Complaint  /  Prayer for Relief',-.88,-3.07,.27,'edge','m')
-l(-1.15,-.12,-.80,-.12,.023,'amber');dot(-1.15,-.12,1.3,ms['amber'],.038)
+l(-.99,-.13,-.29,-.13,.023,'amber');dot(-.29,-.13,1.3,ms['amber'],.038)
 snap('03-document-close.png')
