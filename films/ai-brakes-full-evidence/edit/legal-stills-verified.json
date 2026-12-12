@@ -1,0 +1,20 @@
+{
+  "assets": [
+    {
+      "file": "source-capitol-exterior.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_-_west_front.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/United_States_Capitol_-_west_front.jpg",
+      "sha256": "19a3be6aee33fdf7c6043044386c268b4fba35f6c981882ba82b740b8a0da470",
+      "rights_status": "public_domain",
+      "attribution": "Architect of the Capitol"
+    },
+    {
+      "file": "source-hawley-official.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Josh_Hawley_official_photo.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Josh_Hawley_official_photo.jpg",
+      "sha256": "0ae6de80782e580369b7e0c9ccd40d545018c833e46938a0318cdf6f325faad6",
+      "rights_status": "public_domain",
+      "attribution": "U.S. Senate / Official portrait"
+    }
+  ]
+}
