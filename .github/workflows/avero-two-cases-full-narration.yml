@@ -1,0 +1,117 @@
+name: AVERO Two Cases full narration
+on:
+  push:
+    branches: ['film/ai-brakes-full-evidence']
+    paths: ['films/ai-brakes-full-evidence/narration/sections.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-two-cases-full-narration
+  cancel-in-progress: false
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate and stage logical blocks
+        run: |
+          set -euo pipefail
+          mkdir -p blocks locked
+          python - <<'PY'
+          import json, pathlib
+          p=json.load(open('films/ai-brakes-full-evidence/narration/sections.json'))
+          assert len(p['sections'])==4 and all(700<=len(s.split())<=1000 for s in p['sections'][1:])
+          for i,s in enumerate(p['sections'][1:],1):
+              pathlib.Path(f'blocks/{i}.json').write_text(json.dumps({'style':' ','sections':[s]},ensure_ascii=False))
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49005453649
+          name: ai-brakes-avero-timed-narration
+          path: locked
+      - name: Verify the exact approved opening voice
+        run: |
+          echo 'ffd82720bd20e0c9407f6de1aac299d7a7837514b8de8bdc0f98e4510189284b  locked/voice.wav' | sha256sum -c
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+          python scripts/align_avero_narration.py --preflight
+      - name: Google Algenib body block 1
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_gemini_tts.py --sections blocks/1.json --output blocks/1.wav --metadata blocks/1-tts.json --voice Algenib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-voice-block-1
+          path: |
+            blocks/1.wav
+            blocks/1-tts.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Google Algenib body block 2
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_gemini_tts.py --sections blocks/2.json --output blocks/2.wav --metadata blocks/2-tts.json --voice Algenib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-voice-block-2
+          path: |
+            blocks/2.wav
+            blocks/2-tts.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Google Algenib body block 3
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_gemini_tts.py --sections blocks/3.json --output blocks/3.wav --metadata blocks/3-tts.json --voice Algenib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-voice-block-3
+          path: |
+            blocks/3.wav
+            blocks/3-tts.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Assemble an exact voice timeline, preserving the 30-second opening
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          python - <<'PY'
+          import wave, json
+          fx=['locked/voice.wav','blocks/1.wav','blocks/2.wav','blocks/3.wav']
+          cursor=0; positions=[]
+          with wave.open('out/voice.wav','wb') as out:
+              out.setparams((1,2,24000,0,'NONE','not compressed'))
+              for i,path in enumerate(fx):
+                  with wave.open(path,'rb') as r:
+                      assert (r.getnchannels(),r.getsampwidth(),r.getframerate())==(1,2,24000)
+                      n=r.getnframes()
+                      if i==0: assert 24*24000<n<30*24000
+                      if i: assert 145*24000 < n < 680*24000
+                      positions.append(dict(block=i,start=cursor/24000,duration=n/24000))
+                      out.writeframes(r.readframes(n))
+                      cursor+=n
+                      if i==0:
+                          out.writeframes(bytes(2*(30*24000-cursor)))
+                          cursor=30*24000
+          json.dump(dict(sample_rate=24000,duration=cursor/24000,blocks=positions),open('out/positions.json','w'),indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-continuous-voice
+          path: out
+          if-no-files-found: error
+          retention-days: 7
+      - name: Align full speech with Whisper, retaining diagnostics if the gate fails
+        run: python scripts/align_avero_narration.py out/voice.wav 'films/ai-brakes-full-evidence/narration/sections.json' out/words.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: two-cases-word-map
+          path: out/words.json
+          if-no-files-found: warn
+          retention-days: 7
