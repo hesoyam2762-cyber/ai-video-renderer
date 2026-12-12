@@ -1,0 +1,75 @@
+name: AVERO AI Brakes exact audio recovery
+on:
+  push:
+    branches: ['film/ai-brakes']
+    paths: ['.github/workflows/avero-ai-brakes-align.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  align:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49004989105
+          name: ai-brakes-google-source
+          path: locked
+      - run: |
+          python -m pip install faster-whisper==1.1.1 huggingface-hub==0.36.2 imageio-ffmpeg==0.6.0
+          mkdir -p "$RUNNER_TEMP/avero-bin"
+          ln -sf "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" "$RUNNER_TEMP/avero-bin/ffmpeg"
+          echo "$RUNNER_TEMP/avero-bin" >> "$GITHUB_PATH"
+      - name: Transcribe unprompted with exact word times
+        run: |
+          python - <<'PY'
+          import sys,json,wave
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from align_avero_narration import words,sha,decode_pcm,align
+          from faster_whisper import WhisperModel
+          v=Path('locked/voice.wav')
+          script=Path('films/ai-brakes/narration/sections.json')
+          expected=words(' '.join(json.loads(script.read_text())))
+          with wave.open(str(v),'rb') as wav: duration=wav.getnframes()/wav.getframerate()
+          audio=decode_pcm(v)
+          for name in ('medium.en','distil-large-v3'):
+              try:
+                  model=WhisperModel(name,device='cpu',compute_type='int8',cpu_threads=4)
+                  segments,_=model.transcribe(audio,language='en',word_timestamps=True,beam_size=5,vad_filter=False,condition_on_previous_text=False)
+                  recognized=[]
+                  for s in segments:
+                      print('TRANSCRIPT',s.start,s.end,s.text,flush=True)
+                      for w in s.words or ():
+                          for token in words(w.word):
+                              recognized.append(dict(word=token,start=max(0.,w.start),end=min(duration,w.end)))
+                  rows,ratio=align(expected,recognized,duration)
+                  print('MEASURED',name,ratio,duration,flush=True)
+                  Path('locked/diagnostic-'+name+'.json').write_text(json.dumps(recognized,indent=2))
+                  if ratio>=.95:
+                      Path('locked/words.json').write_text(json.dumps(dict(schema=1,engine='faster-whisper/'+name,language='en',voice_sha256=sha(v),script_sha256=sha(script),duration_seconds=duration,match_ratio=ratio,words=rows),indent=2))
+                      break
+              except Exception as e:
+                  print('MODEL ERROR',name,str(e),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-brakes-alignment-diagnostic
+          path: locked/diagnostic-*.json
+          retention-days: 7
+      - run: test -s locked/words.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-brakes-avero-timed-narration
+          path: |
+            locked/voice.wav
+            locked/words.json
+            locked/narration.json
+          retention-days: 7
