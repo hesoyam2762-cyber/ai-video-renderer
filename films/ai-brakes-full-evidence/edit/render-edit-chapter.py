@@ -49,6 +49,7 @@ if edition=='all':
     federal=load('federal-motion-insert').build(assets,style)
     selectors.append(load('chapter02-motion').build(assets,style,federal))
     selectors.append(load('chapter03-motion').build(assets,style))
+    selectors.append(load('chapter04-evidence-motion').build(assets,style))
     start=timecodes['117_follow_up']['start_frame']; stop=timecodes['118_end']['end_frame_exclusive']
     closing=load('closing-two-cases').build(assets,style,(start,stop),fs['counts']['phone-946147'])
 def choose(key,amount):
