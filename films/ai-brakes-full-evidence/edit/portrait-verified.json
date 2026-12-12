@@ -1,0 +1,50 @@
+{
+  "assets": [
+    {
+      "asset_kind": "source_photo",
+      "id": "altman-2019",
+      "file": "source-altman-2019.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sam_Altman_TechCrunch_SF_2019_Day_2_Oct_3_%28cropped%29_%28cropped%29.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Sam_Altman_TechCrunch_SF_2019_Day_2_Oct_3_%28cropped%29_%28cropped%29.jpg",
+      "sha256": "10a554921fa9355cc5bd81519b950bfe8268fa947cd7b394502927f63ee963af",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "attribution": "Steve Jennings/Getty Images for TechCrunch (cropped Commons version)",
+      "rights_status": "licensed"
+    },
+    {
+      "asset_kind": "source_photo",
+      "id": "hassabis-2018",
+      "file": "source-hassabis-2018.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Demis_Hassabis_Royal_Society.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Demis_Hassabis_Royal_Society.jpg",
+      "sha256": "c75f57a6bbf1b02ca14e37c7e991eec5c842ec0a36234120e3de3ba1648351df",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "The Royal Society",
+      "rights_status": "licensed",
+      "reuse": "Same-license credit for incorporated image if adapted; archive photo, not footage of 2026 response."
+    },
+    {
+      "asset_kind": "source_photo",
+      "id": "musk-2018",
+      "file": "source-musk-2018.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_Royal_Society.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Elon_Musk_Royal_Society.jpg",
+      "sha256": "8aab8262f1da5ae98dec83f7ed677c1aed5164130ddf73d51d80ad922ee40b45",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "The Royal Society",
+      "rights_status": "licensed",
+      "reuse": "Same-license credit for incorporated image if adapted; archive photo, not footage of 2026 response."
+    },
+    {
+      "asset_kind": "source_photo",
+      "id": "trump-2025",
+      "file": "source-trump-2025.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg",
+      "sha256": "6da6d96e6c4441b60b51ac22b2e534faa98186c99d61148ebd7aa92b4f2c1fa0",
+      "license_url": null,
+      "attribution": "White House / official U.S. government portrait",
+      "rights_status": "public_domain"
+    }
+  ]
+}
