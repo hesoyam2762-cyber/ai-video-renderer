@@ -1,0 +1,58 @@
+[
+  {
+    "company": "Anthropic",
+    "url": "https://pacethefrontierlawsuit.com/docket/dkt-058.pdf",
+    "page": 1,
+    "crop_points": [
+      53,
+      8,
+      537,
+      31
+    ],
+    "pdf_sha256": "556814759b3a92eda8f4cbf8c364669514a53af26761c3e9cd74a1df3d4468e5",
+    "asset": "court-dkt-58-filed.png",
+    "sha256": "bfc59b8ec00e6bc018262dc68df6da04dc5be5d0f424f606189c32b189e3d3ca"
+  },
+  {
+    "company": "OpenAI",
+    "url": "https://pacethefrontierlawsuit.com/docket/dkt-059.pdf",
+    "page": 1,
+    "crop_points": [
+      53,
+      8,
+      537,
+      31
+    ],
+    "pdf_sha256": "31d7c501f78f219fc863d49d054a7b387c545dc7f4f4934abb4acfa9c1e6dc70",
+    "asset": "court-dkt-59-filed.png",
+    "sha256": "e2b4b657bbff93a9712a6c61734edfa7838f64ad71accca3300de8e82618d52b"
+  },
+  {
+    "company": "Google",
+    "url": "https://pacethefrontierlawsuit.com/docket/dkt-060.pdf",
+    "page": 1,
+    "crop_points": [
+      53,
+      8,
+      537,
+      31
+    ],
+    "pdf_sha256": "8d0ca79f3e0c80a5c97177ee961523da1e1e0f33f04d0c354b377b79c6b13fe9",
+    "asset": "court-dkt-60-filed.png",
+    "sha256": "278da4b409bf8ccdee52519b7f75a24dc976ed9e7d52dbc3ab56ad9b507a4910"
+  },
+  {
+    "company": "SpaceXAI",
+    "url": "https://pacethefrontierlawsuit.com/docket/dkt-061.pdf",
+    "page": 1,
+    "crop_points": [
+      53,
+      8,
+      537,
+      31
+    ],
+    "pdf_sha256": "6f9598ba9a102af6738d1a29f3da3b20592d907dc70716667f55cd641d89fd55",
+    "asset": "court-dkt-61-filed.png",
+    "sha256": "ee9fd6fb1a90ff8111ba786f5e2fdd44ad0660567a58bc9914d7b97546fb4919"
+  }
+]
