@@ -197,8 +197,7 @@ def build(k):
   box('Tactile paper thickness',.35,-.18,.11,12.05,7.50,.12,white,.09)
   im=tex('Official NTSB source, no invented geometry',.35,-.18,.18,11.86,7.30)
   im.image=bpy.data.images.load(str(root/'map.png'),check_existing=True)
-  eyebrow('THE SOURCE',-7.15,3.77,.25,.25)
-  tline('NTSB / PRELIMINARY / AUSTIN, TX',-7.15,-3.85,.29,.33)
+  tline('NTSB  /  PRELIMINARY  /  AUSTIN, TX',-7.15,3.78,.29,.33)
   ctx['open']=path('Fine evidence transition arc',[(-5.95,-3.7,.28),(-4.75,-3.39,.30),(-2.44,-1.09,.34),(.34,1.19,.32)],copper,.020)
  elif k=='diagram':
   # No slab around the drawing: the road is the studio surface, with real grounding.
