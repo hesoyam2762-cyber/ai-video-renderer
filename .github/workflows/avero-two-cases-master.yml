@@ -1,0 +1,153 @@
+name: Two Cases FULL MASTER — twenty exact Blender ranges
+on:
+  push:
+    branches: ['film/ai-brakes-full-evidence']
+    paths: ['films/ai-brakes-full-evidence/edit/master-render-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: two-cases-full-master
+  cancel-in-progress: false
+env:
+  FILM: films/ai-brakes-full-evidence/edit
+  BODY: 27633
+  LO: 900
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      source: ${{ steps.config.outputs.source }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: config
+        run: |
+          set -euo pipefail
+          f="$FILM/master-render-request.json"
+          source=$(jq -er .asset_run "$f")
+          [[ "$source" =~ ^[0-9]+$ ]]
+          jq -e '.render=="approved-for-master-with-editorial-gates" and .expected_frames==28533 and .ranges==20' "$f"
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.config.outputs.source }}
+          name: two-cases-full-source-verification
+          path: recovered
+      - name: Require actual title assets, 119 validated scenes and required footage proportion
+        run: |
+          set -euo pipefail
+          grep -F 'SCENES WITH EXACT GATES 119 BODY FRAMES 27633' recovered/full-graph-validation.log
+          jq -e '.ratio_pass and .ratio>=0.30 and .ratio<=0.35' recovered/assets/live-ratio.json
+          test -s recovered/assets/footage-prepared.json
+  frames:
+    needs: setup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix:
+        seg: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.setup.outputs.source }}
+          name: two-cases-full-source-verification
+          path: recovered
+      - name: Install same hosted Blender and use vetted asset directory
+        run: |
+          set -euo pipefail
+          mv recovered/assets assets
+          install_tools(){
+            apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=14 -o DPkg::Lock::Timeout=25 -qq update &&
+              apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=14 -o DPkg::Lock::Timeout=25 -qq -y --no-install-recommends install blender ffmpeg
+          }
+          if ! sudo timeout --kill-after=15s 150s bash -c "$(declare -f install_tools); install_tools"; then
+            sudo dpkg --configure -a
+            sudo sed -i -E 's#https?://([a-z0-9.-]+\.)?archive\.ubuntu\.com/ubuntu#http://azure.archive.ubuntu.com/ubuntu#g' /etc/apt/sources.list.d/ubuntu.sources
+            sudo timeout --kill-after=15s 180s bash -c "$(declare -f install_tools); install_tools"
+          fi
+      - name: Blender full master frame render
+        env:
+          SEG: ${{ matrix.seg }}
+        run: |
+          set -euo pipefail
+          blender -b --threads 3 --python-exit-code 17 --python "$FILM/render-edit-chapter.py" -- render all assets assets/footage-prepared.json "$SEG" 2>&1 | tee "blender-$SEG.log" | grep --line-buffered -E 'PERSHOT_PROGRESS|Error|Traceback|SCENES WITH EXACT GATES'
+          start=$((LO+BODY*(SEG-1)/20));end=$((LO+BODY*SEG/20));n=$((end-start))
+          test "$(jq -r '.start' frames/coverage.json)" -eq "$start"
+          test "$(jq -r '.end_exclusive' frames/coverage.json)" -eq "$end"
+          test "$(find frames -maxdepth 1 -name 'f*.jpg' | wc -l)" -eq "$n"
+          for f in $(seq "$start" $((end-1))); do test -s "$(printf 'frames/f%05d.jpg' "$f")"; done
+          ffmpeg -v error -threads 2 -framerate 30 -start_number "$start" -i frames/f%05d.jpg -frames:v "$n" -an -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g 60 "body-$SEG.mp4"
+          mv frames/coverage.json "coverage-$SEG.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: two-cases-master-range-${{ matrix.seg }}
+          path: |
+            blender-*.log
+            body-*.mp4
+            coverage-*.json
+          if-no-files-found: warn
+          retention-days: 7
+  join:
+    needs: frames
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: two-cases-master-range-*
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49016945282
+          name: avero-court-evidence-opening
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49020385834
+          name: two-cases-continuous-voice
+          path: voice
+      - name: Assemble locked opening, original sound bed, main voice and exact five parts
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update; sudo apt-get -qq install -y --no-install-recommends ffmpeg; }
+          python -m pip install numpy
+          opener=$(find locked -name AVERO-Two-Cases-Opening.mp4 -type f | head -1)
+          bash "$FILM/assemble-master.sh" "$FILM" "$opener" voice/voice.wav delivery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-full-master-private-review
+          path: |
+            delivery/AVERO-Two-Cases-*
+            delivery/qc
+          retention-days: 7
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 218
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Independent 120 second watchdog
+        run: |
+          set -euo pipefail
+          last=""; stale=0
+          for i in $(seq 1 105); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > jobs.json
+            now=$(jq -rc '[.jobs[]|select(.name!="monitor")|[.name,.status,.conclusion,[.steps[]?.status]]]' jobs.json)
+            if [ "$now" = "$last" ]; then stale=$((stale+1)); else stale=0; last="$now"; fi
+            jq -r '.jobs[]|select(.name!="monitor")|[.name,.status,.conclusion//"-"]|@tsv' jobs.json
+            if jq -e 'any(.jobs[]; .name!="monitor" and (.conclusion=="failure" or .conclusion=="timed_out" or .conclusion=="cancelled"))' jobs.json >/dev/null; then echo '::error::A required range or join stopped; preserve successful outputs'; exit 1; fi
+            if jq -e 'any(.jobs[]; .name=="join" and .conclusion=="success")' jobs.json >/dev/null; then exit 0; fi
+            if [ "$stale" -ge 5 ]; then echo '::warning::Job state unchanged for five polls. Verify actual frame logs for a stall; render steps can run for much longer than their setup.';fi
+            sleep 120
+          done
+          echo '::error::Master watchdog exceeded safe time window';exit 1
