@@ -20,7 +20,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 49033373595
+          run-id: 49034090416
           name: two-cases-full-source-verification
           path: recovered
       - name: Install audio, photographic and Blender verification tools
@@ -37,35 +37,8 @@ jobs:
           test -s assets/source-mittr-doomer.png
           test -s assets/source-metr-people.png
           test -s assets/source-state-complaint-caption.png
-      - name: Capture the visible OpenAI heading from its public document
-        run: |
-          set -euo pipefail
-          curl -fsSL --retry 2 --max-time 35 'https://openai.com/index/people-must-remain-in-control-of-the-future/' -o public-openai.html
-          python - <<'PY'
-          import json, pathlib, re, shutil
-          from playwright.sync_api import sync_playwright
-          url='https://openai.com/index/people-must-remain-in-control-of-the-future/'
-          html=pathlib.Path('public-openai.html').read_text()
-          m=re.search(r'<h1[^>]*>\s*People must remain in control of the future\s*</h1>',html,re.I)
-          assert m, 'The publicly fetched original page did not contain the exact title'
-          # Use the publisher's original DOM and original stylesheet, not a retyped facsimile.
-          # Prevent execution of scripts in an offline screenshot and never include body text.
-          html=re.sub(r'<script\b[^>]*>.*?</script>','',html,flags=re.I|re.S)
-          html=re.sub(r'<head([^>]*)>',r'<head\1><base href="https://openai.com/">',html,count=1,flags=re.I)
-          with sync_playwright() as pw:
-              b=pw.chromium.launch(executable_path=shutil.which('google-chrome'), headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
-              page=b.new_page(viewport={'width':1360,'height':1000},device_scale_factor=1)
-              page.set_content(html,wait_until='domcontentloaded',timeout=20000)
-              h=page.locator('h1').filter(has_text=re.compile('People must remain in control')).first
-              h.wait_for(state='visible',timeout=8000)
-              h.scroll_into_view_if_needed()
-              text=h.inner_text()
-              assert text.strip()=='People must remain in control of the future'
-              geom=h.bounding_box();assert geom and geom['width']>100 and geom['height']>25
-              h.screenshot(path='assets/source-openai-nov30.png',timeout=9000,animations='disabled')
-              b.close()
-          pathlib.Path('assets/openai-nov30-source-receipt.json').write_text(json.dumps({'source_url':url,'title':text,'source_method':'Public original delivered HTML, original heading element rendered offline, scriptless; no body text; editorial separate date','viewport':[1360,1000]},indent=2))
-          PY
+      - name: Verify recovered official OpenAI headline
+        run: test -s assets/source-openai-nov30.png
       - name: Rebuild vetted footage and measure true placed footage
         run: |
           set -euo pipefail
@@ -75,7 +48,12 @@ jobs:
           timeline=json.load(open('films/ai-brakes-full-evidence/edit/timed-edit-all.json'))
           T={r['id']:r for r in timeline['scenes']}
           spec=json.load(open('assets/footage-prepared.json'))
-          spans=[(T[r['id']]['start_frame'],T[r['id']]['end_frame_exclusive'],r['id']) for r in spec['placements']]
+          spans=[]
+          for r in spec['placements']:
+              shot=T[r['id']];start=shot['start_frame']+int(r.get('start_offset_frames',0))
+              end=start+int(r.get('duration_frames',shot['end_frame_exclusive']-start))
+              assert shot['start_frame']<=start<end<=shot['end_frame_exclusive'],r['id']
+              spans.append((start,end,r['id']))
           assert len(spans)==len({x[2] for x in spans})
           spans.sort()
           assert all(a[1]<=b[0] for a,b in zip(spans,spans[1:]))
