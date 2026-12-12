@@ -1,0 +1,114 @@
+name: Two Cases full asset and scene graph checks — not picture render
+on:
+  push:
+    branches: ['film/ai-brakes-full-evidence']
+    paths: ['.github/workflows/avero-two-cases-full-assets.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  FILM: films/ai-brakes-full-evidence/edit
+jobs:
+  assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49030857861
+          name: two-cases-ch01-ready-assets
+          path: recovered
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49016945282
+          name: court-evidence-locked-assets
+          path: opener
+      - name: Install audio, photographic and Blender verification tools
+        run: |
+          set -euo pipefail
+          sudo timeout 100 apt-get -o Acquire::Retries=2 -qq update
+          sudo timeout 165 apt-get -o Acquire::Retries=2 -qq install --no-install-recommends blender ffmpeg
+          python -m pip install playwright==1.56.0 pymupdf==1.26.7 pillow numpy
+          command -v google-chrome || python -m playwright install --with-deps chromium
+      - name: Recover evidence and render its legitimate crops
+        run: |
+          set -euo pipefail
+          if test -d recovered/assets; then mv recovered/assets assets; else mv recovered assets; fi
+          ffmpeg -v error -nostdin -i opener/state_title.jpg -frames:v 1 assets/source-state-complaint-caption.png
+          curl -fsSL --retry 2 --max-time 40 https://metr.org/anthropic-ai-rd-acceleration-assessment-oct-2026.pdf -o metr.pdf
+          echo 'b063388ea73b978be89f6b12166ec36e786bce49889dbf2d982b71656e536466  metr.pdf' | sha256sum -c
+          python - <<'PY'
+          import hashlib, json, glob, pathlib, subprocess, fitz
+          p=fitz.open('metr.pdf')[0]
+          spans=[q for q in p.get_text('blocks') if 'Independent Assessment' in q[4] or 'Acceleration at Anthropic' in q[4]]
+          assert spans
+          r=fitz.Rect(*spans[0][:4])
+          for q in spans[1:]: r.include_rect(fitz.Rect(*q[:4]))
+          r.x0-=14;r.x1+=14;r.y0-=9;r.y1+=9
+          p.get_pixmap(matrix=fitz.Matrix(2.5,2.5),clip=r).save('assets/source-metr-people.png')
+          for file in ('portrait-verified.json','legal-stills-verified.json'):
+              for row in json.load(open('films/ai-brakes-full-evidence/edit/'+file))['assets']:
+                  p=pathlib.Path('assets',row['file'])
+                  subprocess.run(['curl','-fsSL','--retry','2','--max-time','40',row['download_url'],'-o',str(p)],check=True)
+                  assert hashlib.sha256(p.read_bytes()).hexdigest()==row['sha256'],row['file']
+          PY
+          curl -fsSL --retry 2 --max-time 40 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson' -o world.geojson
+          python "$FILM/make-source-map.py" world.geojson assets/source-world-natural-earth.png
+      - name: Capture actual official and publisher headline pixels
+        run: |
+          set -euo pipefail
+          cd assets
+          python - <<'PY'
+          import importlib.util,json
+          spec=importlib.util.spec_from_file_location('cap','../films/ai-brakes-full-evidence/edit/capture-mastheads.py')
+          cap=importlib.util.module_from_spec(spec);spec.loader.exec_module(cap)
+          jobs=[
+            ('openai-nov30',('https://openai.com/index/people-must-remain-in-control-of-the-future/','People must remain in control')),
+            ('mittr-doomer',('https://www.technologyreview.com/2026/09/14/1144048/the-ai-industry-has-taken-a-doomer-turn-what-now/','The AI industry has taken a doomer turn')),
+          ]
+          ret=[cap.capture(r) for r in jobs]
+          json.dump(ret,open('capture-full-sources.json','w'),indent=2,ensure_ascii=False)
+          assert all(isinstance(q[3],dict) for q in ret),ret
+          PY
+      - name: Rebuild vetted footage and measure true placed footage
+        run: |
+          set -euo pipefail
+          python "$FILM/prepare-footage.py" "$FILM/footage-sources-initial.json" assets assets/footage-prepared.json
+          python - <<'PY'
+          import json
+          timeline=json.load(open('films/ai-brakes-full-evidence/edit/timed-edit-all.json'))
+          T={r['id']:r for r in timeline['scenes']}
+          spec=json.load(open('assets/footage-prepared.json'))
+          spans=[(T[r['id']]['start_frame'],T[r['id']]['end_frame_exclusive'],r['id']) for r in spec['placements']]
+          assert len(spans)==len({x[2] for x in spans})
+          spans.sort()
+          assert all(a[1]<=b[0] for a,b in zip(spans,spans[1:]))
+          total=sum(b-a for a,b,_ in spans)
+          ratio=total/timeline['frame_count']
+          out=dict(planned_live_frames=total,planned_live_seconds=total/30,ratio=ratio,target=[.3,.35],ratio_pass=.3<=ratio<=.35,notes='Does not count phone layer in closing until picture check; actual footage QA not complete.')
+          print(out)
+          json.dump(out,open('assets/live-ratio.json','w'),indent=2)
+          PY
+      - name: Validate full Blender scene selection, no picture output
+        run: |
+          blender -b --threads 3 --python-exit-code 17 --python "$FILM/render-edit-chapter.py" -- validate all assets assets/footage-prepared.json 1 > full-graph-validation.log
+          grep -F 'SCENES WITH EXACT GATES 119 BODY FRAMES 27633' full-graph-validation.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: two-cases-full-source-verification
+          path: |
+            assets/*.png
+            assets/*.jpg
+            assets/*.ttf
+            assets/*-cfr.mp4
+            assets/*.json
+            full-graph-validation.log
+          if-no-files-found: warn
+          retention-days: 7
