@@ -102,7 +102,7 @@ p3,h3=paper('state_title',5.65,-4.28,-1.65,.34,G3,.040)
 p3m,_=paper('state_title_mark',5.65,-4.28,-1.65,.34,G3,.040)
 put('Civic Center Courthouse  /  Location photograph',1.33,-4.03,.228,ms['white'],'m',G3)
 place_box=line('place marker keeps close to photo edge',1.16,-3.68,1.95,-3.68,1.35,ms['amber'],.028,G3)
-meta=put('Meta is also named',-7.12,-3.99,.29,ms['amber'],'s',G3)
+meta=put('Meta is also named',-7.12,-3.91,.37,ms['amber'],'s',G3)
 # C / pinned pages stay when the two arguments change; not a quantitative chart
 G4=empty('04—two real filings comparison')
 put('TWO COMPLAINTS',-7.08,3.62,.28,ms['white'],'s',G4,spacing=1.18)
