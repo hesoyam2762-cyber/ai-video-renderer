@@ -2,11 +2,12 @@
   {
     "start": 142.78,
     "kind": "video",
-    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/db/Inside_Waymo%2C_DTLA%2C_Jan_2026.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Inside_Waymo,_DTLA,_Jan_2026.webm | Alexis Doine / CC0 1.0; edited, muted",
+    "image_or_clip": "https://videos.pexels.com/video-files/38774214/16480331_3840_2160_24fps.mp4",
+    "source": "K • Aerial View of Vehicles on Highway Traffic • Pexels License (https://www.pexels.com/license/) • https://www.pexels.com/video/38774214/",
     "caption": "Swiss Re · December 10, 2026",
-    "visual": "Clip 0:00–0:06.50. Actual January 2026 DTLA cabin, keep vertical full height on left and use original cold-machined reflected light outside clip, not mirrored fill. At 'published' project date on right; carry the circular cabin highlight across cut as mileage aperture. Footage context only.",
-    "family": "interior-pass"
+    "visual": "Use steady overhead vehicle flow as generic exposure context. Let the date and source sit in negative space off the lanes; no identification as any individual study vehicle.",
+    "family": "interior-pass",
+    "source_in_seconds": 0.75
   },
   {
     "start": 149.28,
@@ -83,10 +84,10 @@
   {
     "start": 191.82,
     "kind": "video",
-    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/7/70/Street_traffic.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Street_traffic.webm | YouTube Editor / CC BY 3.0; extract, muted",
+    "image_or_clip": "https://videos.pexels.com/video-files/3696011/3696011-hd_1920_1080_24fps.mp4",
+    "source": "https://www.pexels.com/video/high-angle-footage-of-the-city-traffic-3696011/ | 8 K, Pexels License (https://www.pexels.com/license/), cropped/muted excerpt",
     "caption": "Not a log of every near miss",
-    "visual": "Use 0:18–0:24.74 of the street scene, not the earlier excerpt, fixed lower crop; use narration to convey hypotheticals, no implied accident and no claimed exact footage. A cursor pauses behind foreground curb, not tracking a child.",
+    "visual": "High-angle intersection context, 00:04.0–00:10.74. Cite as illustrative traffic, location unspecified on screen. Under hard brake/close call/kid phrases, show ordinary movements and a curb-side copper mark only, not a counted event; no North American road-rule claim.",
     "family": "curb-observation"
   },
   {
@@ -119,11 +120,12 @@
   {
     "start": 218.22,
     "kind": "video",
-    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/db/Inside_Waymo%2C_DTLA%2C_Jan_2026.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Inside_Waymo,_DTLA,_Jan_2026.webm | Alexis Doine / CC0 1.0; edited, muted",
+    "image_or_clip": "https://videos.pexels.com/video-files/35686516/15124557_2160_3840_30fps.mp4",
+    "source": "josephine Devadass • Cloudy Sky Over Urban Intersection at Daytime • Pexels License (https://www.pexels.com/license/) • https://www.pexels.com/video/35686516/",
     "caption": "One clip is not an exposure study",
-    "visual": "Use 0:04.0–0:10.70 from official Commons cabin clip; first 2.5 seconds are a different full-height tight crop from opening, 0:06.5 onward is unused footage. A narrow edge of footage is framed by existing metric aperture. Ordinary ride, not a malfunction.",
-    "family": "clip-vs-exposure"
+    "visual": "Single intersection clip with genuine crossing traffic, portrait kept as a non-looping partial-width insert against the existing evidence rail. Do not label it as a Waymo incident or claim the cars are autonomous.",
+    "family": "clip-vs-exposure",
+    "source_in_seconds": 0.55
   },
   {
     "start": 224.92,
@@ -155,11 +157,12 @@
   {
     "start": 246.78,
     "kind": "video",
-    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/2/28/Traffic_at_dusk_%28time_lapse%29.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Traffic_at_dusk_(time_lapse).webm | YouTube Editor / CC BY 3.0; extract, muted",
+    "image_or_clip": "https://videos.pexels.com/video-files/19347491/19347491-hd_1920_1080_24fps.mp4",
+    "source": "https://www.pexels.com/video/traffic-on-the-580-freeway-san-francisco-bay-area-19347491/ | Emmett Loverde, Pexels License (https://www.pexels.com/license/), cropped/muted excerpt",
     "caption": "Defined service areas and conditions",
-    "visual": "Route 101 archival traffic 0:11.0–0:17.3, a visibly distinct excerpt; no real Waymo operational boundaries inferred from this highway. A cool patch placed on the road fades at a soft edge without clipping any moving vehicles; schematic overlay labelled.",
-    "family": "ambient-operating-context"
+    "visual": "I-580 in San Francisco Bay Area, 00:03.0–00:09.4. Label 'Bay Area freeway · illustrative footage'. Allow a softly bounded cool patch to reveal the concept of operational constraints without claiming to map Waymo routes or limits. Highway footage is transport context, not study evidence.",
+    "family": "ambient-operating-context",
+    "source_in_seconds": 3.0
   },
   {
     "start": 253.18,
@@ -191,19 +194,20 @@
   {
     "start": 273.36,
     "kind": "video",
-    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/7/70/Street_traffic.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Street_traffic.webm | YouTube Editor / CC BY 3.0; extract, muted",
+    "image_or_clip": "https://videos.pexels.com/video-files/13413529/13413529-hd_1920_1080_30fps.mp4",
+    "source": "https://www.pexels.com/video/drone-footage-of-a-city-street-13413529/ | Zetong Li, Pexels License (https://www.pexels.com/license/), cropped/muted excerpt",
     "caption": "Two questions, not one contradiction",
-    "visual": "Use fresh 0:26–0:33.20. Street motion remains on foreground plane while thin claim-frequency rail stays in the margin; carry rail unchanged through next edit. Archival street scene, not case or evidence of fault.",
-    "family": "right-of-way-observation"
+    "visual": "San Francisco aerial traffic, 00:02.0–00:09.2. Keep the claim-frequency rail thin and unboxed at the margin; forward street flow remains visible. Label 'San Francisco · illustrative footage', not the case or evidence of fault.",
+    "family": "right-of-way-observation",
+    "source_in_seconds": 2.0
   },
   {
     "start": 280.56,
     "kind": "video",
-    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/e/e1/City_street_time_lapse.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:City_street_time_lapse.webm | YouTube Editor / CC BY 3.0; extract, muted",
+    "image_or_clip": "https://videos.pexels.com/video-files/9910197/9910197-hd_1920_1080_30fps.mp4",
+    "source": "https://www.pexels.com/video/moving-cars-on-the-road-at-night-9910197/ | Evgenij Mikhailov, Pexels License (https://www.pexels.com/license/), cropped/muted excerpt",
     "caption": "What did the car do right here?",
-    "visual": "Cut to distinct archive time-lapse excerpt 0:12–0:19.22. Follow one visible lane trajectory, with no safety judgment about the footage. The copper claim-frequency rail and the wide street remain simultaneously legible; at 'other' clear type but leave pin as handoff into next chapter.",
+    "visual": "Night street with cars and buses, 00:03.0–00:10.22; use change from daytime aerial to night street as an editorial contrast, not the same place or the January incident. Follow one visible lane trajectory; at 'other', clear the type and preserve the copper pin. Label 'Illustrative traffic footage'.",
     "family": "individual-vs-aggregate"
   }
 ]

@@ -29,7 +29,7 @@ def item(s):
  video=s['kind']=='video'; out=dest/(ident+('.mp4' if video else '.jpg'))
  if video:
   dt=(s['end']-s['lo'])/30
-  offset=float(s.get('offset',s.get('source_start',s.get('in_point',0))) or 0)
+  offset=float(s.get('offset',s.get('source_start',s.get('in_point',s.get('source_in_seconds',0)))) or 0)
   meta=json.loads(run('ffprobe','-v','error','-show_entries','format=duration','-of','json',str(a)))
   length=float(meta['format']['duration'])
   if length+.025<dt:raise ValueError((ident,'live duration shorter than window',length,dt))

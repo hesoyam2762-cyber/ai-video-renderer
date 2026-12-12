@@ -2,11 +2,12 @@
   {
     "start": 25.3,
     "kind": "video",
-    "image_or_clip": "https://videos.pexels.com/video-files/14359967/14359967-hd_1920_1080_30fps.mp4",
-    "source": "Pexels License https://www.pexels.com/license/ • real contextual footage, not the incident • https://www.pexels.com/video/14359967/",
-    "caption": "Street footage • illustration",
-    "visual": "Carry the last road vanishing point into continuous real road motion, using a distinct crop from the opener. Keep evidence label independent, then drop it and let the scene breathe on the question.",
-    "family": "road-question"
+    "image_or_clip": "https://videos.pexels.com/video-files/36315867/15401621_3840_2160_30fps.mp4",
+    "source": "Image Hunter • Urban Street Scene with Passing Traffic and Pedestrians • Pexels License (https://www.pexels.com/license/) • https://www.pexels.com/video/36315867/",
+    "caption": "Urban traffic • illustrative footage",
+    "visual": "Unrelated daylight street; carry the approved opener’s lane diagonal at normal speed. No Austin or autonomous-vehicle identification.",
+    "family": "road-question",
+    "source_in_seconds": 0.65
   },
   {
     "start": 32.14,
@@ -29,20 +30,22 @@
   {
     "start": 44.62,
     "kind": "video",
-    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/db/Inside_Waymo%2C_DTLA%2C_Jan_2026.webm",
-    "source": "Ecosystems2024 • CC0 1.0 • https://commons.wikimedia.org/wiki/File:Inside_Waymo,_DTLA,_Jan_2026.webm",
-    "caption": "Inside Waymo • Los Angeles, not Austin",
-    "visual": "Use a distinct range after the approved opening excerpt, seeking a readable empty front seating area; if only windshield is visible, do not claim that framing proves the cabin claim. Keep NTSB preliminary attribution separate and right-aligned on the factual phrase.",
-    "family": "empty-cabin-provenance"
+    "image_or_clip": "https://videos.pexels.com/video-files/41272386/17683209_3840_2160_24fps.mp4",
+    "source": "Erik Mclean • Modern Car Interior with Digital Dashboard Display • Pexels License (https://www.pexels.com/license/) • https://www.pexels.com/video/41272386/",
+    "caption": "Car interior • illustrative footage",
+    "visual": "Use real dashboard macro; leave the vehicle make, occupancy and Austin fact to the separately credited NTSB narration, not the footage. No operator readout.",
+    "family": "empty-cabin-provenance",
+    "source_in_seconds": 0.55
   },
   {
     "start": 50.62,
     "kind": "video",
-    "image_or_clip": "https://videos.pexels.com/video-files/19229723/19229723-hd_1920_1080_24fps.mp4",
-    "source": "Pexels License https://www.pexels.com/license/ • real contextual footage, not the incident • Matheus Bertelli • https://www.pexels.com/video/a-man-driving-a-car-with-a-dashboard-and-a-view-of-the-road-19229723/",
-    "caption": "Illustrative driving footage",
-    "visual": "Clean cut to a real evening windshield shot with human driver cropped off the edge; polished framing is the joke. No claim this is Waymo or shows an Austin stop.",
-    "family": "commercial-counterfactual"
+    "image_or_clip": "https://videos.pexels.com/video-files/34952428/14806026_2160_3840_32fps.mp4",
+    "source": "Saulo Nulo • Busy Urban Traffic Scene with Pedestrians • Pexels License (https://www.pexels.com/license/) • https://www.pexels.com/video/34952428/",
+    "caption": "When the street looks ordinary",
+    "visual": "Portrait insert of ordinary city traffic and crosswalk; vehicle sightings not a Waymo incident, no imagined b-roll endorsement.",
+    "family": "commercial-counterfactual",
+    "source_in_seconds": 0.15
   },
   {
     "start": 55.3,
@@ -128,11 +131,12 @@
   {
     "start": 109.62,
     "kind": "video",
-    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/db/Inside_Waymo%2C_DTLA%2C_Jan_2026.webm",
-    "source": "Ecosystems2024 • CC0 1.0 • https://commons.wikimedia.org/wiki/File:Inside_Waymo,_DTLA,_Jan_2026.webm",
-    "caption": "Los Angeles cabin • not operator footage",
-    "visual": "A separate real cabin range, road ahead and cabin equipment kept authentic. No graphics pretending to show an assistant’s feed. Make clear the footage illustrates the difference, not what an Austin employee saw.",
-    "family": "device-role-differentiation"
+    "image_or_clip": "https://videos.pexels.com/video-files/41269613/17682001_3840_2160_24fps.mp4",
+    "source": "Erik Mclean • Driving POV Inside Modern Car Interior • Pexels License (https://www.pexels.com/license/) • https://www.pexels.com/video/41269613/",
+    "caption": "Manual steering • illustrative contrast",
+    "visual": "Human hands turning a physical steering wheel are the contrast, not an operator reconstruction. Retain the NTSB source ID on a separate layer and no claims about real assistant UI.",
+    "family": "device-role-differentiation",
+    "source_in_seconds": 0.4
   },
   {
     "start": 115.02,

@@ -38,11 +38,12 @@
   {
     "start": 314.58,
     "kind": "video",
-    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/7/70/Street_traffic.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Street_traffic.webm | YouTube Editor, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/; excerpt, San Francisco, 2011",
-    "caption": "Out of view is not a new instruction",
-    "visual": "Normal street motion as a palate cleanse, street-level and vehicles passing foreground; no external graphic claims, observed ordinary visibility only. End on vehicle edge to match elevator-door edge.",
-    "family": "street_scale_insert"
+    "image_or_clip": "https://videos.pexels.com/video-files/2896247/2896247-hd_1280_720_30fps.mp4",
+    "source": "George Morina • Vehicles Stopping At A Traffic Light • Pexels License (https://www.pexels.com/license/) • https://www.pexels.com/video/2896247/",
+    "caption": "Traffic signal • London context",
+    "visual": "Optional extra dedupe of archival Street_traffic. Real London traffic stopping at lights, short enough for this slot; no suggestion this is Austin. End on vehicle edge to match elevator-door edge.",
+    "family": "street_scale_insert",
+    "source_in_seconds": 0.4
   },
   {
     "start": 318.52,
@@ -92,11 +93,12 @@
   {
     "start": 351.72,
     "kind": "video",
-    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/db/Inside_Waymo%2C_DTLA%2C_Jan_2026.webm",
-    "source": "https://commons.wikimedia.org/wiki/File:Inside_Waymo,_DTLA,_Jan_2026.webm | Alexis Doine, CC0 https://creativecommons.org/publicdomain/zero/1.0/; unrelated Jan 2026 Los Angeles ride",
-    "caption": "Waymo cabin • Illustrative footage",
-    "visual": "Use a distinct later crop/time from approved opening, preserve driver seat and wheel rather than enlarging portrait bars. The footage is a genuine Waymo ride, does not demonstrate the remedy, and has no direct evidence of remote steering. Mute source or use indistinct wheel ambience only.",
-    "family": "real_vehicle_interior"
+    "image_or_clip": "https://videos.pexels.com/video-files/36330668/15408988_3840_2160_24fps.mp4",
+    "source": "SHOX ART • City Intersection with Traffic and Signals • Pexels License (https://www.pexels.com/license/) • https://www.pexels.com/video/36330668/",
+    "caption": "Software remedy • unrelated road footage",
+    "visual": "A steady genuine intersection with visible signals keeps the causal context of the filing; no press-bay scene, pictured remedy or claim this is the collision. Preserve the existing source label across the cut.",
+    "family": "real_vehicle_interior",
+    "source_in_seconds": 0.65
   },
   {
     "start": 357.24,
@@ -146,11 +148,12 @@
   {
     "start": 389.44,
     "kind": "video",
-    "image_or_clip": "https://videos.pexels.com/video-files/14359967/14359967-hd_1920_1080_30fps.mp4",
-    "source": "https://www.pexels.com/video/14359967/ | Pexels License https://www.pexels.com/license/; highway clip used in approved opening; unrelated to the listed events.",
+    "image_or_clip": "https://videos.pexels.com/video-files/8782864/8782864-hd_1920_1080_30fps.mp4",
+    "source": "RDNE Stock project • Aerial Footage of Cars on the Road • Pexels License (https://www.pexels.com/license/) • https://www.pexels.com/video/8782864/",
     "caption": "26E086 • Operating limits from Nov 11",
-    "visual": "White lane lines remain visible on actual freeway. Carry forward two rails to category graphic; label from official report Nov 11 interim restrictions, not a completed final software fix. No path overlay implying real cars are Waymos. If selected crop repeats opening composition, exchange with different roadwork footage only after inspecting download.",
-    "family": "operative_scope_freeway_plate"
+    "visual": "Actual Los Angeles interchange from above, explicitly unrelated to the case. Carry white lane geometry into the category graphic but never draw invented closures or cones into the photo.",
+    "family": "operative_scope_freeway_plate",
+    "source_in_seconds": 1.0
   },
   {
     "start": 396.96,
