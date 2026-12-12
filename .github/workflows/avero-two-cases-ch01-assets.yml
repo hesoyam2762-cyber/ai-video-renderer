@@ -1,0 +1,76 @@
+name: Two Cases Chapter 1 source and scene validation
+on:
+  push:
+    branches: ['film/ai-brakes-full-evidence']
+    paths: ['.github/workflows/avero-two-cases-ch01-assets.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  FILM: films/ai-brakes-full-evidence/edit
+jobs:
+  assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49023631096
+          name: two-cases-exact-evidence
+          path: assets
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49016945282
+          name: court-evidence-locked-assets
+          path: opener
+      - name: Install scene and still asset tools
+        run: |
+          set -euo pipefail
+          sudo timeout 100 apt-get -o Acquire::Retries=2 -qq update
+          sudo timeout 165 apt-get -o Acquire::Retries=2 -qq install --no-install-recommends blender ffmpeg
+          python -m pip install playwright==1.56.0 pymupdf==1.26.7
+          command -v google-chrome || python -m playwright install --with-deps chromium
+      - name: Assemble verified source assets and real CFR video
+        run: |
+          set -euo pipefail
+          python "$FILM/prepare-footage.py" "$FILM/footage-sources-initial.json" assets assets/footage-prepared.json
+          cp opener/IBMPlexSans-*.ttf assets/
+          test -s opener/federal_title.jpg
+          ffmpeg -v error -nostdin -i opener/federal_title.jpg -frames:v 1 assets/source-federal-complaint-caption.png
+          ffmpeg -v error -nostdin -ss 5 -i assets/painter-context-cfr.mp4 -frames:v 1 assets/source-painter-hearing-frame.png
+          curl -fsSL --retry 2 --max-time 40 'https://www.courthousenews.com/wp-content/uploads/2026/11/Irreplaceable-et-al-v.-Anthropic-et-al.pdf' -o state.pdf
+          echo '5236e176c9c4e504979b473ddee28656a89f7f72c861c10b9dca619df5aa4b43  state.pdf' | sha256sum -c
+          python - <<'PY'
+          import fitz
+          p=fitz.open('state.pdf')[60]
+          assert p.search_for('Prayer For Relief') and p.search_for('more capable')
+          p.get_pixmap(matrix=fitz.Matrix(2.6,2.6),clip=fitz.Rect(105,286,590,434)).save('assets/source-state-relief.png')
+          PY
+      - name: Capture actual reporting headline and public statement
+        run: |
+          set -euo pipefail
+          cd assets
+          mv capture.json capture-evidence.json
+          python "../$FILM/capture-mastheads.py" coxon-exact pacing-frontier metr-accel amodei-nov30
+      - name: Validate Chapter 1 Blender selection across every anchor
+        run: |
+          blender -b --threads 3 --python-exit-code 17 --python "$FILM/render-edit-chapter.py" -- validate chapter01 assets assets/footage-prepared.json 1 > graph-validation.log
+          grep -F 'SCENES WITH EXACT GATES 30 BODY FRAMES 5376 MOVING PLATES 2' graph-validation.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: two-cases-ch01-ready-assets
+          path: |
+            assets/*.png
+            assets/*.ttf
+            assets/*-cfr.mp4
+            assets/*.json
+            graph-validation.log
+          if-no-files-found: warn
+          retention-days: 7
