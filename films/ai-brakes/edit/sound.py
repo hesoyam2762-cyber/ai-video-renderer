@@ -8,7 +8,7 @@ s=48000; buf=array.array('h'); wet=0.
 tone=[55,82.4069,110,164.8138]
 for i in range(math.ceil(duration*s)):
  x=i/s; env=min(1.,x/.6,max(0.,(duration-x)/.7)); wobble=.73+.27*math.sin(2*math.pi*.16*x)
- l=.004*sum(math.sin(2*math.pi*f*x+.07*math.sin(x*.48+j))/(1+j*.35) for j,f in enumerate(tone))
+ l=.014*sum(math.sin(2*math.pi*f*x+.07*math.sin(x*.48+j))/(1+j*.35) for j,f in enumerate(tone))
  for key in ('stop','pedal'):
   if key not in t: continue
   d=x-float(t[key])
