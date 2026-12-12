@@ -1,0 +1,77 @@
+"""Common Blender driver; twenty integer-exact ranges, no local delivery substitution.
+Use 'validate' to build/evaluate boards without output frames. Hosted jobs may use 'render'.
+"""
+import bisect
+import importlib.util
+import json
+import sys
+from pathlib import Path
+import bpy
+
+root=Path(__file__).resolve().parent
+def read(name):return json.loads((root/name).read_text())
+def load(name):
+    sp=importlib.util.spec_from_file_location(name,root/(name+'.py'))
+    m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
+argv=sys.argv[sys.argv.index('--')+1:]
+assert len(argv)==5,'validate|render / chapter01|all / assets / prepared footage JSON / shard'
+mode,edition,assets,foot_path,shard=argv
+assert mode in ('validate','render') and edition in ('chapter01','all')
+assert 1<=int(shard)<=20
+assets=Path(assets).resolve()
+pack=read('timed-edit-all.json')
+frames=pack['scenes']
+if edition=='chapter01': frames=[x for x in frames if 900<=x['start_frame']<6276]
+else: frames=[x for x in frames if x['start_frame']>=900]
+lo,hi=frames[0]['start_frame'],frames[-1]['end_frame_exclusive']
+assert lo==900
+if edition=='chapter01': assert hi==6276 and len(frames)==30
+else: assert hi==28533 and len(frames)==119
+timecodes={x['id']:x for x in frames}
+st=[x['start_frame'] for x in frames]
+fs=json.loads(Path(foot_path).read_text())
+placements=[x for x in fs['placements'] if x['id'] in timecodes]
+moving={x['id'] for x in placements}
+bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+s=bpy.context.scene
+s.render.engine='CYCLES';s.cycles.samples=6;s.cycles.max_bounces=2;s.cycles.use_denoising=False
+s.render.resolution_x=1920;s.render.resolution_y=1080;s.render.resolution_percentage=100
+s.render.fps=30;s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=93
+s.view_settings.view_transform='Standard'
+bpy.ops.object.camera_add(location=(0,0,18)); cam=bpy.context.object
+cam.rotation_euler=(0,0,0);cam.data.type='ORTHO';cam.data.ortho_scale=16;s.camera=cam
+tone,style=load('chapter01-motion').build(assets,return_style=True)
+evidence=load('chapter01-evidence-motion').build(assets,style)
+draw_footage=load('footage-motion').build(assets,style,placements,timecodes)
+selectors=[tone,evidence]
+if edition=='all':
+    federal=load('federal-motion-insert').build(assets,style)
+    selectors.append(load('chapter02-motion').build(assets,style,federal))
+    selectors.append(load('chapter03-motion').build(assets,style))
+def choose(key,amount):
+    if key in moving:
+        for select in selectors:select('',amount)
+        assert draw_footage(key,amount),key
+    else:
+        draw_footage('',amount)
+        found=sum(select(key,amount) is True for select in selectors)
+        if found!=1: raise ValueError(f'Exact authored composition required: {key!r}, found {found}')
+for x in frames:
+    first=x['start_frame']
+    # Select both extremes and the middle to catch missing sources and endpoints without writing video.
+    for p in (0,.5,1):
+        s.frame_set(first+int((x['end_frame_exclusive']-first-1)*p)+1);choose(x['id'],p)
+if mode=='validate':
+    print('SCENES WITH EXACT GATES',len(frames),'BODY FRAMES',hi-lo,'MOVING PLATES',len(placements));sys.exit(0)
+idx=int(shard)-1
+r0=lo+(hi-lo)*idx//20;r1=lo+(hi-lo)*(idx+1)//20
+assert r0<r1
+out=Path('frames').resolve();out.mkdir(exist_ok=True)
+for f in range(r0,r1):
+    x=frames[bisect.bisect_right(st,f)-1]
+    p=(f-x['start_frame'])/max(1,x['end_frame_exclusive']-1-x['start_frame'])
+    s.frame_set(f+1);choose(x['id'],p)
+    s.render.filepath=str(out/f'f{f:05d}.jpg')
+    bpy.ops.render.render(write_still=True)
+    if f%30==0:print('PERSHOT_PROGRESS',f,x['id'],flush=True)
+(out/'coverage.json').write_text(json.dumps({'shard':int(shard),'start':r0,'end_exclusive':r1,'count':r1-r0})+'\n')
