@@ -20,15 +20,16 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 49023631096
-          name: two-cases-exact-evidence
-          path: assets
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 49016945282
-          name: court-evidence-locked-assets
-          path: opener
+          run-id: 49030454886
+          name: two-cases-ch01-ready-assets
+          path: recovered
+      - name: Reuse checked crops, font and exact footage files
+        run: |
+          set -euo pipefail
+          if test -d recovered/assets; then mv recovered/assets assets; else mv recovered assets; fi
+          test -s assets/footage-prepared.json
+          test -s assets/source-openai-aug26.png
+          test -s assets/source-state-relief.png
       - name: Install scene and still asset tools
         run: |
           set -euo pipefail
@@ -36,28 +37,26 @@ jobs:
           sudo timeout 165 apt-get -o Acquire::Retries=2 -qq install --no-install-recommends blender ffmpeg
           python -m pip install playwright==1.56.0 pymupdf==1.26.7
           command -v google-chrome || python -m playwright install --with-deps chromium
-      - name: Assemble verified source assets and real CFR video
-        run: |
-          set -euo pipefail
-          python "$FILM/prepare-footage.py" "$FILM/footage-sources-initial.json" assets assets/footage-prepared.json
-          cp opener/IBMPlexSans-*.ttf assets/
-          test -s opener/federal_title.jpg
-          ffmpeg -v error -nostdin -i opener/federal_title.jpg -frames:v 1 assets/source-federal-complaint-caption.png
-          ffmpeg -v error -nostdin -ss 5 -i assets/painter-context-cfr.mp4 -frames:v 1 assets/source-painter-hearing-frame.png
-          curl -fsSL --retry 2 --max-time 40 'https://www.courthousenews.com/wp-content/uploads/2026/11/Irreplaceable-et-al-v.-Anthropic-et-al.pdf' -o state.pdf
-          echo '5236e176c9c4e504979b473ddee28656a89f7f72c861c10b9dca619df5aa4b43  state.pdf' | sha256sum -c
-          python - <<'PY'
-          import fitz
-          p=fitz.open('state.pdf')[60]
-          assert p.search_for('Prayer For Relief') and p.search_for('more capable')
-          p.get_pixmap(matrix=fitz.Matrix(2.6,2.6),clip=fitz.Rect(105,286,590,434)).save('assets/source-state-relief.png')
-          PY
-      - name: Capture actual reporting headline and public statement
+      - name: Recover truly attributed reporting on Coxon's announcement
         run: |
           set -euo pipefail
           cd assets
-          mv capture.json capture-evidence.json
-          python "../$FILM/capture-mastheads.py" coxon-exact pacing-frontier metr-accel amodei-nov30
+          python - <<'PY'
+          import importlib.util, json
+          s=importlib.util.spec_from_file_location('capture','../films/ai-brakes-full-evidence/edit/capture-mastheads.py')
+          m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+          options=[
+             ('https://techcrunch.com/2026/09/09/gambling-with-our-lives-anthropic-researcher-quits-warns-against-self-improving-ai/','Anthropic researcher quits'),
+             ('https://www.abc.net.au/news/2026-09-09/anthropic-researcher-coxon-quits-over-human-threat/107134164','Anthropic researcher quits'),
+             ('https://www.wired.com/story/anthropic-researcher-quits-jacob-coxon-ai-fears-humanity/','Researcher Who Just Quit Anthropic'),
+          ]
+          log=[]
+          for one in options:
+              r=m.capture(('coxon-exact',one));log.append(r)
+              if isinstance(r[3],dict): break
+          json.dump(log,open('capture-coxon.json','w'),indent=2,ensure_ascii=False)
+          assert isinstance(log[-1][3],dict), log
+          PY
       - name: Validate Chapter 1 Blender selection across every anchor
         run: |
           blender -b --threads 3 --python-exit-code 17 --python "$FILM/render-edit-chapter.py" -- validate chapter01 assets assets/footage-prepared.json 1 > graph-validation.log
