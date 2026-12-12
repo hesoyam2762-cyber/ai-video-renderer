@@ -36,7 +36,11 @@ steel2=paint('Cold satin silver',(.37,.45,.54),.76,.29)
 copper=paint('Satin copper reflector',(.81,.344,.117),.67,.28)
 warm=paint('Pearl typography',(.91,.83,.68),0,.46,.58)
 spark=paint('Signal hot core',(1,.35,.055),.10,.29,1.9)
-back=paint('Backdrop slate',(.019,.032,.056),.18,.34)
+back=paint('Backdrop slate',(.012,.024,.044),.21,.34)
+# Lettering is an editorial overlay and never throws a ghost onto the evidence.
+nt=warm.node_tree; outm=nt.nodes.get('Material Output'); em=nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value=(.94,.83,.66,1); em.inputs[1].default_value=1.30; lp=nt.nodes.new('ShaderNodeLightPath');tr=nt.nodes.new('ShaderNodeBsdfTransparent');mix=nt.nodes.new('ShaderNodeMixShader');nt.links.new(lp.outputs['Is Shadow Ray'],mix.inputs[0]);nt.links.new(em.outputs[0],mix.inputs[1]);nt.links.new(tr.outputs[0],mix.inputs[2]);nt.links.new(mix.outputs[0],outm.inputs['Surface'])
+if hasattr(warm,'shadow_method'): warm.shadow_method='NONE'
+if hasattr(warm,'use_transparent_shadow'): warm.use_transparent_shadow=True
 fonts=[bpy.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'),bpy.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf')]
 per=[]; moves=[]; holds=[]
 def keep(o):per.append(o);return o
@@ -102,6 +106,18 @@ def tex(name,x,y,z,w,h,uv=(0.,1.,0.,1.)):
  e=nt.nodes.new('ShaderNodeEmission');outm=nt.nodes.new('ShaderNodeOutputMaterial')
  nt.links.new(itt.outputs[0],e.inputs[0]);nt.links.new(e.outputs[0],outm.inputs[0]);o.data.materials.append(m)
  return itt
+def edge_grade(texture):
+ # Diffuse optical falloff behind text only at the frame edges, never a plate.
+ nt=texture.id_data
+ pos=nt.nodes.new('ShaderNodeNewGeometry')
+ sep=nt.nodes.new('ShaderNodeSeparateXYZ')
+ nt.links.new(pos.outputs['Position'],sep.inputs[0])
+ ab=nt.nodes.new('ShaderNodeMath');ab.operation='ABSOLUTE'
+ nt.links.new(sep.outputs['Y'],ab.inputs[0])
+ ramp=nt.nodes.new('ShaderNodeMapRange');ramp.clamp=True;ramp.interpolation_type='SMOOTHERSTEP'
+ nt.links.new(ab.outputs[0],ramp.inputs['Value'])
+ for n,v in [('From Min',2.45),('From Max',4.60),('To Min',1.),('To Max',.26)]:ramp.inputs[n].default_value=v
+ nt.links.new(ramp.outputs[0],next(n for n in nt.nodes if n.type=='EMISSION').inputs['Strength'])
 def tag(string,x,y,z=.9):
  w=max(2.4,.15*len(string))
  box('Source tag base',x+w/2-.14,y+.11,z-.04,w,.52,.06,nav,.12)
@@ -151,7 +167,7 @@ previous=None; inode=None; ctx={}; active=None
 def look(pos,target,scale):
  cam.location=pos;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=scale
 def tline(n,x,y,z=.96,sz=.27,fit=12):
- o=text(n,x,y,z,sz,warm,False,fit);o.data.space_character=1.16;return o
+ o=text(n,x,y,z,sz,warm,False,fit);o.data.space_character=1.08;o.data.extrude=0;return o
 def eyebrow(n,x,y,z=.96,sz=.25):
  o=tline(n,x,y,z,sz);o.data.space_character=1.39;return o
 def ribbon(n,coords,wide,mat):
@@ -172,16 +188,17 @@ def build(k):
  ctx={}
  if k=='inside':
   ctx['tex']=tex('Original Waymo cabin / full bleed',0,0,-.23,16.15,9.12,(.03,.96,.20,.72))
-  eyebrow('A V E R O    /    M A C R O',-7.15,3.54,.02,.29)
-  tline('WAYMO INTERIOR / LOS ANGELES',-7.16,-3.96,.02,.29)
+  edge_grade(ctx['tex'])
+  eyebrow('A V E R O    /    M A C R O',-7.15,3.75,.02,.35)
+  tline('WAYMO INTERIOR / LOS ANGELES',-7.16,-3.87,.02,.34)
   # Thin open curve, no container; enters on the stopping cue.
-  ctx['open']=path('Short open copper orbit',[(2.34,-2.62,.02),(3.16,-2.52,.02),(4.13,-1.89,.02),(4.82,-.89,.02)],spark,.014)
+  ctx['open']=path('Short open copper orbit',[(2.48,-3.39,.02),(3.30,-3.37,.02),(4.24,-3.12,.02),(4.93,-2.66,.02)],spark,.025)
  elif k=='map':
   box('Tactile paper thickness',.35,-.18,.11,12.05,7.50,.12,white,.09)
   im=tex('Official NTSB source, no invented geometry',.35,-.18,.18,11.86,7.30)
   im.image=bpy.data.images.load(str(root/'map.png'),check_existing=True)
   eyebrow('THE SOURCE',-7.15,3.77,.25,.25)
-  tline('NTSB / AUSTIN, TX',-7.15,-3.85,.29,.26)
+  tline('NTSB / PRELIMINARY / AUSTIN, TX',-7.15,-3.85,.29,.33)
   ctx['open']=path('Fine evidence transition arc',[(-5.95,-3.7,.28),(-4.75,-3.39,.30),(-2.44,-1.09,.34),(.34,1.19,.32)],copper,.020)
  elif k=='diagram':
   # No slab around the drawing: the road is the studio surface, with real grounding.
@@ -195,7 +212,7 @@ def build(k):
   disk('Recessed receiver glass',5.49,2.50,.17,.42,.12,glass)
   ctx['led']=disk('Receiver signal indicator',5.49,2.50,.263,.105,.04,spark)
   eyebrow('AUSTIN / JAN 12, 2026',-7.12,3.96,.30,.23)
-  tline('Schematic reconstruction',-7.07,-3.22,.35,.28)
+  tline('Schematic reconstruction',-7.07,-3.22,.35,.34)
   tline('Remote assistance',3.65,3.62,.5,.34)
   ctx['question']=tline('Active school bus?',-7.01,2.65,.42,.56,6)
   ctx['outcome']=tline('No crash reported',-7.03,-2.66,.35,.47)
@@ -209,17 +226,18 @@ def build(k):
   ctx['stopline']=path('Physical contact stop marker',[(-3.53,-1.52,.04),(-3.53,-.90,.04),(-3.53,-.61,.04)],steel2,.018)
  elif k=='highway':
   ctx['tex']=tex('Licensed running traffic footage, not Austin evidence',0,0,-.22,16.15,9.10)
-  eyebrow('FROM ONE STOP TO MILLIONS OF MILES',-7.12,3.63,.02,.26)
-  tline('Illustrative highway footage',-7.12,-3.84,.01,.28)
+  edge_grade(ctx['tex'])
+  eyebrow('FROM ONE STOP TO MILLIONS OF MILES',-7.12,3.73,.02,.30)
+  tline('Illustrative highway footage',-7.12,-3.84,.01,.34)
  elif k=='study':
   # Macro 07: actual evidence image is physical paper, with no glass card floating.
   ctx['paper']=box('Thick matte archival photo stock',4.24,.57,.10,6.66,7.13,.14,white,.06)
   im=tex('Original photo on evidence paper',4.24,.67,.176,6.43,6.68,(0,1,.12,.94)); im.image=bpy.data.images.load(str(root/'bus.jpg'),check_existing=True)
   text('Illustrative school bus photo',1.22,-2.90,.20,.23,ink,False,5.90)
-  eyebrow('SWISS RE   /   INSURANCE STUDY',-7.04,3.36,.40,.27)
-  ctx['value']=tline('95.2% fewer',-7.07,1.83,.40,1.08,7.7)
-  ctx['qual']=tline('Bodily injury liability claims',-7.04,.98,.40,.36,7.2)
-  ctx['den']=tline('per mile vs. human benchmark',-7.04,.46,.40,.35,7.1)
+  eyebrow('SWISS RE   /   INSURANCE STUDY',-7.04,3.36,-.334,.27)
+  ctx['value']=tline('95.2% fewer',-7.07,1.83,-.334,1.08,7.7)
+  ctx['qual']=tline('Bodily injury liability claims',-7.04,.98,-.334,.36,7.2)
+  ctx['den']=tline('per mile vs. human benchmark',-7.04,.46,-.334,.35,7.1)
   tline('DEC 10, 2026',-7.04,-3.64,.42,.25)
   # Macro 01/08: physical fluted rails on the surface, cut into one dark
   # extrusion; amber contracts to the 4.8% endpoint, not an arbitrary size.
