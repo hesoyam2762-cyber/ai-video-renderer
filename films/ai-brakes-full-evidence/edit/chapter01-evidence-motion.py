@@ -78,6 +78,17 @@ def build(source_root, style):
     dot=Q('active month marker',.20,.102,-1.90,-.94,1.2,'amber',summer)
     t('Date of activity, not publication.',-7.10,-3.56,.31,'paper',summer,f='r')
 
+    delay=stage('The disclosure comes after the test')
+    label(delay,'CHRONOLOGY  /  DISCLOSURE IS NOT DETECTION')
+    t('The public learned later',-7.12,2.50,.68,'white',delay,f='s')
+    t('Internal activity',-6.92,.71,.46,'white',delay,f='m')
+    t('July 2026',-6.90,.12,.32,'edge',delay,f='r')
+    t('Detailed public report',1.18,.71,.46,'white',delay,f='m')
+    t('August 26, 2026',1.19,.12,.32,'edge',delay,f='r')
+    dl=L(-6.87,-.47,6.91,-.47,delay,'slate',.019)
+    L(1.20,-.61,1.20,-.33,delay,'amber',.026)
+    t('These are different milestones, not a measured detection delay.',-7.06,-3.45,.31,'paper',delay,f='r')
+
     hf=stage('Original Hugging Face public headline')
     label(hf,'HUGGING FACE  /  ORIGINAL DISCLOSURE')
     hfp,_=page(hf,'source-huggingface.png',-.15,.19,13.65,3.42,-.038)
@@ -121,7 +132,7 @@ def build(source_root, style):
         '10_openai_disclosure':report,'11_internal_tests':report,'12_openai_aug26':report,
         '13_hugging_face':hf,'14_origin_correction':hf,'15_authors_byline':investigators,
         '20_source_outcome':investigators,'21_bounded_frame':investigators,'22_six_setup':context,
-        '25_incentive_metaphor':act,'26_delay_date':summer,
+        '25_incentive_metaphor':act,'26_delay_date':delay,
     }
     def choose(key,p):
         p=max(0,min(1,p));g=choices.get(key)
@@ -134,7 +145,8 @@ def build(source_root, style):
         if g is leg:
             leg_p.location.y=.17-.63*(1-ease(p*1.8)); lg.scale.x=.04+.96*ease(p*1.4)
         if g is split:pb.location.y=-.25+.34*(1-ease(p*1.4))
-        if g is summer:dot.location.x=-1.9+(3.8*ease(p) if key=='26_delay_date' else -3.8*(1-ease(p)))
+        if g is summer:dot.location.x=-1.9-3.8*(1-ease(p))
+        if g is delay:dl.scale.x=.2+.8*ease(p*1.6)
         if g is hf:hfp.location.y=.19+.18*(1-ease(p*1.3))
         if g is investigators:
             visible(end,key!='15_authors_byline'); visible(il,key=='21_bounded_frame')
