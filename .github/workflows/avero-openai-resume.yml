@@ -1,0 +1,46 @@
+name: AVERO Blender render
+on:
+  push:
+    branches: ['film/openai-revenue-20261212']
+    paths: ['films/openai-revenue-20261212/opening/assemble.json']
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    working-directory: films/openai-revenue-20261212/opening
+jobs:
+  finish:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: openai-revenue-20261212-avero-timed-narration
+          github-token: ${{ github.token }}
+          run-id: 49024183185
+          path: films/openai-revenue-20261212/opening/audio
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49037662841
+          pattern: opening-*
+          merge-multiple: true
+          path: films/openai-revenue-20261212/opening/pieces
+      - name: Verify ranges, mix and check the final sequence
+        run: |
+          sudo timeout 360 apt-get install -y --no-install-recommends ffmpeg >/dev/null || {
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg >/dev/null
+          }
+          python3 finish.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-OpenAI-Opening
+          path: films/openai-revenue-20261212/opening/AVERO-OpenAI-Opening.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
