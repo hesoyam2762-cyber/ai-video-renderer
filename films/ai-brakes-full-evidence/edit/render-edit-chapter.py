@@ -31,7 +31,13 @@ timecodes={x['id']:x for x in frames}
 st=[x['start_frame'] for x in frames]
 fs=json.loads(Path(foot_path).read_text())
 placements=[x for x in fs['placements'] if x['id'] in timecodes]
-moving={x['id'] for x in placements}
+moving={}
+for x in placements:
+    shot=timecodes[x['id']]
+    offset=int(x.get('start_offset_frames',0));begin=shot['start_frame']+offset
+    end=begin+int(x.get('duration_frames',shot['end_frame_exclusive']-begin))
+    assert shot['start_frame']<=begin<end<=shot['end_frame_exclusive'],x['id']
+    moving[x['id']]=(begin,end)
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 s=bpy.context.scene
 s.render.engine='CYCLES';s.cycles.samples=6;s.cycles.max_bounces=2;s.cycles.use_denoising=False
@@ -59,7 +65,8 @@ def choose(key,amount):
         for select in selectors:select('',amount)
         draw_footage('',amount)
         return
-    if key in moving:
+    f=s.frame_current-1
+    if key in moving and moving[key][0]<=f<moving[key][1]:
         for select in selectors:select('',amount)
         assert draw_footage(key,amount),key
     else:
@@ -69,8 +76,13 @@ def choose(key,amount):
 for x in frames:
     first=x['start_frame']
     # Select both extremes and the middle to catch missing sources and endpoints without writing video.
-    for p in (0,.5,1):
-        s.frame_set(first+int((x['end_frame_exclusive']-first-1)*p)+1);choose(x['id'],p)
+    testframes={first,first+(x['end_frame_exclusive']-first)//2,x['end_frame_exclusive']-1}
+    if x['id'] in moving:
+        h,j=moving[x['id']];testframes.update((h,j-1))
+        if h>first: testframes.add(h-1)
+        if j<x['end_frame_exclusive']:testframes.add(j)
+    for frame in sorted(testframes):
+        s.frame_set(frame+1);choose(x['id'],(frame-first)/max(1,x['end_frame_exclusive']-first-1))
 if mode=='validate':
     print('SCENES WITH EXACT GATES',len(frames),'BODY FRAMES',hi-lo,'MOVING PLATES',len(placements));sys.exit(0)
 idx=int(shard)-1
