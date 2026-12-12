@@ -1,6 +1,6 @@
 """Render public evidence pages and isolate only their visible title block."""
 from pathlib import Path
-import shutil, re
+import shutil, re, sys
 import concurrent.futures, json
 from playwright.sync_api import sync_playwright
 S={
@@ -18,7 +18,7 @@ def capture(entry):
    browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
    page=browser.new_page(viewport={'width':1300,'height':1000},device_scale_factor=1)
    page.goto(url,wait_until='domcontentloaded',timeout=29000)
-   h=page.get_by_role('heading',name=re.compile(needle,re.I)).first
+   h=page.locator('h1').filter(has_text=re.compile(needle,re.I)).first
    h.wait_for(timeout=12000);h.scroll_into_view_if_needed()
    rect=h.bounding_box(); heading=h.inner_text()
    if rect is None or rect['width']<80:raise ValueError('no substantial visible authentic heading')
@@ -30,7 +30,8 @@ def capture(entry):
   return key,url,type(e).__name__,str(e)[:200]
 if __name__=='__main__':
  with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-  results=list(pool.map(capture,S.items()))
+  chosen={x:S[x] for x in sys.argv[1:]} if len(sys.argv)>1 else S
+  results=list(pool.map(capture,chosen.items()))
  Path('capture.json').write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n')
  print(json.dumps(results,indent=2,ensure_ascii=False))
  if any(not isinstance(row[3],dict) for row in results): raise SystemExit('One or more genuine heading crops unavailable')
