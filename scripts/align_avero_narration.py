@@ -64,8 +64,12 @@ def main():
     audio=decode_pcm(p.voice)
     if abs(len(audio)/16000-duration)>.025:raise ValueError("Decoded audio duration differs from WAV header")
     model=WhisperModel("small.en",device="cpu",compute_type="int8")
+    # Request written-out numbers to keep the measured timings of spoken number words.
+    tokens=model.hf_tokenizer.get_vocab()
+    suppressed=[-1]+[i for piece,i in tokens.items() if i<50256 and re.search(r"[0-9%$]",piece)]
     segments,_=model.transcribe(audio,language="en",word_timestamps=True,beam_size=5,
-                                vad_filter=False,condition_on_previous_text=False)
+                                vad_filter=False,condition_on_previous_text=False,suppress_tokens=suppressed,
+                                initial_prompt="Nasdaq, Oracle, ChatGPT, OpenAI, Nvidia, Sarah Friar, CoreWeave, Nebius, Iren, Anthropic, Claude, SB Energy.")
     recognized=[]
     for s in segments:
         for w in s.words or ():
@@ -73,6 +77,8 @@ def main():
                 lo=max(0.0,float(w.start));hi=min(duration,float(w.end))
                 if hi>=lo:
                     recognized.append(dict(word=token,start=round(lo,6),end=round(hi,6)))
+    p.output.parent.mkdir(exist_ok=True,parents=True)
+    (p.output.parent/"recognized.json").write_text(json.dumps(recognized))
     rows,ratio=align(expected,recognized,duration)
     p.output.parent.mkdir(exist_ok=True,parents=True)
     data=dict(schema=1,engine="faster-whisper/small.en",language="en",voice_sha256=sha(p.voice),
