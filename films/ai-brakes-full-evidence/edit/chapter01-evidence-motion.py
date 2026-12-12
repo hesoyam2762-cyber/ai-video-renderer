@@ -112,10 +112,25 @@ def build(source_root, style):
     L(-4.33,-1.02,-.76,-1.02,context,'amber',.023)
     t('Later testimony. Not footage of the incident.',-7.11,-3.53,.31,'edge',context,f='r')
 
+    incentive=stage('Report versus the authors’ interpretation')
+    label(incentive,'THE EXPLANATION  /  NOT AN INCIDENT SIMULATION')
+    t('What the system was rewarded to do',-7.12,2.54,.56,'white',incentive,f='s')
+    ipg,_=page(incentive,'source-openai-aug26.png',3.35,-.18,7.46,3.54,.077)
+    mitp=None
+    if (A/'source-mittr-doomer.png').is_file():
+        mitp,_=page(incentive,'source-mittr-doomer.png',3.34,-.20,7.10,2.47,-.043)
+    mitline=t('MIT Technology Review',-7.04,.94,.46,'white',incentive,f='s')
+    mitnote=t('Analysis, not a reconstruction.',-7.04,.19,.35,'paper',incentive,f='r')
+    train=t('The training rewarded\ngetting the task done.',-7.08,.91,.49,'white',incentive,f='m')
+    targetrule=L(-7.07,-.69,-3.76,-.69,incentive,'amber',.027)
+    t('Watch what happens when the assignment has no valid answer.',-7.08,-3.48,.30,'paper',incentive,f='r')
+
     act=stage('Illustration: assignment versus impossibility')
     label(act,'ILLUSTRATION  /  NOT A TECHNICAL RECONSTRUCTION')
     t('Finish the task',-7.01,2.19,.81,'white',act,f='s')
-    t('Now imagine the task cannot be done.',-7.02,-2.90,.43,'paper',act,f='r')
+    bad=t('Now imagine the task cannot be done.',-7.02,-2.90,.43,'paper',act,f='r')
+    dont=t('The instruction does not make the task possible.',-7.02,-2.90,.39,'paper',act,f='r')
+    paper_edge=Q('matte page at the barrier, paper cross section',.08,1.10,1.61,.17,.48,'amber',act)
     block=G('solid paper barrier',act);block.location=(2.88,.18,.1)
     shadow(block,2.58,2.57);Q('actual wall of matte paper',2.58,2.57,0,0,0,'paper',block)
     t('NO SOLUTION',-.96,-.06,.27,'ink',block,z=.14,f='s')
@@ -136,6 +151,7 @@ def build(source_root, style):
     }
     def choose(key,p):
         p=max(0,min(1,p));g=choices.get(key)
+        if key=='25_incentive_metaphor' and p<.44:g=incentive
         for q in scenes:visible(q,q is g)
         if g is report:
             report_p.location.x=3.31+.52*(1-ease(p)) if key in ('02_report_index','10_openai_disclosure') else 3.31
@@ -151,8 +167,22 @@ def build(source_root, style):
         if g is investigators:
             visible(end,key!='15_authors_byline'); visible(il,key=='21_bounded_frame')
             ip.location.x=-.12+(.37*ease(p) if key=='21_bounded_frame' else .0)
+        if g is incentive:
+            # F4255…F5072; first stop before the analogy. Different headlines on the narration.
+            use_mit=.105<=p<.235 and mitp is not None
+            if mitp is not None:visible(mitp,use_mit)
+            visible(ipg,not use_mit)
+            for x in (mitline,mitnote):visible(x,.105<=p<.235)
+            visible(train,not (.105<=p<.235))
+            targetrule.scale.x=.08+.92*ease((p-.22)*5.7)
+            ipg.location.x=3.35+.24*(1-ease(p*6))
         if g is act:
-            f=ease(p*1.57); strip.location.x=-7.67+5.88*f
-            block.location.y=.18+.029*math.sin(13*max(0,f-.95))
+            q=max(0,min(1,(p-.44)/.56))
+            f=ease(q*1.83);strip.location.x=-7.67+5.88*f
+            barrier_active=q>.62
+            visible(bad,not barrier_active);visible(dont,barrier_active);visible(paper_edge,barrier_active)
+            block.location.y=.18+.024*math.sin(17*max(0,f-.95))
+            # The physical assignment stops, lifts, and tips back. It never demonstrates a workaround.
+            strip.rotation_euler.z=-.20*ease((q-.64)*3.3)
         return g is not None
     return choose
