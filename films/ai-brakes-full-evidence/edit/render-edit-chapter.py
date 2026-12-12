@@ -44,11 +44,18 @@ tone,style=load('chapter01-motion').build(assets,return_style=True)
 evidence=load('chapter01-evidence-motion').build(assets,style)
 draw_footage=load('footage-motion').build(assets,style,placements,timecodes)
 selectors=[tone,evidence]
+closing=None
 if edition=='all':
     federal=load('federal-motion-insert').build(assets,style)
     selectors.append(load('chapter02-motion').build(assets,style,federal))
     selectors.append(load('chapter03-motion').build(assets,style))
+    start=timecodes['117_follow_up']['start_frame']; stop=timecodes['118_end']['end_frame_exclusive']
+    closing=load('closing-two-cases').build(assets,style,(start,stop),fs['counts']['phone-946147'])
 def choose(key,amount):
+    if closing is not None and closing(key,s.frame_current-1):
+        for select in selectors:select('',amount)
+        draw_footage('',amount)
+        return
     if key in moving:
         for select in selectors:select('',amount)
         assert draw_footage(key,amount),key
