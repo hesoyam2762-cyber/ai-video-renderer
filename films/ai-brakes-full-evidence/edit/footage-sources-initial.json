@@ -96,6 +96,54 @@
       "sha256": "1191ddcd6113a5d07bef043e372a1156b6d367b465f54104bf71cbe0c62bedb1",
       "raw_duration": 18.52,
       "crop_filter": "crop=iw*0.51:ih*0.65:0:ih*0.35,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080"
+    },
+    {
+      "id": "pexels-7140928",
+      "raw_file": "p-7140928.mp4",
+      "cfr_file": "p-7140928-cfr.mp4",
+      "url": "https://videos.pexels.com/video-files/7140928/7140928-hd_1920_1080_24fps.mp4",
+      "source_url": "https://www.pexels.com/video/7140928/",
+      "rights_status": "licensed",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "MrColo / Pexels",
+      "sha256": "a1bc37a6255afa0f23c33c077cd6c36abf7289252c20a43365da6b080b8f6db6",
+      "raw_duration": 9.375
+    },
+    {
+      "id": "pexels-8132142",
+      "raw_file": "p-8132142.mp4",
+      "cfr_file": "p-8132142-cfr.mp4",
+      "url": "https://videos.pexels.com/video-files/8132142/8132142-hd_1920_1080_25fps.mp4",
+      "source_url": "https://www.pexels.com/video/8132142/",
+      "rights_status": "licensed",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "Ivan S / Pexels",
+      "sha256": "523ec9dee013fb341fb3bddd17723af3fa64b65c752ded7ab84019af56123822",
+      "raw_duration": 16.44
+    },
+    {
+      "id": "pexels-8632604",
+      "raw_file": "p-8632604.mp4",
+      "cfr_file": "p-8632604-cfr.mp4",
+      "url": "https://videos.pexels.com/video-files/8632604/8632604-hd_1920_1080_25fps.mp4",
+      "source_url": "https://www.pexels.com/video/8632604/",
+      "rights_status": "licensed",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "Kampus Production / Pexels",
+      "sha256": "ef355ff7daba3a0b7c02abf2ce240df29ff902a7af45f12063c33f31ce53ee4e",
+      "raw_duration": 8.32
+    },
+    {
+      "id": "pexels-7560581",
+      "raw_file": "p-7560581.mp4",
+      "cfr_file": "p-7560581-cfr.mp4",
+      "url": "https://videos.pexels.com/video-files/7560581/7560581-hd_1920_1080_25fps.mp4",
+      "source_url": "https://www.pexels.com/video/7560581/",
+      "rights_status": "licensed",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "SHVETS production / Pexels",
+      "sha256": "16beb4601bcdc2304685c8ea0a42268f0bcb03fba367f739e9c44a30081c968e",
+      "raw_duration": 5.12
     }
   ],
   "placements": [
@@ -168,6 +216,46 @@
       "classification": "illustration",
       "composition": "full",
       "preceding_source_frame": 32
+    },
+    {
+      "id": "73_skeptics",
+      "source": "pexels-7140928",
+      "file": "p-7140928-cfr.mp4",
+      "caption": "A limited pause is not a full stop",
+      "provenance": "ILLUSTRATION  /  MrColo / Pexels",
+      "classification": "illustration",
+      "composition": "full",
+      "preceding_source_frame": 26
+    },
+    {
+      "id": "107_accountability",
+      "source": "pexels-8132142",
+      "file": "p-8132142-cfr.mp4",
+      "caption": "Rules still need people to enforce them",
+      "provenance": "ILLUSTRATION  /  Ivan S / Pexels",
+      "classification": "illustration",
+      "composition": "full",
+      "preceding_source_frame": 41
+    },
+    {
+      "id": "80_conditional",
+      "source": "pexels-8632604",
+      "file": "p-8632604-cfr.mp4",
+      "caption": "Fixing a system is not the same as stopping development",
+      "provenance": "ILLUSTRATION  /  Kampus Production / Pexels",
+      "classification": "illustration",
+      "composition": "full",
+      "preceding_source_frame": 4
+    },
+    {
+      "id": "111_call_open",
+      "source": "pexels-7560581",
+      "file": "p-7560581-cfr.mp4",
+      "caption": "A question for the audience",
+      "provenance": "ILLUSTRATION  /  SHVETS production / Pexels",
+      "classification": "illustration",
+      "composition": "full",
+      "preceding_source_frame": 4
     }
   ]
 }
