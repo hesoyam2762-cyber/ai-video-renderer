@@ -1,0 +1,186 @@
+name: AVERO AI Brakes preview — 20 Blender ranges
+on:
+  push:
+    branches: ['film/ai-brakes']
+    paths: ['films/ai-brakes/edit/render.json']
+permissions:
+  contents: read
+  actions: read
+env:
+  FILM: ai-brakes
+  LIBGL_ALWAYS_SOFTWARE: '1'
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      audio: ${{ steps.request.outputs.audio }}
+      chunk: ${{ steps.check.outputs.chunk }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: request
+        run: |
+          python - <<'PY'
+          import json,os
+          r=json.load(open('films/ai-brakes/edit/render.json'))
+          assert r['reference_check']=='macro-v3-preflight'
+          assert type(r['narration_run']) is int
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write(f"audio={r['narration_run']}\n")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.request.outputs.audio }}
+          name: ai-brakes-avero-timed-narration
+      - id: check
+        run: |
+          python - <<'PY'
+          import hashlib,json,math,os,re
+          w=json.load(open('words.json'))
+          assert hashlib.sha256(open('voice.wav','rb').read()).hexdigest()==w['voice_sha256']
+          assert hashlib.sha256(open('films/ai-brakes/narration/sections.json','rb').read()).hexdigest()==w['script_sha256']
+          assert w['match_ratio']>=.95
+          keys=['allegedly','weeks','stop','one','other','neither','who','pedal']
+          ws={re.sub('[^a-z]','',x['word'].lower()):float(x['start']) for x in w['words'] if x.get('start') is not None}
+          cues=[ws[x] for x in keys]
+          assert all(a<b for a,b in zip(cues,cues[1:])),cues
+          c=max(45,math.ceil((w['duration_seconds']+.55)*30/20))
+          assert c<=54,(c,w['duration_seconds'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write(f"chunk={c}\n")
+          print('narration',w['duration_seconds'],'frames',20*c,'cues',list(zip(keys,cues)))
+          PY
+      - name: Fetch and verify public production media
+        run: |
+          sudo timeout 100 apt-get -o Acquire::Retries=2 -qq update
+          sudo timeout 130 apt-get -o Acquire::Retries=2 -qq install --no-install-recommends poppler-utils python3-pil ffmpeg
+          bash films/ai-brakes/edit/prepare-assets.sh
+          rm assets/*.pdf assets/city.webm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-brakes-locked-assets
+          path: assets
+          retention-days: 7
+  frames:
+    needs: setup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        seg: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    env:
+      CHUNK: ${{ needs.setup.outputs.chunk }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-brakes-locked-assets
+          path: assets
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.setup.outputs.audio }}
+          name: ai-brakes-avero-timed-narration
+      - name: Install Blender
+        run: |
+          set -euxo pipefail
+          install_tools(){
+            apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=14 -o DPkg::Lock::Timeout=25 -qq update &&
+              apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=14 -o DPkg::Lock::Timeout=25 -qq -y --no-install-recommends install blender xvfb xauth fonts-dejavu-core ffmpeg
+          }
+          if ! sudo timeout --kill-after=15s 150s bash -c "$(declare -f install_tools); install_tools"; then
+            sudo dpkg --configure -a
+            sudo sed -i -E 's#https?://([a-z0-9.-]+\.)?archive\.ubuntu\.com/ubuntu#http://azure.archive.ubuntu.com/ubuntu#g' /etc/apt/sources.list.d/ubuntu.sources
+            sudo timeout --kill-after=15s 180s bash -c "$(declare -f install_tools); install_tools"
+          fi
+      - name: Render one nonoverlapping exact range
+        run: |
+          set -euo pipefail
+          xvfb-run -a blender -b --threads 3 --python-exit-code 17 --python films/ai-brakes/edit/brakes.py -- range ${{ matrix.seg }}
+          test "$(find frames -maxdepth 1 -name 'f*.jpg' | wc -l)" -eq "$CHUNK"
+          start=$(( (${{ matrix.seg }}-1)*CHUNK+1 )); last=$(( start+CHUNK-1 ))
+          for i in $(seq "$start" "$last"); do test -s "frames/$(printf f%04d.jpg "$i")"; done
+          ffmpeg -threads 2 -v error -framerate 30 -start_number "$start" -i frames/f%04d.jpg -frames:v "$CHUNK" -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g "$CHUNK" "seg-${{ matrix.seg }}.mp4"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "seg-${{ matrix.seg }}.mp4")" -eq "$CHUNK"
+          printf '%d,%d,%d\n' "$start" "$last" "$CHUNK" > "seg-${{ matrix.seg }}.csv"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-brakes-range-${{ matrix.seg }}
+          path: |
+            seg-${{ matrix.seg }}.mp4
+            seg-${{ matrix.seg }}.csv
+          retention-days: 7
+  join:
+    needs: [setup, frames]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CHUNK: ${{ needs.setup.outputs.chunk }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ai-brakes-range-*
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.setup.outputs.audio }}
+          name: ai-brakes-avero-timed-narration
+      - name: Join and verify 1080p with sound
+        run: |
+          set -euo pipefail
+          if ! command -v ffprobe; then sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg; fi
+          for i in $(seq 1 20); do
+            start=$(( (i-1)*CHUNK+1 )); end=$(( i*CHUNK ))
+            test "$(cat "seg-$i.csv")" = "$start,$end,$CHUNK"
+            test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "seg-$i.mp4")" -eq "$CHUNK"
+            printf "file 'seg-%s.mp4'\n" "$i"
+          done > list.txt
+          duration=$(python -c 'import os;print(int(os.environ["CHUNK"])*20/30)')
+          python films/ai-brakes/edit/sound.py "$duration"
+          mkdir -p qc
+          ffmpeg -v error -f concat -safe 0 -i list.txt -i voice.wav -i original-bed.wav -filter_complex "[1:a]dynaudnorm=f=250:g=7:p=0.73,apad=whole_dur=$duration[vox];[vox][2:a]amix=inputs=2:weights='1 1':normalize=0,alimiter=limit=0.90[a]" -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 160k -t "$duration" -movflags +faststart AVERO-AI-Brakes-Opening.mp4
+          ffprobe -v error -show_streams -show_format -of json AVERO-AI-Brakes-Opening.mp4 > qc/ffprobe.json
+          python - <<'PY'
+          import json,os
+          v,a=json.load(open('qc/ffprobe.json'))['streams']
+          n=20*int(os.environ['CHUNK'])
+          assert (v['width'],v['height'],v['nb_frames'],v['r_frame_rate'])==(1920,1080,str(n),'30/1')
+          assert abs(float(a['duration'])-n/30)<.04 and a['codec_name']=='aac'
+          PY
+          ffmpeg -threads 2 -v info -xerror -i AVERO-AI-Brakes-Opening.mp4 -af ebur128=peak=true -vf blackdetect=d=0.12:pix_th=0.035 -f null - 2>qc/quality.log
+          for t in 1 3 6 9 12 15 18 21 24 27 29; do ffmpeg -v error -ss "$t" -i AVERO-AI-Brakes-Opening.mp4 -frames:v 1 -vf scale=480:270 "qc/$t.jpg"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-ai-brakes-opening
+          path: |
+            AVERO-AI-Brakes-Opening.mp4
+            qc
+            words.json
+            films/ai-brakes/edit/sources.md
+          retention-days: 7
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 56
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Detect job failures and stale progress every 120 seconds
+        run: |
+          set -euo pipefail
+          last=""; stale=0
+          for i in $(seq 1 26); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > jobs.json
+            current=$(jq -rc '[.jobs[]|select(.name!="monitor")|[.name,.status,.conclusion,[.steps[]?|[.number,.status]]]]' jobs.json)
+            if [ "$current" = "$last" ]; then stale=$((stale+1)); else stale=0; last="$current"; fi
+            echo "Poll $i; identical snapshots: $stale"
+            jq -r '.jobs[]|select(.name!="monitor")|[.name,.status,.conclusion//"-"]|@tsv' jobs.json
+            if jq -e 'any(.jobs[]; .name!="monitor" and (.conclusion=="failure" or .conclusion=="timed_out" or .conclusion=="cancelled"))' jobs.json >/dev/null; then echo '::warning::A job failed; inspect before retrying only failed work'; fi
+            if [ "$stale" -ge 5 ]; then echo '::warning::The queue/step state has not advanced in ten minutes; check runner logs for frame activity'; fi
+            if jq -e 'any(.jobs[]; .name=="join" and .status=="completed")' jobs.json >/dev/null; then exit 0; fi
+            if jq -e 'any(.jobs[]; .name=="setup" and .status=="completed" and .conclusion!="success")' jobs.json >/dev/null; then exit 1; fi
+            sleep 120
+          done
+          echo '::error::No completion before the watchdog deadline'; exit 1
