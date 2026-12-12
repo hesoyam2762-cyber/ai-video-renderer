@@ -143,8 +143,9 @@ def build(k):
  ctx={}
  if k=='inside':
   ctx['tex']=tex('Waymo interior in Los Angeles',-.95,.28,-.02,13.3,7.36,(.0,1,.28,.69))
-  tag('ARCHIVE: WAYMO INTERIOR, LOS ANGELES',-6.92,-3.72)
-  text('No one at the wheel.',-6.79,3.37,.83,.58,cool,False,11)
+  tag('WAYMO INTERIOR  /  LOS ANGELES',-6.92,-3.72)
+  box('Recessed contrast behind headline',-4.25,3.50,.74,5.87,.69,.038,nav,.12)
+  text('No one at the wheel.',-6.79,3.34,.83,.53,cool,False,5.15)
   ctx['light']=box('Amber interruption cue',-6.70,2.99,.53,.2,.04,.05,amber,.015)
  elif k=='map':
   box('Original evidence mounted on machined paper',0,-.22,.02,11.50,7.12,.14,white,.08)
@@ -152,7 +153,7 @@ def build(k):
   im.image=bpy.data.images.load(str(root/'map.png'),check_existing=True)
   tag('AUSTIN, TX  /  NTSB DIAGRAM',-6.99,3.62)
   tag('JANUARY 12, 2026  /  PRELIMINARY',-6.99,-4.04)
-  mark=ring('Paper-locked position, school bus',1.14,.90,.30,.42,.033,amber)
+  mark=ring('Paper-locked position, school bus',.27,1.14,.30,.42,.033,amber)
   y=ring('Paper-locked position, Waymo',-2.0,.38,.30,.40,.033,cyan)
   ctx['pulse']=(mark,y)
  elif k=='diagram':
@@ -166,13 +167,15 @@ def build(k):
   tag('SCHEMATIC RECONSTRUCTION',-6.96,-3.88)
   text('Remote assistance',2.93,3.2,.37,.45,cool,False,5.0)
   ctx['question']=text('ACTIVE SCHOOL BUS?',-6.95,3.2,.37,.46,cool,False,8)
+  ctx['outcome']=text('NO CRASH REPORTED IN AUSTIN',-6.96,-3.02,.92,.35,cool,True,9)
+  ctx['stopline']=box('Short stop-state mark on the road',-3.63,-1.0,.185,.05,.97,.028,cyan,.013)
   ctx['answer']=text('NO',5.38,1.79,.70,.57,cool,True,1.0,True)
   ctx['signal']=disk('Moving copper request',-4.9,-1,.88,.13,.06,amber)
   path('Direct signal path, no steering indicated',[(-4.95,-.91,.73),(-3.9,1.78,.74),(.70,2.67,.75),(5.38,1.93,.73)],ochre,.035,True)
  elif k=='highway':
   ctx['tex']=tex('Stock traffic moving',0,0,-.02,16,9)
   tag('ILLUSTRATIVE HIGHWAY FOOTAGE',-6.96,-3.88)
-  ctx['words']=tag('NO CRASH REPORTED IN AUSTIN',-6.94,3.15)
+  ctx['words']=tag('FROM ONE INCIDENT TO MILLIONS OF MILES',-6.94,3.15)
  elif k=='study':
   im=tex('School bus photo, not Austin evidence',4.08,.14,.08,6.76,7.43,(0,1,.12,.94)); im.image=bpy.data.images.load(str(root/'bus.jpg'),check_existing=True)
   tag('ILLUSTRATIVE PHOTO',1.18,-3.20)
@@ -180,9 +183,11 @@ def build(k):
   text('95.2% fewer',-7.02,1.66,.52,.79,cool,False,7.0)
   text('Bodily injury liability claims',-7.02,.75,.49,.39,cool,False,7.0)
   text('per mile vs. human benchmark',-7.02,.15,.49,.36,cool,False,7.0)
-  box('Machined comparison frame',-3.85,-1.40,.19,6.34,1.27,.28,steel,.21)
-  box('Human benchmark full track',-3.85,-1.14,.36,5.96,.14,.07,steel2,.045)
-  ctx['rail']=box('Waymo relative claim rate gold track',-3.85,-1.64,.36,5.96,.13,.08,amber,.04)
+  box('Deep machined rail backing',-3.85,-1.57,.19,6.34,1.82,.28,steel,.21)
+  text('HUMAN BENCHMARK',-6.83,-1.05,.51,.28,cool,True,5.8)
+  text('WAYMO',-6.83,-1.82,.51,.28,cool,True,2.1)
+  box('Human benchmark full track',-3.85,-1.33,.36,5.96,.14,.07,steel2,.045)
+  ctx['rail']=box('Waymo relative claim rate gold track',-3.85,-2.14,.36,5.96,.13,.08,amber,.04)
   text('SWISS RE  /  DEC 10, 2026',-6.99,-3.22,.50,.28,cool,True,7.0)
  return ctx
 def anchor(k,lo,end,frac):return min(end-3,max(lo+1,data['anchors'].get(k,round(lo+(end-lo)*frac))))
@@ -204,12 +209,15 @@ for frame in frames:
   if f>=no:qpos=1-smooth((f-no)/max(9,go-no))
   z=ctx['signal'];z.location=( -4.95+10.33*qpos, -.91+2.84*qpos+2.20*sin(pi*qpos),.85)
   ctx['answer'].hide_render=f<no
-  moveby=10.4*smooth((f-go)/max(18,e0-go-4))
+  ctx['outcome'].hide_render=f<anchor('nobody',a0,e0,.75)
+  ctx['stopline'].hide_render=f>=go
+  z.hide_render=f>=go+7
+  moveby=9.6*smooth((f-go)/max(18,anchor('flashing',a0,e0,.72)-go+16))
   for ob,x in ctx['car']:ob.location.x=x+moveby
   red.node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=1.6 if (f//10)%2==0 else .30
   cam.location.x=.22*smooth((f-go)/30)
  elif k=='study':
-  t=smooth((f-anchor('claims',a0,e0,.35)+17)/20.);scale=1-.952*t
+  t=smooth((f-anchor('fewer',a0,e0,.14))/20.);scale=1-.952*t
   ctx['rail'].scale.x=scale;ctx['rail'].location.x=-6.83+2.98*scale
  if 'tex' in ctx:
   ix=min(275,max(0,f-a0+12))

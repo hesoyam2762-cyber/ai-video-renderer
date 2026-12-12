@@ -7,18 +7,23 @@ audio_trim=max(cue['intro_end'],min(after-.04,cue['intro_end']+.19))
 def frame(name, fallback):
  x=cue['anchors'].get(name,{}).get('start')
  return round(30*x) if x is not None else round(n*fallback)
-edge=[0,round(n*.183),min(round(n*.355),max(round(n*.314),frame('asked',.353))),min(round(n*.665),max(round(n*.602),frame('nobody',.634))),round(n*.830),n]
+# Put the car, the answer, and the pass visibly on screen while the voice says them.
+ask=frame('asked',.205)
+nobody=frame('nobody',.414)
+fewer=next(round(30*x['start']) for x in cue['opening'] if x['word']=='fewer' and x['start'] is not None)
+edge=[0,ask-35,ask-5,nobody+53,fewer-5,n]
 assert n>=630 and all(b>a for a,b in zip(edge,edge[1:]))
 rows=[
  ('inside','video','ROBOTAXI','Real cabin shot breathes; amber bar lands with “stopped”, no fake in-car telemetry.','Blue Dot 00:18, physical context; HK 00:01.44, concrete question'),
  ('map','still','AUSTIN, TEXAS','Original evidence remains fixed; open outline picks out the lane, thin pin marks stop.','HK 21:59.16, evidence continues holding its scale'),
- ('diagram','motion','THE CAR ASKED FOR HELP','A request pulse leaves the stopped car; the answer returns; the car travels past an active stop arm.','Lux 17:32.44, an aperture carries attention from map into a schematic; Blue Dot 00:25, real depth/occlusion'),
- ('highway','video','NO CRASH REPORTED','Let the passing traffic breathe; widen from one event to many miles without presenting this as the same location.','HK 00:01.44, question expands in scale'),
- ('study','still','ABOUT 95% FEWER CLAIMS','Real bus still and a graduated metal rail; one fill collapses on “fewer” then locks with units.','Lux 00:58.88, same lamp shape survives section change; Macro 01/07, material for data and source')]
+ ('diagram','motion','THE CAR ASKED FOR HELP','A request pulse leaves the stopped car; the answer returns; the car travels past an active stop arm.','Lux 17:32.44, an anchored circular point carries attention from evidence to schematic; Blue Dot 00:25, real depth/occlusion'),
+ ('highway','video','NO CRASH REPORTED','Cut from the held stop arm to a wide flow of cars; widen from one event to many miles without presenting this as the same location.','HK 00:01.44, question expands in scale'),
+ ('study','still','ABOUT 95% FEWER CLAIMS','Real bus still and a graduated metal rail; one fill collapses on “fewer” then locks with units and direct row labels.','Lux 00:58.88, same lamp shape survives section change; Macro 01/07, material for data and source')]
 out=[]
 for i,(k,kind,title,action,refs) in enumerate(rows):
  a,b=edge[i:i+2];out.append(dict(key=k,kind=kind,title=title,action=action,reference=refs,lo=a,end=b))
 d={'frame_count':n,'audio_trim':audio_trim,'shots':out,'anchors':{k:round(v['start']*30) for k,v in cue['anchors'].items()},'audio_note':'Google Algenib voice, original low tonal bed; source clips muted so illustration has no invented incident sound.'}
+d['anchors']['fewer']=fewer
 d['proportions']={k:round(sum(s['end']-s['lo'] for s in out if s['kind']==k)/n*100,2) for k in ('video','still','motion')}
 assert d['proportions']['video']>=35,d
 (w/'preview-timeline.json').write_text(json.dumps(d,indent=2))

@@ -1,1 +1,1 @@
-{"narration_run": 48923344325, "mode":"stills", "review":"Three Blender picture standards before the moving render; do not activate motion before independent review"}
+{"narration_run": 48923344325, "mode":"render", "preflight":48923713580, "review":"independent conditional pass; corrections applied; final motion must pass separately"}
