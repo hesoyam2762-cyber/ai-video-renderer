@@ -1,0 +1,37 @@
+{
+  "status": "narration-bound; picture and final master durations not yet verified",
+  "fps": 30,
+  "voice_sha256": "fa5f8e6327ce1caf87f218550f4dbf13c475b6e04975b00ce40d0a0e98d65bed",
+  "parts": [
+    {
+      "index": 1,
+      "name": "What the Investigations Found",
+      "start_frame": 0,
+      "end_frame_exclusive": 6276
+    },
+    {
+      "index": 2,
+      "name": "Why Labs Started Hitting the Brakes",
+      "start_frame": 6276,
+      "end_frame_exclusive": 11833
+    },
+    {
+      "index": 3,
+      "name": "The Two Legal Claims",
+      "start_frame": 11833,
+      "end_frame_exclusive": 17035
+    },
+    {
+      "index": 4,
+      "name": "What Slowing Down Would Mean",
+      "start_frame": 17035,
+      "end_frame_exclusive": 23305
+    },
+    {
+      "index": 5,
+      "name": "Who Sets the Limit?",
+      "start_frame": 23305,
+      "end_frame_exclusive": 28533
+    }
+  ]
+}
