@@ -121,9 +121,19 @@ def media_scene(x,frame):
  w=min(8.10,6.55*aspect);h=w/aspect
  plate=box('Matte evidence paper',3.08,.14,.02,w+.21,h+.20,.13,white,.055)
  imgphoto(fn,3.08,.14,.098,w,h)
- small=-7.0; maxw=max(3.60,9.75-w/2)
- cue_text(cap,x=small,y=1.81,z=.09,sz=.60,fit=maxw)
- ln=open_rule(small,1.53,small+maxw*.51,1.37,z=.045)
+ small=-6.93; maxw=3.08-w/2-small-.71
+ explicit={
+  '03-04':('26E087 / Stop command','did not persist'),
+  '03-09':('26E087 / Software rollout','Sep 17–Nov 6'),
+  '06-14':('School-bus stop arm','Illustrative example'),
+ }
+ lines=explicit.get(ident,(cap,))
+ for i,line in enumerate(lines):
+  head=cue_text(line,x=small,y=1.84-i*.74,z=.29,sz=.60,fit=maxw)
+  bpy.context.view_layer.update()
+  if head.dimensions.x>maxw:head.data.size*=maxw/head.dimensions.x
+ y=1.52-(len(lines)-1)*.74
+ ln=open_rule(small,y,small+maxw*.51,y-.16,z=.31)
  fnt(evidence(x),x=small,y=-2.69,z=.12,sz=.32,maxw=maxw)
  return {'underline':ln,'pose':1}
 def factual_cues(x,ctx):
@@ -153,7 +163,10 @@ def micrograph(x,name):
  # Named actions below provide different meanings and movement; no stock panels.
  c={'pose':1,'actors':[],'reveal':[],'hidden':[]}
  lab=x['caption']; f=x.get('family','').lower()
- if x['id'] not in {'02-05','03-18'}:
+ if x['id'] in {'03-03','03-10'}:
+  cue_text(lab,x=-6.84,y=2.78,z=2.45,sz=.54,fit=12.8)
+  fnt('AVERO / ILLUSTRATIVE MODEL',y=-3.78)
+ elif x['id'] not in {'02-05','03-18'}:
   labeled(lab,'AVERO / EXPLANATORY GRAPHIC' if not x.get('fictional') else 'AVERO / ILLUSTRATIVE EXAMPLE')
  def reveal(obj,start=0,end=1):c['reveal'].append((obj,start,end));return obj
  def addstep(o,v):c['actors'].extend(follow(o,0,v))
@@ -206,6 +219,17 @@ def micrograph(x,name):
    disk('Latched physical stop state remains',-3.63,-1.65,.20,.205,.07,orange)
    fnt('SIGHTLINE',x=.32,y=-2.69,z=.18,sz=.37)
    fnt('STOP STATE',x=-5.15,y=-2.69,z=.19,sz=.37)
+ elif exact=='context-braking':
+  c['pose']=0
+  for y in (.70,-1.62):
+   box('Independent asphalt strip',0,y,-.09,13.3,1.53,.25,road,.16)
+  box('Fixed dark median',0,-.46,.11,13.10,.28,.22,graphite,.09)
+  carset(-4.75,.71)
+  bus_hold=box('Raised stop detent',-.68,.71,.40,.22,1.23,.69,orange,.068)
+  fnt('HOLD AT THE STOP',x=1.32,y=.62,z=.32,sz=.51,maxw=4.94)
+  moving=carset(-4.75,-1.62);addstep(moving,(5.1,0,0))
+  reveal(path('Clear route has its own travel lane',[(-5.3,-1.21,.15),(-.20,-1.21,.15),(5.9,-1.21,.15)],steel2,.041,False))
+  fnt('CLEAR ROUTE',x=1.32,y=-1.87,z=.33,sz=.47,maxw=4.94)
  elif exact=='three-link-causal-contrast':
   c['pose']=4
   roadbase(-.41)
