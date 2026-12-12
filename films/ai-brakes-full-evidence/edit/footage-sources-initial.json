@@ -1,13 +1,84 @@
 {
   "status": "Script-matched preliminary video plates; full picture coverage and footage ratio not yet met.",
   "sources": [
-    {"id":"desk-4629180","raw_file":"desk-4629180.mp4","cfr_file":"desk-4629180-cfr.mp4","url":"https://videos.pexels.com/video-files/4629180/4629180-hd_1920_1080_25fps.mp4","source_url":"https://www.pexels.com/video/a-person-typing-on-a-laptop-and-checking-a-cellphone-4629180/","rights_status":"licensed","license_url":"https://www.pexels.com/license/","attribution":"Ketut Subiyanto / Pexels","sha256":"48b831419cdce95be5cf0108fba66722e7086e9e5744ac19b8c45108aab69243","raw_duration":10.44},
-    {"id":"painter-context","raw_file":"painter-context.mp4","cfr_file":"painter-context-cfr.mp4","url":"https://mybillboard.org/hearing-assets/2026-09-30-rogue-ai-agents/01-agents-cheating.mp4","source_url":"https://www.hsgac.senate.gov/subcommittees/dmdcc/hearings/rogue-ai-securing-the-homeland-against-ai-agent-attacks/","rights_status":"attributed_narrow_excerpt","attribution":"U.S. Senate HSGAC — public hearing of September 30, 2026; picture only, no commentary from secondary mirror","sha256":"d9039ae54faec2a71e4830772495800d1abfe4dd06c99e597a46fefb112788f3","raw_duration":39.4},
-    {"id":"phone-4921830","raw_file":"phone-4921830.mp4","cfr_file":"phone-4921830-cfr.mp4","url":"https://videos.pexels.com/video-files/4921830/4921830-hd_1920_1080_24fps.mp4","source_url":"https://www.pexels.com/video/a-person-holding-and-using-a-smartphone-4921830/","rights_status":"licensed","license_url":"https://www.pexels.com/license/","attribution":"Ketut Subiyanto / Pexels","sha256":"b9daa916f4dbbc49d6adc1cea018ed9557aa6e57cae968cdcb6f78f15a9f691d","raw_duration":14.555}
+    {
+      "id": "desk-4629180",
+      "raw_file": "desk-4629180.mp4",
+      "cfr_file": "desk-4629180-cfr.mp4",
+      "url": "https://videos.pexels.com/video-files/4629180/4629180-hd_1920_1080_25fps.mp4",
+      "source_url": "https://www.pexels.com/video/a-person-typing-on-a-laptop-and-checking-a-cellphone-4629180/",
+      "rights_status": "licensed",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "Ketut Subiyanto / Pexels",
+      "sha256": "48b831419cdce95be5cf0108fba66722e7086e9e5744ac19b8c45108aab69243",
+      "raw_duration": 10.44
+    },
+    {
+      "id": "painter-context",
+      "raw_file": "painter-context.mp4",
+      "cfr_file": "painter-context-cfr.mp4",
+      "url": "https://mybillboard.org/hearing-assets/2026-09-30-rogue-ai-agents/01-agents-cheating.mp4",
+      "source_url": "https://www.hsgac.senate.gov/subcommittees/dmdcc/hearings/rogue-ai-securing-the-homeland-against-ai-agent-attacks/",
+      "rights_status": "attributed_narrow_excerpt",
+      "attribution": "U.S. Senate HSGAC — public hearing of September 30, 2026; picture only, no commentary from secondary mirror",
+      "sha256": "d9039ae54faec2a71e4830772495800d1abfe4dd06c99e597a46fefb112788f3",
+      "raw_duration": 39.4
+    },
+    {
+      "id": "phone-4921830",
+      "raw_file": "phone-4921830.mp4",
+      "cfr_file": "phone-4921830-cfr.mp4",
+      "url": "https://videos.pexels.com/video-files/4921830/4921830-hd_1920_1080_24fps.mp4",
+      "source_url": "https://www.pexels.com/video/a-person-holding-and-using-a-smartphone-4921830/",
+      "rights_status": "licensed",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "Ketut Subiyanto / Pexels",
+      "sha256": "b9daa916f4dbbc49d6adc1cea018ed9557aa6e57cae968cdcb6f78f15a9f691d",
+      "raw_duration": 14.555
+    },
+    {
+      "id": "phone-946147",
+      "raw_file": "phone-946147.mp4",
+      "cfr_file": "phone-946147-cfr.mp4",
+      "url": "https://videos.pexels.com/video-files/946147/946147-hd_1920_1080_30fps.mp4",
+      "source_url": "https://www.pexels.com/video/close-up-of-person-using-smartphone-indoors-946147/",
+      "rights_status": "licensed",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "Carlos Arribas / Pexels",
+      "sha256": "4591ad3df616e4875dbada39cec6526724b7e47124655d7295bf0475ef4c222e",
+      "raw_duration": 22.421667
+    }
   ],
-  "placements":[
-    {"id":"19_no_robot_army","source":"desk-4629180","file":"desk-4629180-cfr.mp4","caption":"An everyday analogy, not a reconstruction","provenance":"ILLUSTRATION  /  Ketut Subiyanto · Pexels","classification":"illustration","composition":"full","preceding_source_frame":15},
-    {"id":"22_six_setup","source":"painter-context","file":"painter-context-cfr.mp4","caption":"Chris Painter / Senate testimony","provenance":"U.S. Senate · September 30, 2026 • Later hearing, not the incident","classification":"official_archive","composition":"full","preceding_source_frame":150},
-    {"id":"106_everyday_phone","source":"phone-4921830","file":"phone-4921830-cfr.mp4","caption":"How AI reaches everyday tools","provenance":"ILLUSTRATION  /  Ketut Subiyanto · Pexels","classification":"illustration","composition":"full","preceding_source_frame":58}
+  "placements": [
+    {
+      "id": "19_no_robot_army",
+      "source": "desk-4629180",
+      "file": "desk-4629180-cfr.mp4",
+      "caption": "An everyday analogy, not a reconstruction",
+      "provenance": "ILLUSTRATION  /  Ketut Subiyanto · Pexels",
+      "classification": "illustration",
+      "composition": "full",
+      "preceding_source_frame": 15
+    },
+    {
+      "id": "22_six_setup",
+      "source": "painter-context",
+      "file": "painter-context-cfr.mp4",
+      "caption": "Chris Painter / Senate testimony",
+      "provenance": "U.S. Senate · September 30, 2026 • Later hearing, not the incident",
+      "classification": "official_archive",
+      "composition": "full",
+      "preceding_source_frame": 150
+    },
+    {
+      "id": "106_everyday_phone",
+      "source": "phone-4921830",
+      "file": "phone-4921830-cfr.mp4",
+      "caption": "How AI reaches everyday tools",
+      "provenance": "ILLUSTRATION  /  Ketut Subiyanto · Pexels",
+      "classification": "illustration",
+      "composition": "full",
+      "preceding_source_frame": 58
+    }
   ]
 }
