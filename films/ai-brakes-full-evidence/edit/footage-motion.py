@@ -15,6 +15,9 @@ def build(source_root, style, placements, timestamps):
         key=row['id']; assert key not in shots and key in timestamps
         p=A/row['file'];assert p.is_file(),p
         plan=timestamps[key];assert 0<=row['preceding_source_frame']
+        start=plan['start_frame']+int(row.get('start_offset_frames',0))
+        duration=int(row.get('duration_frames',plan['end_frame_exclusive']-start))
+        assert plan['start_frame']<=start<start+duration<=plan['end_frame_exclusive'],key
         source=bpy.data.images.load(str(p),check_existing=True)
         assert source.source=='MOVIE' and source.size[0]>0
         # Prepared 30fps CFR media has frame indices synchronized with the master.
@@ -25,12 +28,12 @@ def build(source_root, style, placements, timestamps):
         e=n.new('ShaderNodeEmission');im=n.new('ShaderNodeTexImage');im.image=source
         o=n.new('ShaderNodeOutputMaterial')
         m.node_tree.links.new(im.outputs['Color'],e.inputs[0]);m.node_tree.links.new(e.outputs[0],o.inputs[0])
-        im.image_user.frame_duration=row['source_frames'];im.image_user.frame_start=plan['start_frame']+1
+        im.image_user.frame_duration=row['source_frames'];im.image_user.frame_start=start+1
         im.image_user.frame_offset=row['preceding_source_frame']
         im.image_user.use_cyclic=False; im.image_user.use_auto_refresh=True
         aspect=source.size[0]/source.size[1]
         w=max(16.03,9.03*aspect) if fullscreen else min(9.2,5.45*aspect)
-        assert row['preceding_source_frame']+plan['end_frame_exclusive']-plan['start_frame']<=row['source_frames'],key
+        assert row['preceding_source_frame']+duration<=row['source_frames'],key
         plane=Q('real original moving image',w,w/aspect,0 if fullscreen else 3.17,.23 if fullscreen else .02,.38,m,g)
         if fullscreen:
             Q('navy attribution band',16,.78,0,-4.14,.62,'deep',g)
