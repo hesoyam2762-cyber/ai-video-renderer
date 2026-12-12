@@ -1,0 +1,127 @@
+name: Two Cases Chapter 1 body review — 20 Blender ranges, not master
+on:
+  push:
+    branches: ['film/ai-brakes-full-evidence']
+    paths: ['.github/workflows/avero-two-cases-ch01-render.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  FILM: films/ai-brakes-full-evidence/edit
+  LO: 900
+  COUNT: 5376
+jobs:
+  frames:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix:
+        seg: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49030857861
+          name: two-cases-ch01-ready-assets
+          path: recovered
+      - name: Install renderer and check exact source assets
+        run: |
+          set -euo pipefail
+          if test -d recovered/assets; then mv recovered/assets assets; else mv recovered assets; fi
+          test -s assets/footage-prepared.json
+          install_tools(){
+            apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=14 -o DPkg::Lock::Timeout=25 -qq update &&
+              apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=14 -o DPkg::Lock::Timeout=25 -qq -y --no-install-recommends install blender ffmpeg
+          }
+          if ! sudo timeout --kill-after=15s 150s bash -c "$(declare -f install_tools); install_tools"; then
+            sudo dpkg --configure -a
+            sudo sed -i -E 's#https?://([a-z0-9.-]+\.)?archive\.ubuntu\.com/ubuntu#http://azure.archive.ubuntu.com/ubuntu#g' /etc/apt/sources.list.d/ubuntu.sources
+            sudo timeout --kill-after=15s 180s bash -c "$(declare -f install_tools); install_tools"
+          fi
+      - name: Blender chapter motion, exact range
+        env:
+          SEG: ${{ matrix.seg }}
+        run: |
+          set -euo pipefail
+          blender -b --threads 3 --python-exit-code 17 --python "$FILM/render-edit-chapter.py" -- render chapter01 assets assets/footage-prepared.json "$SEG" > "log-$SEG.txt" 2>&1
+          start=$((LO+COUNT*(SEG-1)/20));end=$((LO+COUNT*SEG/20));n=$((end-start))
+          test "$(jq -r '.start' frames/coverage.json)" -eq "$start"
+          test "$(jq -r '.end_exclusive' frames/coverage.json)" -eq "$end"
+          test "$(find frames -maxdepth 1 -name 'f*.jpg' | wc -l)" -eq "$n"
+          for f in $(seq "$start" $((end-1))); do test -s "$(printf 'frames/f%05d.jpg' "$f")"; done
+          ffmpeg -v error -threads 2 -framerate 30 -start_number "$start" -i frames/f%05d.jpg -frames:v "$n" -an -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g 60 "review-$SEG.mp4"
+          mv frames/coverage.json "coverage-$SEG.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: two-cases-ch01-seg-${{ matrix.seg }}
+          path: |
+            log-*.txt
+            review-*.mp4
+            coverage-*.json
+          if-no-files-found: warn
+          retention-days: 7
+  join:
+    needs: frames
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: two-cases-ch01-seg-*
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49020385834
+          name: two-cases-continuous-voice
+          path: voice
+      - name: Assemble separate internal chapter proof
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends ffmpeg; }
+          echo 'fa5f8e6327ce1caf87f218550f4dbf13c475b6e04975b00ce40d0a0e98d65bed  voice/voice.wav' | sha256sum -c
+          for i in $(seq 1 20); do
+            start=$((LO+COUNT*(i-1)/20));end=$((LO+COUNT*i/20));n=$((end-start))
+            test "$(jq -r '.start' "coverage-$i.json")" -eq "$start"
+            test "$(jq -r '.end_exclusive' "coverage-$i.json")" -eq "$end"
+            test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "review-$i.mp4")" -eq "$n"
+            printf "file 'review-%s.mp4'\n" "$i"
+          done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -ss 30 -i voice/voice.wav -t 179.2 -map 0:v -map 1:a -c:v copy -af 'aresample=48000,alimiter=limit=0.86:level=false:latency=true' -c:a aac -b:a 160k -movflags +faststart AVERO-Two-Cases-Ch01-Review.mp4
+          ffprobe -v error -show_streams -show_format -of json AVERO-Two-Cases-Ch01-Review.mp4 > probe.json
+          test "$(jq -r '.streams[] | select(.codec_type=="video") | .nb_frames' probe.json)" = "$COUNT"
+          ffmpeg -hide_banner -nostats -v info -xerror -i AVERO-Two-Cases-Ch01-Review.mp4 -vf blackdetect=d=0.12:pix_th=0.035 -f null - 2>decode.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-ch01-review
+          path: |
+            AVERO-Two-Cases-Ch01-Review.mp4
+            probe.json
+            decode.log
+          retention-days: 7
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 54
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Independent 120-second technical watchdog
+        run: |
+          set -euo pipefail
+          last=""; stale=0
+          for i in $(seq 1 25); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > jobs.json
+            v=$(jq -rc '[.jobs[]|select(.name!="monitor")|[.name,.status,.conclusion,[.steps[]?.status]]]' jobs.json)
+            if [ "$v" = "$last" ]; then stale=$((stale+1)); else stale=0; last="$v"; fi
+            jq -r '.jobs[]|select(.name!="monitor")|[.name,.status,.conclusion//"-"]|@tsv' jobs.json
+            if jq -e 'any(.jobs[]; .name!="monitor" and (.conclusion=="failure" or .conclusion=="timed_out" or .conclusion=="cancelled"))' jobs.json >/dev/null; then echo '::error::One renderer or join job failed'; exit 1; fi
+            if jq -e 'any(.jobs[]; .name=="join" and .conclusion=="success")' jobs.json >/dev/null; then exit 0; fi
+            if [ "$stale" -ge 5 ]; then echo '::warning::Job status unchanged over five polls; inspect recent frame logs'; fi
+            sleep 120
+          done
+          echo '::error::No successful assembly before watchdog deadline'; exit 1
