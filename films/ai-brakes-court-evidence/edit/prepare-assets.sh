@@ -14,5 +14,6 @@ for f in Regular Medium SemiBold; do unzip -p inputs/plex.zip "ibm-plex-sans/fon
 unzip -p inputs/plex.zip ibm-plex-sans/fonts/complete/ttf/license.txt > assets/IBM-Plex-Sans-OFL.txt
 pdftoppm -r 180 -f 1 -l 4 -png inputs/federal.pdf inputs/fed
 pdftoppm -r 180 -f 1 -l 2 -png inputs/state.pdf inputs/state
+pdftoppm -r 180 -f 61 -l 61 -png inputs/state.pdf inputs/relief
 S=$(dirname "$0")
 /usr/bin/python3 "$S/prep.py"
