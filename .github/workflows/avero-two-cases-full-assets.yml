@@ -2,7 +2,9 @@ name: Two Cases full asset and scene graph checks — not picture render
 on:
   push:
     branches: ['film/ai-brakes-full-evidence']
-    paths: ['.github/workflows/avero-two-cases-full-assets.yml']
+    paths:
+      - '.github/workflows/avero-two-cases-full-assets.yml'
+      - 'films/ai-brakes-full-evidence/edit/footage-sources-initial.json'
 permissions:
   contents: read
   actions: read
