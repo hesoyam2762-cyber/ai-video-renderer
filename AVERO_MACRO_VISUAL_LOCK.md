@@ -16,3 +16,21 @@ Use the eight approved original boards as the visual source of truth for AVERO's
 Palette intent: deep blue-black and slate, cool steel windows, amber only on the active path or edge; paper is neutral warm where evidence calls for it. No neon interface, flat vector fills, thick outlining, recurring card grid, or repeated orbit. Let real shadows, reflections and occlusions do the layering. Thin open callouts, small spaced white labels, larger restrained headings with ample breathing space.
 
 **Before full render:** view each original, check hashes and select explicit boards for each major shot. Produce at least three actual stills (object, explanation, end-state/typography); compare image-to-image at 320x180. In the shot plan say exactly where an observable reference element appears. Mark HOLD if the only inherited attributes are dark blue and orange, if the lines look like flat drawing, or if the same camera movement repeats. Full-length work retains the established live-footage requirement; a graphics-only test must be labeled as such. Review again against the same three stills after final assembly.
+
+## Combined private reference package (8 original + 5 graphic-system boards)
+
+**Canonical archive:** `AVERO-Macro-v3-Complete-References.zip` in the owner's ChatGPT Library, 19362806 bytes. SHA-256: `2cfcba181f1dd523439d07a5f5703d41a7157dee61b80c3f7bb9f4ff605f7e1c`. Resolve by this exact filename and verify the checksum; the public repository stores the manifest and production rules, not the private archive or its access link.
+
+- `01-Оригинальные-8/`: the eight original PNG boards listed above, byte-for-byte unchanged. These remain the visual source of truth for scale, surface, depth, lighting and materials.
+- `02-Оформление-5/`: the following five companion sheets for the channel's on-screen design. They extend, not replace, the original eight.
+- `03-Шрифт-и-настройки/`: unmodified static IBM Plex Sans TTFs (Regular 400, Medium 500, SemiBold 600), SIL OFL 1.1, setup notes and `macro-tokens.json` for 1920×1080.
+
+| Graphic-system board | SHA-256 | Use |
+| --- | --- | --- |
+| `AVERO-Macro-01-Type.png` | `cedb85a6969616139be0312c52371299974d829ea4749fb97bc4f1b951776cb7` | Titles, number hierarchy, labels; IBM Plex Sans only |
+| `AVERO-Macro-02-Lines.png` | `c9d03b4ec05852fe4b9c1f26c99b157c850b9b776abdbf8036c9283861537cb5` | Open corners, detail-anchored leader lines and layout grid |
+| `AVERO-Macro-03-Evidence.png` | `efb501312132360ba2ff8f171f11c127a29782be6f2c7f897fa037beb1ce5e3f` | Document attribution and status labels without obscuring evidence |
+| `AVERO-Macro-04-Data.png` | `aa2030a1c593e99b78d76dd33b2ae04e8cd7b02fec902bd4f6822905522b144d` | Maps and charts; common scales, direct labels, active-vs-baseline states |
+| `AVERO-Macro-05-Motion-Cover.png` | `020fe6419fc3fe0d3d574038ca949e051f8e7a7cf5295c68e01a347f99a36cad` | Object-led match and mask transitions, palette and thumbnail composition |
+
+**For each new film and test:** open this combined package before designing shots. Review both sets; record the original Macro board and the applicable graphic-system sheet for the chosen shot/overlay. For titles, callouts, sources and authored data labels, use the packaged IBM Plex Sans weights: SemiBold for primary headings and figures, Medium for callouts/dates, Regular for explanatory text. Use open corners and object-anchored callouts only when they help the viewer; keep the alignment grid hidden unless it conveys information. Keep amber for the active state. Verify legibility at 320×180 and preserve evidence in documentary scenes. Do not copy illustrative numbers, routes or channel-art examples as evidence. The existing `Before full render` gate above and the long-form editorial film references still apply.
