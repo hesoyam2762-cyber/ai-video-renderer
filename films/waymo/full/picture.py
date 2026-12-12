@@ -89,6 +89,24 @@ def media_scene(x):
  ln=open_rule(small,1.53,small+maxw*.51,1.37,z=.045)
  fnt(evidence(x),x=small,y=-2.69,z=.12,sz=.32,maxw=maxw)
  return {'underline':ln,'pose':1}
+def factual_cues(x,ctx):
+ # Only reveal exact additional facts on their related aligned speech.
+ f=x.get('family','').replace('_','-')
+ specific={
+  'location-landmark': [(35.20,'AUSTIN, TEXAS',-6.92,1.52),(36.42,'JAN 12, 2026',-6.92,.98)],
+  'vehicle-evidence-detail': [(40.98,'RED LIGHTS',-6.92,2.24),(42.38,'STOP ARMS EXTENDED',-6.92,1.60)],
+  'official-map-reveal': [(74.74,'SIX VEHICLES PASSED',-6.92,2.35),(77.82,'NO CRASH REPORTED',-6.92,1.80)]
+ }
+ if f not in specific:return
+ ctx['time_text']=[]
+ for at,msg,px,py in specific[f]:
+  at=min(x['end']-14,max(x['lo']+4,round(at*30)))
+  # Dark-backed open top margin outside document for the map; no lettering over white evidence.
+  if f=='official-map-reveal':
+   py=3.10 if msg.startswith('SIX') else -3.58
+  if f=='vehicle-evidence-detail':py=3.21 if msg.startswith('RED') else -3.47
+  obj=tline(msg,px,py,.59,.56,13.8)
+  ctx['time_text'].append((obj,at))
 def carset(x,y):return [o for o,base in car(x,y)]
 def follow(objs,start,shift):return [(o,o.location.copy(),Vector(shift)) for o in objs]
 def roadbase(y=0):
@@ -104,6 +122,7 @@ def micrograph(x,name):
  exact=f.replace('_','-')
  if exact in {'physical-line-of-sight','retained-state-mechanism','decision-state-cutaway','everyday-mechanism'}:
   c['pose']=2 if 'everyday' not in exact else 0
+  if exact=='decision-state-cutaway':c['pose']=6
   if exact=='everyday-mechanism':
    box('Elevator floor',0,-2.16,-.16,16,2.1,.19,graphite)
    left=box('Elevator left jamb',-1.6,.37,.09,.38,4.0,.38,shell,.102)
@@ -123,7 +142,18 @@ def micrograph(x,name):
    disk('Latched physical stop state remains',-3.63,-1.65,.20,.205,.07,orange)
    fnt('SIGHTLINE',x=.32,y=-2.69,z=.18,sz=.37)
    fnt('STOP STATE',x=-5.15,y=-2.69,z=.19,sz=.37)
- elif exact in {'two-source-count-comparison','two-evidence-tracks','responsibility-separation','signal-conflict-closeup','three-link-causal-contrast','two-focal-planes'}:
+ elif exact=='three-link-causal-contrast':
+  c['pose']=4
+  roadbase(-.41)
+  carset(-4.84,-1.2)
+  box('Brushed reply token',.30,.16,.12,2.61,1.33,.25,graphite,.16)
+  modelnode(4.69,.13,.16,.68)
+  c['time_text']=[(cue_text('NO',x=-.16,y=-.06,z=.29,sz=.77,fit=2.),x['cue_frame'])]
+  fnt('INITIAL STOP',x=-5.84,y=-2.56,sz=.40)
+  fnt('WRONG REPLY',x=-1.05,y=-2.56,sz=.40)
+  fnt('PASSED WHILE ACTIVE',x=2.91,y=-2.56,sz=.40)
+  reveal(path('Vehicle action is independent of advice',[(-1.54,-1.2,.09),(1.60,-1.2,.11),(4.77,-1.19,.12)],orange,.037))
+ elif exact in {'two-source-count-comparison','two-evidence-tracks','responsibility-separation','signal-conflict-closeup','two-focal-planes'}:
   c['pose']=3
   caption={
    'two-source-count-comparison':('26E087 / 4,488','26E086 / 4,488','POTENTIALLY AFFECTED SYSTEMS'),
@@ -275,6 +305,7 @@ def pose(mode):
  elif mode==3:look((-.22,-4.6,20),(-.22,.10,0),16.1)
  elif mode==4:look((.40,-3.9,19),(.40,.01,0),16.2)
  elif mode==5:look((.34,-13.1,18),(0,.81,.41),17.0)
+ elif mode==6:look((-1.62,-6.8,19),(-1.62,.31,.16),13.1)
  else:look((0,0,20),(0,0,0),16)
 active=None;ctx={};previous=None
 for frame in ([[sh['cue_frame']+4 for sh in shots] [i] for i in range(len(shots)) if i%5==1 or shots[i]['kind']=='motion'] if len(a)>3 else range(lo,hi)):
@@ -283,7 +314,9 @@ for frame in ([[sh['cue_frame']+4 for sh in shots] [i] for i in range(len(shots)
   for ob in per:bpy.data.objects.remove(ob,do_unlink=True)
   per=[];previous=None;ctx=media_scene(x) if x['kind']!='motion' else micrograph(x,x.get('family'));active=x['id']
   pose(ctx['pose'])
+  if x['kind']!='motion':factual_cues(x,ctx)
  cut=x['cue_frame']; width=min(max(13,(x['end']-cut)//3),50); u=smooth((frame-cut)/width)
+ for ob,at in ctx.get('time_text',[]):ob.hide_render=frame<at
  for ob,beg,end in ctx.get('reveal',[]):ob.data.bevel_factor_end=beg+(end-beg)*u
  for ob,origin,delta in ctx.get('actors',[]):ob.location=origin+delta*u
  for ob,l,h,rev in ctx.get('hidden',[]):ob.hide_render=l<u<h
