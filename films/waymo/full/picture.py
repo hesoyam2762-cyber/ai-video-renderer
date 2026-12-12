@@ -52,15 +52,28 @@ def evidence(x):
  if 'markey.senate.gov' in raw:return 'U.S. SENATE / SOURCE EXHIBIT'
  if label:return str(label)[:75]
  return 'SOURCE IMAGE / CREDITED' if x.get('exact') else 'ILLUSTRATIVE SOURCE IMAGE'
-def media_scene(x):
+def media_scene(x,frame):
  cap=x['caption']; ident=x['id']; family=x.get('family','')
  if x['kind']=='video':
-  t=tex('Full-bleed real footage',0,0,-.17,16.05,9.028)
-  edge_grade(t)
+  first=root/'seq'/x['id']/f"{frame-x['lo']:04}.jpg"
+  im=bpy.data.images.load(str(first),check_existing=True);aspect=photo_ratios(im)
   alt=bool(x.get('exact') or x.get('exact_location'))
-  fnt(x.get('credit_screen') or ('ARCHIVE / CREDITED FOOTAGE' if alt else 'ILLUSTRATIVE FOOTAGE'),y=-3.94,sz=.275)
-  label=cue_text(cap,y=3.48,z=.06,sz=.48,fit=13.6)
-  ln=open_rule(-6.91,3.33,-5.37,3.31,z=.07)
+  credit=x.get('credit_screen') or ('ARCHIVE / CREDITED FOOTAGE' if alt else 'ILLUSTRATIVE FOOTAGE')
+  if aspect<1.38:
+   # Preserve vertical dashboard and steering evidence: do not crop out the driver seat.
+   vx=-3.50; vh=8.50; vw=vh*aspect
+   t=tex('Uncropped real archive excerpt',vx,.01,-.16,vw,vh)
+   box('Cut aluminium backing with milled singular side edge',vx,.01,-.27,vw+.19,vh+.19,.15,graphite,.098)
+   fnt(credit,x=.26,y=-3.25,sz=.29,maxw=7)
+   label=cue_text(cap,x=.26,y=.60,z=.21,sz=.74,fit=7.1)
+   ln=open_rule(.26,.26,2.1,.19,z=.17)
+  else:
+   k=min(1.,(16/9)/aspect);l=min(1.,aspect/(16/9))
+   uv=((1-k)/2,(1+k)/2,(1-l)/2,(1+l)/2)
+   t=tex('Full-bleed real landscape footage',0,0,-.17,16.05,9.028,uv);edge_grade(t)
+   fnt(credit,y=-3.94,sz=.29)
+   label=cue_text(cap,y=3.48,z=.06,sz=.48,fit=13.6)
+   ln=open_rule(-6.91,3.33,-5.37,3.31,z=.07)
   return {'tex':t,'underline':ln,'label':label,'pose':0}
  fn=root/'assets'/(ident+'.jpg')
  probe=bpy.data.images.load(str(fn),check_existing=True); aspect=photo_ratios(probe)
@@ -312,7 +325,7 @@ for frame in ([[sh['cue_frame']+4 for sh in shots] [i] for i in range(len(shots)
  j=bisect.bisect_right(bounds,frame)-1;x=shots[j]
  if x['id']!=active:
   for ob in per:bpy.data.objects.remove(ob,do_unlink=True)
-  per=[];previous=None;ctx=media_scene(x) if x['kind']!='motion' else micrograph(x,x.get('family'));active=x['id']
+  per=[];previous=None;ctx=media_scene(x,frame) if x['kind']!='motion' else micrograph(x,x.get('family'));active=x['id']
   pose(ctx['pose'])
   if x['kind']!='motion':factual_cues(x,ctx)
  cut=x['cue_frame']; width=min(max(13,(x['end']-cut)//3),50); u=smooth((frame-cut)/width)

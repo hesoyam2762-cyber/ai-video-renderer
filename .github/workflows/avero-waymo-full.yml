@@ -55,6 +55,12 @@ jobs:
           cp "$EDIT/qa-audio.md" work/qa-audio.md
           echo "n=$(jq -er .frame_count work/full-timeline.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: waymo-full-source-audit
+          path: work/media-audit.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
         with:
           name: waymo-full-picture-setup
           path: |
