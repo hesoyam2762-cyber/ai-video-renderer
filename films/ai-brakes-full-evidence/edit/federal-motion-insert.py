@@ -41,6 +41,6 @@ def build(source_root, style):
         # The papers stay in place; a single amber status cue changes once.
         for i,k in enumerate(marks):
             k.hide_render=p<.13
-            k.scale.y=max(.001,min(1,(p-.13)*5))
+            k.scale.x=max(.001,min(1,(p-.13)*5))
     select(False,0)
     return select
