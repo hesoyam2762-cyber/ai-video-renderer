@@ -1,6 +1,7 @@
 # AVERO production standard: visuals, audio and sync
 
 ## Visual decisions that do not depend on which assistant is editing
+The required current visual baseline is [AVERO Macro v3 reference lock](AVERO_MACRO_VISUAL_LOCK.md). Apply its image-to-image pre-render gate to every release and test.
 
 - Choose a fresh technology/AI story, verify against the channel when access is available, source the actual examples, and use English narration, labels and packaging. Aim at 2,400–2,800 spoken words for a long episode, not a fixed runtime. Google Gemini / Algenib at natural speed. Do not stretch voice or picture to fake the target duration.
 - Plan each visual around the **spoken claim**, not a keyword match. Show precisely the action, object or evidence when the narrator mentions it. For "on the left / on the right", show both labeled examples throughout the comparison; for "the brush touches", show the contact on the actual word. A random laptop, generic stock, or a motion template does not count as evidence. Label generated examples, own simulations and reconstructions honestly; never pass them off as experimental footage.
