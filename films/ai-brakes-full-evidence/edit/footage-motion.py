@@ -3,6 +3,7 @@ Stock analogues remain marked, and actual cut intervals are verified from the ma
 """
 from pathlib import Path
 import math
+import textwrap
 import bpy
 
 def build(source_root, style, placements, timestamps):
@@ -43,7 +44,13 @@ def build(source_root, style, placements, timestamps):
                 T(row['caption'],-7.12,3.98,.275,'white',g,f='m')
         else:
             T(row['classification'].upper(),-7.12,3.52,.23,'edge',g)
-            T(row['caption'],-7.12,2.38,.54,'white',g,f='s')
+            # Keep documentary callouts to the left of the moving source plate.
+            # The film starts near x=-1.43; this gives a genuine gutter at phone size.
+            lines=textwrap.fill(row['caption'],width=20,break_long_words=False,break_on_hyphens=False)
+            caption=T(lines,-7.12,2.38,.49,'white',g,f='s')
+            bpy.context.view_layer.update()
+            if caption.dimensions.x>5.28:
+                caption.data.size*=5.28/caption.dimensions.x
             T(row['provenance'],.03,-3.38,.245,'paper',g,f='r')
             L(-7.12,-.71,-4.38,-.71,g,'amber',.022)
         if row['classification']=='illustration':
