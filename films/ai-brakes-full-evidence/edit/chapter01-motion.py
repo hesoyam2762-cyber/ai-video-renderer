@@ -7,7 +7,7 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
-def build(asset_root, *, allow_preview_source_stubs=False):
+def build(asset_root, *, allow_preview_source_stubs=False, return_style=False):
  A=Path(asset_root)
  C={'deep':'07101B','slate':'273D51','edge':'7795AC','paper':'C6B9A5','ink':'192839','white':'F1F4F6','amber':'FFB16A'}
  def chan(n):
@@ -162,4 +162,4 @@ def build(asset_root, *, allow_preview_source_stubs=False):
    if code=='29_anthropic_statement':corp.location.x=mix(7.7,4.76,q)
    else:corp.location.x=4.76
   return sc is not None
- return choose
+ return (choose, {'group':group,'quad':quad,'type':type,'rule':rule,'base':base}) if return_style else choose
