@@ -14,4 +14,5 @@ for row in cfg['sources']:
     stream=json.loads(payload)['streams'][0];assert stream['avg_frame_rate']=='30/1'
     counts[row['id']]=int(stream['nb_frames'])
 for row in cfg['placements']:row['source_frames']=counts[row['source']]
+cfg['counts']=counts
 output.write_text(json.dumps(cfg,indent=2,ensure_ascii=False)+'\n')
