@@ -1,0 +1,164 @@
+[
+  {
+    "start": 287.78,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Wicker_Park_intersection_changes.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Wicker_Park_intersection_changes.webm | Steven Vance, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/; excerpt, Chicago, 2017",
+    "caption": "Another stop • Illustrative footage",
+    "visual": "Angle down to real paint and crossing cars; no suggestion of being the crash site. Preserve street geometry; let cross traffic slide through signal axis. At “filing” cut off traffic sound, carry white paint direction into the page.",
+    "family": "aerial_intersection"
+  },
+  {
+    "start": 293.48,
+    "kind": "still",
+    "image_or_clip": "https://images.pexels.com/photos/20059245/pexels-photo-20059245.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/police-officer-directing-traffic-on-a-busy-road-20059245/ | Nothing Ahead; photo unrelated to incident; Pexels License https://www.pexels.com/license/",
+    "caption": "Manual traffic control • Illustrative photo",
+    "visual": "First crop to legitimate controller at street height with surrounding vehicles for context. At 294.68 shift focus to raised hand or readable gesture (do not draw a gesture not actually present); stay on full stop without inventing motion. Finish with same road axis for next diagram.",
+    "family": "human_gesture_photograph"
+  },
+  {
+    "start": 299.3,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=3 | AVERO original Blender illustration based on public filing; not source footage or internal software model.",
+    "caption": "Illustration • Cross traffic hides officer",
+    "visual": "Behind roof sensor see brushed steel observer, far officer upright beside stop-line and copper stop cue. At 300.10 large cold-metal cross vehicle literally masks officer and cue via depth/foreground; no glows through body. Hold white lane marks, lift camera on 302.32 to expose actual registration mask, not a sensor reconstruction. At 304.48 only intersect two route endpoints with copper contact and freeze; exact paths are not known. No reconstructed crash imagery.",
+    "family": "physical_line_of_sight"
+  },
+  {
+    "start": 307.58,
+    "kind": "still",
+    "image_or_clip": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=1",
+    "source": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf | Waymo LLC, Part 573 filing publicly hosted by U.S. DOT/NHTSA; official regulatory record, short factual extracts only.",
+    "caption": "26E087 • Stop command did not persist",
+    "visual": "Crop actual Defect / Noncompliance Description area with header identifier retained as a short external source line. Rake a narrow copper underline onto the relevant clause at “stop registering” 310.84; do not make a mock NHTSA document or magnify tiny boilerplate.",
+    "family": "primary_defect_detail"
+  },
+  {
+    "start": 314.58,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/7/70/Street_traffic.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Street_traffic.webm | YouTube Editor, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/; excerpt, San Francisco, 2011",
+    "caption": "Out of view is not a new instruction",
+    "visual": "Normal street motion as a palate cleanse, street-level and vehicles passing foreground; no external graphic claims, observed ordinary visibility only. End on vehicle edge to match elevator-door edge.",
+    "family": "street_scale_insert"
+  },
+  {
+    "start": 318.52,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=1 | AVERO original Blender illustration based on public filing; not source footage or internal software model.",
+    "caption": "Hold request ≠ person in view",
+    "visual": "A front-view brushed-metal elevator jamb and separate taupe concrete pillar, person token presses/gestures near door. Occupants initially visible; pillar physically hides caller on 320.48–321.10, while independent copper “HOLD” indicator at the jamb stays solid on “hasn’t expired”. Silhouette/two rails and one real vertical occlusion, no floating title-card frame.",
+    "family": "everyday_mechanism"
+  },
+  {
+    "start": 323.88,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/9/90/Malfunctioning_Elevator.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Malfunctioning_Elevator.webm | Antti Makkonen / Sounds of Changes / Finnish Labour Museum Werstas, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/; video excerpt, muted",
+    "caption": "Elevator analogy",
+    "visual": "Use a visually interesting tight lift-door segment, ideally actual moving seam verified from source; never add a fake visible printer onto the footage or use the real recorded alarm. Let the printer joke land over a small pause, not gag graphics. Metal edge carries across the cut.",
+    "family": "elevator_live_detail"
+  },
+  {
+    "start": 330.02,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=3 | AVERO original Blender illustration based on public filing; not source footage or internal software model.",
+    "caption": "Keep the stop instruction",
+    "visual": "Return close to the same officer/vehicle geometry as earlier, 3/4 road-level. As passing body covers line of sight on “losing sight” 333.32, short visible copper line to officer disappears, but physical copper hold indicator on vehicle stays; wheels do not move. This is a conceptual memory visualization, not a real Waymo interface or remote steering.",
+    "family": "retained_state_mechanism"
+  },
+  {
+    "start": 338.0,
+    "kind": "still",
+    "image_or_clip": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=3",
+    "source": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf | Waymo LLC, Part 573 filing publicly hosted by U.S. DOT/NHTSA; official regulatory record, short factual extracts only.",
+    "caption": "26E087 • Software rollout: Sep 17–Nov 6",
+    "visual": "Use actual filing chronology and remedy paragraph. Place a flush date strip in margin next to typography (not over source). Trace 17 Sep→6 Nov in subdued copper on narration, then reveal Nov filing to the right as a separate later date. Visual headline can say “Software rollout before filing.”",
+    "family": "primary_remedy_date"
+  },
+  {
+    "start": 344.78,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=3 | AVERO original Blender illustration based on public filing; not source footage or internal software model.",
+    "caption": "The gesture stays active",
+    "visual": "Show camera-facing cold metal sensing aperture turning away from thin human cue. Layer actual depth between sensor and planned-path module; cue disappears only on optical plane while already-latched hold remains on decision plane. A tiny cautious hold-status word suffices; no network arrows and no claims about implementation.",
+    "family": "decision_state_cutaway"
+  },
+  {
+    "start": 351.72,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/db/Inside_Waymo%2C_DTLA%2C_Jan_2026.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Inside_Waymo,_DTLA,_Jan_2026.webm | Alexis Doine, CC0 https://creativecommons.org/publicdomain/zero/1.0/; unrelated Jan 2026 Los Angeles ride",
+    "caption": "Waymo cabin • Illustrative footage",
+    "visual": "Use a distinct later crop/time from approved opening, preserve driver seat and wheel rather than enlarging portrait bars. The footage is a genuine Waymo ride, does not demonstrate the remedy, and has no direct evidence of remote steering. Mute source or use indistinct wheel ambience only.",
+    "family": "real_vehicle_interior"
+  },
+  {
+    "start": 357.24,
+    "kind": "still",
+    "image_or_clip": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=4",
+    "source": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf | Waymo LLC, Part 573 filing publicly hosted by U.S. DOT/NHTSA; official regulatory record, short factual extracts only.",
+    "caption": "26E087 • Remedy already applied",
+    "visual": "Cropped original recall-schedule paragraph; reveal only the disposition already expressed in the filing, with the update dates still readable. Let a source-edge wipe deliver the next street view; no implied dealership recall.",
+    "family": "primary_remedy_disposition"
+  },
+  {
+    "start": 363.7,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Wicker_Park_intersection_changes.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Wicker_Park_intersection_changes.webm | Steven Vance, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/; excerpt, Chicago, 2017",
+    "caption": "Would the rule hold next time?",
+    "visual": "Different source position than first: tighter high angle on crossing paths, prioritize a moving vehicle occluding roadway if actually available; do not fake a person or claim crash location. A clean motion direction sets the next work-zone view.",
+    "family": "intersection_retest_question"
+  },
+  {
+    "start": 369.6,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/9/90/Jane_M._Byrne_Interchange_Traffic.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Jane_M._Byrne_Interchange_Traffic.webm | Sea Cow, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/; unaltered visual excerpt, Chicago 2022; retain asset licensing",
+    "caption": "Separate recall • Closed freeway lanes",
+    "visual": "Foreground/beneath ramp geometry and cars going to different lanes; do not invent highway cones if absent. Make original clip an unaltered excerpt where possible and put labels in adjacent neutral space, not evidence footage of closed-lane entry. The document takes over before illustrative lanes become ambiguous.",
+    "family": "freeway_context"
+  },
+  {
+    "start": 372.72,
+    "kind": "still",
+    "image_or_clip": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf#page=1",
+    "source": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf | Waymo LLC, Part 573 filing publicly hosted by U.S. DOT/NHTSA; official regulatory record, short factual extracts only.",
+    "caption": "4,488 potentially affected driving systems",
+    "visual": "Isolate actual Population block and right-side field. Enter large 4,488 alongside rather than replace document; baseline underneath reads “Potentially affected systems”. Mark on 374.40, and maintain values through “not a count”; no car icons or impossible physical count.",
+    "family": "primary_population_detail"
+  },
+  {
+    "start": 382.68,
+    "kind": "still",
+    "image_or_clip": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf#page=3",
+    "source": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf | Waymo LLC, Part 573 filing publicly hosted by U.S. DOT/NHTSA; official regulatory record, short factual extracts only.",
+    "caption": "Reported events: no collisions or injuries",
+    "visual": "Crop anchored to event results and chronology, use one copper underline under absence of collision/injury timed to 387.94. Header remains visibly 26E086, not 26E087; no extrapolation outside described events.",
+    "family": "primary_event_outcome"
+  },
+  {
+    "start": 389.44,
+    "kind": "video",
+    "image_or_clip": "https://videos.pexels.com/video-files/14359967/14359967-hd_1920_1080_30fps.mp4",
+    "source": "https://www.pexels.com/video/14359967/ | Pexels License https://www.pexels.com/license/; highway clip used in approved opening; unrelated to the listed events.",
+    "caption": "26E086 • Operating limits from Nov 11",
+    "visual": "White lane lines remain visible on actual freeway. Carry forward two rails to category graphic; label from official report Nov 11 interim restrictions, not a completed final software fix. No path overlay implying real cars are Waymos. If selected crop repeats opening composition, exchange with different roadwork footage only after inspecting download.",
+    "family": "operative_scope_freeway_plate"
+  },
+  {
+    "start": 396.96,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=1 | AVERO original Blender illustration based on public filing; not source footage or internal software model.; https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf#page=1",
+    "caption": "Two filings. Do not add the counts.",
+    "visual": "Two etched metal document headers slide in from opposite edges, 26E087 and 26E086. Each carries its source count label, both point inward toward the concept “potentially affected systems” without claiming independently confirmed exact VIN-level overlap. On “Adding” 400.66 a plus sign briefly projects and physically retracts under middle spine before a sum ever appears; keep 4,488 on both labels, never 8,976. Hard cut on 407.40 to the wider exceptional-road chapter.",
+    "family": "two_source_count_comparison"
+  }
+]

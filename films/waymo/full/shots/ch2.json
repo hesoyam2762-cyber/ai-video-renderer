@@ -1,0 +1,209 @@
+[
+  {
+    "start": 142.78,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/db/Inside_Waymo%2C_DTLA%2C_Jan_2026.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Inside_Waymo,_DTLA,_Jan_2026.webm | Alexis Doine / CC0 1.0; edited, muted",
+    "caption": "Swiss Re · December 10, 2026",
+    "visual": "Clip 0:00–0:06.50. Actual January 2026 DTLA cabin, keep vertical full height on left and use original cold-machined reflected light outside clip, not mirrored fill. At 'published' project date on right; carry the circular cabin highlight across cut as mileage aperture. Footage context only.",
+    "family": "interior-pass"
+  },
+  {
+    "start": 149.28,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "https://www.swissre.com/reinsurance/insights/waymo-safety.html | AVERO original Blender graphic",
+    "caption": "220.7M fully autonomous miles",
+    "visual": "A fixed overhead camera watches a polished mileage drum roll into 220.7M on 'miles'; counter exits left while its copper circumference stays readable in next shot. Jan 2019–Mar 2026 appears as low-priority source strip, not a population-wide total.",
+    "family": "odometer"
+  },
+  {
+    "start": 153.28,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "https://www.swissre.com/reinsurance/insights/waymo-safety.html | AVERO original Blender graphic",
+    "caption": "Five U.S. metro areas",
+    "visual": "A geography-correct unboxed USA silhouette receives five copper stamps timed to the spoken city names: Atlanta, Austin, Los Angeles, Phoenix, San Francisco Bay Area. Mark metro anchors only, not service polygons or equal mileage per city.",
+    "family": "locator"
+  },
+  {
+    "start": 158.84,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Waymo_Self-Driving_Car_%2854983869212%29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Waymo_Self-Driving_Car_(54983869212).jpg | Ajay Suresh / CC BY 4.0; crop",
+    "caption": "Study period: Jan 2019–Mar 2026",
+    "visual": "Original Austin photo; baseline etched in foreground stage, highlight sweeps to March when spoken. Credit photo with small 'Austin · context photo'; no claim these miles are from this pictured car.",
+    "family": "real-fleet-exhibit"
+  },
+  {
+    "start": 164.22,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "https://www.swissre.com/reinsurance/insights/waymo-safety.html | AVERO original Blender graphic",
+    "caption": "95.2% fewer bodily injury liability claims per mile",
+    "visual": "Begin with same-ZIP overall human benchmark, unboxed. Two straight tracks, index 100 vs 4.8, not counts. Finish the 95.2% number by 'fewer' and keep full metric, unit and comparator large through cut; don't label all injuries or crashes.",
+    "family": "rate-gauge"
+  },
+  {
+    "start": 173.36,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/4/40/Waymo_Jaguar_I-Pace_-_Front_Quarter_View_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_-_Front_Quarter_View_01.jpg | 9yz / CC BY 4.0; crop",
+    "caption": "Property-damage liability claim rate: 93.7% lower",
+    "visual": "Real Bay Area Waymo photograph as contextual backdrop. Preserve shared scale logic from gauge using a separate property-damage baseline (index 100 vs 6.3). No implication that the pictured vehicle incurred a claim.",
+    "family": "benchmark-photo"
+  },
+  {
+    "start": 176.94,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Waymo_Jaguar_I-Pace_-_Front_Quarter_View_02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_-_Front_Quarter_View_02.jpg | 9yz / CC BY 4.0; crop",
+    "caption": "Read the metric",
+    "visual": "The authentic red-light photo holds steady. Highlight only 'third-party', 'liability claim' and 'per mile' from original unboxed typesetting; photo doesn't depict an incident. Copper point from 'per mile' becomes the pivot in next shot.",
+    "family": "typography-under-a-lens"
+  },
+  {
+    "start": 180.56,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "https://www.swissre.com/reinsurance/insights/waymo-safety.html | AVERO original Blender graphic",
+    "caption": "An injury ≠ a liability claim",
+    "visual": "Cut to tactile, fixed camera. One matte event marker and one polished filed-claim marker pivot independently; reveal not-equal on 'not'. Conceptual distinction, not a schematic of insurer acceptance or an empirical 1:1 conversion.",
+    "family": "classification-interlock"
+  },
+  {
+    "start": 185.4,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/7/70/Street_traffic.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Street_traffic.webm | YouTube Editor / CC BY 3.0; extract, muted",
+    "caption": "Third-party auto liability claims",
+    "visual": "Archival SF street traffic 0:01–0:07.18. Tiny copper meter stays in foreground interface layer; no individual road user is tagged as liable or plotted as a dataset member. On-screen 'Archival traffic · illustration'.",
+    "family": "street-observation"
+  },
+  {
+    "start": 191.82,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/7/70/Street_traffic.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Street_traffic.webm | YouTube Editor / CC BY 3.0; extract, muted",
+    "caption": "Not a log of every near miss",
+    "visual": "Use 0:18–0:24.74 of the street scene, not the earlier excerpt, fixed lower crop; use narration to convey hypotheticals, no implied accident and no claimed exact footage. A cursor pauses behind foreground curb, not tracking a child.",
+    "family": "curb-observation"
+  },
+  {
+    "start": 198.56,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "https://www.swissre.com/reinsurance/insights/waymo-safety.html | AVERO original Blender graphic",
+    "caption": "Claims frequency vs. a specific maneuver",
+    "visual": "One copper bead runs along an aggregate grooved track; a separate macro aperture isolates one crossing. Keep both in view in distinct depths, no numeric claim about how often near misses happen.",
+    "family": "two-focal-planes"
+  },
+  {
+    "start": 205.38,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/2/28/Traffic_at_dusk_%28time_lapse%29.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Traffic_at_dusk_(time_lapse).webm | YouTube Editor / CC BY 3.0; extract, muted",
+    "caption": "A stronger benchmark than old cars alone",
+    "visual": "Archive Route 101 dusk time-lapse 0:00–0:07.60; mute. Locked wide, tail lights motivate transition to ADAS; no vehicle identified as 2020+ or equipped based on imagery. Caption archival illustration.",
+    "family": "highway-context"
+  },
+  {
+    "start": 212.98,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "https://www.swissre.com/reinsurance/insights/waymo-safety.html | AVERO original Blender graphic",
+    "caption": "2020+ vehicles with driver assistance",
+    "visual": "Side-lit macro cohort dial indexes 2020+ ADAS as one comparison, not absence of humans. Swiss Re reports Waymo's reduction remained >90% in the tougher cohorts; keep specificity as 'claim-rate comparisons' and no autonomy equivalence.",
+    "family": "cohort-dial"
+  },
+  {
+    "start": 218.22,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/db/Inside_Waymo%2C_DTLA%2C_Jan_2026.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Inside_Waymo,_DTLA,_Jan_2026.webm | Alexis Doine / CC0 1.0; edited, muted",
+    "caption": "One clip is not an exposure study",
+    "visual": "Use 0:04.0–0:10.70 from official Commons cabin clip; first 2.5 seconds are a different full-height tight crop from opening, 0:06.5 onward is unused footage. A narrow edge of footage is framed by existing metric aperture. Ordinary ride, not a malfunction.",
+    "family": "clip-vs-exposure"
+  },
+  {
+    "start": 224.92,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Waymo_Jaguar_I-Pace_-_Side_View_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_-_Side_View_01.jpg | 9yz / CC BY 4.0; crop",
+    "caption": "The result does not mean “anywhere”",
+    "visual": "Authentic side portrait; smoothly track focus toward visible roof hardware, fixed horizon. Copper stroke runs across physical mount then stops at body seam. No false sensor field or guessed capability.",
+    "family": "sensor-material-closeup"
+  },
+  {
+    "start": 232.04,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "https://www.swissre.com/reinsurance/insights/waymo-safety.html | AVERO original Blender graphic",
+    "caption": "Same ZIP code ≠ same trip",
+    "visual": "A single anonymous invented ZIP outline keys both route traces; warm pulse runs one while the other turns down a different street. Explicit 'schematic, not an actual service map'; avoid portraying zip matching as exact route or weather control.",
+    "family": "geographic-comparison"
+  },
+  {
+    "start": 239.26,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/e/e1/City_street_time_lapse.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:City_street_time_lapse.webm | YouTube Editor / CC BY 3.0; extract, muted",
+    "caption": "Same streets, different hours and traffic",
+    "visual": "SF historic city footage 0:02–0:09.10 time-lapse. Type stays outside image center; one copper lane trace seated in road plane, occluded by live objects where feasible. Context, not study footage, not literal matched trajectories.",
+    "family": "time-of-day-observation"
+  },
+  {
+    "start": 246.78,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/2/28/Traffic_at_dusk_%28time_lapse%29.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Traffic_at_dusk_(time_lapse).webm | YouTube Editor / CC BY 3.0; extract, muted",
+    "caption": "Defined service areas and conditions",
+    "visual": "Route 101 archival traffic 0:11.0–0:17.3, a visibly distinct excerpt; no real Waymo operational boundaries inferred from this highway. A cool patch placed on the road fades at a soft edge without clipping any moving vehicles; schematic overlay labelled.",
+    "family": "ambient-operating-context"
+  },
+  {
+    "start": 253.18,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Waymo_Jaguar_I-Pace_in_San_Francisco_January_2026.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_in_San_Francisco_January_2026.jpg | 4300streetcar / CC BY 4.0; crop",
+    "caption": "New service area, new evidence",
+    "visual": "Real Embarcadero January Waymo photo with visible roadway. On 'new evidence' replace the conceptual location pin with a small physical measurement tick and hold. Photo is SF context, not a new city launch or incident.",
+    "family": "documentation-detail"
+  },
+  {
+    "start": 258.26,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "https://www.swissre.com/reinsurance/insights/waymo-safety.html | https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf | https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf",
+    "caption": "Study ends in March 2026",
+    "visual": "A metal timing rule extends horizontally; copper data span ends on March, then two later event notches appear beyond it on 'happened later'. Regulatory sources separate from data; no implication that every episode in the November filings fell beyond this cutoff.",
+    "family": "date-rail"
+  },
+  {
+    "start": 267.62,
+    "kind": "still",
+    "image_or_clip": "https://www.ntsb.gov/investigations/PublishingImages/HWY26FH007-diagram%20image.png",
+    "source": "https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx | NTSB official preliminary case diagram; U.S. federal government work unless separately credited",
+    "caption": "January school-bus encounter · no crash",
+    "visual": "Use actual white-background NTSB case diagram, full legibility and figure attribution; dark machined outer edges only. Keep January span marker from previous rail and time 'no crash' when spoken; no implication such a non-crash entered insurance data.",
+    "family": "official-incident-document"
+  },
+  {
+    "start": 273.36,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/7/70/Street_traffic.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Street_traffic.webm | YouTube Editor / CC BY 3.0; extract, muted",
+    "caption": "Two questions, not one contradiction",
+    "visual": "Use fresh 0:26–0:33.20. Street motion remains on foreground plane while thin claim-frequency rail stays in the margin; carry rail unchanged through next edit. Archival street scene, not case or evidence of fault.",
+    "family": "right-of-way-observation"
+  },
+  {
+    "start": 280.56,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/e/e1/City_street_time_lapse.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:City_street_time_lapse.webm | YouTube Editor / CC BY 3.0; extract, muted",
+    "caption": "What did the car do right here?",
+    "visual": "Cut to distinct archive time-lapse excerpt 0:12–0:19.22. Follow one visible lane trajectory, with no safety judgment about the footage. The copper claim-frequency rail and the wide street remain simultaneously legible; at 'other' clear type but leave pin as handoff into next chapter.",
+    "family": "individual-vs-aggregate"
+  }
+]

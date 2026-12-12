@@ -1,0 +1,212 @@
+[
+  {
+    "start": 648.48,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "AVERO original Blender explanatory geometry; not incident footage or company telemetry.",
+    "caption": "Try a small experiment",
+    "visual": "Full-width physical headline slip lies partly over a long brushed-titanium timeline. A copper thumbnail catches the paper edge only on “experiment”; the paper lifts enough to reveal two openings, no fake post, avatar, comments, or invented headline. Hard cut through underlying matte texture toward the source, not a generic card dashboard.",
+    "family": "reader-peeling-headline",
+    "cue_word_index": 2034
+  },
+  {
+    "start": 652.24,
+    "kind": "still",
+    "image_or_clip": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf#page=1",
+    "source": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf | Waymo LLC Part 573 report, public NHTSA filing; short factual extract, no invented text",
+    "caption": "What was counted, and where?",
+    "visual": "On the example statistic, hold the literal official filing as documentary source texture, NOT as source of the insurance statistic or a new numerical claim. At “counted” track across authentic report header; “where” gets a single short copper underline under the corresponding location line only if legible on that page (otherwise affix unboxed question in negative space). Keep geographic and measurement questions visually separate.",
+    "family": "document-reading-magnifier",
+    "cue_word_index": 2046
+  },
+  {
+    "start": 657.98,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/5/5a/2023%E2%80%932024_MCPS_school_bus_violator_compilation.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:2023%E2%80%932024_MCPS_school_bus_violator_compilation.webm | MCPS CCTV / MCPD | Public domain automated CCTV per source file | excerpt; muted; retained asset license",
+    "caption": "School-bus camera · Maryland, not Austin",
+    "visual": "Choose 00:01–00:07.70 from the Montgomery County public CCTV traffic safety compilation; no children identifying detail, no collisions, no plates enlarged. Clearly identify Maryland and not Waymo. Let the real clip run; a low-key before/after mask retracts on “before and after,” exposing full temporal context, without implying the published clip provides a causal conclusion.",
+    "family": "received-clip-context",
+    "cue_word_index": 2062
+  },
+  {
+    "start": 664.68,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Waymo_Jaguar_I-Pace_-_Side_Sensor_Closeup.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_-_Side_Sensor_Closeup.jpg | 9yz | https://creativecommons.org/licenses/by/4.0/ | documentary still; crop/grade indicated with attribution",
+    "caption": "One event or a recurring problem?",
+    "visual": "Genuine San Francisco hardware photo only, not a cause attribution. Stay at tactile side-sensor scale, cool photography, crisp rounded polished edge. On “recurring” reflected copper rim travels once along existing seam, then ends. No new boxes, icons or fictional data.",
+    "family": "side-sensor-documentary-macro",
+    "cue_word_index": 2085
+  },
+  {
+    "start": 670.46,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/7/70/Street_traffic.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Street_traffic.webm | YouTube Editor | https://creativecommons.org/licenses/by/3.0/ | excerpt; muted; retained asset license",
+    "caption": "San Francisco · ordinary traffic",
+    "visual": "Use source 25.0–32.04, different from previous extracts; keep the moving street naturally full frame. Follow pedestrians and cars in one common depth plane; let the image breathe on “more information”. No driving performance inferred from this unrelated 2011 context.",
+    "family": "street-lens-late-extract",
+    "cue_word_index": 2105
+  },
+  {
+    "start": 677.5,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/0/03/Interior_of_a_Waymo_%2854984752121%29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Interior_of_a_Waymo_%2854984752121%29.jpg | Ajay Suresh | https://creativecommons.org/licenses/by/4.0/ | documentary still; crop/grade indicated with attribution",
+    "caption": "Inside a Waymo · Austin, Dec 2025",
+    "visual": "Real Austin passenger-view image unrelated to the incident. At “would I ride”, start from passenger height and slow optical crop along door frame towards the seat and the road; hold unboxed source/date in atmospheric exterior space. Warm reflection only on a real interior contour, not a duplicate opener clip.",
+    "family": "documentary-passenger-seat",
+    "cue_word_index": 2125
+  },
+  {
+    "start": 684.68,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "https://www.swissre.com/reinsurance/insights/waymo-safety.html | AVERO original Blender graphic",
+    "caption": "Evidence for what it measured",
+    "visual": "Show a literal lens cutout with a milled aluminum iris around the measured region. Copper endpoints lock on “what it actually measured”; unboxed measured-scope annotation; outer surface stays unmeasured rather than dropped to zero. No new totals or causes; keep edge focus during match to pale street horizon.",
+    "family": "scope-cut-aperture",
+    "cue_word_index": 2148
+  },
+  {
+    "start": 688.72,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/7/76/Chicago_Beautiful_Snow.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicago_Beautiful_Snow.webm | On The Road Again With Iris | https://creativecommons.org/licenses/by/3.0/ | excerpt; muted; retained asset license",
+    "caption": "Chicago winter · illustrative",
+    "visual": "Unaltered excerpt around 00:04–00:10.42; prioritize shot with street or parked cars, keep snow moving. Exposure and contrast are allowed to instruct with no graphics until “harder conditions,” then a lone off-white descriptor. Not Waymo evidence, no implication Waymo operated in this storm.",
+    "family": "winter-street-visibility",
+    "cue_word_index": 2159
+  },
+  {
+    "start": 695.14,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "AVERO original Blender explanatory geometry; not incident footage or company telemetry.",
+    "caption": "Test in those conditions",
+    "visual": "Build a non-telemetry windscreen cutaway using tabletop bevelled cobalt glass and a continuous road line. Pass near-layer condensation/glare on “those conditions”; object remains but camera line of sight changes. On “evidence is wrong” prediction sheen slips out of alignment with solid road edge and then holds. No simulated system outputs or numeric certainty.",
+    "family": "material-conditions-cutaway",
+    "cue_word_index": 2182
+  },
+  {
+    "start": 700.98,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/7/75/Waymo_Jaguar_I-Pace_Interior_In_Motion.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_Interior_In_Motion.jpg | 9yz | https://creativecommons.org/licenses/by-sa/4.0/ | documentary still; crop/grade indicated with attribution",
+    "caption": "Driverless does not mean predictable",
+    "visual": "Real San Francisco interior, 2025. Crop input photo to driverless wheel and windshield, no fictional POV. Refocus outward only on “the people around it”; carry road-level eye line into the next live shot, changing evidence from what is absent inside to who is present outside.",
+    "family": "empty-seat-to-street",
+    "cue_word_index": 2203
+  },
+  {
+    "start": 706.04,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Cars_turning_left_against_Walk_signal%2C_Northern_Boulevard_at_33rd_Street%2C_Queens%2C_New_York.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Cars_turning_left_against_Walk_signal%2C_Northern_Boulevard_at_33rd_Street%2C_Queens%2C_New_York.webm | Minh Nguyen | https://creativecommons.org/licenses/by-sa/4.0/ | excerpt; muted; retained asset license",
+    "caption": "Crosswalk · Queens, New York",
+    "visual": "Clip around 00:03–00:08.96. Use documented protected left turns beside walk interval; do not imply illegality or automation. 640×360 source: keep a clean bounded central projection as archival plate on a dark unboxed environment, do not sharpen into halos or mimic HUD. Allow full motion of vehicles while a copper marker holds the curb, not people.",
+    "family": "predictable-from-curb",
+    "cue_word_index": 2225
+  },
+  {
+    "start": 712.0,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Austin%2C_Texas_filmed_with_a_drone.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Austin%2C_Texas_filmed_with_a_drone.webm | Lars Plougmann | https://creativecommons.org/licenses/by-sa/2.0/ | excerpt; muted; retained asset license",
+    "caption": "Austin, Texas · archival context",
+    "visual": "Use 00:08–00:15.78 of documented Austin drone lift near 40th Street, 2013. Real archive as geographic return, not incident scene, route, or period. Keep direction of diagonal road into geometry cut; do not use opener frames or abstract map zoom.",
+    "family": "austin-neighborhood-return",
+    "cue_word_index": 2246
+  },
+  {
+    "start": 719.78,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx | AVERO restrained curb-level reconstruction from NTSB preliminary account, not video",
+    "caption": "Austin · schematic reconstruction",
+    "visual": "A wholly new perspective from curb height, not the opener overhead render: car stops short of an active bus; both stay bounded to the described event, skip scale or invented facades. Layer steel curb bevel, rough asphalt and frozen car under its own soft shadow. Slow lateral shift from bumper to bus; no simulated drive-through. At “staying stopped,” copper traction line terminates visibly before bus.",
+    "family": "curb-height-held-decision",
+    "cue_word_index": 2272
+  },
+  {
+    "start": 728.42,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Schoolbusstoparm.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Schoolbusstoparm.jpg | sun dazed | https://creativecommons.org/licenses/by-sa/2.0/ | documentary still; crop/grade indicated with attribution",
+    "caption": "School-bus stop arm · example",
+    "visual": "Use authentic bus stop arm image only as illustration; the arm/edge and actual warning fixture are the photographed objects, not a fabricated Austin passenger frame. On “red lights” brighten real red glass locally, no artificial flashing; on “stop arms” rack focus along the hinged arm and then hold; no image of identifiable riders.",
+    "family": "stop-arm-object-proof",
+    "cue_word_index": 2300
+  },
+  {
+    "start": 732.14,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx | AVERO original Blender schematic, not internal Waymo software",
+    "caption": "Advice is not control",
+    "visual": "Scout a short warm optical filament arriving from distance at precisely “one short answer”, physically terminating on a small receiver mounted on the frozen car silhouette. It does not connect through to steering or tires. Move camera from remote bezel to stationary wheel only on “decide”; reserve last beat with unaltered position.",
+    "family": "copper-advice-terminates",
+    "cue_word_index": 2310
+  },
+  {
+    "start": 739.88,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Crosswalk_at_San_Jos%C3%A9_International_Airport_Consolidated_Rental_Car_Facility_exit.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Crosswalk_at_San_Jos%C3%A9_International_Airport_Consolidated_Rental_Car_Facility_exit.webm | Minh Nguyen | https://creativecommons.org/licenses/by-sa/4.0/ | excerpt; muted; retained asset license",
+    "caption": "Ordinary road safety · San José",
+    "visual": "Play 00:00–00:05.14 native rate. Real crossing beacon makes road safety concrete at night; no crash setup, no sign this is Waymo. Unboxed label in sidewalk negative space; beacon itself is the practical color accent. Carry its lamp geometry into still detail.",
+    "family": "ordinary-road-utility",
+    "cue_word_index": 2336
+  },
+  {
+    "start": 745.02,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/d7/School_Bus_Cornering_-_Austin_Texas.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:School_Bus_Cornering_-_Austin_Texas.jpg | Michael Coghlan | https://creativecommons.org/licenses/by-sa/2.0/ | documentary still; crop/grade indicated with attribution",
+    "caption": "School bus in Austin · archival photo",
+    "visual": "Photographic side-angle from 2012, not the 2026 case. Let the genuine bus silhouette occupy full width with cold reflected street light; no people composited in. Introduce a short open caption at “stop sign” only as narration-linked comment, not about whether this photographed bus is stopped. Reserve actual photo caption as persistent context.",
+    "family": "everyday-school-bus-context",
+    "cue_word_index": 2360
+  },
+  {
+    "start": 752.16,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/d2/People_waiting_to_cross_the_street.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:People_waiting_to_cross_the_street.webm | Amada44 | https://creativecommons.org/licenses/by-sa/3.0/ | excerpt; muted; retained asset license",
+    "caption": "Waiting to cross · illustrative",
+    "visual": "Run 00:02–00:09.32. Real sidewalk wait provides point of view of people depending on the car, not operator marketing. Do not assign unverified city from Commons. Hold the final 0.6 sec of active picture before next proof comparison; natural shot motion, no repeated effect.",
+    "family": "people-count-on-it",
+    "cue_word_index": 2384
+  },
+  {
+    "start": 759.48,
+    "kind": "motion",
+    "image_or_clip": null,
+    "source": "AVERO original Blender explanatory geometry; not incident footage or company telemetry.",
+    "caption": "Injury evidence or missed-stop data?",
+    "visual": "Two actual material tracks in one space, no split-screen card: at “injuries” reveal a long silver milled mileage groove, with sparse marks but no invented scale; at “public data” gently uncover a short copper negative-space groove like an unfilled record. They have separate labels and remain visibly incommensurate. No logos or scores.",
+    "family": "two-evidence-tracks",
+    "cue_word_index": 2407
+  },
+  {
+    "start": 768.36,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/9/90/Jane_M._Byrne_Interchange_Traffic.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Jane_M._Byrne_Interchange_Traffic.webm | Sea Cow | https://creativecommons.org/licenses/by-sa/4.0/ | excerpt; muted; retained asset license",
+    "caption": "Where would you draw the line?",
+    "visual": "Use later source 21.0–28.28 of this 31 s Chicago interchange study to avoid prior source extraction. Real aerial traffic stays in motion. Only on “draw the line,” draw a tiny off-road copper tangent outside lanes as proposed boundary, not a Waymo operating-area line; no image alteration to original asset beyond excerpt if collection attribution requires it.",
+    "family": "city-scale-policy-boundary",
+    "cue_word_index": 2439
+  },
+  {
+    "start": 775.64,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/4/48/Waymo_self-driving_car_stopped_at_intersection.gk.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Waymo_self-driving_car_stopped_at_intersection.gk.jpg | Grendelkhan | https://creativecommons.org/licenses/by-sa/4.0/; historic documentary still; excerpt as component with retained asset license",
+    "caption": "Who taught it when not to?",
+    "visual": "Unique historic 2017 still of an earlier-generation Waymo vehicle stopped at an intersection in Mountain View, not footage of Austin or an example of present matched results. Respect the framing of the real car, stop point, and road. Establish a quiet curbside hold with pavement visible ahead. AVERO wordmark in clear negative space on AVERO only; restore frame breathing on the next time; final question enters on 780.74 and optical depth stays put, car never advances. No subscription UI, repeated footage, or claim that this stop proves safety.",
+    "family": "stationary-front-quarter-coda",
+    "cue_word_index": 2471
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "start": 407.4,
+    "kind": "video",
+    "image_or_clip": "https://videos.pexels.com/video-files/3684251/3684251-hd_1920_1080_30fps.mp4",
+    "source": "https://www.pexels.com/video/traffic-in-a-city-3684251/ | German Korb | Pexels License https://www.pexels.com/license/",
+    "caption": "An ordinary intersection • illustrative",
+    "visual": "Open from previous edge on a close roadway stripe, then establish ordinary Montreal traffic flow from one shot, not named incident. A slim cool track can follow a fixed paint feature, never a moving billboard.",
+    "family": "ordinary_road"
+  },
+  {
+    "start": 413.0,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "Original AVERO Blender explanatory illustration; not an incident reconstruction.",
+    "caption": "The road can change without moving",
+    "visual": "Macro: same continuous ivory lane stripe beneath physical translucent metal stencil; copper interruption drops onto its near edge only on “stopped being ordinary.” Paint holds in the exact same position in camera; never imply sudden new paint. Finish on a hand-shaped directional negative space for the next still.",
+    "family": "stripe_rule_collision"
+  },
+  {
+    "start": 417.86,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/2/26/LVMPD_Officers_Directing_Traffic.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:LVMPD_Officers_Directing_Traffic.jpg | Noah Wulf | https://creativecommons.org/licenses/by-sa/4.0/; edited crop/grade",
+    "caption": "Officer-directed traffic • Las Vegas, 2019",
+    "visual": "Use as separately labeled illustrative photo. Controlled parallax from roadway to actual officer silhouette; hold by their actual position without fabricating a gesture or signal/light conflict. Do not isolate faces.",
+    "family": "officer_photo"
+  },
+  {
+    "start": 421.16,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/2/28/LaneClosureTaper.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:LaneClosureTaper.jpg | Gordon Edwards | https://creativecommons.org/licenses/by-sa/2.5/; edited crop/grade",
+    "caption": "A temporary lane closure • illustrative",
+    "visual": "Present genuine taper at native readability, not artificially sharpened. Trace the near-to-far diagonal of existing cones with a soft copper glancing light; white lane stripe stays visible. Keep attribution for edited crop where required.",
+    "family": "cone_diagonal"
+  },
+  {
+    "start": 425.0,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Schoolbusstoparm.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Schoolbusstoparm.jpg | sun dazed | https://creativecommons.org/licenses/by-sa/2.0/; edited crop/grade",
+    "caption": "A deployed school-bus stop arm • illustrative",
+    "visual": "Push only toward the real deployed octagonal arm and reveal the surrounding lane once; no flashing strobe and no suggestion of Austin or an identified vehicle. Preserve sign geometry and red.",
+    "family": "deployed_sign"
+  },
+  {
+    "start": 429.72,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "Original AVERO Blender explanatory illustration; not an incident reconstruction.",
+    "caption": "Visible lane ≠ permission to proceed",
+    "visual": "Hold one diagonal white stripe under camera; a rolling generic vehicle approaches then stays before a copper transverse stop plane, with the stripe uninterrupted beyond. Let the moving roof briefly occlude the light, then stop entirely. Use simple silhouette, no Waymo markings.",
+    "family": "stop_plane"
+  },
+  {
+    "start": 436.32,
+    "kind": "video",
+    "image_or_clip": "https://videos.pexels.com/video-files/1376216/1376216-hd_1920_1080_30fps.mp4",
+    "source": "https://www.pexels.com/video/busy-street-at-the-city-1376216/ | Zuzanna Musial | Pexels License https://www.pexels.com/license/",
+    "caption": "Human drivers make mistakes too",
+    "visual": "Wide observational moving traffic; keep all real drivers anonymous and do not depict their movements as fault or as Austin. Shift focus from road paint to multiple competing approaches along natural occlusions.",
+    "family": "ordinary_human_traffic"
+  },
+  {
+    "start": 442.3,
+    "kind": "video",
+    "image_or_clip": "https://videos.pexels.com/video-files/3554322/3554322-hd_1920_1080_30fps.mp4",
+    "source": "https://www.pexels.com/video/a-driver-on-the-road-driving-at-night-3554322/ | Rholdan Ortiz | Pexels License https://www.pexels.com/license/",
+    "caption": "No perfect comparison",
+    "visual": "Night driver POV, over shoulder without face: catch the city signals in windshield reflection. This is a different context, no reconstruction or implied fault. Match the shape of the windshield to the next wide urban frame.",
+    "family": "human_crossing_context"
+  },
+  {
+    "start": 448.12,
+    "kind": "video",
+    "image_or_clip": "https://videos.pexels.com/video-files/3773324/3773324-hd_1920_1080_25fps.mp4",
+    "source": "https://www.pexels.com/video/cars-passing-by-and-people-walking-at-a-street-in-new-york-3773324/ | Olam Musicali | Pexels License https://www.pexels.com/license/",
+    "caption": "Two imperfect systems",
+    "visual": "Use a separate later take window from 436.32, street volume and multiple simultaneous paths. Full-frame social space; no binary good/bad color assignment.",
+    "family": "street_system"
+  },
+  {
+    "start": 454.82,
+    "kind": "video",
+    "image_or_clip": "https://videos.pexels.com/video-files/4570336/4570336-hd_1920_1080_25fps.mp4",
+    "source": "https://www.pexels.com/video/a-woman-entering-a-car-4570336/ | Taryn Elliott | Pexels License https://www.pexels.com/license/",
+    "caption": "Everyday judgment • illustrative",
+    "visual": "Crop to a real car door and stepping feet, never cast the actor as a dangerous person or an incident driver; use the off-screen narration joke against ordinary neutral motion. Make the door edge wipe into the next photo.",
+    "family": "human_choice_detail"
+  },
+  {
+    "start": 462.44,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Waymo_Jaguar_I-Pace_-_Front_Quarter_View_02.jpg/1280px-Waymo_Jaguar_I-Pace_-_Front_Quarter_View_02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_-_Front_Quarter_View_02.jpg | 9yz | https://creativecommons.org/licenses/by/4.0/; edited crop/grade",
+    "caption": "Waymo vehicle • San Francisco, 2025",
+    "visual": "Genuine context photo of Waymo stopped at the photographed light; cut between negative room and physical sensor silhouette with one lateral push. Avoid treating this photo as proof of the conditional safety benefit in narration.",
+    "family": "genuine_waymo_context"
+  },
+  {
+    "start": 469.12,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "Original AVERO Blender explanatory illustration; not an incident reconstruction.",
+    "caption": "One driver. One intersection.",
+    "visual": "A small-scale steel street casting settles on a dark glass slab. On “one person” light one copper trace and stop it at the nearest corner. Keep all other streets off-frame until the next cut; no red collision marker.",
+    "family": "single_local_error"
+  },
+  {
+    "start": 473.32,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/0/08/Flagger_stops_traffic_for_utility_relocations_(51417679748).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flagger_stops_traffic_for_utility_relocations_(51417679748).jpg | Oregon Department of Transportation | CC BY 2.0 https://creativecommons.org/licenses/by/2.0/; edited crop/grade",
+    "caption": "A single encounter • illustrative Oregon photo",
+    "visual": "Match the copper end of the previous trace with the physical traffic-stop cue held by the photographed flagger, cropping from the traffic lineup into the edge of the flagger and retaining one vehicle. This depicts an unrelated traffic utility relocation, not an officer in Austin or an observed driving error.",
+    "family": "single_flagger_document"
+  },
+  {
+    "start": 478.42,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "Original AVERO Blender explanatory illustration; not an incident reconstruction.",
+    "caption": "Shared version. Similar conditions.",
+    "visual": "Distinct 3D exploded rows: physically identical engraved metal version strips lock into different roadway blocks; just one matching temporary-control notch lights copper. Do not show affected vehicles as simultaneous or invent a fleet-wide rate.",
+    "family": "shared_version_condition"
+  },
+  {
+    "start": 484.72,
+    "kind": "still",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Waymo_Jaguar_I-Pace_-_Side_View_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_-_Side_View_01.jpg | 9yz | https://creativecommons.org/licenses/by/4.0/; edited crop/grade",
+    "caption": "Connected risk ≠ identical outcomes",
+    "visual": "Documentary lateral portrait of a genuine Waymo in San Francisco, 2025. Crop to side of the vehicle through scene motion, no synthetic event or vehicle count. Punctuate qualifier by lowering the copper cue, not by painting danger on vehicle.",
+    "family": "waymo_lateral_scope"
+  },
+  {
+    "start": 490.92,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "Original AVERO Blender explanatory illustration; not an incident reconstruction.",
+    "caption": "A fix can reach many vehicles",
+    "visual": "On a matte automotive circuit bar one revised steel insert slides into a socket; a cool-toned pulse propagates to sockets sequentially and arrives at each intact. Visually mirror the earlier shared mechanism, not the identical composition. No claim of live update speed.",
+    "family": "software_update_network"
+  },
+  {
+    "start": 501.66,
+    "kind": "video",
+    "image_or_clip": "https://videos.pexels.com/video-files/6421475/6421475-hd_1920_1080_30fps.mp4",
+    "source": "https://www.pexels.com/video/a-woman-calling-a-taxi-cab-6421475/ | Dario Fernandez Ruz | Pexels License https://www.pexels.com/license/",
+    "caption": "A hypothetical rider",
+    "visual": "Finish the wide street sequence into a back/hand silhouette as adult hails a conventional cab; fictional scenario clearly labeled, not Waymo footage, no disability inferred from actor. Keep street in depth; no actual app shown.",
+    "family": "fictional_rider_hail"
+  },
+  {
+    "start": 506.48,
+    "kind": "video",
+    "image_or_clip": "https://videos.pexels.com/video-files/5354693/5354693-hd_1920_1080_24fps.mp4",
+    "source": "https://www.pexels.com/video/a-woman-talking-to-a-taxi-driver-5354693/ | Roberto Hund | Pexels License https://www.pexels.com/license/",
+    "caption": "A hypothetical trip, on her schedule",
+    "visual": "Use neutral taxi door opening/closing and subject entering, crop out identity where practical. Do not imply this is the same performer as previous clip, a real user, or the real vehicle; use doorframe match into street seam.",
+    "family": "fictional_transport_access"
+  },
+  {
+    "start": 515.56,
+    "kind": "still",
+    "image_or_clip": "https://images.pexels.com/photos/1194209/pexels-photo-1194209.jpeg?w=1920",
+    "source": "https://www.pexels.com/photo/man-holding-girl-while-walking-on-street-1194209/ | Paweł L. | Pexels License https://www.pexels.com/license/; edited crop/grade",
+    "caption": "A hypothetical family at the curb",
+    "visual": "Father–child illustrative image; use back view and crop hands-to-curb, no faces or implication they were in an incident. Mark “didn’t open the app” by not showing any phone. Hold a street stripe to align into next shot.",
+    "family": "fictional_non_rider"
+  },
+  {
+    "start": 521.92,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "Original AVERO Blender explanatory illustration; not an incident reconstruction.",
+    "caption": "One street. Two kinds of stake.",
+    "visual": "Reveal same curb as precision miniature with rider-side door opening and figure silhouette waiting at a curb separated by space, not by a split-screen. One copper path connects both; end with focus moving to an empty public crossing where the next chapter’s safety metrics can begin. Labels “Rider” and “Bystander” light separately; no inference on law/explicit consent.",
+    "family": "shared_public_space"
+  }
+]

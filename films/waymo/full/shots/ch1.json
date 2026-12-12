@@ -1,0 +1,182 @@
+[
+  {
+    "start": 25.3,
+    "kind": "video",
+    "image_or_clip": "https://videos.pexels.com/video-files/14359967/14359967-hd_1920_1080_30fps.mp4",
+    "source": "Pexels License https://www.pexels.com/license/ • real contextual footage, not the incident • https://www.pexels.com/video/14359967/",
+    "caption": "Street footage • illustration",
+    "visual": "Carry the last road vanishing point into continuous real road motion, using a distinct crop from the opener. Keep evidence label independent, then drop it and let the scene breathe on the question.",
+    "family": "road-question"
+  },
+  {
+    "start": 32.14,
+    "kind": "still",
+    "image_or_clip": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Austin,_Texas_Skyline.jpg/1280px-Austin,_Texas_Skyline.jpg",
+    "source": "Tony Webster, Austin, Texas Skyline • Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ • cropped • https://commons.wikimedia.org/wiki/File:Austin,_Texas_Skyline.jpg",
+    "caption": "Austin, Texas • city context",
+    "visual": "Match the previous lane convergence to the Austin skyline receding over the river. Keep city photo full bleed, grade colder without replacing it, add Austin only at 35.20 then Jan 12, 2026 on the actual date line; image is location context, not the event.",
+    "family": "location-landmark"
+  },
+  {
+    "start": 38.7,
+    "kind": "still",
+    "image_or_clip": "https://images.pexels.com/photos/5781358/pexels-photo-5781358.jpeg",
+    "source": "Pexels source photograph • https://www.pexels.com/photo/parked-yellow-school-bus-5781358/ • Pexels License https://www.pexels.com/license/",
+    "caption": "School bus • illustrative photo",
+    "visual": "Straight-cut from the orange accented date to the yellow body panel in a real nonincident bus photo. At “red lights” position a thin neutral callout outside the window crop; at “stop arms” reveal the existing physical STOP sign without animating or inventing activation.",
+    "family": "vehicle-evidence-detail"
+  },
+  {
+    "start": 44.62,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/db/Inside_Waymo%2C_DTLA%2C_Jan_2026.webm",
+    "source": "Ecosystems2024 • CC0 1.0 • https://commons.wikimedia.org/wiki/File:Inside_Waymo,_DTLA,_Jan_2026.webm",
+    "caption": "Inside Waymo • Los Angeles, not Austin",
+    "visual": "Use a distinct range after the approved opening excerpt, seeking a readable empty front seating area; if only windshield is visible, do not claim that framing proves the cabin claim. Keep NTSB preliminary attribution separate and right-aligned on the factual phrase.",
+    "family": "empty-cabin-provenance"
+  },
+  {
+    "start": 50.62,
+    "kind": "video",
+    "image_or_clip": "https://videos.pexels.com/video-files/19229723/19229723-hd_1920_1080_24fps.mp4",
+    "source": "Pexels License https://www.pexels.com/license/ • real contextual footage, not the incident • Matheus Bertelli • https://www.pexels.com/video/a-man-driving-a-car-with-a-dashboard-and-a-view-of-the-road-19229723/",
+    "caption": "Illustrative driving footage",
+    "visual": "Clean cut to a real evening windshield shot with human driver cropped off the edge; polished framing is the joke. No claim this is Waymo or shows an Austin stop.",
+    "family": "commercial-counterfactual"
+  },
+  {
+    "start": 55.3,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "NTSB • HWY26FH007 preliminary investigation • https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx",
+    "caption": "The clip keeps going",
+    "visual": "Macro studio plate: imitation gold cupcake paper, then focus falls through foreground creases onto a continuously running plain time-ruler behind it. Rotate the ruler toward a traffic-line diagonal as audio approaches the tonal turn, no fabricated timestamp or video evidence.",
+    "family": "physical-comedic-pivot"
+  },
+  {
+    "start": 59.82,
+    "kind": "video",
+    "image_or_clip": "https://videos.pexels.com/video-files/8996450/8996450-hd_1280_720_30fps.mp4",
+    "source": "Pexels License https://www.pexels.com/license/ • real contextual footage, not the incident • Kindel Media • https://www.pexels.com/video/time-lapse-footage-of-moving-cars-and-busy-people-crossing-the-road-8996450/",
+    "caption": "Traffic footage • illustration",
+    "visual": "Use a real cross-traffic overlap in the sped-up source at original source timing; cut as foreground movement occludes the right edge, then back to the documented inquiry. Neither the speed nor cars represent Austin.",
+    "family": "traffic-occlusion"
+  },
+  {
+    "start": 65.56,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "NTSB • HWY26FH007 preliminary investigation • https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx",
+    "caption": "Question sent • answer: no",
+    "visual": "Illustrative 2.5D link: actual inquiry facts rendered as an unboxed single query on a raised brushed-steel sliver. Keep a tiny amber bus silhouette motionless in depth; reveal the one-word answer on “no” 68.74, then one arrow moves separately on “moves” 69.92. No reconstructed operator UI or sensor readout.",
+    "family": "remote-message-model"
+  },
+  {
+    "start": 72.88,
+    "kind": "still",
+    "image_or_clip": "https://www.ntsb.gov/investigations/PublishingImages/HWY26FH007-diagram%20image.png",
+    "source": "NTSB • HWY26FH007 preliminary investigation • https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx • agency diagram, not to scale",
+    "caption": "NTSB diagram • preliminary",
+    "visual": "Cut the bottom arrow to the original agency diagram’s direction with no fake geometry. Show agency diagram mostly whole, retaining source and not-to-scale note. Pull out a separate text label “6 vehicles passed” on “six” at 74.74; do not identify six vehicles in the image as a verified sequence.",
+    "family": "official-map-reveal"
+  },
+  {
+    "start": 78.68,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "NTSB • HWY26FH007 preliminary investigation • https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx",
+    "caption": "Preliminary • no final cause finding cited",
+    "visual": "Remove the map, retain a small stable “HWY26FH007” label. At “final finding” let an empty blind-embossed linear title step out of hard light rather than fabricating a conclusion or mimicking NTSB branding. Date status to the checked preliminary source.",
+    "family": "provenance-status"
+  },
+  {
+    "start": 83.42,
+    "kind": "video",
+    "image_or_clip": "https://www.pexels.com/download/video/30072201/",
+    "source": "Pexels License https://www.pexels.com/license/ • real contextual footage, not the incident • Sammy Marrco • https://www.pexels.com/video/busy-urban-traffic-intersection-with-cars-30072201/",
+    "caption": "Traffic footage • illustration",
+    "visual": "Begin with generous real context across a traffic intersection; progressively tighten a 4% crop, without changing speed. Carry one impartial source ID, not an operator UI. This is not Austin and cars shown are not the six documented vehicles.",
+    "family": "viewpoint-crop"
+  },
+  {
+    "start": 90.12,
+    "kind": "video",
+    "image_or_clip": "https://videos.pexels.com/video-files/19229723/19229723-hd_1920_1080_24fps.mp4",
+    "source": "Pexels License https://www.pexels.com/license/ • real contextual footage, not the incident • Matheus Bertelli • https://www.pexels.com/video/a-man-driving-a-car-with-a-dashboard-and-a-view-of-the-road-19229723/",
+    "caption": "Driving footage • illustration",
+    "visual": "Use a visually distinct later section of the real windshield footage viewed through close dashboard reflections; no depiction of Waymo or monitored sensor data. Hold the quiet beats; let the source label stay at the same place across the juxtaposition.",
+    "family": "real-sensor-macro"
+  },
+  {
+    "start": 98.98,
+    "kind": "still",
+    "image_or_clip": "https://www.ntsb.gov/investigations/PublishingImages/HWY26FH007-diagram%20image.png",
+    "source": "NTSB • HWY26FH007 preliminary investigation • https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx • agency diagram, not to scale",
+    "caption": "One incident, two framings",
+    "visual": "The actual agency diagram comes back at unchanged document scale. Relight left and right sides on the two editorial readings; original geometry is untouched. FIRST TO STOP appears outside on 103.26, separately from any document typography.",
+    "family": "editorial-lens"
+  },
+  {
+    "start": 105.08,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "NTSB • HWY26FH007 preliminary investigation • https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx",
+    "caption": "Right stop. Wrong answer. Bad outcome.",
+    "visual": "Three real-material objects on dark table: ceramic stop edge, printed reply slip, steel direction marker. Only the reply turns copper on “wrong”; on “system” bring all three into the same depth plane. No score, simulation, blame stamp, or autogenerated percentages.",
+    "family": "three-link-causal-contrast"
+  },
+  {
+    "start": 109.62,
+    "kind": "video",
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/db/Inside_Waymo%2C_DTLA%2C_Jan_2026.webm",
+    "source": "Ecosystems2024 • CC0 1.0 • https://commons.wikimedia.org/wiki/File:Inside_Waymo,_DTLA,_Jan_2026.webm",
+    "caption": "Los Angeles cabin • not operator footage",
+    "visual": "A separate real cabin range, road ahead and cabin equipment kept authentic. No graphics pretending to show an assistant’s feed. Make clear the footage illustrates the difference, not what an Austin employee saw.",
+    "family": "device-role-differentiation"
+  },
+  {
+    "start": 115.02,
+    "kind": "still",
+    "image_or_clip": "https://www.ntsb.gov/investigations/PublishingImages/HWY26FH007-diagram%20image.png",
+    "source": "NTSB • HWY26FH007 preliminary investigation • https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx • agency diagram, not to scale",
+    "caption": "Information provided to the vehicle",
+    "visual": "Show the full same documented diagram in right-side depth rather than repeating the earlier full-screen reveal; prefer preserving the official image citation and status. At 116.92 bring in an original two-line typeset action “Information provided”, distinctly outside diagram; at 119.74 unboxed “Vehicle resumed driving.”",
+    "family": "primary-source-layer"
+  },
+  {
+    "start": 121.22,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "NTSB • HWY26FH007 preliminary investigation • https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx",
+    "caption": "The distinction matters",
+    "visual": "Choreograph one steel tray with two separate sheets at distinct depths, “Provided information” and “Vehicle action”. Rack focus along a paper edge rather than drawing a joystick. Transition to the signing metaphor on the same document seam.",
+    "family": "responsibility-separation"
+  },
+  {
+    "start": 126.52,
+    "kind": "still",
+    "image_or_clip": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Waymo_Self-Driving_Car_%2854983869212%29.jpg/1280px-Waymo_Self-Driving_Car_%2854983869212%29.jpg",
+    "source": "Ajay Suresh • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ • cropped • https://commons.wikimedia.org/wiki/File:Waymo_Self-Driving_Car_(54983869212).jpg",
+    "caption": "Waymo in Austin • context photo",
+    "visual": "Use actual CC BY image of an Austin Waymo as a quiet single backdrop, not incident coverage. Preserve document seam as original foreground paper edge. At 129.34 reveal first question; at 131.66 ask about context. Never invent the operator’s display.",
+    "family": "evidence-context-questions"
+  },
+  {
+    "start": 133.82,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "NTSB • HWY26FH007 preliminary investigation • https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx",
+    "caption": "What if the answer conflicts?",
+    "visual": "Macro split of two raised physical die-cut edges: a stable observed-condition line and an amber information slip arriving from opposite sides. Separate so neither physically erases the other. On “already observed” return focus to the fixed line; its exact meaning remains a design question.",
+    "family": "signal-conflict-closeup"
+  },
+  {
+    "start": 138.6,
+    "kind": "motion",
+    "image_or_clip": "",
+    "source": "NTSB • HWY26FH007 preliminary investigation • https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx",
+    "caption": "Preliminary account • open design questions",
+    "visual": "Hold one breathing frame with restrained copper reflection receding on the unresolved slot. Remove visual extras, leave label unboxed and finish dark enough for the subsequent insurance chapter to feel like a fresh factual source; no shutter click or flash.",
+    "family": "handoff-to-benchmark"
+  }
+]

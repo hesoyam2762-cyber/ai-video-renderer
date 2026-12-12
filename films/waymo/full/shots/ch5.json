@@ -1,0 +1,241 @@
+[
+  {
+    "start": 532.0,
+    "kind": "video",
+    "family": "different-lanes",
+    "caption": "What the next city needs",
+    "visual": "Roadways from overhead make the scale of a municipal decision concrete; amber edge follows a scene edge, not fictitious telemetry.",
+    "cue_word_index": 1648,
+    "image_or_clip": "https://videos.pexels.com/video-files/6543304/6543304-hd_1920_1080_30fps.mp4",
+    "source": {
+      "url": "https://www.pexels.com/video/6543304/",
+      "rights": "Illustrative footage • Pexels License"
+    }
+  },
+  {
+    "start": 537.22,
+    "kind": "still",
+    "family": "reading-evidence",
+    "caption": "Temporary instructions",
+    "visual": "Tight crop of original report; motivated grazing light and an amber underline hold the qualifying condition.",
+    "cue_word_index": 1668,
+    "image_or_clip": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=2",
+    "source": {
+      "url": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=2",
+      "rights": "Published Federal NHTSA recall exhibit; documentary crop."
+    }
+  },
+  {
+    "start": 542.72,
+    "kind": "video",
+    "family": "obstructed-crossing",
+    "caption": "Who else is affected?",
+    "visual": "Street-level view widens from vehicle to all road users; no implication this is a Waymo incident.",
+    "cue_word_index": 1688,
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Scramble_Crossing_at_Robinson_Road_in_Singapore_-_September_2022.webm",
+    "source": {
+      "url": "https://commons.wikimedia.org/wiki/File:Scramble_Crossing_at_Robinson_Road_in_Singapore_-_September_2022.webm",
+      "author": "Jun Jie Yam",
+      "rights": "CC BY 4.0",
+      "use": "Singapore pedestrian scramble / illustrative"
+    },
+    "offset": 3.0
+  },
+  {
+    "start": 548.34,
+    "kind": "motion",
+    "family": "encounter-denominators",
+    "caption": "10 in 10  /  10 in 1,000,000",
+    "visual": "Matching numerator on paired axes. One set of ten fills an entire rail; other stays pin-thin as its physical denominator unfurls. Illustrative, not measured Waymo data.",
+    "cue_word_index": 1708,
+    "source": {
+      "url": "",
+      "rights": "Original Blender explanatory illustration / AVERO"
+    },
+    "fictional": true
+  },
+  {
+    "start": 557.3,
+    "kind": "still",
+    "family": "markey-evidence",
+    "caption": "What a safety report can show",
+    "visual": "Matte print of hearing/report headline on a diagonal with evidence tag; no invented statistics.",
+    "cue_word_index": 1738,
+    "image_or_clip": "https://www.markey.senate.gov/imo/media/doc/remote_assistance_investigation_report.pdf#page=1",
+    "source": {
+      "url": "https://www.markey.senate.gov/news/press-releases/markey-investigation-into-autonomous-vehicle-companies-use-of-remote-assistance-operators-reveals-serious-safety-gaps-lack-of-transparency",
+      "rights": "Official US Senate public report; factual exhibit."
+    }
+  },
+  {
+    "start": 562.42,
+    "kind": "video",
+    "family": "question-places",
+    "caption": "What should the car ask?",
+    "visual": "Intersection under flow; individual car becomes one of several observers, illustration only.",
+    "cue_word_index": 1755,
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Traffic.ogv",
+    "source": {
+      "url": "https://commons.wikimedia.org/wiki/File:Traffic.ogv",
+      "author": "Amuzujoe",
+      "rights": "CC BY-SA 4.0",
+      "use": "Kumasi road / illustrative geographic context, not Austin"
+    },
+    "offset": 3.0
+  },
+  {
+    "start": 566.7,
+    "kind": "motion",
+    "family": "uncertainty-control",
+    "caption": "YES   NO   CAN’T TELL",
+    "visual": "Three spring-loaded contacts in cutaway; two familiar buttons first, then a third detent rises at can’t tell. Concept, not Waymo UI.",
+    "cue_word_index": 1771,
+    "source": {
+      "url": "",
+      "rights": "Original Blender explanatory illustration / AVERO"
+    },
+    "fictional": true
+  },
+  {
+    "start": 574.52,
+    "kind": "still",
+    "family": "school-zone-visual",
+    "caption": "An active school bus",
+    "visual": "Public evidence illustration, independent crop of official stop arms with clear preliminary label.",
+    "cue_word_index": 1796,
+    "image_or_clip": "https://www.ntsb.gov/investigations/PublishingImages/HWY26FH007-diagram%20image.png",
+    "source": {
+      "url": "https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx",
+      "rights": "NTSB primary preliminary diagram / federal documentary evidence"
+    },
+    "crop": [
+      0.35,
+      0.04,
+      0.89,
+      0.49
+    ]
+  },
+  {
+    "start": 579.94,
+    "kind": "motion",
+    "family": "preserve-stop",
+    "caption": "Hold the stop state",
+    "visual": "Amber light travels along a stationary brake ring while open route remains disconnected; only an independently verified release closes the contact. Proposed rule.",
+    "cue_word_index": 1814,
+    "source": {
+      "url": "https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx",
+      "rights": "Original Blender explanatory illustration / AVERO"
+    },
+    "fictional": true
+  },
+  {
+    "start": 589.9,
+    "kind": "video",
+    "family": "bag-context",
+    "caption": "Not every uncertainty is the same",
+    "visual": "Living street perspective, shopping bags are everyday objects; not a reconstruction of a vehicle braking.",
+    "cue_word_index": 1850,
+    "image_or_clip": "https://videos.pexels.com/video-files/4897405/4897405-hd_1920_1080_30fps.mp4",
+    "source": {
+      "url": "https://www.pexels.com/video/4897405/",
+      "rights": "Illustrative footage • Pexels License"
+    }
+  },
+  {
+    "start": 597.52,
+    "kind": "still",
+    "family": "open-road-still",
+    "caption": "A moving road",
+    "visual": "Real photo as still foreground evidence of everyday traffic, does not imply actual system state.",
+    "cue_word_index": 1876,
+    "image_or_clip": "https://images.pexels.com/photos/210182/pexels-photo-210182.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": {
+      "url": "https://www.pexels.com/photo/210182/",
+      "rights": "Pexels Licensed illustrative photo"
+    }
+  },
+  {
+    "start": 605.86,
+    "kind": "video",
+    "family": "priority-pedestrian",
+    "caption": "Uncertainty has a context",
+    "visual": "Pedestrians enter roadway at screen edge; naturally moving shot shows who needs room at the right moment.",
+    "cue_word_index": 1904,
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/d/d2/DiagonalCrosswalkYongeDundas.webm",
+    "source": {
+      "url": "https://commons.wikimedia.org/wiki/File:DiagonalCrosswalkYongeDundas.webm",
+      "author": "Commons source author (verified on asset page)",
+      "rights": "CC0 1.0",
+      "use": "Toronto crosswalk / illustrative"
+    },
+    "offset": 3.0
+  },
+  {
+    "start": 613.86,
+    "kind": "motion",
+    "family": "context-braking",
+    "caption": "Wait here. Don’t freeze everywhere.",
+    "visual": "Two stretches of physical asphalt remain in one scale; bus-state detent holds, unobstructed route stays open. Move the aperture, not the camera.",
+    "cue_word_index": 1929,
+    "source": {
+      "url": "",
+      "rights": "Original Blender explanatory illustration / AVERO"
+    },
+    "fictional": true
+  },
+  {
+    "start": 621.16,
+    "kind": "still",
+    "family": "revised-safety-filing",
+    "caption": "What changed? Where was it tested?",
+    "visual": "Show actual revision and dated remedy chronology on cropped report page; fine line touches a document detail and frame stays grounded.",
+    "cue_word_index": 1951,
+    "image_or_clip": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=3",
+    "source": {
+      "url": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=3",
+      "rights": "Published Federal NHTSA recall exhibit; documentary crop."
+    }
+  },
+  {
+    "start": 628.5,
+    "kind": "video",
+    "family": "city-operations",
+    "caption": "Would it happen again?",
+    "visual": "Color carry from NHTSA document to ordinary light in motion; illustrative geography.",
+    "cue_word_index": 1975,
+    "image_or_clip": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Public_transportation.webm",
+    "source": {
+      "url": "https://commons.wikimedia.org/wiki/File:Public_transportation.webm",
+      "author": "U.S. Census Bureau as listed on Commons",
+      "rights": "CC BY 3.0",
+      "use": "illustrative public transport and city traffic"
+    },
+    "offset": 3.0
+  },
+  {
+    "start": 637.34,
+    "kind": "still",
+    "family": "overrule-evidence",
+    "caption": "Look for the details",
+    "visual": "Physical framing of the filing’s identity/summary, not fake production internal metrics; source label holds while spoken example moves on.",
+    "cue_word_index": 2001,
+    "image_or_clip": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=1",
+    "source": {
+      "url": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E087-0776.pdf#page=1",
+      "rights": "Published Federal NHTSA recall exhibit; documentary crop."
+    }
+  },
+  {
+    "start": 642.96,
+    "kind": "video",
+    "family": "street-final-bridge",
+    "caption": "Publish the hard cases",
+    "visual": "Evening street deep layers and natural traffic into the next chapter; no cartoon reaction or fake evidence.",
+    "cue_word_index": 2021,
+    "image_or_clip": "https://videos.pexels.com/video-files/5266697/5266697-hd_1920_1080_30fps.mp4",
+    "source": {
+      "url": "https://www.pexels.com/video/5266697/",
+      "rights": "Illustrative footage • Pexels License"
+    }
+  }
+]
