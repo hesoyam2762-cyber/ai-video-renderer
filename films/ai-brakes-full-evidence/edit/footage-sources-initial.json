@@ -47,6 +47,55 @@
       "attribution": "Carlos Arribas / Pexels",
       "sha256": "4591ad3df616e4875dbada39cec6526724b7e47124655d7295bf0475ef4c222e",
       "raw_duration": 22.421667
+    },
+    {
+      "id": "pexels-5906043",
+      "raw_file": "p-5906043.mp4",
+      "cfr_file": "p-5906043-cfr.mp4",
+      "url": "https://videos.pexels.com/video-files/5906043/5906043-hd_1920_1080_25fps.mp4",
+      "source_url": "https://www.pexels.com/video/women-putting-pizza-in-an-oven-5906043/",
+      "rights_status": "licensed",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "Pexels / source-page credit",
+      "sha256": "7698af8184a045e83cac6f79b33eacc90fd66a5f9fe1185b341c2eadf63d88cc",
+      "raw_duration": 9.84
+    },
+    {
+      "id": "pexels-8033301",
+      "raw_file": "p-8033301.mp4",
+      "cfr_file": "p-8033301-cfr.mp4",
+      "url": "https://videos.pexels.com/video-files/8033301/8033301-hd_1920_1080_25fps.mp4",
+      "source_url": "https://www.pexels.com/video/colleagues-brainstorming-at-the-office-8033301/",
+      "rights_status": "licensed",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "Pexels / source-page credit",
+      "sha256": "51ec1ec868fb81d3eaf84407758b00c6d090eecaf91c13387fd815f4f27be5ee",
+      "raw_duration": 13.84
+    },
+    {
+      "id": "pexels-6563884",
+      "raw_file": "p-6563884.mp4",
+      "cfr_file": "p-6563884-cfr.mp4",
+      "url": "https://videos.pexels.com/video-files/6563884/6563884-hd_1920_1080_25fps.mp4",
+      "source_url": "https://www.pexels.com/video/corporate-colleagues-brainstorming-in-the-office-6563884/",
+      "rights_status": "licensed",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "Pexels / source-page credit",
+      "sha256": "1b58ab2e3ba2ba9aeb808190b6a673365ba465b7bc47ac76a33e30fec860fd58",
+      "raw_duration": 17.92
+    },
+    {
+      "id": "pexels-7989703",
+      "raw_file": "p-7989703.mp4",
+      "cfr_file": "p-7989703-cfr.mp4",
+      "url": "https://videos.pexels.com/video-files/7989703/7989703-hd_1920_1080_25fps.mp4",
+      "source_url": "https://www.pexels.com/video/close-up-shot-of-a-person-typing-on-the-laptop-7989703/",
+      "rights_status": "licensed",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "Pexels / source-page credit",
+      "sha256": "1191ddcd6113a5d07bef043e372a1156b6d367b465f54104bf71cbe0c62bedb1",
+      "raw_duration": 18.52,
+      "crop_filter": "crop=iw*0.51:ih*0.65:0:ih*0.35,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080"
     }
   ],
   "placements": [
@@ -79,6 +128,46 @@
       "classification": "illustration",
       "composition": "full",
       "preceding_source_frame": 58
+    },
+    {
+      "id": "57_pizza_metaphor",
+      "source": "pexels-5906043",
+      "file": "p-5906043-cfr.mp4",
+      "caption": "The pizza shops are an analogy",
+      "provenance": "ILLUSTRATION  /  licensed Pexels footage",
+      "classification": "illustration",
+      "composition": "full",
+      "preceding_source_frame": 20
+    },
+    {
+      "id": "81_moat_claim",
+      "source": "pexels-8033301",
+      "file": "p-8033301-cfr.mp4",
+      "caption": "A concern raised by smaller companies",
+      "provenance": "ILLUSTRATION  /  licensed Pexels footage",
+      "classification": "illustration",
+      "composition": "full",
+      "preceding_source_frame": 34
+    },
+    {
+      "id": "82_moat_metaphor",
+      "source": "pexels-6563884",
+      "file": "p-6563884-cfr.mp4",
+      "caption": "Who gets to write the rules?",
+      "provenance": "ILLUSTRATION  /  licensed Pexels footage",
+      "classification": "illustration",
+      "composition": "documentary",
+      "preceding_source_frame": 27
+    },
+    {
+      "id": "108_not_uprising",
+      "source": "pexels-7989703",
+      "file": "p-7989703-cfr.mp4",
+      "caption": "An AI failure is not a robot uprising",
+      "provenance": "ILLUSTRATION  /  licensed Pexels footage",
+      "classification": "illustration",
+      "composition": "full",
+      "preceding_source_frame": 32
     }
   ]
 }
