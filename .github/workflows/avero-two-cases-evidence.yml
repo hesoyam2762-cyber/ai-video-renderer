@@ -52,9 +52,11 @@ jobs:
           path='capture.json'
           d=fitz.open('openai-pdf.pdf');p=d[0]
           b=p.get_text('blocks')
-          title=[q for q in b if 'Technical Report' in q[4]]
-          assert len(title)==1
-          r=fitz.Rect(*title[0][:4]); r.x0-=14;r.x1+=14;r.y0-=9;r.y1+=9
+          title=[q for q in b if any(tag in q[4] for tag in ('OpenAI – Hugging Face','Incident','Technical Report'))]
+          assert title and 'Hugging Face' in ' '.join(q[4] for q in title)
+          r=fitz.Rect(*title[0][:4])
+          for q in title[1:]: r.include_rect(fitz.Rect(*q[:4]))
+          r.x0-=14;r.x1+=14;r.y0-=9;r.y1+=9
           p.get_pixmap(matrix=fitz.Matrix(3,3),clip=r).save('source-openai-aug26.png')
           log=json.load(open(path));log.append({'file':'source-openai-aug26.png','source':'OpenAI – Hugging Face Incident Technical Report, cover only','url':'https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf','coverage':'Actual companion report published August 26; not the inaccessible web headline'})
           json.dump(log,open(path,'w'),indent=2,ensure_ascii=False)
