@@ -1,0 +1,237 @@
+name: AVERO Waymo opening 20 ranges
+on:
+  push:
+    branches: ['film/waymo-2026-12-12']
+    paths: ['films/waymo/edit/render.json']
+permissions:
+  contents: read
+  actions: read
+env:
+  EDIT: films/waymo/edit
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 33
+    outputs:
+      n: ${{ steps.config.outputs.n }}
+      mode: ${{ steps.config.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wait for the original audio recovery
+        id: read
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          id=$(jq -er .narration_run "$EDIT/render.json")
+          for i in $(seq 1 125); do
+            v=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$id")
+            status=$(echo "$v" | jq -r '.status')
+            conclusion=$(echo "$v" | jq -r '.conclusion // empty')
+            if [ "$conclusion" = "success" ]; then echo "run=$id" >> "$GITHUB_OUTPUT"; exit 0; fi
+            if [ "$status" = "completed" ]; then echo "Timing run ended: $conclusion" >&2; exit 31; fi
+            sleep 12
+          done
+          exit 32
+      - uses: actions/download-artifact@v4
+        with:
+          name: waymo-avero-timed-narration
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.read.outputs.run }}
+          path: work
+      - name: Install pinned Ubuntu FFmpeg tools
+        run: |
+          command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || {
+            sudo timeout 700 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends ffmpeg || {
+              sudo find /etc/apt/sources.list.d -name '*.sources' -exec sed -i 's|http://azure.archive.ubuntu.com/ubuntu/|http://archive.ubuntu.com/ubuntu/|g' {} +
+              sudo timeout 480 apt-get update
+              sudo timeout 700 apt-get install -y --no-install-recommends ffmpeg
+            }
+          }
+      - name: Lock sample to measured speech and prepare licensed media
+        id: config
+        run: |
+          set -e
+          python "$EDIT/plan.py" work
+          python "$EDIT/bed.py" work
+          secs=$(python -c 'import json;print(json.load(open("work/preview-timeline.json"))["frame_count"]/30)')
+          ffmpeg -y -v error -i work/voice.wav -af "atrim=end=$(jq -er .audio_trim work/preview-timeline.json),apad" -t "$secs" work/opening-voice.wav
+          rm work/voice.wav
+          echo "n=$(jq -r .frame_count work/preview-timeline.json)" >> "$GITHUB_OUTPUT"
+          echo "mode=$(jq -er .mode "$EDIT/render.json")" >> "$GITHUB_OUTPUT"
+          bash "$EDIT/assets.sh"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: waymo-opening-setup
+          path: work
+          retention-days: 7
+          if-no-files-found: error
+  art-stills:
+    needs: setup
+    if: needs.setup.outputs.mode == 'stills'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: waymo-opening-setup
+          path: work
+      - name: Prepare Blender and headless GL
+        run: |
+          sudo timeout 700 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender xvfb xauth fonts-dejavu-core ffmpeg || {
+            sudo find /etc/apt/sources.list.d -name '*.sources' -exec sed -i 's|http://azure.archive.ubuntu.com/ubuntu/|http://archive.ubuntu.com/ubuntu/|g' {} +
+            sudo timeout 480 apt-get update
+            sudo timeout 700 apt-get install -y --no-install-recommends blender xvfb xauth fonts-dejavu-core ffmpeg
+          }
+          blender --version | head -1
+      - name: Render three review frames only
+        run: |
+          export OMP_NUM_THREADS=3 LP_NUM_THREADS=4 LIBGL_ALWAYS_SOFTWARE=1
+          export XDG_RUNTIME_DIR=/tmp/waymo-art-runtime
+          mkdir -p "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"
+          xvfb-run -a -s '-screen 0 1280x720x24' blender -b -t 4 --python-exit-code 17 -P "$EDIT/picture.py" -- work 1 2 stills
+          test $(find work/stills -name '*.jpg' | wc -l) = 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: waymo-opening-art-review
+          path: |
+            work/stills
+            work/edit-second-map.csv
+            work/preview-timeline.json
+            work/voice-audit.json
+          if-no-files-found: error
+  render:
+    needs: setup
+    if: needs.setup.outputs.mode == 'render'
+    strategy:
+      fail-fast: false
+      matrix:
+        range: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: waymo-opening-setup
+          path: work
+      - name: Prepare Blender and headless GL
+        run: |
+          sudo timeout 700 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender xvfb xauth fonts-dejavu-core ffmpeg || {
+            sudo find /etc/apt/sources.list.d -name '*.sources' -exec sed -i 's|http://azure.archive.ubuntu.com/ubuntu/|http://archive.ubuntu.com/ubuntu/|g' {} +
+            sudo timeout 480 apt-get update
+            sudo timeout 700 apt-get install -y --no-install-recommends blender xvfb xauth fonts-dejavu-core ffmpeg
+          }
+          blender --version | head -1
+      - name: Render absolute range
+        run: |
+          set -euo pipefail
+          n=${{ needs.setup.outputs.n }}
+          j=${{ matrix.range }}
+          lo=$(( n*(j-1)/20+1 ))
+          end=$(( n*j/20+1 ))
+          count=$(( end-lo ))
+          export OMP_NUM_THREADS=3 LP_NUM_THREADS=4 LIBGL_ALWAYS_SOFTWARE=1
+          game=${XDG_RUNTIME_DIR:-/tmp/blender-runtime}
+          mkdir -p "$game"; chmod 700 "$game"; export XDG_RUNTIME_DIR="$game"
+          python films/gemini-inbox/body/supervise.py work/frames xvfb-run -a -s '-screen 0 1280x720x24' blender -b -t 4 --python-exit-code 17 -P "$EDIT/picture.py" -- work "$lo" "$end"
+          [[ $(find work/frames -name 'f*.jpg' | wc -l) = "$count" ]]
+          mkdir -p chunk
+          name=$(printf 'opening-%02d' "$j")
+          ffmpeg -v error -threads 2 -framerate 30 -start_number "$lo" -i work/frames/f%05d.jpg -frames:v "$count" -c:v libx264 -threads 4 -preset fast -crf 17 -pix_fmt yuv420p -g 60 -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an "chunk/$name.mp4"
+          printf '%d,%d,%d\n' "$j" "$lo" "$end" >"chunk/$name.csv"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: waymo-opening-range-${{ matrix.range }}
+          path: chunk
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: [setup,render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: waymo-opening-setup
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: waymo-opening-range-*
+          merge-multiple: true
+          path: chunks
+      - name: Install pinned Ubuntu FFmpeg tools
+        run: |
+          command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || {
+            sudo timeout 700 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends ffmpeg || {
+              sudo find /etc/apt/sources.list.d -name '*.sources' -exec sed -i 's|http://azure.archive.ubuntu.com/ubuntu/|http://archive.ubuntu.com/ubuntu/|g' {} +
+              sudo timeout 480 apt-get update
+              sudo timeout 700 apt-get install -y --no-install-recommends ffmpeg
+            }
+          }
+      - name: Verify all 20 exact ranges and join picture and sound
+        run: |
+          set -euxo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import json,subprocess
+          p=Path('chunks'); n=json.loads(Path('work/preview-timeline.json').read_text())['frame_count']
+          files=sorted(p.glob('opening-*.csv'));assert len(files)==20
+          for j,f in enumerate(files,1):
+           g,a,b=map(int,f.read_text().strip().split(','))
+           assert g==j and a==n*(j-1)//20+1 and b==n*j//20+1
+           s=f.with_suffix('.mp4')
+           assert int(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=nb_frames','-of','default=nk=1:nw=1',str(s)]))==b-a
+          (p/'concat.txt').write_text(''.join(f"file '{f.with_suffix('.mp4').name}'\n" for f in files))
+          PY
+          mkdir -p result
+          T=$(python -c 'import json;print(json.load(open("work/preview-timeline.json"))["frame_count"]/30)')
+          ffmpeg -v error -f concat -safe 0 -i chunks/concat.txt -i work/opening-voice.wav -i work/original-bed.wav -t "$T" -map 0:v:0 -vf 'setpts=N/(30*TB)' -r 30 -fps_mode cfr -filter_complex '[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0[v];[v][2:a]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.93:level=false:latency=true[a]' -map '[a]' -c:v libx264 -threads 4 -preset fast -crf 16 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart result/AVERO-Waymo-opening.mp4
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of default=nk=1:nw=1 result/AVERO-Waymo-opening.mp4)" = "$(jq -er .frame_count work/preview-timeline.json)"
+          ffmpeg -v error -xerror -threads 2 -i result/AVERO-Waymo-opening.mp4 -f null -
+          sha256sum result/AVERO-Waymo-opening.mp4 >result/checksums.txt
+          ffmpeg -hide_banner -nostats -i result/AVERO-Waymo-opening.mp4 -vn -af loudnorm=print_format=json -f null - 2> result/loudness.txt
+          cp work/{edit-second-map.csv,preview-timeline.json,voice-audit.json} result/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: waymo-opening-verified-1080p
+          path: result
+          if-no-files-found: error
+          retention-days: 10
+  watchdog:
+    needs: setup
+    if: needs.setup.outputs.mode == 'render'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Poll all render jobs every two minutes; detect errors and stalled steps
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          last=''
+          retries=0
+          unchanged=0
+          for i in $(seq 1 26); do
+            if ! jobs=$(gh api --paginate --slurp "/repos/$REPO/actions/runs/$RUN_ID/jobs?filter=latest&per_page=100"); then
+              retries=$((retries+1))
+              test "$retries" -lt 3 || exit 21
+              sleep 120; continue
+            fi
+            retries=0
+            status=$(echo "$jobs" | jq -r '[.[].jobs[] | select(.name != "watchdog") | {name,status,conclusion,steps:[.steps[]|{number,status,conclusion}]}]|sort_by(.name)')
+            echo "Scan $i at $(date -u +%T): $(echo "$status" | jq -c '[group_by(.status)[] | {status:.[0].status,n:length}]')"
+            echo "$status" | jq -e 'any(.[]; .name=="assemble" and .conclusion=="success")' >/dev/null && exit 0
+            if echo "$status" | jq -e 'any(.[]; .conclusion=="failure" or .conclusion=="cancelled" or .conclusion=="timed_out")' >/dev/null; then
+              echo "$status" | jq -c '.[]|select(.conclusion=="failure" or .conclusion=="cancelled" or .conclusion=="timed_out")'
+              exit 22
+            fi
+            if echo "$status"|jq -e 'any(.[]; .status=="in_progress")' >/dev/null; then unchanged=0; else unchanged=$((unchanged+1)); fi
+            if [ "$unchanged" -ge 7 ]; then echo "::error::Pipeline unchanged for at least 14 minutes"; exit 23; fi
+            last="$status"; sleep 120
+          done
+          exit 24
