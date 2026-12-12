@@ -104,11 +104,12 @@
   {
     "start": 90.12,
     "kind": "video",
-    "image_or_clip": "https://videos.pexels.com/video-files/19229723/19229723-hd_1920_1080_24fps.mp4",
-    "source": "Pexels License https://www.pexels.com/license/ • real contextual footage, not the incident • Matheus Bertelli • https://www.pexels.com/video/a-man-driving-a-car-with-a-dashboard-and-a-view-of-the-road-19229723/",
+    "image_or_clip": "https://videos.pexels.com/video-files/40345310/17237950_3840_2160_24fps.mp4",
+    "source": "Pexels License https://www.pexels.com/license/ • real contextual footage, not the incident • Erik Mclean • https://www.pexels.com/video/driving-pov-inside-modern-car-urban-streets-40345310/",
     "caption": "Driving footage • illustration",
-    "visual": "Use a visually distinct later section of the real windshield footage viewed through close dashboard reflections; no depiction of Waymo or monitored sensor data. Hold the quiet beats; let the source label stay at the same place across the juxtaposition.",
-    "family": "real-sensor-macro"
+    "visual": "Car interior on a distinct urban windshield POV; hold the lower edge of the dashboard while the street itself moves. No Waymo or sensor data is represented.",
+    "family": "real-sensor-macro",
+    "source_in_seconds": 3.25
   },
   {
     "start": 98.98,
