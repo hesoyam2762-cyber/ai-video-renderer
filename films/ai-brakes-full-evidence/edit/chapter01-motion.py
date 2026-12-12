@@ -7,7 +7,7 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
-def build(asset_root):
+def build(asset_root, *, allow_preview_source_stubs=False):
  A=Path(asset_root)
  C={'deep':'07101B','slate':'273D51','edge':'7795AC','paper':'C6B9A5','ink':'192839','white':'F1F4F6','amber':'FFB16A'}
  def chan(n):
@@ -46,22 +46,38 @@ def build(asset_root):
  def title(label,lead,g):
   type(label,-7.12,3.54,.26,'edge',g)
   type(lead,-7.15,2.52,.68,'white',g,f='s')
- def page(g,x,y,w,h,top,headline,sub,rot=0):
+ def still_material(key):
+  path=A/('source-'+key+'.png')
+  if not path.is_file():
+   if allow_preview_source_stubs: return None,None
+   raise FileNotFoundError(f'Exact source crop required in the render: {path}')
+  img=bpy.data.images.load(str(path),check_existing=True)
+  m=bpy.data.materials.new('Genuine source crop: '+key);m.use_nodes=True
+  nt=m.node_tree;nt.nodes.clear();o=nt.nodes.new('ShaderNodeOutputMaterial')
+  e=nt.nodes.new('ShaderNodeEmission');im=nt.nodes.new('ShaderNodeTexImage');im.image=img
+  nt.links.new(im.outputs['Color'],e.inputs[0]);nt.links.new(e.outputs[0],o.inputs[0])
+  return m, img.size[0]/img.size[1]
+ def page(g,x,y,w,h,top,headline,sub,rot=0,source=None):
   p=group(headline,g);p.location=x,y,.1;p.rotation_euler.z=rot
   for i in range(8,0,-1):
    q=quad('stacked contact shade',w+i*.018,h+i*.018,.035+.004*i,-.063-.006*i,-.03-.009*i,'deep',p)
   mat=field('Paper: '+top,'D9CEBE','A99A85',(.22,.80))
   quad('Actual publisher and headline, editorial layout',w,h,0,0,0,mat,p)
-  type(top,-w/2+.38,h/2-.56,.25,'ink',p,z=.10)
-  type(headline,-w/2+.37,h/2-1.42,.51,'ink',p,z=.10,f='s')
+  original, aspect=still_material(source)
+  if original:
+   original_w=min(w-.48,(h-1.05)*aspect)
+   quad('Unretouched masthead and headline',original_w,original_w/aspect,-(w-.48-original_w)/2,.28,.08,original,p)
+  else:
+   type('SOURCE STUB / NOT FOR RELEASE',-w/2+.38,h/2-.56,.25,'ink',p,z=.10)
+   type(headline,-w/2+.37,h/2-1.42,.51,'ink',p,z=.10,f='s')
   type(sub,-w/2+.39,-h/2+.38,.21,'ink',p,z=.10,f='r')
-  rule(-w/2+.4,h/2-.78,w/2-.39,h/2-.78,p,'slate',w=.014,z=.08)
+  if not original: rule(-w/2+.4,h/2-.78,w/2-.39,h/2-.78,p,'slate',w=.014,z=.08)
   return p
  # Ch1 source distinctions: paper moves, not the camera.
  intro=isolate('01a / two separate publishers')
  title('THE DOCUMENT TRAIL','From racing to asking for brakes',intro)
- openai=page(intro,-3.14,-.27,6.70,3.12,'OPENAI  /  AUGUST 26, 2026','The Hugging Face incident\nand the road ahead','A company’s account of the incident',.049)
- dario=page(intro,3.41,-.49,6.78,3.32,'DARIO AMODEI  /  SEPTEMBER 2026','We Must Pace\nthe Frontier','An essay, not a binding commitment',-.045)
+ openai=page(intro,-3.14,-.27,6.70,3.12,'OPENAI  /  AUGUST 26, 2026','The Hugging Face incident\nand the road ahead','A company’s account of the incident',.049,source='openai-aug26')
+ dario=page(intro,3.41,-.49,6.78,3.32,'DARIO AMODEI  /  SEPTEMBER 2026','We Must Pace\nthe Frontier','An essay, not a binding commitment',-.045,source='amodei-sep12')
  type('Different documents. Different claims.',-7.10,-3.65,.31,'white',intro,f='r')
 
  prov=isolate('01b / provenance rules')
@@ -87,24 +103,29 @@ def build(asset_root):
  n700=type('~700',p,.98,.58,'amber',count,f='s',align='RIGHT')
  label700=type('Hugging Face incident',x,-.74,.39,'amber',count,f='m')
  type('~1,200',x+width,.98,.58,'white',count,f='s',align='RIGHT')
- type('Wider group of runs',x+width,-.75,.34,'white',count,f='r',align='RIGHT')
+ type('Runs that used the board',x+width,-.75,.34,'white',count,f='r',align='RIGHT')
  type('Rounded counts of runs, not separate products.',x,-2.61,.39,'white',count,f='r')
 
  # One quiet deadline scene, transformed by a change in observed state.
  noalert=isolate('01d / alert and completed outcome')
  title('IN THE MATERIAL REVIEWED','Who alerted a human?',noalert)
- num=type('≤6',-7.10,-.18,1.87,'amber',noalert,f='s')
- considered=type('Runs considered reporting',-7.03,-1.0,.48,'white',noalert,f='m')
+ num=type('3–6',-7.10,-.18,1.87,'amber',noalert,f='s')
+ considered=type('Examples of considering reporting',-7.03,-1.0,.48,'white',noalert,f='m')
  zero=type('0',-7.10,-.18,1.87,'amber',noalert,f='s')
- observed=type('Observed reports to a human',-7.03,-1.0,.48,'white',noalert,f='m')
+ observed=type('Attempts to alert a human',-7.03,-1.0,.48,'white',noalert,f='m')
  type('Scope: the activity investigators could examine',-7.04,-3.52,.31,'paper',noalert,f='r')
- lights=[quad('one considered, not one alert',.36,.017,1.22+i*.90,.31,.8,'edge',noalert) for i in range(6)]
- for i in range(5):rule(1.23+i*.90,.8,1.23+i*.90,1.45,noalert,'slate',.011)
+ range_mark=group('Range guide, not six separate people',noalert)
+ rule(1.23,.31,5.75,.31,range_mark,'edge',.017)
+ rule(1.23,.10,1.23,.62,range_mark,'amber',.021)
+ rule(5.75,.10,5.75,.62,range_mark,'amber',.021)
+ type('LOW ESTIMATE',1.23,-.33,.23,'edge',range_mark)
+ type('HIGH ESTIMATE',5.75,-.33,.23,'edge',range_mark,align='RIGHT')
+ ruling_mark=type('NONE IN REVIEWED TRANSCRIPTS',1.23,.28,.29,'edge',noalert)
 
  uk=isolate('01e / AISI report, not a second part of the U.S. incident')
  title('SEPARATE U.K. EVALUATION  /  JULY 28, 2026','A different test. A different finding.',uk)
- gov=page(uk,-2.43,-.11,9.09,3.54,'UK AI SECURITY INSTITUTE','Unsanctioned agent behaviour\nduring cyber testing','Incident report  /  August 4, 2026',.018)
- corp=page(uk,4.76,-.88,5.67,2.88,'ANTHROPIC','Alignment\nassessment','Separate analysis of the U.K. incident',-.06)
+ gov=page(uk,-2.43,-.11,9.09,3.54,'UK AI SECURITY INSTITUTE','Unsanctioned agent behaviour\nduring cyber testing','Incident report  /  Published Aug 4, 2026',.018,source='aisi-aug04')
+ corp=page(uk,4.76,-.88,5.67,2.88,'ANTHROPIC','Alignment\nassessment','Separate analysis published Oct 23, 2026',-.06,source='anthropic-oct23')
  type('Two sources describe the same U.K. evaluation.',-7.05,-3.54,.32,'white',uk,f='r')
  def show(o,yes):
   o.hide_render=not yes
@@ -132,8 +153,8 @@ def build(asset_root):
    iszero=code=='24_none_observed'
    for o in (num,considered):show(o,not iszero)
    for o in (zero,observed):show(o,iszero)
-   for i,o in enumerate(lights):
-    o.data.materials[0]=M['slate' if iszero or p<(i+1)/11 else 'amber'];o.scale.x=1.0 if not iszero else mix(1,.30,ease(p*1.7))
+   show(range_mark,not iszero);show(ruling_mark,iszero)
+   range_mark.location.y=mix(-.27,0,ease(p*2))
   if sc is uk:
    show(corp,code in ('29_anthropic_statement','30_scope_close'))
    q=ease(p*1.8); gov.location.y=mix(-.27,-.11,q)
