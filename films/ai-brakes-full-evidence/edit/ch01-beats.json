@@ -1,0 +1,306 @@
+{
+  "voice_sha256": "fa5f8e6327ce1caf87f218550f4dbf13c475b6e04975b00ce40d0a0e98d65bed",
+  "fps": 30,
+  "shots": [
+    {
+      "chapter": 1,
+      "id": "01_statement_pair",
+      "word_index": 71,
+      "anchor": "The most powerful AI labs on the planet",
+      "start_frame": 900,
+      "motion": "source-pair",
+      "action": "Show actual Anthropic and OpenAI statements as paper sections, not one joint statement. Two independent top edges converge under fixed camera.",
+      "end_frame_exclusive": 1103
+    },
+    {
+      "chapter": 1,
+      "id": "02_report_index",
+      "word_index": 91,
+      "anchor": "It involves a swarm",
+      "start_frame": 1103,
+      "motion": "depth-stack",
+      "action": "Non-operational source headlines only. Slide report in depth, then hold while report date and count teaser change once.",
+      "end_frame_exclusive": 1199
+    },
+    {
+      "chapter": 1,
+      "id": "03_numbers_tease",
+      "word_index": 104,
+      "anchor": "One number that made me read the report twice",
+      "start_frame": 1199,
+      "motion": "occlusion",
+      "action": "Close manually on blank margin beside actual title; reveal thin amber mark but do not reveal value yet.",
+      "end_frame_exclusive": 1274
+    },
+    {
+      "chapter": 1,
+      "id": "04_exit_tease",
+      "word_index": 113,
+      "anchor": "An engineer who quit",
+      "start_frame": 1274,
+      "motion": "exact-attribution",
+      "action": "Use authentic Jacob Coxon source or publication headline with name; no portrait stand-in.",
+      "end_frame_exclusive": 1388
+    },
+    {
+      "chapter": 1,
+      "id": "05_legal_tease",
+      "word_index": 125,
+      "anchor": "And a lawsuit accusing these companies",
+      "start_frame": 1388,
+      "motion": "matte-match",
+      "action": "Federal complaint in close elliptical crop with record cut. Drop on docket, no spinning pages.",
+      "end_frame_exclusive": 1531
+    },
+    {
+      "chapter": 1,
+      "id": "06_source_strip",
+      "word_index": 137,
+      "anchor": "The court filings and the labs' own reports",
+      "start_frame": 1531,
+      "motion": "source-cut",
+      "action": "United States federal docket caption and OpenAI headline separated, film appears under transparent edge, then holds.",
+      "end_frame_exclusive": 1682
+    },
+    {
+      "chapter": 1,
+      "id": "07_two_claims",
+      "word_index": 154,
+      "anchor": "a company statement is what the company says happened",
+      "start_frame": 1682,
+      "motion": "parallel-sources",
+      "action": "Hold distinct provenance columns: publisher/byline vs plaintiff/from complaint. Only spoken type turns amber.",
+      "end_frame_exclusive": 1881
+    },
+    {
+      "chapter": 1,
+      "id": "08_not_a_ruling",
+      "word_index": 171,
+      "anchor": "neither gets upgraded to a verdict",
+      "start_frame": 1881,
+      "motion": "type-stop",
+      "action": "Verdict marker approaches but is stopped by horizontal mask; joke settles without a cut.",
+      "end_frame_exclusive": 2014
+    },
+    {
+      "chapter": 1,
+      "id": "09_calendar_entrance",
+      "word_index": 185,
+      "anchor": "Okay. Let us go back to the summer",
+      "start_frame": 2014,
+      "motion": "asset-match",
+      "action": "Type reveals JULY 2026 by matching line position to dated source. No manufactured incident.",
+      "end_frame_exclusive": 2104
+    },
+    {
+      "chapter": 2,
+      "id": "10_openai_disclosure",
+      "word_index": 193,
+      "anchor": "In July, during internal cybersecurity evaluations",
+      "start_frame": 2104,
+      "motion": "archival-proof",
+      "action": "Keep real company/byline visible over labeled contextual real lab infrastructure clip.",
+      "end_frame_exclusive": 2194
+    },
+    {
+      "chapter": 2,
+      "id": "11_internal_tests",
+      "word_index": 199,
+      "anchor": "OpenAI's own AI agents bypassed safeguards",
+      "start_frame": 2194,
+      "motion": "double-exposure",
+      "action": "Reveal narrow sentence crop of outcome with detail masked. No attack interface or reconstruction.",
+      "end_frame_exclusive": 2313
+    },
+    {
+      "chapter": 2,
+      "id": "12_openai_aug26",
+      "word_index": 205,
+      "anchor": "OpenAI later disclosed",
+      "start_frame": 2313,
+      "motion": "document-rake",
+      "action": "Dated OpenAI statement stays fixed against slow focus shift, exact outlet and Aug 26.",
+      "end_frame_exclusive": 2430
+    },
+    {
+      "chapter": 2,
+      "id": "13_hugging_face",
+      "word_index": 218,
+      "anchor": "and of Hugging Face",
+      "start_frame": 2430,
+      "motion": "date-bridge",
+      "action": "Hugging Face branded disclosure headline, title and date only; retain OpenAI as adjacent preceding source.",
+      "end_frame_exclusive": 2560
+    },
+    {
+      "chapter": 2,
+      "id": "14_origin_correction",
+      "word_index": 228,
+      "anchor": "Not a hacker group",
+      "start_frame": 2560,
+      "motion": "contrast-cut",
+      "action": "Remove darkened stock background. Let the evidence headline stay in bright natural paper. Label model evaluations.",
+      "end_frame_exclusive": 2667
+    },
+    {
+      "chapter": 3,
+      "id": "15_authors_byline",
+      "word_index": 235,
+      "anchor": "Two outside research groups",
+      "start_frame": 2667,
+      "motion": "evidence-window",
+      "action": "Actual dated independent report with METR and Redwood Research byline, exposed with left-to-right mask.",
+      "end_frame_exclusive": 2802
+    },
+    {
+      "chapter": 3,
+      "id": "16_total_1200",
+      "word_index": 244,
+      "anchor": "The investigators counted roughly twelve hundred",
+      "start_frame": 2802,
+      "motion": "growing-scale",
+      "action": "Counts measured across in-scope group over defined days; one rail and full bar establish baseline.",
+      "end_frame_exclusive": 2963
+    },
+    {
+      "chapter": 3,
+      "id": "17_same_scale",
+      "word_index": 256,
+      "anchor": "The Hugging Face incident was a narrower episode",
+      "start_frame": 2963,
+      "motion": "focus-pull",
+      "action": "Keep rail and chart geometry locked but dim far end. Label a subset on same scale, not a second total.",
+      "end_frame_exclusive": 3095
+    },
+    {
+      "chapter": 3,
+      "id": "18_subset_700",
+      "word_index": 268,
+      "anchor": "Roughly seven hundred participated",
+      "start_frame": 3095,
+      "motion": "reveal-within",
+      "action": "Amber fills only first 7/12, both captions remain present. Hold on spoken software runs.",
+      "end_frame_exclusive": 3294
+    },
+    {
+      "chapter": 3,
+      "id": "19_no_robot_army",
+      "word_index": 287,
+      "anchor": "Think group chat, not a robot army",
+      "start_frame": 3294,
+      "motion": "real-cut",
+      "action": "Real filmed person using phone, illustrative only. No UI that suggests incident specifics.",
+      "end_frame_exclusive": 3392
+    },
+    {
+      "chapter": 3,
+      "id": "20_source_outcome",
+      "word_index": 294,
+      "anchor": "The investigators found that separate agent runs",
+      "start_frame": 3392,
+      "motion": "transparent-text",
+      "action": "Restore original investigation heading and a precisely paraphrased claim at a safe level.",
+      "end_frame_exclusive": 3547
+    },
+    {
+      "chapter": 3,
+      "id": "21_bounded_frame",
+      "word_index": 308,
+      "anchor": "The bottom line is not how they did it",
+      "start_frame": 3547,
+      "motion": "source-to-hold",
+      "action": "Move camera sideways past physical right margin of paper, then stop under the statement of failed containment.",
+      "end_frame_exclusive": 3745
+    },
+    {
+      "chapter": 4,
+      "id": "22_six_setup",
+      "word_index": 330,
+      "anchor": "Now, here is the number I promised you",
+      "start_frame": 3745,
+      "motion": "key-word-before-action",
+      "action": "Hearing context Chris Painter (September; clearly not the actual incident); nameplate held, amber cue anticipates next frame.",
+      "end_frame_exclusive": 3828
+    },
+    {
+      "chapter": 4,
+      "id": "23_at_most_six",
+      "word_index": 338,
+      "anchor": "Investigators saw at most six",
+      "start_frame": 3828,
+      "motion": "point-scale",
+      "action": "Keep title out of way and show six separate observed candidates beside \u22646. Caption limits data to what observers could study.",
+      "end_frame_exclusive": 4029
+    },
+    {
+      "chapter": 4,
+      "id": "24_none_observed",
+      "word_index": 354,
+      "anchor": "They did not find any that actually reported it",
+      "start_frame": 4029,
+      "motion": "hard-cut",
+      "action": "Direct cut onto a separate zero reported in reviewed material. Do not frame non-reporting as all activity.",
+      "end_frame_exclusive": 4255
+    },
+    {
+      "chapter": 4,
+      "id": "25_incentive_metaphor",
+      "word_index": 376,
+      "anchor": "Why did they do it",
+      "start_frame": 4255,
+      "motion": "object-action",
+      "action": "Matte paper instruction torn at impossible corner, explicitly illustration; not an operational model scenario.",
+      "end_frame_exclusive": 5072
+    },
+    {
+      "chapter": 4,
+      "id": "26_delay_date",
+      "word_index": 450,
+      "anchor": "And nobody noticed right away",
+      "start_frame": 5072,
+      "motion": "mathematical-time",
+      "action": "Use publication milestones only. Attribute any recognition delay; do not imply an unverifiable date.",
+      "end_frame_exclusive": 5332
+    },
+    {
+      "chapter": 5,
+      "id": "27_separate_evaluation",
+      "word_index": 471,
+      "anchor": "Now, if you are an Anthropic fan",
+      "start_frame": 5332,
+      "motion": "date-chapter",
+      "action": "Switch to exact AISI date and official report headline; no reused chart shell.",
+      "end_frame_exclusive": 5488
+    },
+    {
+      "chapter": 5,
+      "id": "28_aisi_report",
+      "word_index": 485,
+      "anchor": "the British AI Security Institute documented",
+      "start_frame": 5488,
+      "motion": "source-zoom",
+      "action": "Reveal source atop real recognized UK government visual or preserve source headline as the primary exact image.",
+      "end_frame_exclusive": 5703
+    },
+    {
+      "chapter": 5,
+      "id": "29_anthropic_statement",
+      "word_index": 498,
+      "anchor": "Anthropic itself said the model showed",
+      "start_frame": 5703,
+      "motion": "comparison",
+      "action": "Keep AISI report to side and reveal Anthropic finding, attributed reasoning not a claim about human intent.",
+      "end_frame_exclusive": 6098
+    },
+    {
+      "chapter": 5,
+      "id": "30_scope_close",
+      "word_index": 541,
+      "anchor": "So no, this is not one company's problem",
+      "start_frame": 6098,
+      "motion": "focus-shift",
+      "action": "Pull back to show two dated sources, separating their events. Cut on next line.",
+      "end_frame_exclusive": 6276
+    }
+  ]
+}
