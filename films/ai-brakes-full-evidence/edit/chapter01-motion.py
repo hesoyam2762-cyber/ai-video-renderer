@@ -65,8 +65,9 @@ def build(asset_root, *, allow_preview_source_stubs=False):
   quad('Actual publisher and headline, editorial layout',w,h,0,0,0,mat,p)
   original, aspect=still_material(source)
   if original:
-   original_w=min(w-.48,(h-1.05)*aspect)
-   quad('Unretouched masthead and headline',original_w,original_w/aspect,-(w-.48-original_w)/2,.28,.08,original,p)
+   original_w=min(w-.48,(h-1.40)*aspect)
+   type(top,-w/2+.38,h/2-.37,.21,'ink',p,z=.10)
+   quad('Unretouched headline crop',original_w,original_w/aspect,-(w-.48-original_w)/2,.04,.08,original,p)
   else:
    type('SOURCE STUB / NOT FOR RELEASE',-w/2+.38,h/2-.56,.25,'ink',p,z=.10)
    type(headline,-w/2+.37,h/2-1.42,.51,'ink',p,z=.10,f='s')
@@ -76,7 +77,7 @@ def build(asset_root, *, allow_preview_source_stubs=False):
  # Ch1 source distinctions: paper moves, not the camera.
  intro=isolate('01a / two separate publishers')
  title('THE DOCUMENT TRAIL','From racing to asking for brakes',intro)
- openai=page(intro,-3.14,-.27,6.70,3.12,'OPENAI  /  AUGUST 26, 2026','The Hugging Face incident\nand the road ahead','A company’s account of the incident',.049,source='openai-aug26')
+ openai=page(intro,-3.14,-.27,6.70,3.12,'OPENAI  /  AUGUST 26, 2026','OpenAI – Hugging Face\nIncident Technical Report','Actual report cover  /  Company account',.049,source='openai-aug26')
  dario=page(intro,3.41,-.49,6.78,3.32,'DARIO AMODEI  /  SEPTEMBER 2026','We Must Pace\nthe Frontier','An essay, not a binding commitment',-.045,source='amodei-sep12')
  type('Different documents. Different claims.',-7.10,-3.65,.31,'white',intro,f='r')
 
