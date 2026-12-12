@@ -32,6 +32,26 @@ jobs:
           run-id: 48935656895
           name: waymo-opening-verified-1080p
           path: approved
+      - id: prepared
+        name: Read verified media source
+        run: |
+          run=$(jq -er '.prepared_run // 0 | numbers' "$EDIT/render.json")
+          [[ "$run" =~ ^[0-9]+$ ]]
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.prepared.outputs.run != '0'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.prepared.outputs.run }}
+          name: waymo-full-picture-setup
+          path: prepared/picture
+      - uses: actions/download-artifact@v4
+        if: steps.prepared.outputs.run != '0'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.prepared.outputs.run }}
+          name: waymo-full-audio-and-edit
+          path: prepared/edit
       - name: Install Ubuntu FFmpeg tools
         run: |
           command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || {
@@ -48,10 +68,17 @@ jobs:
           cp approved/preview-timeline.json work/opening-timeline.json
           python "$EDIT/compile.py" work
           python "$EDIT/prepare_subs.py" work
-          command -v pdftoppm >/dev/null || sudo apt-get -y install poppler-utils
           mode=$(jq -er .mode "$EDIT/render.json")
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
-          python "$EDIT/media.py" work
+          if [[ -d prepared/picture ]]; then
+            cmp work/full-timeline.json prepared/picture/full-timeline.json
+            cmp work/AVERO-Waymo.en.srt prepared/edit/AVERO-Waymo.en.srt
+            cmp work/voice.wav prepared/edit/voice.wav
+            python "$EDIT/restore_media.py" work prepared
+          else
+            command -v pdftoppm >/dev/null || bash "$EDIT/install.sh" poppler-utils
+            python "$EDIT/media.py" work
+          fi
           cp "$EDIT/qa-audio.md" work/qa-audio.md
           echo "n=$(jq -er .frame_count work/full-timeline.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
@@ -103,7 +130,7 @@ jobs:
           path: work
       - name: Blender evidence review frames
         run: |
-          sudo timeout 700 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender xvfb xauth fonts-dejavu-core ffmpeg
+          bash "$EDIT/install.sh" blender xvfb xauth fonts-dejavu-core ffmpeg
           export LP_NUM_THREADS=4 OMP_NUM_THREADS=3 LIBGL_ALWAYS_SOFTWARE=1
           export XDG_RUNTIME_DIR=/tmp/waymo-full-stills
           mkdir -m 700 "$XDG_RUNTIME_DIR"
@@ -134,11 +161,7 @@ jobs:
           path: work
       - name: Prepare Blender and headless GL
         run: |
-          sudo timeout 700 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender xvfb xauth fonts-dejavu-core ffmpeg || {
-            sudo find /etc/apt/sources.list.d -name '*.sources' -exec sed -i 's|http://azure.archive.ubuntu.com/ubuntu/|http://archive.ubuntu.com/ubuntu/|g' {} +
-            sudo timeout 480 apt-get update
-            sudo timeout 700 apt-get install -y --no-install-recommends blender xvfb xauth fonts-dejavu-core ffmpeg
-          }
+          bash "$EDIT/install.sh" blender xvfb xauth fonts-dejavu-core ffmpeg
           blender --version | head -1
       - name: Exact timeline intervals in Blender
         run: |
