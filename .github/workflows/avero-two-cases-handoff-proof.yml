@@ -1,0 +1,142 @@
+name: Two Cases internal handoff proof — 20 Blender ranges
+on:
+  push:
+    branches: ['film/ai-brakes-full-evidence']
+    paths: ['films/ai-brakes-full-evidence/edit/handoff-proof.json']
+permissions:
+  contents: read
+  actions: read
+env:
+  FILM: films/ai-brakes-full-evidence/edit
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      source: ${{ steps.config.outputs.source }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: config
+        run: |
+          SOURCE=$(jq -er '.source_run' "$FILM/handoff-proof.json")
+          [[ "$SOURCE" =~ ^[0-9]+$ ]]
+          echo "source=$SOURCE" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.config.outputs.source }}
+          name: two-cases-exact-evidence
+          path: assets
+      - name: Require only exact captures, never a placeholder
+        run: |
+          set -euo pipefail
+          for a in openai-aug26 amodei-sep12 aisi-aug04 anthropic-oct23; do test -s "assets/source-$a.png"; done
+          curl -fsSL --retry 2 --max-time 60 'https://github.com/IBM/plex/releases/download/%40ibm/plex-sans%401.3.6/ibm-plex-sans.zip' -o plex.zip
+          for weight in Regular Medium SemiBold; do unzip -p plex.zip "ibm-plex-sans/fonts/complete/ttf/IBMPlexSans-$weight.ttf" > "assets/IBMPlexSans-$weight.ttf"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: handoff-assets
+          path: assets/
+          retention-days: 7
+  frames:
+    needs: setup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix:
+        seg: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: handoff-assets
+          path: assets
+      - name: Install renderer
+        run: |
+          sudo timeout 100 apt-get -o Acquire::Retries=2 -qq update
+          sudo timeout 150 apt-get -o Acquire::Retries=2 -qq install --no-install-recommends blender ffmpeg
+      - name: Render eight exact frames
+        env:
+          SEG: ${{ matrix.seg }}
+        run: |
+          set -euo pipefail
+          blender -b --threads 3 --python-exit-code 17 --python "$FILM/render-handoff-proof.py" -- "$SEG"
+          start=$((900+(SEG-1)*8))
+          for n in $(seq "$start" $((start+7))); do test -s "$(printf 'frames/f%05d.jpg' "$n")"; done
+          test "$(find frames -maxdepth 1 -name 'f*.jpg' | wc -l)" -eq 8
+          ffmpeg -v error -threads 2 -framerate 30 -start_number "$start" -i frames/f%05d.jpg -frames:v 8 -an -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g 8 "proof-$SEG.mp4"
+          printf '%d,%d,8\n' "$start" $((start+7)) > "proof-$SEG.csv"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-range-${{ matrix.seg }}
+          path: |
+            proof-${{ matrix.seg }}.mp4
+            proof-${{ matrix.seg }}.csv
+          retention-days: 7
+  join:
+    needs: [setup, frames]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: proof-range-*
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49016945282
+          name: avero-court-evidence-opening
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49020385834
+          name: two-cases-continuous-voice
+          path: voice
+      - name: Review extract, not replacing any original intro pixels
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends ffmpeg; }
+          opener=$(find locked -name AVERO-Two-Cases-Opening.mp4 -type f | head -1)
+          echo "fe075bf085b3a09ebc821b4a0cb5cc0c9ba8afd26ce396b231229a9486bf35aa  $opener" | sha256sum -c
+          echo 'fa5f8e6327ce1caf87f218550f4dbf13c475b6e04975b00ce40d0a0e98d65bed  voice/voice.wav' | sha256sum -c
+          for i in $(seq 1 20); do
+            start=$((900+(i-1)*8))
+            test "$(cat "proof-$i.csv")" = "$start,$((start+7)),8"
+            test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "proof-$i.mp4")" -eq 8
+            printf "file 'proof-%s.mp4'\n" "$i"
+          done > list.txt
+          ffmpeg -v error -i "$opener" -f concat -safe 0 -i list.txt -i voice/voice.wav -filter_complex "[0:v]trim=start_frame=840:end_frame=900,setpts=PTS-STARTPTS[v0];[1:v]setpts=PTS-STARTPTS[v1];[0:a]atrim=start=28:end=30,asetpts=PTS-STARTPTS[a0];[2:a]atrim=start=30:duration=5.333333333,asetpts=PTS-STARTPTS,alimiter=limit=0.86:level=false:latency=true[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]" -map '[v]' -map '[a]' -c:v libx264 -crf 18 -pix_fmt yuv420p -r 30 -c:a aac -b:a 160k -movflags +faststart "AVERO-Internal-Handoff-Proof.mp4"
+          ffprobe -v error -show_streams -show_format -of json AVERO-Internal-Handoff-Proof.mp4 > probe.json
+          test "$(jq -r '.streams[] | select(.codec_type=="video") | .nb_frames' probe.json)" = "220"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-internal-handoff-proof
+          path: |
+            AVERO-Internal-Handoff-Proof.mp4
+            probe.json
+          retention-days: 7
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Independent 120 second watchdog
+        run: |
+          set -euo pipefail
+          seen=""; stale=0
+          for i in $(seq 1 16); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > jobs.json
+            now=$(jq -rc '[.jobs[]|select(.name!="monitor")|[.name,.status,.conclusion,[.steps[]?.status]]]' jobs.json)
+            if [ "$now" = "$seen" ]; then stale=$((stale+1)); else stale=0; seen="$now"; fi
+            jq -r '.jobs[]|select(.name!="monitor")|[.name,.status,.conclusion//"-"]|@tsv' jobs.json
+            if jq -e 'any(.jobs[]; .name!="monitor" and (.conclusion=="failure" or .conclusion=="timed_out" or .conclusion=="cancelled"))' jobs.json >/dev/null; then echo '::error::Failed range or assembly'; exit 1; fi
+            if jq -e 'any(.jobs[]; .name=="join" and .conclusion=="success")' jobs.json >/dev/null; then exit 0; fi
+            if [ "$stale" -ge 5 ]; then echo '::warning::Five identical polls; inspect queue/runner progress'; fi
+            sleep 120
+          done
+          echo '::error::Handoff proof exceeded monitor window'; exit 1
