@@ -20,15 +20,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 49030857861
-          name: two-cases-ch01-ready-assets
+          run-id: 49033373595
+          name: two-cases-full-source-verification
           path: recovered
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 49016945282
-          name: court-evidence-locked-assets
-          path: opener
       - name: Install audio, photographic and Blender verification tools
         run: |
           set -euo pipefail
@@ -36,45 +30,41 @@ jobs:
           sudo timeout 165 apt-get -o Acquire::Retries=2 -qq install --no-install-recommends blender ffmpeg
           python -m pip install playwright==1.56.0 pymupdf==1.26.7 pillow numpy
           command -v google-chrome || python -m playwright install --with-deps chromium
-      - name: Recover evidence and render its legitimate crops
+      - name: Preserve all successful observed assets
         run: |
           set -euo pipefail
           if test -d recovered/assets; then mv recovered/assets assets; else mv recovered assets; fi
-          ffmpeg -v error -nostdin -i opener/state_title.jpg -frames:v 1 assets/source-state-complaint-caption.png
-          curl -fsSL --retry 2 --max-time 40 https://metr.org/anthropic-ai-rd-acceleration-assessment-oct-2026.pdf -o metr.pdf
-          echo 'b063388ea73b978be89f6b12166ec36e786bce49889dbf2d982b71656e536466  metr.pdf' | sha256sum -c
-          python - <<'PY'
-          import hashlib, json, glob, pathlib, subprocess, fitz
-          p=fitz.open('metr.pdf')[0]
-          spans=[q for q in p.get_text('blocks') if 'Independent Assessment' in q[4] or 'Acceleration at Anthropic' in q[4]]
-          assert spans
-          r=fitz.Rect(*spans[0][:4])
-          for q in spans[1:]: r.include_rect(fitz.Rect(*q[:4]))
-          r.x0-=14;r.x1+=14;r.y0-=9;r.y1+=9
-          p.get_pixmap(matrix=fitz.Matrix(2.5,2.5),clip=r).save('assets/source-metr-people.png')
-          for file in ('portrait-verified.json','legal-stills-verified.json'):
-              for row in json.load(open('films/ai-brakes-full-evidence/edit/'+file))['assets']:
-                  p=pathlib.Path('assets',row['file'])
-                  subprocess.run(['curl','-fsSL','--retry','2','--max-time','40',row['download_url'],'-o',str(p)],check=True)
-                  assert hashlib.sha256(p.read_bytes()).hexdigest()==row['sha256'],row['file']
-          PY
-          curl -fsSL --retry 2 --max-time 40 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson' -o world.geojson
-          python "$FILM/make-source-map.py" world.geojson assets/source-world-natural-earth.png
-      - name: Capture actual official and publisher headline pixels
+          test -s assets/source-mittr-doomer.png
+          test -s assets/source-metr-people.png
+          test -s assets/source-state-complaint-caption.png
+      - name: Capture the visible OpenAI heading from its public document
         run: |
           set -euo pipefail
-          cd assets
+          curl -fsSL --retry 2 --max-time 35 'https://openai.com/index/people-must-remain-in-control-of-the-future/' -o public-openai.html
           python - <<'PY'
-          import importlib.util,json
-          spec=importlib.util.spec_from_file_location('cap','../films/ai-brakes-full-evidence/edit/capture-mastheads.py')
-          cap=importlib.util.module_from_spec(spec);spec.loader.exec_module(cap)
-          jobs=[
-            ('openai-nov30',('https://openai.com/index/people-must-remain-in-control-of-the-future/','People must remain in control')),
-            ('mittr-doomer',('https://www.technologyreview.com/2026/09/14/1144048/the-ai-industry-has-taken-a-doomer-turn-what-now/','The AI industry has taken a doomer turn')),
-          ]
-          ret=[cap.capture(r) for r in jobs]
-          json.dump(ret,open('capture-full-sources.json','w'),indent=2,ensure_ascii=False)
-          assert all(isinstance(q[3],dict) for q in ret),ret
+          import json, pathlib, re, shutil
+          from playwright.sync_api import sync_playwright
+          url='https://openai.com/index/people-must-remain-in-control-of-the-future/'
+          html=pathlib.Path('public-openai.html').read_text()
+          m=re.search(r'<h1[^>]*>\s*People must remain in control of the future\s*</h1>',html,re.I)
+          assert m, 'The publicly fetched original page did not contain the exact title'
+          # Use the publisher's original DOM and original stylesheet, not a retyped facsimile.
+          # Prevent execution of scripts in an offline screenshot and never include body text.
+          html=re.sub(r'<script\b[^>]*>.*?</script>','',html,flags=re.I|re.S)
+          html=re.sub(r'<head([^>]*)>',r'<head\1><base href="https://openai.com/">',html,count=1,flags=re.I)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(executable_path=shutil.which('google-chrome'), headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+              page=b.new_page(viewport={'width':1360,'height':1000},device_scale_factor=1)
+              page.set_content(html,wait_until='domcontentloaded',timeout=20000)
+              h=page.locator('h1').filter(has_text=re.compile('People must remain in control')).first
+              h.wait_for(state='visible',timeout=8000)
+              h.scroll_into_view_if_needed()
+              text=h.inner_text()
+              assert text.strip()=='People must remain in control of the future'
+              geom=h.bounding_box();assert geom and geom['width']>100 and geom['height']>25
+              h.screenshot(path='assets/source-openai-nov30.png',timeout=9000,animations='disabled')
+              b.close()
+          pathlib.Path('assets/openai-nov30-source-receipt.json').write_text(json.dumps({'source_url':url,'title':text,'source_method':'Public original delivered HTML, original heading element rendered offline, scriptless; no body text; editorial separate date','viewport':[1360,1000]},indent=2))
           PY
       - name: Rebuild vetted footage and measure true placed footage
         run: |
