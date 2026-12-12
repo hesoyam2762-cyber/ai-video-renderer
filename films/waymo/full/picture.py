@@ -52,6 +52,23 @@ def evidence(x):
  if 'markey.senate.gov' in raw:return 'U.S. SENATE / SOURCE EXHIBIT'
  if label:return str(label)[:75]
  return 'SOURCE IMAGE / CREDITED' if x.get('exact') else 'ILLUSTRATIVE SOURCE IMAGE'
+def rate_scale(property_damage=False):
+ # A shared literal 0–100 linear sight rail; highlight length conveys the measure.
+ v=6.3 if property_damage else 4.8
+ start=-5.87; span=8.40; active=None; numeric=None
+ box('Satin graphite comparison base',-1.42,-.34,-.03,11.86,4.52,.23,graphite,.27)
+ fnt('SAME ZIP CODES  /  RATE PER MILE',x=-5.86,y=1.36,z=.21,sz=.41,maxw=9.6)
+ for lin,y,val,mat in (('OVERALL HUMAN BASELINE',.48,100,shell),('WAYMO',-1.00,v,orange)):
+  box('Recessed scale cavity',start+span/2,y,.145,span,.17,.13,steel_blue,.07)
+  for j in range(0,11,2):
+   box('Index graduation',start+span*j/10,y-.18,.13,.024,.10,.03,shell,.007)
+  fnt(lin,x=start,y=y+.31,z=.26,sz=.41,maxw=8.45)
+  number=fnt(f'{val:g}',x=3.0,y=y-.11,z=.29,sz=.69,maxw=1.7)
+  extent=span*val/100
+  measured=path(lin+' indexed to benchmark',[(start,y,.25),(start+extent,y,.25)],mat,.068,False)
+  if lin=='WAYMO':active,numeric=measured,number
+ fnt('THIRD-PARTY LIABILITY CLAIMS',x=start,y=-2.20,z=.30,sz=.46,maxw=9.58)
+ return active,numeric
 def media_scene(x,frame):
  cap=x['caption']; ident=x['id']; family=x.get('family','')
  if x['kind']=='video':
@@ -77,6 +94,13 @@ def media_scene(x,frame):
   return {'tex':t,'underline':ln,'label':label,'pose':0}
  fn=root/'assets'/(ident+'.jpg')
  probe=bpy.data.images.load(str(fn),check_existing=True); aspect=photo_ratios(probe)
+ if ident=='02-06':
+  imgphoto(fn,3.98,.14,-.27,8.0,8.98,((1-min(1,8.0/8.98/aspect))*.5,(1+min(1,8.0/8.98/aspect))*.5,0,1))
+  rate_scale(True)
+  cue_text('Property damage',x=-6.66,y=3.11,z=.30,sz=.68,fit=11.8)
+  fnt('93.7% LOWER CLAIM RATE',x=-6.65,y=2.40,z=.30,sz=.53,maxw=11)
+  fnt('SWISS RE / RESEARCH  •  VEHICLE PHOTO FOR CONTEXT',x=-6.64,y=-3.68,z=.31,sz=.30,maxw=13)
+  return {'pose':0}
  ispaper='pdf' in str(x.get('image_or_clip','')).lower() or any(z in family for z in ('evidence','document','filing','report','archive'))
  mode='paper' if ispaper else ('full' if aspect>1.46 else 'split')
  if mode=='full':
@@ -129,11 +153,38 @@ def micrograph(x,name):
  # Named actions below provide different meanings and movement; no stock panels.
  c={'pose':1,'actors':[],'reveal':[],'hidden':[]}
  lab=x['caption']; f=x.get('family','').lower()
- labeled(lab,'AVERO / EXPLANATORY GRAPHIC' if not x.get('fictional') else 'AVERO / ILLUSTRATIVE EXAMPLE')
+ if x['id'] not in {'02-05','03-18'}:
+  labeled(lab,'AVERO / EXPLANATORY GRAPHIC' if not x.get('fictional') else 'AVERO / ILLUSTRATIVE EXAMPLE')
  def reveal(obj,start=0,end=1):c['reveal'].append((obj,start,end));return obj
  def addstep(o,v):c['actors'].extend(follow(o,0,v))
  exact=f.replace('_','-')
- if exact in {'physical-line-of-sight','retained-state-mechanism','decision-state-cutaway','everyday-mechanism'}:
+ if x['id']=='02-05':
+  c['pose']=0
+  cue_text('Bodily injury liability',x=-6.64,y=3.11,z=.30,sz=.68,fit=12)
+  benefit=fnt('95.2% FEWER CLAIMS PER MILE',x=-6.64,y=2.40,z=.30,sz=.53,maxw=12)
+  bar,num=rate_scale()
+  reveal(bar)
+  c['time_text']=[(num,x['cue_frame']+5),(benefit,x['cue_frame']+5)]
+  fnt('SWISS RE / RESEARCH  •  INDEXED RATES, NOT COUNTS',x=-6.64,y=-3.68,z=.31,sz=.31,maxw=13)
+ elif x['id']=='03-18':
+  c['pose']=0
+  cue_text('Two separate recall filings',x=-6.71,y=3.23,z=.35,sz=.72,fit=13.7)
+  c['staggered']=[]
+  for i,(px,head,detail,src) in enumerate(((-3.94,'26E087','STOP COMMAND','03-04'),(3.84,'26E086','CLOSED FREEWAY LANES','03-15'))):
+   sign=-1 if i==0 else 1
+   paper=box('Individual matte document on satin file tray',px,.01,.05,5.32,4.19,.25,steel_blue,.13)
+   page=imgphoto(root/'assets'/(src+'.jpg'),px,.97,.22,4.86,1.50,(.035,.965,.825,.99))
+   idtext=fnt(head,x=px-2.33,y=1.91,z=.28,sz=.48,maxw=4.68)
+   number=cue_text('4,488',x=px-2.31,y=-1.05,z=.31,sz=1.00,fit=4.75)
+   label=fnt(detail,x=px-2.32,y=-1.77,z=.31,sz=.33,maxw=4.70)
+   trim=open_rule(px-2.32,-.13,px+.50,-.13,z=.32,m=orange if i==0 else shell)
+   for ob in (paper,page,idtext,number,label,trim):
+    c['staggered'].append((ob,ob.location.copy(),Vector((sign*1.35,0,0)),x['lo']+i*10,31))
+  fnt('POTENTIALLY AFFECTED SYSTEMS  /  IN EACH FILING',x=-6.67,y=-3.36,z=.34,sz=.42,maxw=13.36)
+  plus=cue_text('+',x=-.31,y=-.37,z=.63,sz=.91,fit=.8)
+  c['retract']=(plus,plus.location.copy(),round(400.66*30))
+  c['time_text']=[(fnt('DO NOT ADD',x=-1.33,y=-2.72,z=.36,sz=.41,maxw=3.),round(401.5*30))]
+ elif exact in {'physical-line-of-sight','retained-state-mechanism','decision-state-cutaway','everyday-mechanism'}:
   c['pose']=2 if 'everyday' not in exact else 0
   if exact=='decision-state-cutaway':c['pose']=6
   if exact=='everyday-mechanism':
@@ -320,8 +371,10 @@ def pose(mode):
  elif mode==5:look((.34,-13.1,18),(0,.81,.41),17.0)
  elif mode==6:look((-1.62,-6.8,19),(-1.62,.31,.16),13.1)
  else:look((0,0,20),(0,0,0),16)
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from proof_frames import samples
 active=None;ctx={};previous=None
-for frame in ([[sh['cue_frame']+4 for sh in shots] [i] for i in range(len(shots)) if i%5==1 or shots[i]['kind']=='motion'] if len(a)>3 else range(lo,hi)):
+for frame in (sorted({f for i,sh in enumerate(shots) for f in samples(sh,i)}) if len(a)>3 else range(lo,hi)):
  j=bisect.bisect_right(bounds,frame)-1;x=shots[j]
  if x['id']!=active:
   for ob in per:bpy.data.objects.remove(ob,do_unlink=True)
@@ -332,6 +385,13 @@ for frame in ([[sh['cue_frame']+4 for sh in shots] [i] for i in range(len(shots)
  for ob,at in ctx.get('time_text',[]):ob.hide_render=frame<at
  for ob,beg,end in ctx.get('reveal',[]):ob.data.bevel_factor_end=beg+(end-beg)*u
  for ob,origin,delta in ctx.get('actors',[]):ob.location=origin+delta*u
+ for ob,origin,delta,at,span in ctx.get('staggered',[]):
+  ob.location=origin+delta*(1-smooth((frame-at)/span))
+ if ctx.get('retract'):
+  ob,origin,at=ctx['retract']; travel=smooth((frame-at-12)/14)
+  ob.hide_render=frame<at or frame>=at+26
+  ob.location=origin+Vector((0,-.7*travel,-.85*travel))
+  ob.scale=(1-.85*travel,)*3
  for ob,l,h,rev in ctx.get('hidden',[]):ob.hide_render=l<u<h
  if ctx.get('underline'):ctx['underline'].data.bevel_factor_end=smooth((frame-x['lo'])/18)
  if ctx.get('tex'):
