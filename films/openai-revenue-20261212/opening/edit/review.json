@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "reviewer": "AVERO opening editorial check by Codex",
+  "visual_sha256": "d670b6c79bafe606d8ca6ffdbd67f477809dcf5c5476c5ba816e500e4bccab3d",
+  "plan_sha256": "bed677b229530670c45bb7606f92c16d38e43de47e3b276aa5cbd208c8d338d5",
+  "words_sha256": "d5935267590d98e4caa9fa443f06c3b5314bb4b32b1fa788175965a9d6b39730",
+  "semantic_sync": true,
+  "perceived_uniqueness": true,
+  "source_quality": true,
+  "no_burned_subtitles": true,
+  "shots": [
+    {
+      "id": "market",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "The archive aerial carries the December 4 date. An amber segment indicates the last day of the six-close series. The Guardian headline settles above moving traffic."
+    },
+    {
+      "id": "maker",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "The device rises across the headline on ChatGPT. The OpenAI wordmark and Illustration label are clear once the phone settles."
+    },
+    {
+      "id": "estimate",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "The source and reported estimate qualifier are printed on the same ledger as the November 2026 figure. The unit arrives after $50."
+    },
+    {
+      "id": "magnitude",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "The jump in scale exposes all ten zeroes in the dollar amount during the joke. The source remains on the lower right."
+    },
+    {
+      "id": "filing",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "The December 9 date moves with the paper, clear of the line about SB Energy. The amber underline reaches NVIDIA Corporation."
+    },
+    {
+      "id": "hardware",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "The live shot shows the dual fans and the label identifies the RTX 5090 as an illustration."
+    },
+    {
+      "id": "conditions",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "The 20-year lease term is intact. The payments underline appears first and then the tenant-default underline includes certain."
+    },
+    {
+      "id": "location",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "The archive site remains visible as the Ohio outline opens over it. Pike County has a distinct fill and place label."
+    },
+    {
+      "id": "question",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "The map moves to the left before the 401(k) question is legible on the right. The voice ends with room before the next sentence."
+    }
+  ],
+  "render_run": 49037662841,
+  "assembly_run": 49039545852,
+  "review_scope": "31-second preview only. Sampled shot and transition frames, phone reductions, separate full audio playback, and decoded timing checks. Original visual boards and real-time synchronized review unavailable."
+}
