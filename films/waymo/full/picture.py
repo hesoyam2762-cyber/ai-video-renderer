@@ -186,7 +186,9 @@ def micrograph(x,name):
   for i,(px,head,detail,src) in enumerate(((-3.94,'26E087','STOP COMMAND','03-04'),(3.84,'26E086','CLOSED FREEWAY LANES','03-15'))):
    sign=-1 if i==0 else 1
    paper=box('Individual matte document on satin file tray',px,.01,.05,5.32,4.19,.25,steel_blue,.13)
-   page=imgphoto(root/'assets'/(src+'.jpg'),px,.97,.22,4.86,1.50,(.035,.965,.825,.99))
+   imgphoto(root/'assets'/(src+'.jpg'),px,.97,.22,4.86,1.50,(.035,.965,.825,.99))
+   page=bpy.context.object  # Plane transform, not the two-dimensional shader texture node.
+   assert page.type=='MESH' and page.name.startswith('Source plate')
    idtext=fnt(head,x=px-2.33,y=1.91,z=.28,sz=.48,maxw=4.68)
    number=cue_text('4,488',x=px-2.31,y=-1.05,z=.31,sz=1.00,fit=4.75)
    label=fnt(detail,x=px-2.32,y=-1.77,z=.31,sz=.33,maxw=4.70)
