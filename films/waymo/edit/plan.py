@@ -14,11 +14,11 @@ fewer=next(round(30*x['start']) for x in cue['opening'] if x['word']=='fewer' an
 edge=[0,ask-35,ask-5,nobody+53,fewer-5,n]
 assert n>=630 and all(b>a for a,b in zip(edge,edge[1:]))
 rows=[
- ('inside','video','ROBOTAXI','Real cabin shot breathes; amber bar lands with “stopped”, no fake in-car telemetry.','Blue Dot 00:18, physical context; HK 00:01.44, concrete question'),
- ('map','still','AUSTIN, TEXAS','Original evidence remains fixed; open outline picks out the lane, thin pin marks stop.','HK 21:59.16, evidence continues holding its scale'),
- ('diagram','motion','THE CAR ASKED FOR HELP','A request pulse leaves the stopped car; the answer returns; the car travels past an active stop arm.','Lux 17:32.44, an anchored circular point carries attention from evidence to schematic; Blue Dot 00:25, real depth/occlusion'),
+ ('inside','video','ROBOTAXI','Real cabin shot breathes; Full-bleed real interior, thin open copper orbit enters on “stopped”; editorial accent, no telemetry.','Blue Dot 00:18, physical context; HK 00:01.44, concrete question'),
+ ('map','still','AUSTIN, TEXAS','Physical archival paper and a fine open copper curve; diagram remains unaltered.','HK 21:59.16, evidence continues holding its scale'),
+ ('diagram','motion','THE CAR ASKED FOR HELP','A polished open copper filament grows from the stopped vehicle to a recessed machined receiver; answer returns and the car moves independently past active stop arms.','Lux 17:32.44, an anchored circular point carries attention from evidence to schematic; Blue Dot 00:25, real depth/occlusion'),
  ('highway','video','NO CRASH REPORTED','Cut from the held stop arm to a wide flow of cars; widen from one event to many miles without presenting this as the same location.','HK 00:01.44, question expands in scale'),
- ('study','still','ABOUT 95% FEWER CLAIMS','Real bus still and a graduated metal rail; one fill collapses on “fewer” then locks with units and direct row labels.','Lux 00:58.88, same lamp shape survives section change; Macro 01/07, material for data and source')]
+ ('study','still','ABOUT 95% FEWER CLAIMS','Matte archival stock beside open titanium fins; copper rail contracts on “fewer” and locks at 4.8% with the 95.2% result and exact metric.','Lux 00:58.88, same lamp shape survives section change; Macro 01/07, material for data and source')]
 out=[]
 for i,(k,kind,title,action,refs) in enumerate(rows):
  a,b=edge[i:i+2];out.append(dict(key=k,kind=kind,title=title,action=action,reference=refs,lo=a,end=b))

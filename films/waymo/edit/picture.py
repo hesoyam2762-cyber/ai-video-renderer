@@ -31,6 +31,12 @@ white=paint('Matte archival stock',(.78,.80,.79),0,.76)
 ink=paint('Dense letterpress ink',(.012,.024,.044),0,.70)
 warn=paint('Copper ink',(.355,.068,.017),0,.69)
 green=paint('Status green',(.040,.45,.135),.13,.29,.28)
+graphite=paint('Brushed dark titanium',(.060,.088,.128),.81,.32)
+steel2=paint('Cold satin silver',(.37,.45,.54),.76,.29)
+copper=paint('Satin copper reflector',(.81,.344,.117),.67,.28)
+warm=paint('Pearl typography',(.91,.83,.68),0,.46,.58)
+spark=paint('Signal hot core',(1,.35,.055),.10,.29,1.9)
+back=paint('Backdrop slate',(.019,.032,.056),.18,.34)
 fonts=[bpy.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'),bpy.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf')]
 per=[]; moves=[]; holds=[]
 def keep(o):per.append(o);return o
@@ -133,92 +139,138 @@ p=road.node_tree.nodes.get('Principled BSDF');nt=road.node_tree
 noise=nt.nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=140
 bp=nt.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.23;bp.inputs['Distance'].default_value=.06
 nt.links.new(noise.outputs['Fac'],bp.inputs['Height']);nt.links.new(bp.outputs[0],p.inputs['Normal'])
-box('Deep studio stage',0,0,-.7,30,22,.20,nav,.08);per.clear()
-for name,loc,level,co,size in [('Cool key',(-4.4,4,8),1570,(.59,.77,1),6),('Blue fill',(-5,-4,4),510,(.57,.79,1),5),('Copper rim',(7,2,6),1300,(1,.63,.36),3.7),('Silver fill',(1,-4,9),560,(.84,.93,1),7)]:
- d=bpy.data.lights.new(name,'AREA');d.energy=level;d.color=co;d.shape='DISK';d.size=size
+# Soft, physical lighting using separate cool and copper reflectors (Macro 02/04).
+box('Continuous studio sweep',0,0,-.55,55,32,.23,back,.08);per.clear()
+lights=[]
+for name,loc,level,co,size in [('Silver overhead',(-3,6,9),2150,(.72,.87,1),8.0),('Blue grazing fill',(-5,-4,4),720,(.38,.67,1),6.2),('Amber edge', (7,2,4),1220,(1,.46,.19),4.4),('Coherent high white strip',(0,-3,8),800,(.94,.97,1),6.8)]:
+ d=bpy.data.lights.new(name,'AREA');d.energy=level;d.color=co;d.shape='RECTANGLE';d.size=size;d.size_y=size*.42
  o=bpy.data.objects.new(name,d);s.collection.objects.link(o);o.location=loc;o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler()
+ lights.append(o)
 bpy.ops.object.camera_add(location=(0,0,20));cam=bpy.context.object;cam.rotation_euler=(0,0,0);cam.data.type='ORTHO';cam.data.ortho_scale=16;s.camera=cam
 previous=None; inode=None; ctx={}; active=None
+def look(pos,target,scale):
+ cam.location=pos;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=scale
+def tline(n,x,y,z=.96,sz=.27,fit=12):
+ o=text(n,x,y,z,sz,warm,False,fit);o.data.space_character=1.16;return o
+def eyebrow(n,x,y,z=.96,sz=.25):
+ o=tline(n,x,y,z,sz);o.data.space_character=1.39;return o
+def ribbon(n,coords,wide,mat):
+ # A real ribbon surface, not a thick drawn stroke. Width changes across the sweep.
+ vs=[]
+ for i,(x,y,z) in enumerate(coords):
+  c0=coords[max(0,i-1)];c1=coords[min(len(coords)-1,i+1)]
+  dx,dy=c1[0]-c0[0],c1[1]-c0[1];m=max(.001,math.hypot(dx,dy))
+  w=wide*(.30+.70*sin(pi*i/(len(coords)-1))**.61)
+  for side in (-1,1):vs.append((x-side*dy*w/m,y+side*dx*w/m,z+side*w*.17))
+ faces=[(2*i,2*i+1,2*i+3,2*i+2) for i in range(len(coords)-1)]
+ me=bpy.data.meshes.new(n);me.from_pydata(vs,[],faces);me.update()
+ ob=keep(bpy.data.objects.new(n,me));s.collection.objects.link(ob);me.materials.append(mat)
+ for p in me.polygons:p.use_smooth=True
+ st=ob.modifiers.new('Metal thickness','SOLIDIFY');st.thickness=.045
+ return ob
 def build(k):
  ctx={}
  if k=='inside':
-  ctx['tex']=tex('Waymo interior in Los Angeles',-.95,.28,-.02,13.3,7.36,(.0,1,.28,.69))
-  tag('WAYMO INTERIOR  /  LOS ANGELES',-6.92,-3.72)
-  box('Recessed contrast behind headline',-4.25,3.50,.74,5.87,.69,.038,nav,.12)
-  text('No one at the wheel.',-6.79,3.34,.83,.53,cool,False,5.15)
-  ctx['light']=box('Amber interruption cue',-6.70,2.99,.53,.2,.04,.05,amber,.015)
+  ctx['tex']=tex('Original Waymo cabin / full bleed',0,0,-.23,16.15,9.12,(.03,.96,.20,.72))
+  eyebrow('A V E R O    /    M A C R O',-7.15,3.54,.02,.29)
+  tline('WAYMO INTERIOR / LOS ANGELES',-7.16,-3.96,.02,.29)
+  # Thin open curve, no container; enters on the stopping cue.
+  ctx['open']=path('Short open copper orbit',[(2.34,-2.62,.02),(3.16,-2.52,.02),(4.13,-1.89,.02),(4.82,-.89,.02)],spark,.014)
  elif k=='map':
-  box('Original evidence mounted on machined paper',0,-.22,.02,11.50,7.12,.14,white,.08)
-  im=tex('NTSB diagram unchanged with overlay adjacent',0,-.22,.17,11.2,6.90)
+  box('Tactile paper thickness',.35,-.18,.11,12.05,7.50,.12,white,.09)
+  im=tex('Official NTSB source, no invented geometry',.35,-.18,.18,11.86,7.30)
   im.image=bpy.data.images.load(str(root/'map.png'),check_existing=True)
-  tag('AUSTIN, TX  /  NTSB DIAGRAM',-6.99,3.62)
-  tag('JANUARY 12, 2026  /  PRELIMINARY',-6.99,-4.04)
-  mark=ring('Paper-locked position, school bus',.27,1.14,.30,.42,.033,amber)
-  y=ring('Paper-locked position, Waymo',-2.0,.38,.30,.40,.033,cyan)
-  ctx['pulse']=(mark,y)
+  eyebrow('THE SOURCE',-7.15,3.77,.25,.25)
+  tline('NTSB / AUSTIN, TX',-7.15,-3.85,.29,.26)
+  ctx['open']=path('Fine evidence transition arc',[(-5.95,-3.7,.28),(-4.75,-3.39,.30),(-2.44,-1.09,.34),(.34,1.19,.32)],copper,.020)
  elif k=='diagram':
-  box('Lower sculpted steel plate',0,-.62,-.09,15.2,5.55,.47,steel,.24)
-  box('Road with true contact shadows',0,-.60,.07,14.55,4.73,.19,road,.18)
-  for yy in (-.19,-.30):box('Center stripe',0,yy,.17,13.8,.032,.018,ochre,.011)
-  for x in range(-6,7,2):box('Lane divider dash',x,-1.65,.18,.67,.031,.018,steel2,.011)
-  box('Roadside anchor socket',5.38,1.93,.36,1.55,1.02,.44,glass,.14)
-  ring('Answer socket lip',5.38,1.93,.61,.32,.045,steel2)
-  bus();ctx['car']=car(-4.9,-1.0)
-  tag('SCHEMATIC RECONSTRUCTION',-6.96,-3.88)
-  text('Remote assistance',2.93,3.2,.37,.45,cool,False,5.0)
-  ctx['question']=text('ACTIVE SCHOOL BUS?',-6.95,3.2,.37,.46,cool,False,8)
-  ctx['outcome']=text('NO CRASH REPORTED IN AUSTIN',-6.96,-3.02,.92,.35,cool,True,9)
-  ctx['stopline']=box('Short stop-state mark on the road',-3.63,-1.0,.185,.05,.97,.028,cyan,.013)
-  ctx['answer']=text('NO',5.38,1.79,.70,.57,cool,True,1.0,True)
-  ctx['signal']=disk('Moving copper request',-4.9,-1,.88,.13,.06,amber)
-  path('Direct signal path, no steering indicated',[(-4.95,-.91,.73),(-3.9,1.78,.74),(.70,2.67,.75),(5.38,1.93,.73)],ochre,.035,True)
+  # No slab around the drawing: the road is the studio surface, with real grounding.
+  box('Asphalt cutaway surface',0,-.46,-.12,29,6.20,.28,road,.12)
+  for yy in (-.12,-.23):box('Center stripe',0,yy,.035,26,.025,.020,ochre,.01)
+  for x in range(-13,15,2):box('Perspective lane dash',x,-1.85,.034,.61,.024,.016,steel2,.006)
+  bus();ctx['car']=car(-4.82,-1.00)
+  # Machined receptor with a narrow copper edge, inset rather than on a panel.
+  disk('Receiver footing',5.49,2.50,.05,.53,.27,graphite)
+  ring('Receiver machined copper lip',5.49,2.50,.22,.46,.033,copper)
+  disk('Recessed receiver glass',5.49,2.50,.17,.42,.12,glass)
+  ctx['led']=disk('Receiver signal indicator',5.49,2.50,.263,.105,.04,spark)
+  eyebrow('AUSTIN / JAN 12, 2026',-7.12,3.96,.30,.23)
+  tline('Schematic reconstruction',-7.07,-3.22,.35,.28)
+  tline('Remote assistance',3.65,3.62,.5,.34)
+  ctx['question']=tline('Active school bus?',-7.01,2.65,.42,.56,6)
+  ctx['outcome']=tline('No crash reported',-7.03,-2.66,.35,.47)
+  ctx['answer']=tline('NO',5.12,1.71,.32,.49,1.05)
+  # Macro 03/05/06: attached copper route of the request/response, with a second
+  # softer filament at a different depth. It stops before the autonomous car moves.
+  ctx['points']=[(-4.92+10.41*i/72,-.99+3.49*i/72+1.50*sin(pi*i/72),.86-.48*i/72+.35*sin(pi*i/72)) for i in range(73)]
+  ctx['arc']=path('Copper optical request',ctx['points'],copper,.019,False)
+  ctx['halo']=path('Cool edge along copper request',[(x,y+.055*sin(pi*i/72),z-.041) for i,(x,y,z) in enumerate(ctx['points'])],steel2,.008,False)
+  ctx['signal']=disk('Traveling copper signal bead',-4.92,-.99,.86,.093,.076,spark)
+  ctx['stopline']=path('Physical contact stop marker',[(-3.53,-1.52,.04),(-3.53,-.90,.04),(-3.53,-.61,.04)],steel2,.018)
  elif k=='highway':
-  ctx['tex']=tex('Stock traffic moving',0,0,-.02,16,9)
-  tag('ILLUSTRATIVE HIGHWAY FOOTAGE',-6.96,-3.88)
-  ctx['words']=tag('FROM ONE INCIDENT TO MILLIONS OF MILES',-6.94,3.15)
+  ctx['tex']=tex('Licensed running traffic footage, not Austin evidence',0,0,-.22,16.15,9.10)
+  eyebrow('FROM ONE STOP TO MILLIONS OF MILES',-7.12,3.63,.02,.26)
+  tline('Illustrative highway footage',-7.12,-3.84,.01,.28)
  elif k=='study':
-  im=tex('School bus photo, not Austin evidence',4.08,.14,.08,6.76,7.43,(0,1,.12,.94)); im.image=bpy.data.images.load(str(root/'bus.jpg'),check_existing=True)
-  tag('ILLUSTRATIVE PHOTO',1.18,-3.20)
-  text('THE INSURANCE DATA',-7.06,3.2,.45,.44,cool,True,7.3)
-  text('95.2% fewer',-7.02,1.66,.52,.79,cool,False,7.0)
-  text('Bodily injury liability claims',-7.02,.75,.49,.39,cool,False,7.0)
-  text('per mile vs. human benchmark',-7.02,.15,.49,.36,cool,False,7.0)
-  box('Deep machined rail backing',-3.85,-1.57,.19,6.34,1.82,.28,steel,.21)
-  text('HUMAN BENCHMARK',-6.83,-1.05,.51,.28,cool,True,5.8)
-  text('WAYMO',-6.83,-1.82,.51,.28,cool,True,2.1)
-  box('Human benchmark full track',-3.85,-1.33,.36,5.96,.14,.07,steel2,.045)
-  ctx['rail']=box('Waymo relative claim rate gold track',-3.85,-2.14,.36,5.96,.13,.08,amber,.04)
-  text('SWISS RE  /  DEC 10, 2026',-6.99,-3.22,.50,.28,cool,True,7.0)
+  # Macro 07: actual evidence image is physical paper, with no glass card floating.
+  ctx['paper']=box('Thick matte archival photo stock',4.24,.57,.10,6.66,7.13,.14,white,.06)
+  im=tex('Original photo on evidence paper',4.24,.67,.176,6.43,6.68,(0,1,.12,.94)); im.image=bpy.data.images.load(str(root/'bus.jpg'),check_existing=True)
+  text('Illustrative school bus photo',1.22,-2.90,.20,.23,ink,False,5.90)
+  eyebrow('SWISS RE   /   INSURANCE STUDY',-7.04,3.36,.40,.27)
+  ctx['value']=tline('95.2% fewer',-7.07,1.83,.40,1.08,7.7)
+  ctx['qual']=tline('Bodily injury liability claims',-7.04,.98,.40,.36,7.2)
+  ctx['den']=tline('per mile vs. human benchmark',-7.04,.46,.40,.35,7.1)
+  tline('DEC 10, 2026',-7.04,-3.64,.42,.25)
+  # Macro 01/08: physical fluted rails on the surface, cut into one dark
+  # extrusion; amber contracts to the 4.8% endpoint, not an arbitrary size.
+  vals=[(-6.97+7.61*i/48,-2.85+.22*(i/48)**2,.16+.15*i/48) for i in range(49)]
+  ribbon('Machined lower fin',vals,.37,graphite)
+  ribbon('Machined upper fin',[(x,y+1.00,z+.030) for x,y,z in vals],.40,graphite)
+  path('Human comparison rail',[(-6.83,-1.44,.27),(-2.87,-1.40,.29),(.38,-1.33,.34)],steel2,.044)
+  ctx['rail']=path('Waymo machined copper rail',[(-6.83,-2.42,.26),(-2.87,-2.37,.30),(.38,-2.24,.36)],copper,.044)
+  ctx['head']=disk('Traveling rate endpoint',.38,-2.24,.365,.061,.049,spark)
+  tline('HUMAN BENCHMARK',-6.98,-1.12,.40,.27)
+  tline('WAYMO',-6.98,-2.04,.40,.27)
  return ctx
 def anchor(k,lo,end,frac):return min(end-3,max(lo+1,data['anchors'].get(k,round(lo+(end-lo)*frac))))
-frames=([round(q['lo']+(q['end']-q['lo'])*.72)+1 for q in shots if q['key'] in ('inside','diagram','study')] if still else range(lo,hi))
+frames=([round(q['lo']+(q['end']-q['lo'])*({'inside':.75,'diagram':.31,'study':.50}[q['key']]))+1 for q in shots if q['key'] in ('inside','diagram','study')] if still else range(lo,hi))
 for frame in frames:
  f=frame-1;kidx=bisect.bisect_right(bounds,f)-1;q=shots[kidx];k=q['key'];a0,e0=q['lo'],q['end'];u=(f-a0)/max(1,e0-a0-1)
  if k!=active:
   for o in per:bpy.data.objects.remove(o,do_unlink=True)
   per=[];ctx=build(k);active=k;previous=None
- cam.location=(0,0,20);cam.data.ortho_scale=16
+ look((0,0,20),(0,0,0),16)
  if k=='inside':
-  t=smooth((f-anchor('stopped',a0,e0,.45))/15.);ctx['light'].scale.x=1+11*t
-  ctx['light'].location.x=-6.7+1.1*t
+  ctx['open'].data.bevel_factor_end=smooth((f-anchor('stopped',a0,e0,.45))/13.)
  elif k=='map':
-  for j,o in enumerate(ctx['pulse']):o.scale=(1+.09*sin(u*5+j),)*3
+  look((.17,-.55,19),(.17,.04,0),15.85)
+  ctx['open'].data.bevel_factor_end=smooth(u)
  elif k=='diagram':
+  # Fixed lens with one shallow lateral track after departure, never an orbit.
   ask=anchor('asked',a0,e0,.10);no=anchor('wrong',a0,e0,.52);go=anchor('drove',a0,e0,.67)
-  qpos=smooth(max(0,(f-ask))/max(9,no-ask))
-  if f>=no:qpos=1-smooth((f-no)/max(9,go-no))
-  z=ctx['signal'];z.location=( -4.95+10.33*qpos, -.91+2.84*qpos+2.20*sin(pi*qpos),.85)
-  ctx['answer'].hide_render=f<no
+  dolly=.26*smooth((f-go)/38)
+  look((dolly,-6.4,18),(dolly,.28,.05),16.6)
+  prog=smooth((f-ask)/max(10,no-ask))
+  if f>=no:prog=1-smooth((f-no)/max(10,go-no))
+  idx=prog*72;offset=min(71,int(idx));fr=idx-offset
+  ctx['signal'].location=Vector(ctx['points'][offset]).lerp(Vector(ctx['points'][offset+1]),fr)
+  ctx['signal'].hide_render=not ask<=f<go
+  drawn=smooth((f-ask)/max(10,no-ask))
+  for ob in (ctx['arc'],ctx['halo']):ob.data.bevel_factor_end=drawn;ob.hide_render=f>=go or f<ask
+  ctx['question'].hide_render=f<ask or f>=go
+  ctx['led'].hide_render=f<no or f>=go
+  ctx['answer'].hide_render=f<no or f>=go+9
   ctx['outcome'].hide_render=f<anchor('nobody',a0,e0,.75)
   ctx['stopline'].hide_render=f>=go
-  z.hide_render=f>=go+7
-  moveby=9.6*smooth((f-go)/max(18,anchor('flashing',a0,e0,.72)-go+16))
-  for ob,x in ctx['car']:ob.location.x=x+moveby
-  red.node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=1.6 if (f//10)%2==0 else .30
-  cam.location.x=.22*smooth((f-go)/30)
+  slide=10.4*smooth((f-go)/max(18,anchor('flashing',a0,e0,.72)-go+12))
+  for ob,x in ctx['car']:ob.location.x=x+slide
+  red.node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=1.5 if (f//9)%2==0 else .30
  elif k=='study':
-  t=smooth((f-anchor('fewer',a0,e0,.14))/20.);scale=1-.952*t
-  ctx['rail'].scale.x=scale;ctx['rail'].location.x=-6.83+2.98*scale
+  look((-.22,-2.35,20),(-.22,.31,0),16.12)
+  t=smooth((f-anchor('fewer',a0,e0,.14))/23.);rel=1-.952*t
+  ctx['rail'].data.bevel_factor_end=rel
+  ctx['head'].location=(-6.83+7.21*rel,-2.42+.18*rel,.26+.10*rel)
+  ctx['value'].hide_render=t<.69
  if 'tex' in ctx:
   ix=min(275,max(0,f-a0+12))
   im=bpy.data.images.load(str(root/k/f'p{ix:04d}.jpg'),check_existing=True);ctx['tex'].image=im
