@@ -236,7 +236,7 @@ def picture(f):
  elif t<21.5:screen(rig(),mat('/tmp/GPU%04d.jpg'%(f-582+9),[('chiptag.png',1.1)]))
  elif t<25.34:
   u=ease(t,21.5,23.36);v=ease(t,23.34,24.49);k=ease(t,21.5,25.7)
-  document(1032-110*u+41*v,410-53*u+186*v,.912+.076*k,(-18+3*k,-5,4.7-1.6*k),ease(t,22.26,23.11),ease(t,23.62,24.44))
+  document(1043+28*u+21*v,419-48*u+147*v,.772+.041*k,(-15+3*k,-3,3.8-1.4*k),ease(t,22.26,23.11),ease(t,23.62,24.44))
  else:ohio(t)
 if '--' in sys.argv:
  args=sys.argv[sys.argv.index('--')+1:]
