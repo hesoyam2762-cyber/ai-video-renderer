@@ -1,5 +1,7 @@
 # AVERO production standard: visuals, audio and sync
 
+The current visual baseline is [AVERO Macro v3 reference lock](AVERO_MACRO_VISUAL_LOCK.md). Apply its image-to-image pre-render gate to every release and test.
+
 ## Visual decisions that do not depend on which assistant is editing
 
 - Choose a fresh technology/AI story, verify against the channel when access is available, source the actual examples, and use English narration, labels and packaging. Aim at 2,400–2,800 spoken words for a long episode, not a fixed runtime. Google Gemini / Algenib at natural speed. Do not stretch voice or picture to fake the target duration.
