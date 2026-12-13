@@ -1,13 +1,8 @@
 {
-  "revision": "65b93f626c42c38b9f254958cc994079e9df91b3",
-  "previous_control_run": 49075415864,
-  "key_frames": [
-    7941,
-    9221,
-    10248,
-    11080,
-    11619,
-    12012,
-    12552
+  "retry_of": 49075837955,
+  "checks": [
+    "full Nvidia caption in frame",
+    "uncovered SEC excerpt",
+    "tight Oracle evidence labels"
   ]
 }
