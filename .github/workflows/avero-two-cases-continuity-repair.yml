@@ -1,0 +1,233 @@
+name: Two Cases readable court comparison repair (twenty Blender ranges)
+on:
+  push:
+    branches: ['film/ai-brakes-full-evidence']
+    paths: ['.github/workflows/avero-two-cases-continuity-repair.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  FILM: films/ai-brakes-full-evidence/edit
+  AVERO_PATCH_WINDOW: '16975:17024'
+jobs:
+  continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix:
+        seg: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49035789618
+          name: two-cases-full-source-verification
+          path: recovered
+      - name: Restore exact Blender and lengthen comparison to 60 readable frames
+        env:
+          SEG: ${{ matrix.seg }}
+        run: |
+          set -euo pipefail
+          sudo timeout 140 apt-get -o Acquire::Retries=2 -qq update
+          sudo timeout 190 apt-get -o Acquire::Retries=2 -qq install --no-install-recommends blender ffmpeg
+          mv recovered/assets assets
+          python - <<'PY'
+          import json
+          p='assets/footage-prepared.json'
+          d=json.load(open(p))
+          r=next(r for r in d['placements'] if r['id']=='72_dual_recap')
+          assert r['start_offset_frames']==189 and r['duration_frames']==210
+          r['duration_frames']=161
+          json.dump(d,open(p,'w'),indent=2)
+          PY
+          blender -b --threads 3 --python-exit-code 17 --python "$FILM/render-edit-chapter.py" -- render all assets assets/footage-prepared.json "$SEG"
+          mv frames/coverage.json "frames/repair-coverage-$SEG.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repair-frames-${{ matrix.seg }}
+          path: frames/
+          if-no-files-found: error
+          retention-days: 7
+  corrected-master:
+    needs: continuity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49037985046
+          pattern: two-cases-master-range-*
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: repair-frames-*
+          merge-multiple: true
+          path: patch
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49016945282
+          name: avero-court-evidence-opening
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49020385834
+          name: two-cases-continuous-voice
+          path: voice
+      - name: Verify the exact repair windows, integrate on the original timeline and assemble
+        run: |
+          set -euo pipefail
+          python -m pip install numpy
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update; sudo apt-get -qq install -y --no-install-recommends ffmpeg; }
+          for i in $(seq 1 20); do
+            a=$((16975+49*(i-1)/20));b=$((16975+49*i/20))
+            jq -e --argjson a "$a" --argjson b "$b" '.start==$a and .end_exclusive==$b and .count==($b-$a)' "patch/repair-coverage-$i.json"
+          done
+          test "$(find patch -maxdepth 1 -name 'f*.jpg' | wc -l)" -eq 49
+          for i in $(seq 16975 17023); do test -s "patch/f$i.jpg"; done
+          base=$(jq -er .start coverage-12.json)
+          first=$((16975-base)); last=$((17024-base))
+          n=$(jq -er .count coverage-12.json)
+          ffmpeg -v error -nostdin -threads 2 -i body-12.mp4 -framerate 30 -start_number 16975 -i patch/f%05d.jpg -filter_complex_threads 2 \
+            -filter_complex "[0:v]split=2[a][b];[a]trim=end_frame=$first,setpts=PTS-STARTPTS[x];[1:v]format=yuv420p,setpts=PTS-STARTPTS[y];[b]trim=start_frame=$last,setpts=PTS-STARTPTS[z];[x][y][z]concat=n=3:v=1:a=0[v]" \
+            -map '[v]' -an -r 30 -pix_fmt yuv420p -c:v libx264 -preset fast -crf 16 -g 60 repaired.mp4
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 repaired.mp4)" -eq "$n"
+          mv repaired.mp4 body-12.mp4
+          opener=$(find locked -name AVERO-Two-Cases-Opening.mp4 -type f | head -1)
+          bash "$FILM/assemble-master.sh" "$FILM" "$opener" voice/voice.wav delivery
+          mkdir transfer
+          (cd delivery; sha256sum -c qc/SHA256SUMS.txt; tar -cf ../transfer/corrected-delivery.tar AVERO-Two-Cases-Master.mp4 AVERO-Two-Cases-3-of-5.mp4 qc)
+          (cd transfer; sha256sum corrected-delivery.tar > corrected-delivery.sha256; split -b 27M -d -a 2 corrected-delivery.tar part-; sha256sum part-* > transfer-parts.sha256; test "$(find . -maxdepth 1 -name 'part-*' | wc -l)" -le 17)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-qa
+          path: |
+            delivery/qc
+            patch/f16990.jpg
+            transfer/*.sha256
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-00
+          path: transfer/part-00
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-01
+          path: transfer/part-01
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-02
+          path: transfer/part-02
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-03
+          path: transfer/part-03
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-04
+          path: transfer/part-04
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-05
+          path: transfer/part-05
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-06
+          path: transfer/part-06
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-07
+          path: transfer/part-07
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-08
+          path: transfer/part-08
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-09
+          path: transfer/part-09
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-10
+          path: transfer/part-10
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-11
+          path: transfer/part-11
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-12
+          path: transfer/part-12
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-13
+          path: transfer/part-13
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-14
+          path: transfer/part-14
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-15
+          path: transfer/part-15
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-two-cases-transfer-16
+          path: transfer/part-16
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
