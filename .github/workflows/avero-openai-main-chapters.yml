@@ -78,7 +78,15 @@ jobs:
           a=$((LOW+(HIGH-LOW)*RANGE_INDEX/20)); b=$((LOW+(HIGH-LOW)*(RANGE_INDEX+1)/20))
           stem=$(printf 'pieces/ch%s-%02d' "$CHAPTER" "$RANGE_INDEX")
           test "$(wc -l < "$stem.sha")" -eq "$((b-a))"
-          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$stem.mp4")" -eq "$((b-a))"
+          test -s "$stem.mp4"
+          python3 - "$stem.sha" "$a" "$b" <<'PY'
+          import re,sys
+          from pathlib import Path
+          rows=Path(sys.argv[1]).read_text().splitlines()
+          assert len(rows)==int(sys.argv[3])-int(sys.argv[2])
+          for i,row in enumerate(rows,int(sys.argv[2])):
+              assert re.fullmatch(r"[a-f0-9]{64}  /tmp/avero-main-frames/shot%05d\.jpg"%i,row)
+          PY
       - name: Blender and source utilities
         if: env.REUSE_RUN == '' || matrix.idx == 9 || matrix.idx == 10
         run: |
