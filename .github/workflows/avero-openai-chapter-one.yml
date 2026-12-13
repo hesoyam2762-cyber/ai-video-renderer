@@ -35,7 +35,7 @@ jobs:
         env:
           AVERO_RESTAURANT_PLATES: /tmp/avero-restaurant
           AVERO_FRAMES: /tmp/avero-controls
-        run: blender -b -t 4 --python-exit-code 17 -P scene.py -- stills 930 985 1586 1798 2352
+        run: blender -b -t 4 --python-exit-code 17 -P scene.py -- stills 930 985 1267 1586 1798 2352
       - uses: actions/upload-artifact@v4
         with:
           name: revenue-ch01-controls
