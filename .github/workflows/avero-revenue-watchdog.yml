@@ -1,0 +1,61 @@
+name: AVERO Revenue render watchdog
+on:
+  push:
+    branches: ['film/openai-revenue-20261212']
+    paths: ['.github/workflows/avero-revenue-watchdog.yml']
+permissions:
+  actions: read
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - name: Check errors and inactivity every 120 seconds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OBSERVED_RUN: '49074305020'
+        run: |
+          python3 -u - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          base = os.environ["GITHUB_API_URL"].rstrip("/") + "/repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["OBSERVED_RUN"]
+          headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
+          def read(suffix):
+              req=urllib.request.Request(base+suffix,headers=headers)
+              with urllib.request.urlopen(req,timeout=22) as r:
+                  return json.load(r)
+          prior=None
+          last=time.monotonic()
+          errors=0
+          for i in range(15):
+              try:
+                  run=read("")
+                  jobs=read("/jobs?per_page=100")["jobs"]
+                  errors=0
+              except (OSError, urllib.error.URLError, KeyError) as ex:
+                  errors+=1
+                  if errors>=3: raise SystemExit("WATCH_API_UNAVAILABLE")
+                  print("Transient watchdog read problem:",type(ex).__name__)
+                  time.sleep(120)
+                  continue
+              stage=sorted((j["name"],j["status"],j.get("conclusion") or "",
+                 tuple((s["name"],s["status"],s.get("conclusion") or "") for s in j.get("steps",[]))) for j in jobs)
+              if stage!=prior:
+                  last=time.monotonic()
+                  prior=stage
+              ranges=[j for j in jobs if j["name"].startswith("render (")]
+              good=sum(j.get("conclusion")=="success" for j in ranges)
+              bad=[j["name"] for j in jobs if j.get("conclusion") in {"failure","cancelled","timed_out","startup_failure","action_required","stale"}]
+              print(f"render_status={run['status']} ranges_finished={good}/20 tracked_ranges={len(ranges)} seconds_since_stage_change={int(time.monotonic()-last)}")
+              if bad: raise SystemExit("WATCH_JOB_FAILURE: "+", ".join(bad))
+              if run["status"]=="completed":
+                  if run["conclusion"]!="success": raise SystemExit("WATCH_RUN_FAILURE: "+str(run["conclusion"]))
+                  if good!=20: raise SystemExit("WATCH_RANGE_COUNT_MISMATCH")
+                  raise SystemExit(0)
+              age=time.monotonic()-last
+              threshold=720 if run["status"] in {"queued","waiting","requested","pending"} else 600
+              if age>threshold:
+                  # Specifically report the unchanged phase, not a fictional frame count.
+                  raise SystemExit("WATCH_INACTIVITY: sampled job phases unchanged; check runner logs before retry")
+              if i<14: time.sleep(120)
+          raise SystemExit("WATCH_BOUNDED_WINDOW_ENDED")
+          PY
