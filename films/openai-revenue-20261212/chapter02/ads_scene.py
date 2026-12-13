@@ -19,8 +19,8 @@ def portrait(f):
     if not src.is_file(): raise FileNotFoundError(src)
     rect(a,INK,-318,-444,627,889,-8)
     quad(a,mat(str(src)),-305,-432,601,863,0)
-    rect(a,INK,-305,363,601,68,2)
-    label(a,"ARCHIVE PHOTO  /  MONEYCONF 2018",-276,407,27,WHITE,z=3)
+    rect(a,INK,-305,343,601,90,2)
+    label(a,"ARCHIVE  /  MONEYCONF 2018",-277,405,38,WHITE,"SemiBold",3)
     rect(p,AMBER,872,185,4,43,1)
     label(p,"AXIOS AI+ SF  /  DEC 3, 2026",893,217,33,SILVER,z=2)
     if f >= 2592:
