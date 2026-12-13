@@ -33,8 +33,9 @@ jobs:
         env:
           AVERO_FRIAR_PORTRAIT: /tmp/avero-revenue-ch02-assets/friar.jpg
           AVERO_FLORIST_PLATES: /tmp/avero-revenue-ch02-assets/florist
+          AVERO_SALMON_PLATES: /tmp/avero-revenue-ch02-assets/salmon
           AVERO_FRAMES: /tmp/avero-ch02-controls
-        run: blender -b -t 4 --python-exit-code 17 -P dispatch.py -- stills 2500 2690 3141 3310 3724 4249 4405 4877 5550 5937
+        run: blender -b -t 4 --python-exit-code 17 -P dispatch.py -- stills 2500 2690 3141 3310 3724 4249 4405 4877 4977 5550 5937
       - uses: actions/upload-artifact@v4
         with:
           name: revenue-ch02-controls
