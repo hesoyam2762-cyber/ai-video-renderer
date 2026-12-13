@@ -13,7 +13,7 @@ jobs:
       - name: Check the active chapter render every 120 seconds
         env:
           GH_TOKEN: ${{ github.token }}
-          OBSERVED_RUNS: '49083349559'
+          OBSERVED_RUNS: '49084343740'
         run: |
           python3 -u - <<'PY'
           import json, os, time, urllib.request, urllib.error
