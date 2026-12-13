@@ -1,0 +1,39 @@
+name: AVERO Revenue chapter four control stills
+on:
+  push:
+    branches: ['film/openai-revenue-20261212']
+    paths:
+      - '.github/workflows/avero-openai-chapter-four-controls.yml'
+      - 'films/openai-revenue-20261212/chapter04/control-request.json'
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: films/openai-revenue-20261212/chapter04
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Blender and source utilities
+        run: |
+          sudo timeout 260 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender ffmpeg poppler-utils weasyprint >/dev/null || {
+            sudo timeout 240 apt-get update -qq
+            sudo timeout 280 apt-get install -y --no-install-recommends blender ffmpeg poppler-utils weasyprint >/dev/null
+          }
+      - name: Verify the original filings and prepare credited illustrations
+        run: bash prepare-assets.sh
+      - name: Render editorial stills with Blender Cycles
+        env:
+          AVERO_CH04_ASSETS: /tmp/avero-revenue-ch04-assets
+          AVERO_FRAMES: /tmp/avero-ch04-controls
+        run: blender -b -t 4 --python-exit-code 17 -P scene.py -- stills 12990 13250 13903 14498 14863 15202 15511 15902 16316 17085 17429 18145 18465 19150 19490
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revenue-ch04-controls
+          path: /tmp/avero-ch04-controls
+          if-no-files-found: error
+          retention-days: 7
