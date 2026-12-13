@@ -207,7 +207,7 @@ def weights(f):
 def wrap(f):
     desk()
     r=rig(0,0,175)
-    quad(r,clip("household",f-19200),1220,37,572,1016,1)
+    quad(r,clip("household",f-19200),1196,27,671,1032,1,(0,.07,1,.93))
     rect(r,INK,1220,922,572,131,2)
     label(r,"HOUSEHOLD PLANNING",1245,976,37,WHITE,"SemiBold",3)
     label(r,"ILLUSTRATION",1245,1021,29,WHITE,z=3)
