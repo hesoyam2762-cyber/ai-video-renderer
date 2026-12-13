@@ -1,8 +1,8 @@
 {
-  "prior_control_run": 49076016755,
-  "review": [
-    "licensed footage coverage",
-    "document information and source box no overlap",
-    "phone-screen legibility"
+  "fix": "Normalize subsecond source offsets and keep household visual readable",
+  "tracked": [
+    "BLS source and context",
+    "retirement illustration",
+    "no fractional attribution"
   ]
 }
