@@ -1,0 +1,15 @@
+{
+  "stills_reviewed": true,
+  "start_frame": 930,
+  "end_exclusive": 2500,
+  "control_run_id": 49074200092,
+  "control_artifact_id": 16658963938,
+  "checked": [
+    930,
+    985,
+    1267,
+    1586,
+    1798,
+    2352
+  ]
+}
