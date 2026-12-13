@@ -63,7 +63,7 @@ def pace(f):
         return
     backdrop()
     r=rig(z=-880)
-    base=mat("book.jpg",sheen=(.14+ramp(f,965,1115)*.51,.35,.15,-.4))
+    base=mat("desk.jpg",sheen=(.14+ramp(f,965,1115)*.51,.35,.13,-.4))
     quad(r,base,-1500,-890,3000,1780)
     grit=rig(0,0,180)
     rect(grit,INK,0,179,1920,694,1)
@@ -87,20 +87,23 @@ def report(f):
     quad(paper,mat("book.jpg",sheen=(.25+.37*q,.31,.05,-.28)),-590,-685,1180,1370)
     rect(paper,"E6E0D6",-491,-369,777,577,1)
     label(paper,"DECEMBER 3", -439,-216,58,INK,"SemiBold",2)
-    label(paper,"SOURCE NOTE", -439,-127,42,SLATE,z=2)
+    label(paper,"EDITORIAL SUMMARY", -439,-127,48,SLATE,z=2)
     for i,w in enumerate((603,445,575,330,464)):
         rect(paper,"B4ADA2",-438,-49+i*35,w,3,2)
     rect(r,AMBER,111,125,5,45,2)
-    label(r,"THE WALL STREET JOURNAL  /  DEC 3, 2026",137,158,31,WHITE,z=3)
+    label(r,"THE WALL STREET JOURNAL  /  DEC 3, 2026",137,160,40,WHITE,z=3)
     rect(r,SLATE,115,206,966,2,2)
     label(r,"OpenAI revenue",110,373,103,WHITE,"SemiBold",3)
     if f>=1267:
         q=ramp(f,1267,1329)
         label(r,"~$50B",102+22*(1-q),625,237,WHITE,"SemiBold",3)
         rect(r,AMBER,120,661,652*q,9,4)
-    if f>=1323:
+    if f>=1267:
         label(r,"REPORTED ANNUALIZED PACE",121,739,49,WHITE,z=3)
-        label(r,"NOVEMBER 2026",121,791,34,SILVER,z=3)
+        label(r,"NOVEMBER 2026",121,798,43,WHITE,z=3)
+        if f>=1323:
+            emphasis=ramp(f,1323,1341)
+            rect(r,AMBER,120,818,624*emphasis,3,3)
     if f>=1540:
         q=ramp(f,1540,1565)
         rect(r,SLATE,119,853,1016*q,107,3)
@@ -116,8 +119,9 @@ def restaurant(f):
     bg = rig(960-25*q, 540+8*q, -160, 1.035)
     quad(bg, mat(str(plate)), -960,-540,1920,1080)
     p = rig(0,0,180)
-    rect(p, INK, 85, 918, 472, 67, 1)
-    credit(p, "RESTAURANT EXAMPLE", 116, 959)
+    rect(p, INK, 85, 900, 501, 85, 1)
+    rect(p, AMBER, 117, 920, 5, 47, 3)
+    label(p, "RESTAURANT EXAMPLE", 141, 958, 41, WHITE, "SemiBold", 4)
     if f >= 1749:
         badge = rig(1486+60*(1-q), 205, 260)
         rect(badge, INK, -195,-65,355,128)
