@@ -197,14 +197,15 @@ def ohio_phases(f):
     r=rig(0,0,170)
     rect(r,INK,112,154,772,787,1)
     label(r,"PIKE COUNTY, OHIO",145,270,63,WHITE,"SemiBold",3)
-    label(r,"SB ENERGY PORTS TECHNOLOGY CAMPUS",150,352,29,SILVER,z=3)
+    label(r,"PLANNED SB ENERGY PORTS CAMPUS",150,352,35,WHITE,z=3)
+    label(r,"USGS ARCHIVE VIEW OF THE LOCATION",151,905,29,WHITE,z=3)
     if f>=11345:
         for i in range(9): rect(r,AMBER if i==0 else SILVER,151+i*70,427,52,7,3)
-        label(r,"NINE PHASES",150,531,52,WHITE,"SemiBold",4)
+        label(r,"NINE PLANNED PHASES",150,531,47,WHITE,"SemiBold",4)
     if f>=11470:
         label(r,"~4.25 GW",150,719,109,WHITE,"SemiBold",4)
-        label(r,"AGGREGATE IT LOAD",155,806,37,SILVER,z=4)
-    if f>=11605:label(r,"CUSTOMER: OPENAI AFFILIATE",155,889,31,WHITE,z=4)
+        label(r,"PROJECTED AGGREGATE IT LOAD",155,806,32,WHITE,z=4)
+    if f>=11605:label(r,"CUSTOMER: OPENAI AFFILIATE",155,856,30,WHITE,z=4)
 def guarantee(f):
     desk()
     p=rig(0,0,145)
@@ -216,7 +217,7 @@ def guarantee(f):
         label(p,"$105B",104+21*(1-q),640,191,WHITE,"SemiBold",4)
         label(p,"MAXIMUM GROSS EXPOSURE",111,743,48,WHITE,z=4)
         rect(p,AMBER,111,780,726*q,8,4)
-    if f>=12056: label(p,"Guarantee cap, not money already paid.",114,947,53,WHITE,z=4)
+        label(p,"CONDITIONAL CAP  /  NOT CASH PAID",111,909,43,WHITE,"SemiBold",4)
 def effective(f):
     desk()
     p=rig(0,0,145)
@@ -226,7 +227,10 @@ def effective(f):
         rect(p,AMBER if active else SLATE,x,484,394,13,3)
         label(p,name,x,614,41,WHITE if active else SILVER,"SemiBold",4)
     if f>=12521:
-        label(p,"GUARANTEE GENERALLY BECOMES EFFECTIVE HERE",108,906,48,WHITE,"SemiBold",4)
+        label(p,"GUARANTEE GENERALLY BECOMES EFFECTIVE",108,906,48,WHITE,"SemiBold",4)
+        line(p,AMBER,1070,887,1505,887,3,4)
+        line(p,AMBER,1505,887,1505,647,4,4)
+        circle(p,mat(AMBER),1505,639,9,5)
     else:
         label(p,"NO EFFECTIVE LEASE YET",108,906,48,SILVER,"SemiBold",4)
 def picture(f):
