@@ -82,6 +82,7 @@ def quarter(f):
     p=rig(0,0,170)
     label(p,"CUSTOMERS ARE REAL. TIMING STILL MATTERS.",94,160,52,WHITE,"SemiBold",3)
     label(p,"Reported third-quarter revenue",99,286,62,WHITE,z=3)
+    label(p,"THE INFORMATION  /  Q3 2026",105,352,34,SILVER,z=3)
     if f>=7715:
         q=ramp(f,7715,7745)
         label(p,"~$10B",92+34*(1-q),601,205,WHITE,"SemiBold",4)
