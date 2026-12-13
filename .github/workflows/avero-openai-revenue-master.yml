@@ -1,0 +1,129 @@
+name: AVERO Revenue master and delivery
+on:
+  push:
+    branches: ['film/openai-revenue-20261212']
+    paths: ['films/openai-revenue-20261212/delivery/launch-master.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  master:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: films/openai-revenue-20261212/delivery
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Validate render receipts and exact cut
+        id: meta
+        run: |
+          python3 - <<'PY'
+          import json,os
+          d=json.load(open("launch-master.json"))
+          assert d["master_frames"]==27598 and d["approved_intro_frames"]==930
+          assert d["reviewed_chapter_media"] is True and d["release_requested"] is False
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              for k in ["opening","ch01","ch02","ch03","ch04","ch05","narration"]:
+                  v=d["runs"][k]
+                  assert type(v) is int and v>0
+                  print(f"{k}={v}",file=out)
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.meta.outputs.opening }}
+          name: AVERO-OpenAI-Opening
+          path: films/openai-revenue-20261212/delivery/inputs/opening
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.meta.outputs.ch01 }}
+          name: AVERO-Revenue-Ch01-QA-v2
+          path: films/openai-revenue-20261212/delivery/inputs/ch01
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.meta.outputs.ch02 }}
+          name: AVERO-Revenue-Ch02-QA
+          path: films/openai-revenue-20261212/delivery/inputs/ch02
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.meta.outputs.ch03 }}
+          name: AVERO-Revenue-Ch03-QA
+          path: films/openai-revenue-20261212/delivery/inputs/ch03
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.meta.outputs.ch04 }}
+          name: AVERO-Revenue-Ch04-QA
+          path: films/openai-revenue-20261212/delivery/inputs/ch04
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.meta.outputs.ch05 }}
+          name: AVERO-Revenue-Ch05-QA
+          path: films/openai-revenue-20261212/delivery/inputs/ch05
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.meta.outputs.narration }}
+          name: openai-revenue-20261212-avero-timed-narration
+          path: films/openai-revenue-20261212/delivery/inputs/narration
+      - name: Prepare audio and FFmpeg utilities
+        run: |
+          if ! command -v ffmpeg || ! command -v ffprobe || ! /usr/bin/python3 -c 'import numpy, scipy'; then
+            sudo timeout 260 apt-get -o Acquire::Http::Timeout=15 -o Acquire::Retries=2 update -qq
+            sudo timeout 320 apt-get -o Acquire::Http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends ffmpeg python3-numpy python3-scipy
+          fi
+      - name: Compose continuous music and sparse editorial effects
+        run: /usr/bin/python3 score-continuation.py
+      - name: Assemble verified chapters, preserve opening picture, and decode QA
+        run: python3 assemble-master.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-OpenAI-Revenue-Master
+          path: |
+            films/openai-revenue-20261212/delivery/AVERO-OpenAI-Revenue-Master.mp4
+            films/openai-revenue-20261212/delivery/MASTER-QA.txt
+            films/openai-revenue-20261212/delivery/delivery-boundaries.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+  parts:
+    needs: master
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4]
+    env:
+      PART_INDEX: ${{ matrix.idx }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AVERO-OpenAI-Revenue-Master
+          path: films/openai-revenue-20261212/delivery
+      - name: Package one numbered semantic part derived from the verified master
+        working-directory: films/openai-revenue-20261212/delivery
+        run: |
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo timeout 240 apt-get update -qq
+            sudo timeout 260 apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 delivery-part.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-OpenAI-Revenue-Part-${{ matrix.idx }}
+          path: films/openai-revenue-20261212/delivery/AVERO-OpenAI-Revenue-*-of-5.mp4
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
