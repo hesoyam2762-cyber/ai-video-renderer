@@ -136,7 +136,7 @@ def oracle(f):
         label(p,"$664B",95+25*(1-q),531,178,WHITE,"SemiBold",4)
         label(p,"REMAINING PERFORMANCE OBLIGATIONS",112,641,38,WHITE,z=4)
         rect(p,AMBER,111,673,638*q,7,4)
-        quad(p,actual("oracle-664.png"),104,771,946,67,5)
+        quad(p,actual("oracle-664.png"),108,774,800,59,5)
     if f>=9202:label(p,"Contracted business Oracle expects to recognize as revenue.",109,945,44,WHITE,z=5)
 def comparisons(f):
     desk()
@@ -157,7 +157,7 @@ def recognition(f):
     p=rig(0,0,150)
     label(p,"WHEN WILL ORACLE RECOGNIZE THAT REVENUE?",91,179,50,WHITE,"SemiBold",3)
     label(p,"ORACLE 10-Q  /  SAME REPORTED BACKLOG",98,257,35,SILVER,z=3)
-    quad(p,actual("oracle-13.png"),95,348,1190,101,2)
+    quad(p,actual("oracle-13.png"),102,345,895,111,2)
     if f>=10189:
         q=ramp(f,10189,10225)
         label(p,"≈13%",91+25*(1-q),691,176,WHITE,"SemiBold",4)
@@ -181,15 +181,17 @@ def supply_chain(f):
         label(p,"The next clue is in NVIDIA's filing.",113,660,54,SILVER,z=3)
 def form(f):
     desk()
-    p=rig(962,561,84,.82+.10*ramp(f,10832,11190),(-18,10,-7))
+    q=ramp(f,10832,11190)
+    p=rig(765-83*q,563,84,.74+.02*q,(-15,8,-6))
     leaves(p,1800,1270,32)
     quad(p,mat("cover.jpg"),-900,-635,1800,1270)
-    r=rig(0,0,650)
-    rect(r,INK,95,842,875,167,2)
-    label(r,"NVIDIA FORM 10-Q",116,909,54,WHITE,"SemiBold",3)
-    label(r,"Filed December 9, 2026  /  Pages 19–20",120,970,35,WHITE,z=3)
+    r=rig(205,116,640)
+    rect(r,INK,1340,246,550,288,2)
+    label(r,"NVIDIA FORM 10-Q",1360,337,39,WHITE,"SemiBold",3)
+    label(r,"Filed December 9, 2026",1360,421,34,WHITE,z=3)
+    label(r,"PAGES 19–20",1361,484,35,AMBER,"SemiBold",3)
     if f>=10970:
-        line(r,AMBER,1311,683,1649,732,7,3)
+        line(p,AMBER,-517,133,108,133,6,3)
 def ohio_phases(f):
     q=ramp(f,11201,11621)
     # Exact opening location asset. Remove the earlier headline overlay.
