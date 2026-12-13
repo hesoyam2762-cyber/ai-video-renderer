@@ -1,0 +1,69 @@
+name: Transfer verified AVERO revenue master
+on:
+  push:
+    branches: ['film/openai-revenue-20261212']
+    paths: ['.github/workflows/avero-revenue-transfer-master.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49082293406
+          name: AVERO-OpenAI-Revenue-Master
+          path: delivery
+      - name: Make small byte-exact transfer chunks without rendering
+        run: |
+          cd delivery
+          sha256sum AVERO-OpenAI-Revenue-Master.mp4 > MASTER-SHA256.txt
+          split -b 128M -d -a 1 AVERO-OpenAI-Revenue-Master.mp4 transfer-
+          test "$(find . -name 'transfer-[0-9]' | wc -l)" -eq 5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-Master-Transfer-Manifest
+          path: |
+            delivery/MASTER-SHA256.txt
+            delivery/MASTER-QA.txt
+            delivery/delivery-boundaries.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-Master-Transfer-0
+          path: delivery/transfer-0
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-Master-Transfer-1
+          path: delivery/transfer-1
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-Master-Transfer-2
+          path: delivery/transfer-2
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-Master-Transfer-3
+          path: delivery/transfer-3
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-Master-Transfer-4
+          path: delivery/transfer-4
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
