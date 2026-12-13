@@ -230,8 +230,19 @@ def main() -> int:
     sections, style = read_sections(args.sections, group_for_avero=args.group_around_1000)
     audio_parts: list[bytes] = []
     part_records: list[dict[str, object]] = []
+    checkpoint_dir = args.output.parent / "voice-parts"
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
     for index, section in enumerate(sections, start=1):
-        audio = request_audio(key, args.model, args.voice, style, section)
+        identity = json.dumps([args.model, args.voice, style, section]).encode("utf-8")
+        path = checkpoint_dir / f"{index:03d}-{sha256(identity)}.wav"
+        if path.is_file():
+            audio = path.read_bytes()
+        else:
+            audio = request_audio(key, args.model, args.voice, style, section)
+            wav_info(audio)
+            temporary = path.with_suffix(".tmp")
+            temporary.write_bytes(audio)
+            temporary.replace(path)
         _, _, duration = wav_info(audio)
         audio_parts.append(audio)
         part_records.append(
