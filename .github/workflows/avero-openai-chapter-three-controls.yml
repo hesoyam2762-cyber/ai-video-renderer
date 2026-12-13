@@ -1,0 +1,39 @@
+name: AVERO Revenue chapter three control stills
+on:
+  push:
+    branches: ['film/openai-revenue-20261212']
+    paths:
+      - '.github/workflows/avero-openai-chapter-three-controls.yml'
+      - 'films/openai-revenue-20261212/chapter03/control-request.json'
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: films/openai-revenue-20261212/chapter03
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Blender and evidence utilities
+        run: |
+          sudo timeout 260 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender ffmpeg poppler-utils >/dev/null || {
+            sudo timeout 240 apt-get update -qq
+            sudo timeout 280 apt-get install -y --no-install-recommends blender ffmpeg poppler-utils >/dev/null
+          }
+      - name: Verify the original report and prepare credited illustrations
+        run: bash prepare-assets.sh
+      - name: Proof the source close-up, live inserts, and information frames
+        env:
+          AVERO_CH03_ASSETS: /tmp/avero-revenue-ch03-assets
+          AVERO_FRAMES: /tmp/avero-ch03-controls
+        run: blender -b -t 4 --python-exit-code 17 -P scene.py -- stills 5973 6252 7187 7506 7941 8167 8802 9221 9520 10248 10404 10592 11080 11619 12012 12552
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revenue-ch03-controls
+          path: /tmp/avero-ch03-controls
+          if-no-files-found: error
+          retention-days: 7
