@@ -17,6 +17,7 @@ jobs:
       chapter: ${{ steps.meta.outputs.chapter }}
       start: ${{ steps.meta.outputs.start }}
       end: ${{ steps.meta.outputs.end }}
+      reuse_run: ${{ steps.meta.outputs.reuse_run }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -37,8 +38,10 @@ jobs:
           doc=json.loads((base/f"chapter{k}"/"render-approved.json").read_text())
           assert doc.get("stills_reviewed") is True and type(doc["control_run_id"]) is int
           assert (doc["start_frame"],doc["end_exclusive"])==(a,z)
+          reuse=doc.get("reuse_run")
+          assert reuse is None or (k=="03" and reuse==49077475186 and doc.get("rebuild_ranges")==[9,10])
           with open(os.environ["GITHUB_OUTPUT"],"a") as out:
-              print(f"chapter={k}\nstart={a}\nend={z}",file=out)
+              print(f"chapter={k}\nstart={a}\nend={z}\nreuse_run={reuse or ''}",file=out)
           PY
   render:
     needs: setup
@@ -55,17 +58,36 @@ jobs:
       HIGH: ${{ needs.setup.outputs.end }}
       RANGE_INDEX: ${{ matrix.idx }}
       AVERO_FRAMES: /tmp/avero-main-frames
+      REUSE_RUN: ${{ needs.setup.outputs.reuse_run }}
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: env.REUSE_RUN != '' && matrix.idx != 9 && matrix.idx != 10
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.REUSE_RUN }}
+          name: revenue-ch${{ needs.setup.outputs.chapter }}-range-${{ matrix.idx }}
+          path: films/openai-revenue-20261212/chapter${{ needs.setup.outputs.chapter }}/pieces
+      - name: Verify unchanged Blender range from the earlier successful worker
+        if: env.REUSE_RUN != '' && matrix.idx != 9 && matrix.idx != 10
+        run: |
+          set -euo pipefail
+          cd "films/openai-revenue-20261212/chapter$CHAPTER"
+          a=$((LOW+(HIGH-LOW)*RANGE_INDEX/20)); b=$((LOW+(HIGH-LOW)*(RANGE_INDEX+1)/20))
+          stem=$(printf 'pieces/ch%s-%02d' "$CHAPTER" "$RANGE_INDEX")
+          test "$(wc -l < "$stem.sha")" -eq "$((b-a))"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$stem.mp4")" -eq "$((b-a))"
       - name: Blender and source utilities
+        if: env.REUSE_RUN == '' || matrix.idx == 9 || matrix.idx == 10
         run: |
           sudo timeout 260 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender ffmpeg poppler-utils >/dev/null || {
             sudo timeout 240 apt-get update -qq
             sudo timeout 280 apt-get install -y --no-install-recommends blender ffmpeg poppler-utils >/dev/null
           }
       - name: Render contiguous Blender range
+        if: env.REUSE_RUN == '' || matrix.idx == 9 || matrix.idx == 10
         run: |
           set -euo pipefail
           cd "films/openai-revenue-20261212/chapter$CHAPTER"
