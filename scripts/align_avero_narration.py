@@ -51,6 +51,8 @@ def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument("--preflight",action="store_true")
     a.add_argument("voice",type=Path,nargs="?");a.add_argument("sections",type=Path,nargs="?");a.add_argument("output",type=Path,nargs="?")
+    a.add_argument("--spoken-numbers", action="store_true",
+                   help="Transcribe number words individually for a spelled-out narration script")
     p=a.parse_args()
     if p.preflight: return preflight()
     if not all((p.voice,p.sections,p.output)): a.error("voice, sections and output are required")
@@ -64,7 +66,12 @@ def main():
     audio=decode_pcm(p.voice)
     if abs(len(audio)/16000-duration)>.025:raise ValueError("Decoded audio duration differs from WAV header")
     model=WhisperModel("small.en",device="cpu",compute_type="int8")
-    segments,_=model.transcribe(audio,language="en",word_timestamps=True,beam_size=5,
+    suppressed = [-1]
+    if p.spoken_numbers:
+        for token, token_id in model.hf_tokenizer.get_vocab().items():
+            if not token.startswith("<|") and re.search(r"[0-9$%]", token):
+                suppressed.append(token_id)
+    segments,_=model.transcribe(audio,language="en",word_timestamps=True,beam_size=5,suppress_tokens=suppressed,
                                 vad_filter=False,condition_on_previous_text=False)
     recognized=[]
     for s in segments:
@@ -73,6 +80,9 @@ def main():
                 lo=max(0.0,float(w.start));hi=min(duration,float(w.end))
                 if hi>=lo:
                     recognized.append(dict(word=token,start=round(lo,6),end=round(hi,6)))
+    p.output.parent.mkdir(exist_ok=True,parents=True)
+    if p.spoken_numbers:
+        (p.output.parent/"recognized-words.json").write_text(json.dumps(recognized,indent=2))
     rows,ratio=align(expected,recognized,duration)
     p.output.parent.mkdir(exist_ok=True,parents=True)
     data=dict(schema=1,engine="faster-whisper/small.en",language="en",voice_sha256=sha(p.voice),
