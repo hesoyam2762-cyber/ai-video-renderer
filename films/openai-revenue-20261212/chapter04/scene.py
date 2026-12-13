@@ -126,15 +126,19 @@ def companies(f):
         label(r,f"–{value:.2f}%",1607,y+6,47,WHITE,"SemiBold",3)
 def jobs(f):
     desk()
-    p=rig(973,549,78,.82+.12*ramp(f,16118,16451),(-15,8,-4))
-    leaves(p,1600,970,32)
-    quad(p,image("bls-page.jpg"),-800,-485,1600,970,0)
-    r=rig(0,0,176)
-    rect(r,INK,85,754,1068,251,1)
-    label(r,"BUREAU OF LABOR STATISTICS",113,812,43,WHITE,"SemiBold",2)
+    r=rig(199,114,630)
+    if f<16446:
+        quad(r,clip("review",f-16118),1060,0,860,1080,0,(.16,0,.62,1))
+        rect(r,INK,1181,914,638,74,1)
+        label(r,"DOCUMENT REVIEW ILLUSTRATION",1211,960,34,WHITE,"SemiBold",2)
+    p=rig(640,478,54,.68+.045*ramp(f,16118,16451),(-8,3,-4))
+    leaves(p,1479,900,23)
+    quad(p,image("bls-page.jpg"),-739,-450,1478,900,0)
+    rect(r,INK,88,799,958,195,3)
+    label(r,"BUREAU OF LABOR STATISTICS",113,847,45,WHITE,"SemiBold",4)
     if f>=16271:
-        label(r,"–6,000  /  INITIAL NOVEMBER ESTIMATE",113,887,46,WHITE,"SemiBold",2)
-        label(r,"BLS: Nonfarm payrolls essentially unchanged",117,954,32,SILVER,z=3)
+        label(r,"–6,000  /  INITIAL NOVEMBER ESTIMATE",113,910,45,WHITE,"SemiBold",4)
+        label(r,"BLS: Nonfarm payrolls essentially unchanged",117,967,33,WHITE,z=4)
 def notice(f):
     desk()
     p=rig(1485-69*ramp(f,16498,17018),521,81,.8,(-18,10,-7))
@@ -151,12 +155,16 @@ def notice(f):
 def no_fraction(f):
     desk()
     r=rig(0,0,160)
+    if f<17460:
+        quad(r,clip("overview",f-17240),1110,0,810,1080,1,(.21,0,.64,1))
+        rect(r,INK,1110,903,810,72,2)
+        label(r,"RESEARCH ILLUSTRATION",1144,950,37,WHITE,"SemiBold",3)
     label(r,"–586.24 POINTS",105,437,119,WHITE,"SemiBold",3)
     label(r,"TOTAL NASDAQ SESSION LOSS",112,527,46,SILVER,z=3)
     if f>=17322:
         q=ramp(f,17322,17351)
-        line(r,AMBER,103,647,103+1130*q,647,5,3)
-        label(r,"The share attributable to one report is unknown.",110,822,53,WHITE,"SemiBold",3)
+        line(r,AMBER,103,647,103+942*q,647,5,3)
+        label(r,"Attribution to one report is unknown.",110,822,45,WHITE,"SemiBold",3)
 def index(f):
     if f<17750:
         ohio(30.58)
@@ -199,9 +207,14 @@ def weights(f):
 def wrap(f):
     desk()
     r=rig(0,0,175)
-    label(r,"A RETIREMENT ACCOUNT IS THE CONTAINER",88,203,62,WHITE,"SemiBold",3)
-    label(r,"Different funds, different exposure.",92,511,79,WHITE,"SemiBold",3)
-    label(r,"Illustration only  /  Not personal financial advice",98,925,41,SILVER,z=3)
+    quad(r,clip("household",f-19200),1220,37,572,1016,1)
+    rect(r,INK,1220,922,572,131,2)
+    label(r,"HOUSEHOLD PLANNING",1245,976,37,WHITE,"SemiBold",3)
+    label(r,"ILLUSTRATION",1245,1021,29,WHITE,z=3)
+    label(r,"A RETIREMENT ACCOUNT",88,203,63,WHITE,"SemiBold",3)
+    label(r,"IS THE CONTAINER",91,286,63,WHITE,"SemiBold",3)
+    label(r,"Different funds, different exposure.",92,532,59,WHITE,"SemiBold",3)
+    label(r,"Illustration only  /  Not personal financial advice",98,913,37,SILVER,z=3)
 def picture(f):
     assert 12655<=f<19603
     S.camera.location.x=0;S.camera.location.y=0
