@@ -27,10 +27,11 @@ jobs:
           src=final/AVERO-Two-Cases-Master.mp4
           out=deliver/AVERO-Two-Cases-1080p-vidIQ.mp4
           grep 'Master' final/qc/SHA256SUMS.txt | (cd final && sha256sum -c)
-          ffmpeg -v warning -nostdin -y -i "$src" -map 0:v:0 -an -c:v libx264 -preset fast -b:v 2280k -pix_fmt yuv420p -pass 1 -passlogfile pass -f null /dev/null
-          ffmpeg -v warning -nostdin -y -i "$src" -map 0:v:0 -map 0:a:0 -c:v libx264 -preset fast -b:v 2280k -pix_fmt yuv420p -pass 2 -passlogfile pass -c:a copy -movflags +faststart "$out"
+          ffmpeg -v warning -nostdin -y -i "$src" -map 0:v:0 -an -vf 'setpts=N/(30*TB)' -r 30 -fps_mode cfr -c:v libx264 -preset fast -b:v 2280k -pix_fmt yuv420p -pass 1 -passlogfile pass -f null /dev/null
+          ffmpeg -v warning -nostdin -y -i "$src" -map 0:v:0 -map 0:a:0 -vf 'setpts=N/(30*TB)' -r 30 -fps_mode cfr -c:v libx264 -preset fast -b:v 2280k -pix_fmt yuv420p -pass 2 -passlogfile pass -c:a copy -movflags +faststart "$out"
           test "$(stat -c%s "$out")" -lt 298000000
           ffprobe -v error -show_streams -show_format -of json "$out" > deliver/probe.json
+          jq '.streams[]|{codec_type,codec_name,width,height,r_frame_rate,nb_frames,duration}' deliver/probe.json
           jq -e 'any(.streams[]; .codec_type=="video" and .width==1920 and .height==1080 and .r_frame_rate=="30/1" and .nb_frames=="28533") and any(.streams[]; .codec_type=="audio")' deliver/probe.json
           for m in "$src" "$out"; do ffmpeg -v error -nostdin -i "$m" -map 0:a:0 -c copy -f hash -hash sha256 -; done > deliver/audio-hashes.txt
           test "$(sort -u deliver/audio-hashes.txt | wc -l)" -eq 1
