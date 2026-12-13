@@ -1,0 +1,43 @@
+name: AVERO Revenue chapter two control stills
+on:
+  push:
+    branches: ['film/openai-revenue-20261212']
+    paths:
+      - '.github/workflows/avero-openai-chapter-two-controls.yml'
+      - 'films/openai-revenue-20261212/chapter02/control-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: avero-revenue-ch02-controls-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: films/openai-revenue-20261212/chapter02
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Blender and FFmpeg
+        run: |
+          sudo timeout 260 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender ffmpeg >/dev/null || {
+            sudo timeout 240 apt-get update -qq
+            sudo timeout 280 apt-get install -y --no-install-recommends blender ffmpeg >/dev/null
+          }
+      - name: Prepare the credited archival portrait and restaurant-example source
+        run: bash prepare-assets.sh
+      - name: Make ordered Cycles proof stills at the chapter anchors
+        env:
+          AVERO_FRIAR_PORTRAIT: /tmp/avero-revenue-ch02-assets/friar.jpg
+          AVERO_FLORIST_PLATES: /tmp/avero-revenue-ch02-assets/florist
+          AVERO_FRAMES: /tmp/avero-ch02-controls
+        run: blender -b -t 4 --python-exit-code 17 -P dispatch.py -- stills 2500 2690 3141 3310 3724 4249 4405 4877 5550 5937
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revenue-ch02-controls
+          path: /tmp/avero-ch02-controls
+          if-no-files-found: error
+          retention-days: 7
