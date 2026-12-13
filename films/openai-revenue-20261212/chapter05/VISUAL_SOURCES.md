@@ -8,7 +8,7 @@ Cropped and composited, [Pexels License](https://www.pexels.com/license/). Archi
 - Office example A, [Pexels 8135874](https://www.pexels.com/video/a-man-typing-on-the-laptop-while-checking-his-coworkers-work-then-throwing-the-papers-8135874/).
 - Office example B, [Pexels 7504241](https://www.pexels.com/video/a-team-discussing-and-typing-on-a-laptop-7504241/).
 - Workplace example, [Pexels 38826215](https://www.pexels.com/video/office-workers-typing-on-laptops-indoors-38826215/).
-- Busy restaurant illustration, [Pexels 3775068](https://www.pexels.com/video/a-crowd-of-people-eating-on-restaurants-located-on-the-beachfront-3775068/).
+- Dining and service illustration, [Pexels 20559735](https://www.pexels.com/video/a-group-of-people-sitting-at-tables-in-a-restaurant-20559735/) and [Pexels 8922353](https://www.pexels.com/video/a-waiter-on-formal-attire-serving-a-glasses-on-the-table-8922353/). No claim about the depicted business's finances.
 - Planning illustration, [Pexels 5364818](https://www.pexels.com/video/person-writing-on-the-planner-5364818/).
 - Calendar illustration A, [Pexels 6173155](https://www.pexels.com/video/a-woman-writing-on-her-calendar-6173155/).
 - Calendar illustration B, [Pexels 7844929](https://www.pexels.com/video/a-man-writing-schedule-on-the-calendar-7844929/).
