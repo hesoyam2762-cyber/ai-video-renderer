@@ -1,0 +1,207 @@
+name: Two Cases verified master transfer (no re-encode)
+on:
+  push:
+    branches: ['film/ai-brakes-full-evidence']
+    paths: ['.github/workflows/avero-two-cases-delivery-transfer.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49037985046
+          name: two-cases-full-master-private-review
+          path: checked
+      - name: Repackage original checksummed output without transcoding
+        run: |
+          set -euo pipefail
+          mkdir transfer
+          (cd checked; sha256sum -c qc/SHA256SUMS.txt; tar -cf ../transfer/exact-delivery.tar AVERO-Two-Cases-* qc)
+          (cd transfer; sha256sum exact-delivery.tar > exact-delivery.sha256; split -b 27M -d -a 2 exact-delivery.tar part-; sha256sum part-* > transfer-parts.sha256; test "$(find . -maxdepth 1 -name 'part-*' | wc -l)" -le 25)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-qa
+          path: |
+            checked/qc
+            transfer/*.sha256
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-00
+          path: transfer/part-00
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-01
+          path: transfer/part-01
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-02
+          path: transfer/part-02
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-03
+          path: transfer/part-03
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-04
+          path: transfer/part-04
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-05
+          path: transfer/part-05
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-06
+          path: transfer/part-06
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-07
+          path: transfer/part-07
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-08
+          path: transfer/part-08
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-09
+          path: transfer/part-09
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-10
+          path: transfer/part-10
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-11
+          path: transfer/part-11
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-12
+          path: transfer/part-12
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-13
+          path: transfer/part-13
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-14
+          path: transfer/part-14
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-15
+          path: transfer/part-15
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-16
+          path: transfer/part-16
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-17
+          path: transfer/part-17
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-18
+          path: transfer/part-18
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-19
+          path: transfer/part-19
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-20
+          path: transfer/part-20
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-21
+          path: transfer/part-21
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-22
+          path: transfer/part-22
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-23
+          path: transfer/part-23
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-transfer-24
+          path: transfer/part-24
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
