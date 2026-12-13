@@ -21,14 +21,14 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Validate exact chapter and previously reviewed visual go
         id: meta
         run: |
           python3 - <<'PY'
-          import json,os
+          import json,os,subprocess
           from pathlib import Path
-          ev=json.load(open(os.environ["GITHUB_EVENT_PATH"]))
-          changed={p for c in ev["commits"] for field in ("added","modified") for p in c.get(field,[])}
+          changed=set(subprocess.check_output(["git","diff-tree","--no-commit-id","--name-only","-r","HEAD"],text=True).splitlines())
           base=Path("films/openai-revenue-20261212")
           table={"03":(5968,12655),"04":(12655,19603),"05":(19603,27598)}
           wanted=[k for k in table if str(base/f"chapter{k}"/"render-approved.json") in changed]
