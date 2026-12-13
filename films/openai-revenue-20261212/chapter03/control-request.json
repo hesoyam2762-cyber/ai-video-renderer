@@ -1,8 +1,8 @@
 {
-  "retry_of": 49075837955,
-  "checks": [
-    "full Nvidia caption in frame",
-    "uncovered SEC excerpt",
-    "tight Oracle evidence labels"
+  "prior_control_run": 49076090378,
+  "review": [
+    "licensed footage coverage",
+    "document information and source box no overlap",
+    "phone-screen legibility"
   ]
 }
