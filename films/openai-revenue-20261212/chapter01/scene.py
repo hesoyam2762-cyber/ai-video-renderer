@@ -149,7 +149,9 @@ def tax(f):
     p=rig(0,0,170)
     # Timeline spans the viewing plane; the anchored November ticket has depth.
     label(p,"RESTAURANT EXAMPLE   /   YEAR-END RECORD",93,151,35,SILVER,z=3)
-    label(p,"What happened in the other months?",89,343,75,WHITE,"SemiBold",3)
+    if f >= 2321:
+        u=ramp(f,2321,2335)
+        label(p,"What happened in the other months?",89,343+19*(1-u),75,WHITE,"SemiBold",3)
     line(p,SILVER,103,622,1780,622,2,1)
     for i,mon in enumerate(("J","F","M","A","M","J","J","A","S","O","N","D")):
         x=103+i*148.5
@@ -161,7 +163,7 @@ def tax(f):
             rect(card,WARM,-58,481-29*q,115,119,2)
             label(card,"N",-20,551-29*q,46,INK,"SemiBold",3)
             rect(card,AMBER,-58,600-29*q,115,7,3)
-        elif f>=2330+i*2:
+        elif f>=2359+i:
             label(p,"?",x+39,697,44,SILVER,z=3)
     if f>=2326:
         label(p,"ACTUAL FULL-YEAR REVENUE: UNKNOWN",95,855,53,WHITE,"SemiBold",3)
