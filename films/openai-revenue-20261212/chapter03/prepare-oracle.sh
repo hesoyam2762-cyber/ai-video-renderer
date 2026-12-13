@@ -8,5 +8,5 @@ pdftotext -layout -f 9 -l 9 "$p/oracle-source.pdf" "$p/oracle9.txt"
 grep -Fq 'Remaining performance obligations were $664 billion' "$p/oracle9.txt"
 grep -Fq 'approximately 13%' "$p/oracle9.txt"
 pdftoppm -f 9 -l 9 -r 180 -singlefile -png "$p/oracle-source.pdf" "$p/oracle-page9"
-# 180 dpi, crop two intact original text lines at PDF points 14..598 by 145..176.
-ffmpeg -v error -xerror -y -i "$p/oracle-page9.png" -vf 'crop=1460:78:35:362' -frames:v 1 "$p/oracle-p9-rpo.png"
+# 180 dpi, crop two intact original text lines at PDF points 14..598 by 145..172.
+ffmpeg -v error -xerror -y -i "$p/oracle-page9.png" -vf 'crop=1460:68:35:362' -frames:v 1 "$p/oracle-p9-rpo.png"
