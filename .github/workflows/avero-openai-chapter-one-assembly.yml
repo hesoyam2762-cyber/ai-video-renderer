@@ -1,0 +1,47 @@
+name: AVERO Revenue chapter one assembly recovery
+on:
+  push:
+    branches: ['film/openai-revenue-20261212']
+    paths: ['.github/workflows/avero-openai-chapter-one-assembly.yml']
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    working-directory: films/openai-revenue-20261212/chapter01
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: revenue-ch01-range-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 49074305020
+          path: films/openai-revenue-20261212/chapter01/pieces
+      - uses: actions/download-artifact@v4
+        with:
+          name: openai-revenue-20261212-avero-timed-narration
+          github-token: ${{ github.token }}
+          run-id: 49024183185
+          path: films/openai-revenue-20261212/chapter01/audio
+      - name: Recover assembly from all 20 existing verified Blender ranges
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo timeout 260 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+            sudo timeout 260 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | sed -n '1p'
+          python3 assemble.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-Revenue-Ch01-QA
+          path: films/openai-revenue-20261212/chapter01/AVERO-Revenue-Ch01-QA.mp4
+          if-no-files-found: error
+          retention-days: 14
