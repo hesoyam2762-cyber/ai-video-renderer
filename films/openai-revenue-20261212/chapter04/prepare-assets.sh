@@ -9,6 +9,7 @@ get() { printf 'Preparing %s\\n' "$2"; curl -fLsS --retry 2 --max-time 70 -A 'AV
 plate() {
   local name=$1 source=$2 offset=$3 count=$4
   mkdir -p "$p/$name"
+  if [[ "$offset" == .* ]]; then offset="0$offset"; fi
   get "$source" "$p/$name.mp4"
   ffmpeg -y -v error -xerror -ss "$offset" -i "$p/$name.mp4" -an -vf 'fps=30,scale=1920:1080:flags=lanczos' -frames:v "$count" -q:v 2 -start_number 0 "$p/$name/$name%04d.jpg"
   test "$(find "$p/$name" -name "$name*.jpg" | wc -l)" -eq "$count"
