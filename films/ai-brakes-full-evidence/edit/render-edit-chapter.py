@@ -4,6 +4,7 @@ Use 'validate' to build/evaluate boards without output frames. Hosted jobs may u
 import bisect
 import importlib.util
 import json
+import os
 import sys
 from pathlib import Path
 import bpy
@@ -86,6 +87,11 @@ for x in frames:
 if mode=='validate':
     print('SCENES WITH EXACT GATES',len(frames),'BODY FRAMES',hi-lo,'MOVING PLATES',len(placements));sys.exit(0)
 idx=int(shard)-1
+window=os.getenv('AVERO_PATCH_WINDOW')
+if window:
+    p0,p1=map(int,window.split(':'))
+    assert lo<=p0<p1<=hi and p1-p0>=20
+    lo,hi=p0,p1
 r0=lo+(hi-lo)*idx//20;r1=lo+(hi-lo)*(idx+1)//20
 assert r0<r1
 out=Path('frames').resolve();out.mkdir(exist_ok=True)
