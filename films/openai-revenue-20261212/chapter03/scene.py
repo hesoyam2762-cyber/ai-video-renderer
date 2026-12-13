@@ -141,7 +141,9 @@ def oracle(f):
         label(p,"REMAINING PERFORMANCE OBLIGATIONS",112,641,38,WHITE,z=4)
         rect(p,AMBER,111,673,638*q,7,4)
         quad(p,actual("oracle-664.png"),108,774,800,59,5)
-    if f>=9202:label(p,"Contracted business Oracle expects to recognize as revenue.",109,945,44,WHITE,z=5)
+    if f>=9202:
+        label(p,"Contracted work Oracle",109,919,44,WHITE,z=5)
+        label(p,"expects to book as revenue.",109,977,44,WHITE,z=5)
 def comparisons(f):
     desk()
     p=rig(0,0,145)
