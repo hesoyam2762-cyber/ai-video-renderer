@@ -127,3 +127,10 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-Revenue-Chat-Part-${{ matrix.idx }}
+          path: films/openai-revenue-20261212/delivery/AVERO-Revenue-Chat-Part-*.mp4
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
