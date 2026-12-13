@@ -8,54 +8,55 @@ permissions:
 jobs:
   watch:
     runs-on: ubuntu-24.04
-    timeout-minutes: 32
+    timeout-minutes: 42
     steps:
-      - name: Check errors and inactivity every 120 seconds
+      - name: Check both render runs every 120 seconds
         env:
           GH_TOKEN: ${{ github.token }}
-          OBSERVED_RUN: '49074305020'
+          OBSERVED_RUNS: '49075107013 49075177830'
         run: |
           python3 -u - <<'PY'
           import json, os, time, urllib.request, urllib.error
-          base = os.environ["GITHUB_API_URL"].rstrip("/") + "/repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["OBSERVED_RUN"]
+          uri=os.environ["GITHUB_API_URL"].rstrip("/")+"/repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"
           headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
-          def read(suffix):
-              req=urllib.request.Request(base+suffix,headers=headers)
-              with urllib.request.urlopen(req,timeout=22) as r:
-                  return json.load(r)
-          prior=None
-          last=time.monotonic()
-          errors=0
-          for i in range(15):
-              try:
-                  run=read("")
-                  jobs=read("/jobs?per_page=100")["jobs"]
-                  errors=0
-              except (OSError, urllib.error.URLError, KeyError) as ex:
-                  errors+=1
-                  if errors>=3: raise SystemExit("WATCH_API_UNAVAILABLE")
-                  print("Transient watchdog read problem:",type(ex).__name__)
-                  time.sleep(120)
-                  continue
-              stage=sorted((j["name"],j["status"],j.get("conclusion") or "",
-                 tuple((s["name"],s["status"],s.get("conclusion") or "") for s in j.get("steps",[]))) for j in jobs)
-              if stage!=prior:
-                  last=time.monotonic()
-                  prior=stage
-              ranges=[j for j in jobs if j["name"].startswith("render (")]
-              good=sum(j.get("conclusion")=="success" for j in ranges)
-              bad=[j["name"] for j in jobs if j.get("conclusion") in {"failure","cancelled","timed_out","startup_failure","action_required","stale"}]
-              print(f"render_status={run['status']} ranges_finished={good}/20 tracked_ranges={len(ranges)} seconds_since_stage_change={int(time.monotonic()-last)}")
-              if bad: raise SystemExit("WATCH_JOB_FAILURE: "+", ".join(bad))
-              if run["status"]=="completed":
-                  if run["conclusion"]!="success": raise SystemExit("WATCH_RUN_FAILURE: "+str(run["conclusion"]))
-                  if good!=20: raise SystemExit("WATCH_RANGE_COUNT_MISMATCH")
-                  raise SystemExit(0)
-              age=time.monotonic()-last
-              threshold=720 if run["status"] in {"queued","waiting","requested","pending"} else 600
-              if age>threshold:
-                  # Specifically report the unchanged phase, not a fictional frame count.
-                  raise SystemExit("WATCH_INACTIVITY: sampled job phases unchanged; check runner logs before retry")
-              if i<14: time.sleep(120)
-          raise SystemExit("WATCH_BOUNDED_WINDOW_ENDED")
+          def read(run,suffix):
+              req=urllib.request.Request(uri+run+suffix,headers=headers)
+              with urllib.request.urlopen(req,timeout=22) as r: return json.load(r)
+          targets=set(os.environ["OBSERVED_RUNS"].split())
+          phases={}
+          changed={}
+          errors={}
+          flagged={}
+          for tick in range(19):
+              for run in sorted(list(targets)):
+                  try:
+                      r=read(run,"")
+                      jobs=read(run,"/jobs?per_page=100")["jobs"]
+                      errors[run]=0
+                  except (OSError,urllib.error.URLError,KeyError) as ex:
+                      errors[run]=errors.get(run,0)+1
+                      print(f"{run}: transient API difficulty {type(ex).__name__}")
+                      if errors[run]>=3:
+                          flagged[run]="API errors persisted";targets.remove(run)
+                      continue
+                  sig=sorted((x["name"],x["status"],x.get("conclusion") or "",
+                      tuple((s["name"],s["status"],s.get("conclusion") or "") for s in x.get("steps",[]))) for x in jobs)
+                  if phases.get(run)!=sig:
+                      phases[run]=sig; changed[run]=time.monotonic()
+                  age=int(time.monotonic()-changed[run])
+                  ok=sum(x["name"].startswith("render (") and x.get("conclusion")=="success" for x in jobs)
+                  err=[x["name"] for x in jobs if x.get("conclusion") in {"failure","cancelled","timed_out","startup_failure","action_required","stale"}]
+                  print(f"{run}: {r['status']}; {ok}/20 ranges ready; phase unchanged {age}s")
+                  if r["status"]=="completed":
+                      if r["conclusion"]!="success" or ok!=20:
+                          flagged[run]=f"terminal {r['conclusion']}, jobs {err}"
+                      targets.remove(run)
+                  elif err:
+                      flagged[run]=f"job failure {err}"; targets.remove(run)
+                  elif age>(900 if r["status"] in {"queued","waiting","requested","pending"} else 780):
+                      flagged[run]="phase unchanged past inactivity threshold; check runner logs";targets.remove(run)
+              if not targets: break
+              if tick<18: time.sleep(120)
+          if targets: raise SystemExit(f"WATCH_WINDOW_ENDED: {sorted(targets)}; prior issues {flagged}")
+          if flagged: raise SystemExit(f"WATCH_ISSUES: {flagged}")
           PY
