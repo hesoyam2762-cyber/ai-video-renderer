@@ -1,0 +1,90 @@
+name: AVERO Revenue chapter one sync repair
+on:
+  push:
+    branches: ['film/openai-revenue-20261212']
+    paths: ['.github/workflows/avero-openai-chapter-one-sync.yml']
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    working-directory: films/openai-revenue-20261212/chapter01
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Blender and FFmpeg
+        run: |
+          sudo timeout 260 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender ffmpeg >/dev/null || {
+            sudo timeout 240 apt-get update -qq
+            sudo timeout 280 apt-get install -y --no-install-recommends blender ffmpeg >/dev/null
+          }
+      - name: Render contiguous Blender tail range
+        env:
+          AVERO_FRAMES: /tmp/avero-ch01-patch
+          RANGE_INDEX: ${{ matrix.idx }}
+        run: |
+          set -euo pipefail
+          a=$((2029+471*RANGE_INDEX/20))
+          b=$((2029+471*(RANGE_INDEX+1)/20))
+          echo "Blender frame range [$a,$b)"
+          blender -b -t 4 --python-exit-code 17 -P scene.py -- frames "$a" "$b"
+          mkdir -p patch-pieces
+          stem=$(printf 'patch-pieces/tail-%02d' "$RANGE_INDEX")
+          sha256sum /tmp/avero-ch01-patch/shot*.jpg > "$stem.sha"
+          test "$(wc -l < "$stem.sha")" -eq "$((b-a))"
+          ffmpeg -y -loglevel warning -framerate 30 -start_number "$a" -i /tmp/avero-ch01-patch/shot%05d.jpg -c:v libx264 -preset fast -crf 15 -bf 0 -threads 4 -pix_fmt yuv420p -video_track_timescale 90000 "$stem.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revenue-ch01-sync-range-${{ matrix.idx }}
+          path: films/openai-revenue-20261212/chapter01/patch-pieces
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: revenue-ch01-sync-range-*
+          merge-multiple: true
+          path: films/openai-revenue-20261212/chapter01/patch-pieces
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: revenue-ch01-range-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 49074305020
+          path: films/openai-revenue-20261212/chapter01/base-pieces
+      - uses: actions/download-artifact@v4
+        with:
+          name: openai-revenue-20261212-avero-timed-narration
+          github-token: ${{ github.token }}
+          run-id: 49024183185
+          path: films/openai-revenue-20261212/chapter01/audio
+      - name: Preserve 1099 original frames, splice the checked tail, and rebuild voice QA
+        run: |
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo timeout 260 apt-get update -qq
+            sudo timeout 260 apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 assemble_patch.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-Revenue-Ch01-QA-v2
+          path: films/openai-revenue-20261212/chapter01/AVERO-Revenue-Ch01-QA-v2.mp4
+          if-no-files-found: error
+          retention-days: 14
