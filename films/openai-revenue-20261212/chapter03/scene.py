@@ -135,7 +135,7 @@ def oracle(f):
         label(p,"$664B",95+25*(1-q),531,178,WHITE,"SemiBold",4)
         label(p,"REMAINING PERFORMANCE OBLIGATIONS",112,641,38,WHITE,z=4)
         rect(p,AMBER,111,673,638*q,7,4)
-        quad(p,actual("oracle-p9-rpo.png"),104,773,1600,75,5)
+        quad(p,actual("oracle-664.png"),104,771,946,67,5)
     if f>=9202:label(p,"Contracted business Oracle expects to recognize as revenue.",109,945,44,WHITE,z=5)
 def comparisons(f):
     desk()
@@ -156,7 +156,7 @@ def recognition(f):
     p=rig(0,0,150)
     label(p,"WHEN WILL ORACLE RECOGNIZE THAT REVENUE?",91,179,50,WHITE,"SemiBold",3)
     label(p,"ORACLE 10-Q  /  SAME REPORTED BACKLOG",98,257,35,SILVER,z=3)
-    quad(p,actual("oracle-p9-rpo.png"),95,352,1711,80,2)
+    quad(p,actual("oracle-13.png"),95,348,1190,101,2)
     if f>=10189:
         q=ramp(f,10189,10225)
         label(p,"≈13%",91+25*(1-q),691,176,WHITE,"SemiBold",4)
@@ -183,7 +183,7 @@ def form(f):
     p=rig(962,561,84,.82+.10*ramp(f,10832,11190),(-18,10,-7))
     leaves(p,1800,1270,32)
     quad(p,mat("cover.jpg"),-900,-635,1800,1270)
-    r=rig(0,0,230)
+    r=rig(0,0,650)
     rect(r,INK,95,842,875,167,2)
     label(r,"NVIDIA FORM 10-Q",116,909,54,WHITE,"SemiBold",3)
     label(r,"Filed December 9, 2026  /  Pages 19–20",120,970,35,WHITE,z=3)
