@@ -1,0 +1,11 @@
+{
+  "revision": "8e8e25812f05652482d890102fc148d8c5ccfe66",
+  "previous_control_run": 49073912582,
+  "reference_frame": 929,
+  "checks": [
+    "Ohio-to-pace transition",
+    "reported number and internal target",
+    "January restaurant footage",
+    "year-end example timeline"
+  ]
+}
