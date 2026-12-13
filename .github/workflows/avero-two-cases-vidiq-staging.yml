@@ -1,0 +1,129 @@
+name: Two Cases full-length vidIQ delivery encode, no publishing
+on:
+  push:
+    branches: ['film/ai-brakes-full-evidence']
+    paths: ['.github/workflows/avero-two-cases-vidiq-staging.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  encode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49050005981
+          pattern: corrected-two-cases-transfer-*
+          merge-multiple: true
+          path: recovered
+      - name: Encode exact final cut for vidIQ import size, preserving full duration and original audio
+        run: |
+          set -euo pipefail
+          mkdir final deliver
+          (cd recovered; sha256sum -c transfer/transfer-parts.sha256; cat part-* > corrected-delivery.tar; sha256sum -c transfer/corrected-delivery.sha256; tar -xf corrected-delivery.tar -C ../final)
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update; sudo apt-get -qq install --no-install-recommends -y ffmpeg; }
+          src=final/AVERO-Two-Cases-Master.mp4
+          out=deliver/AVERO-Two-Cases-1080p-vidIQ.mp4
+          grep 'Master' final/qc/SHA256SUMS.txt | (cd final && sha256sum -c)
+          ffmpeg -v warning -nostdin -y -i "$src" -map 0:v:0 -an -c:v libx264 -preset fast -b:v 2280k -pix_fmt yuv420p -pass 1 -passlogfile pass -f null /dev/null
+          ffmpeg -v warning -nostdin -y -i "$src" -map 0:v:0 -map 0:a:0 -c:v libx264 -preset fast -b:v 2280k -pix_fmt yuv420p -pass 2 -passlogfile pass -c:a copy -movflags +faststart "$out"
+          test "$(stat -c%s "$out")" -lt 298000000
+          ffprobe -v error -show_streams -show_format -of json "$out" > deliver/probe.json
+          jq -e 'any(.streams[]; .codec_type=="video" and .width==1920 and .height==1080 and .r_frame_rate=="30/1" and .nb_frames=="28533") and any(.streams[]; .codec_type=="audio")' deliver/probe.json
+          for m in "$src" "$out"; do ffmpeg -v error -nostdin -i "$m" -map 0:a:0 -c copy -f hash -hash sha256 -; done > deliver/audio-hashes.txt
+          test "$(sort -u deliver/audio-hashes.txt | wc -l)" -eq 1
+          (cd deliver; sha256sum AVERO-Two-Cases-1080p-vidIQ.mp4 > full.sha256; split -b 27M -d -a 2 AVERO-Two-Cases-1080p-vidIQ.mp4 part-; sha256sum part-* > parts.sha256; test "$(find . -maxdepth 1 -name 'part-*' | wc -l)" -le 12)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-qa
+          path: |
+            deliver/*.sha256
+            deliver/probe.json
+            deliver/audio-hashes.txt
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-00
+          path: deliver/part-00
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-01
+          path: deliver/part-01
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-02
+          path: deliver/part-02
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-03
+          path: deliver/part-03
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-04
+          path: deliver/part-04
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-05
+          path: deliver/part-05
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-06
+          path: deliver/part-06
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-07
+          path: deliver/part-07
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-08
+          path: deliver/part-08
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-09
+          path: deliver/part-09
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-10
+          path: deliver/part-10
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-cases-vidiq-staging-11
+          path: deliver/part-11
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 7
