@@ -50,11 +50,10 @@ def value(f):
     label(r,"SAME DISCUSSED VALUATION",92,155,57,WHITE,"SemiBold",4)
     label(r,"~$1.25T",94,365,110,WHITE,"SemiBold",4)
     line(r,SILVER,103,431,1068,431,3,4)
-    if f>=20343:
+    if 20343<=f<20565:
         label(r,"$50B NOV. ANNUALIZED PACE",101,528,45,WHITE,z=4)
         label(r,"≈25×",92,683,142,AMBER,"SemiBold",5)
     if f>=20565:
-        rect(r,INK,74,443,1071,517,5)
         label(r,"$35B 2026 SALES FORECAST",100,553,51,WHITE,z=6)
         label(r,"≈36×",91,765,152,AMBER,"SemiBold",6)
         label(r,"Different denominator. Same price.",104,891,48,WHITE,z=6)
@@ -88,7 +87,7 @@ def compare(f):
         pill(r,"WORKPLACE ILLUSTRATION",1194,935)
     label(r,"SAME QUARTER. REPORTED SALES.",100,164,50,WHITE,"SemiBold",4)
     label(r,"Q3 2026  /  THE INFORMATION REPORTING",104,245,32,SILVER,z=4)
-    for i,(tag,value,on) in enumerate((("ANTHROPIC  /  CLAUDE",17,22351),("OPENAI  /  CHATGPT",10,22501))):
+    for i,(tag,value,on) in enumerate((("ANTHROPIC",17,22351),("OPENAI",10,22501))):
         y=421+278*i
         label(r,tag,103,y,52,WHITE,"SemiBold",4)
         if f>=on:
@@ -97,10 +96,10 @@ def compare(f):
             label(r,f"~${value}B",751 if i==0 else 500,y+104,75,WHITE,"SemiBold",4)
     if f>=22580:label(r,"Same reporting window, not annualized.",109,972,40,WHITE,z=4)
 def cafe(f):
-    r=full("cafe",f-22992)
+    r=full("cafe" if f<23182 else "waiter",f-22992 if f<23182 else f-23182)
     rect(r,INK,85,797,978,209,2)
     label(r,"A FULL ROOM CAN STILL LOSE MONEY.",111,888,49,WHITE,"SemiBold",3)
-    label(r,"RESTAURANT EXAMPLE  /  ILLUSTRATION",116,971,35,WHITE,z=3)
+    label(r,"DINING ILLUSTRATION  /  NO BUSINESS DATA",116,971,35,WHITE,z=3)
 def twin(f):
     r=stage()
     label(r,"TWO FIGURES. TWO DIFFERENT MEANINGS.",96,156,55,WHITE,"SemiBold",4)
@@ -145,7 +144,7 @@ def june(f):
         label(r,"$80B LEFT",96,705,98,AMBER,"SemiBold",4)
         label(r,"~$13.33B per month for six months",105,794,42,WHITE,z=4)
     if f>=25266:
-        label(r,"JUN 30   /   EDITORIAL CHECKPOINT",107,910,37,WHITE,"SemiBold",4)
+        label(r,"JUN 30, 2027   /   EDITORIAL CHECKPOINT",107,910,37,WHITE,"SemiBold",4)
         label(r,"Not an earnings date",109,973,35,SILVER,z=4)
 def verify(f):
     if f<25965:
@@ -179,7 +178,10 @@ def endcard(f):
     q=ramp(f,27105,27220)
     rect(r,AMBER,105,309,776*q,8,2)
     label(r,"AVERO 09",96,470,113,WHITE,"SemiBold",3)
-    label(r,"NEXT  /  WHO GETS PAID WHEN A BUSINESS SWITCHES AI TOOLS?",112,637,42,WHITE,"SemiBold",3)
+    if f<27335:
+        label(r,"ONE NUMBER. ONE ARGUMENT.",111,638,56,WHITE,"SemiBold",3)
+    else:
+        label(r,"NEXT  /  WHO GETS PAID WHEN A BUSINESS SWITCHES AI TOOLS?",112,637,42,WHITE,"SemiBold",3)
     label(r,"SUBSCRIBE TO FOLLOW THE STORY",116,916,33,SILVER,z=3)
 def picture(f):
     assert 19603<=f<27598
