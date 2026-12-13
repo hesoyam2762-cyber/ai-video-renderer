@@ -1,0 +1,118 @@
+name: AVERO Revenue chapter one picture
+on:
+  push:
+    branches: ['film/openai-revenue-20261212']
+    paths:
+      - '.github/workflows/avero-openai-chapter-one.yml'
+      - 'films/openai-revenue-20261212/chapter01/control-request.json'
+      - 'films/openai-revenue-20261212/chapter01/render-approved.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-revenue-ch01-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: films/openai-revenue-20261212/chapter01
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Blender and FFmpeg
+        run: |
+          sudo timeout 260 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender ffmpeg >/dev/null || {
+            sudo timeout 240 apt-get update -qq
+            sudo timeout 280 apt-get install -y --no-install-recommends blender ffmpeg >/dev/null
+          }
+      - name: Verify source and prepare the factual illustration plate
+        run: bash prepare-restaurant.sh
+      - name: Render three control stills plus near-cut geometry checks
+        env:
+          AVERO_RESTAURANT_PLATES: /tmp/avero-restaurant
+          AVERO_FRAMES: /tmp/avero-controls
+        run: blender -b -t 4 --python-exit-code 17 -P scene.py -- stills 930 985 1586 1798 2352
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revenue-ch01-controls
+          path: /tmp/avero-controls
+          if-no-files-found: error
+          retention-days: 7
+  render:
+    if: contains(github.event.head_commit.message, '[avero-ch01-visual-approved]')
+    needs: controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Validate visual receipt and install Blender and FFmpeg
+        run: |
+          test -s render-approved.json
+          python3 -c 'import json; d=json.load(open("render-approved.json")); assert d.get("stills_reviewed") is True and d.get("start_frame")==930 and d.get("end_exclusive")==2500'
+          sudo timeout 260 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender ffmpeg >/dev/null || {
+            sudo timeout 240 apt-get update -qq
+            sudo timeout 280 apt-get install -y --no-install-recommends blender ffmpeg >/dev/null
+          }
+      - name: Render contiguous Blender range
+        env:
+          AVERO_RESTAURANT_PLATES: /tmp/avero-restaurant
+          AVERO_FRAMES: /tmp/avero-ch01
+          RANGE_INDEX: ${{ matrix.idx }}
+        run: |
+          set -euo pipefail
+          a=$((930+1570*RANGE_INDEX/20))
+          b=$((930+1570*(RANGE_INDEX+1)/20))
+          echo "Blender frame range [$a,$b)"
+          if (( a<1865 && b>1701 )); then bash prepare-restaurant.sh; fi
+          blender -b -t 4 --python-exit-code 17 -P scene.py -- frames "$a" "$b"
+          mkdir -p pieces
+          stem=$(printf 'pieces/ch01-%02d' "$RANGE_INDEX")
+          sha256sum /tmp/avero-ch01/shot*.jpg > "$stem.sha"
+          test "$(wc -l < "$stem.sha")" -eq "$((b-a))"
+          ffmpeg -y -loglevel warning -framerate 30 -start_number "$a" -i /tmp/avero-ch01/shot%05d.jpg -c:v libx264 -preset fast -crf 15 -bf 0 -threads 4 -pix_fmt yuv420p -video_track_timescale 90000 "$stem.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revenue-ch01-range-${{ matrix.idx }}
+          path: films/openai-revenue-20261212/chapter01/pieces
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: revenue-ch01-range-*
+          merge-multiple: true
+          path: films/openai-revenue-20261212/chapter01/pieces
+      - uses: actions/download-artifact@v4
+        with:
+          name: openai-revenue-20261212-avero-timed-narration
+          github-token: ${{ github.token }}
+          run-id: 49024183185
+          path: films/openai-revenue-20261212/chapter01/audio
+      - name: Verify all 1570 frame slots and attach the original voice
+        run: |
+          sudo timeout 220 apt-get install -y --no-install-recommends ffmpeg >/dev/null
+          python3 assemble.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-Revenue-Ch01-QA
+          path: films/openai-revenue-20261212/chapter01/AVERO-Revenue-Ch01-QA.mp4
+          if-no-files-found: error
+          retention-days: 14
