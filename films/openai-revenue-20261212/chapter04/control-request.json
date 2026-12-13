@@ -1,8 +1,4 @@
 {
-  "fix": "Normalize subsecond source offsets and keep household visual readable",
-  "tracked": [
-    "BLS source and context",
-    "retirement illustration",
-    "no fractional attribution"
-  ]
+  "prior_control_run": 49077280576,
+  "check": "Keep qualitative risk line above its axis and mark schematic"
 }
