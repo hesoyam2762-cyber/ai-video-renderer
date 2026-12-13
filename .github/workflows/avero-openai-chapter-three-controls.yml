@@ -30,7 +30,7 @@ jobs:
         env:
           AVERO_CH03_ASSETS: /tmp/avero-revenue-ch03-assets
           AVERO_FRAMES: /tmp/avero-ch03-controls
-        run: blender -b -t 4 --python-exit-code 17 -P scene.py -- stills 5973 6252 7187 7506 7941 8167 8802 9221 9520 10248 10404 10592 11080 11619 12012 12552
+        run: blender -b -t 4 --python-exit-code 17 -P scene.py -- stills 5973 6252 7187 7506 7941 8167 8802 9221 9320 9520 10248 10404 10592 11080 11619 12012 12552
       - uses: actions/upload-artifact@v4
         with:
           name: revenue-ch03-controls
