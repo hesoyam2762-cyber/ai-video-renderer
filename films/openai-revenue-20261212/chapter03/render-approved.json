@@ -1,8 +1,1 @@
-{
-  "stills_reviewed": true,
-  "start_frame": 5968,
-  "end_exclusive": 12655,
-  "control_run_id": 49077046255,
-  "control_artifact_id": 16660582936,
-  "recover_from": 49077329737
-}
+{"stills_reviewed":true,"start_frame":5968,"end_exclusive":12655,"control_run_id":49080292845,"control_artifact_id":16662420314,"reuse_run":49077475186,"rebuild_ranges":[9,10]}
