@@ -9,11 +9,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CORE = HERE.parent / "opening" / "scene.py"
 # Load only camera/material/geometry functions. No opening render or stills run.
-source = CORE.read_text(encoding="utf-8").split("if '--' not in sys.argv:controls()", 1)[0]
+whole = CORE.read_text(encoding="utf-8")
+source = whole.split("if '--' not in sys.argv:controls()", 1)[0]
+# Continue the live Ohio composition across the locked edit, not a held raster.
+source += "\n" + whole[whole.index("def ease(t,a,d):"):whole.index("def nyc(f):")]
 # exec globals must be the same dict as locals for these scene helpers.
 ns = {"__file__": str(CORE)}
 exec(compile(source, str(CORE), "exec"), ns)
-for name in "b S R A make rig mat rect quad mesh ink line circle desk leaves clear save".split():
+for name in "b S R A make rig mat rect quad mesh ink line circle desk leaves clear save ohio".split():
     globals()[name] = ns[name]
 
 AMBER, INK, SLATE, WHITE, SILVER, WARM = "FFB16A", "07101B", "273D51", "F1F4F6", "7795AC", "C6B9A5"
@@ -50,36 +53,59 @@ def folio(p, w, h):
     rect(p, "E8E2D9", -w/2+27, -h/2+30, w-54, h-60, 1)
 
 def pace(f):
+    if f<965:
+        # Same Ohio object graph through the pause; a slow lens move carries it
+        # across the fixed intro boundary without altering any locked frames.
+        ohio(min(f/30,31.12))
+        cam=S.camera
+        cam.location.x=.0015*(f-929)
+        cam.location.y=.0008*(f-929)
+        return
     backdrop()
-    q = ramp(f, 930, 966)
-    p = rig(906+44*q, 522+23*q, 80, .91+.07*q, (-12, 8-7*q, -5+4*q))
-    folio(p, 1510, 846)
-    label(p, "01  /  THE REVENUE NUMBER", -591, -235, 39, SLATE, z=3)
-    if f >= 970:
-        x = ramp(f,970,985)
-        label(p, "PACE", -596+21*(1-x), 105, 235, INK, "SemiBold", 3)
-        rect(p, AMBER, -585, 130, 506*x, 7, 4)
+    r=rig(z=-880)
+    base=mat("book.jpg",sheen=(.14+ramp(f,965,1115)*.51,.35,.15,-.4))
+    quad(r,base,-1500,-890,3000,1780)
+    grit=rig(0,0,180)
+    rect(grit,INK,0,179,1920,694,1)
+    q=ramp(f,965,984)
+    if f>=970:
+        x=ramp(f,970,985)
+        label(grit,"PACE",117+40*(1-q),572,235,WHITE,"SemiBold",3)
+        rect(grit,AMBER,132,615,560*x,8,4)
+        label(grit,"THE NUMBER BEHIND THE HEADLINE",136,723,48,SILVER,"Medium",3)
+    else:
+        rect(grit,AMBER,132,615,29*(1+q),8,4)
 
 def report(f):
     backdrop()
-    q = ramp(f, 1115, 1590)
-    p = rig(930+75*q, 540-27*q, 60, .85+.08*q, (-10+4*q, -7, 3-4*q))
-    folio(p, 1620, 900)
-    label(p, "THE WALL STREET JOURNAL  /  DEC 3, 2026", -673, -288, 33, INK, z=3)
-    rect(p, SLATE, -674, -244, 1330, 2, 3)
-    label(p, "OpenAI revenue", -673, -106, 92, INK, "SemiBold", 3)
-    if f >= 1267:
-        q = ramp(f,1267,1329)
-        label(p, "~$50B", -677+22*(1-q), 115, 215, INK, "SemiBold", 3)
-        rect(p, AMBER, -664, 145, 622*q, 9, 4)
-    if f >= 1323:
-        label(p, "REPORTED ANNUALIZED PACE  /  END OF NOVEMBER", -670, 232, 34, SLATE, z=3)
-    if f >= 1540:
-        q = ramp(f,1540,1565)
-        rect(p, SLATE, 86, 18, 535*q, 181, 3)
+    q=ramp(f,1115,1565)
+    cam=S.camera
+    cam.location.x=.006*q
+    r=rig(0,0,110)
+    paper=rig(1668-95*q,365+35*q,-100,.77+.045*q,(-21,-14,-13))
+    leaves(paper,1180,1370,38)
+    quad(paper,mat("book.jpg",sheen=(.25+.37*q,.31,.05,-.28)),-590,-685,1180,1370)
+    rect(paper,"E6E0D6",-491,-369,777,577,1)
+    label(paper,"DECEMBER 3", -439,-216,58,INK,"SemiBold",2)
+    label(paper,"SOURCE NOTE", -439,-127,42,SLATE,z=2)
+    for i,w in enumerate((603,445,575,330,464)):
+        rect(paper,"B4ADA2",-438,-49+i*35,w,3,2)
+    rect(r,AMBER,111,125,5,45,2)
+    label(r,"THE WALL STREET JOURNAL  /  DEC 3, 2026",137,158,31,WHITE,z=3)
+    rect(r,SLATE,115,206,966,2,2)
+    label(r,"OpenAI revenue",110,373,103,WHITE,"SemiBold",3)
+    if f>=1267:
+        q=ramp(f,1267,1329)
+        label(r,"~$50B",102+22*(1-q),625,237,WHITE,"SemiBold",3)
+        rect(r,AMBER,120,661,652*q,9,4)
+    if f>=1323:
+        label(r,"REPORTED ANNUALIZED PACE",121,739,49,WHITE,z=3)
+        label(r,"NOVEMBER 2026",121,791,34,SILVER,z=3)
+    if f>=1540:
+        q=ramp(f,1540,1565)
+        rect(r,SLATE,119,853,1016*q,107,3)
         if q>.95:
-            label(p, "Nearly 20% below", 111, 81, 50, WHITE, "SemiBold", 4)
-            label(p, "INTERNAL OUTLOOK", 116, 144, 30, SILVER, z=4)
+            label(r,"Nearly 20% below internal outlook",143,916,42,WHITE,"SemiBold",4)
 
 def restaurant(f):
     # The licensed plate is required, never silently replaced by unrelated stock.
@@ -115,23 +141,30 @@ def receipt(f):
 
 def tax(f):
     backdrop()
-    q = ramp(f,2198,2367)
-    p = rig(970-54*q, 570-48*q, 75, .88+.10*q, (-16+8*q, 8-7*q, 5-6*q))
-    folio(p, 1480, 860)
-    label(p,"RESTAURANT EXAMPLE   /   YEAR-END RECORD",-611,-280,33,SLATE,z=3)
-    label(p,"What happened in the other months?",-616,-115,65,INK,"SemiBold",3)
-    for i, mon in enumerate(("J","F","M","A","M","J","J","A","S","O","N","D")):
-        x = -605 + i*101
-        rect(p, SLATE if mon == "N" else "CAC3B7",x,13,87,111,3)
-        label(p,mon,x+21,88,44,WHITE if mon == "N" else INK,z=4)
+    q=ramp(f,2198,2367)
+    p=rig(0,0,170)
+    # Timeline spans the viewing plane; the anchored November ticket has depth.
+    label(p,"RESTAURANT EXAMPLE   /   YEAR-END RECORD",93,151,35,SILVER,z=3)
+    label(p,"What happened in the other months?",89,343,75,WHITE,"SemiBold",3)
+    line(p,SILVER,103,622,1780,622,2,1)
+    for i,mon in enumerate(("J","F","M","A","M","J","J","A","S","O","N","D")):
+        x=103+i*148.5
+        rect(p,SLATE,x,492,112,112,2)
+        label(p,mon,x+34,560,39,WHITE,z=4)
+        line(p,SILVER,x+56,610,x+56,634,2,2)
         if mon=="N":
-            rect(p,AMBER,x,116,87,8,4)
+            card=rig(x+55,0,13+25*q,1,(0,0,-6+4*q),p=p)
+            rect(card,WARM,-58,481-29*q,115,119,2)
+            label(card,"N",-20,551-29*q,46,INK,"SemiBold",3)
+            rect(card,AMBER,-58,600-29*q,115,7,3)
         elif f>=2330+i*2:
-            label(p,"?",x+23,177,44,SLATE,z=3)
-    if f >= 2326:
-        label(p, "ACTUAL FULL-YEAR REVENUE: UNKNOWN", -604,296,49,INK,"SemiBold",3)
+            label(p,"?",x+39,697,44,SILVER,z=3)
+    if f>=2326:
+        label(p,"ACTUAL FULL-YEAR REVENUE: UNKNOWN",95,855,53,WHITE,"SemiBold",3)
 
 def picture(f):
+    S.camera.location.x=0
+    S.camera.location.y=0
     if 930 <= f < 1115: pace(f)
     elif 1115 <= f < 1701: report(f)
     elif 1701 <= f < 1865: restaurant(f)
