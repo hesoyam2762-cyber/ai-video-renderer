@@ -137,11 +137,11 @@ def receipt(f):
     if f >= 1883:
         label(p, "$100,000", -527,50,154,INK,"SemiBold",3)
         label(p, "REVENUE THAT MONTH", -518,123,33,SLATE,z=3)
-    if f >= 2058:
-        q = ramp(f,2058,2086)
-        rect(p, SLATE,-532,186,1090*q,128,3)
-        if q>.95:
-            label(p,"×12   =   $1.2M ANNUALIZED",-487,267,59,WHITE,"SemiBold",4)
+    if f >= 2046:
+        q = ramp(f,2046,2070)
+        rect(p, SLATE,-532,186,1090,128,3)
+        label(p,"×12   =   $1.2M ANNUALIZED",-487,267,59,WHITE,"SemiBold",4)
+        rect(p, AMBER,-532,307,1090*q,4,4)
 
 def tax(f):
     backdrop()
