@@ -21,6 +21,7 @@ def snap(f):
     r=rig(0,0,180)
     label(r,"AFTER THE LEASE STARTS",94,185,69,WHITE,"SemiBold",3)
     label(r,"20-year lease term in NVIDIA's filing",98,273,45,SILVER,z=3)
+    label(r,"SCHEMATIC  /  NOT A PAYMENT SCHEDULE",102,344,32,WHITE,z=3)
     xs=[115,653,1222,1742]
     for i,x in enumerate(xs):
         circle(r,mat(AMBER if i==0 else SILVER),x,530,7,3)
@@ -28,8 +29,8 @@ def snap(f):
     if f<13062:
         q=ramp(f,12860,12979)
         for i in range(3):
-            y=415+45*i*q
-            line(r,AMBER if i==0 else SILVER,xs[i],y,xs[i+1],y+45*q,4 if i==0 else 2,3)
+            y=397+28*i*q
+            line(r,AMBER if i==0 else SILVER,xs[i],y,xs[i+1],y+28*q,4 if i==0 else 2,3)
         label(r,"EXPECTED EXPOSURE SHRINKS OVER TIME",104,727,54,WHITE,"SemiBold",3)
         if f>=12976:label(r,"Satisfactory credit rating can end the guarantee early.",108,861,43,SILVER,z=3)
     else:
