@@ -12,5 +12,5 @@ pdftoppm -f 9 -l 9 -r 180 -singlefile -png "$p/oracle-source.pdf" "$p/oracle-pag
 ffmpeg -v error -xerror -y -i "$p/oracle-page9.png" -vf 'crop=1460:68:35:362' -frames:v 1 "$p/oracle-p9-rpo.png"
 
 # Tight callouts, still raster crops of the actual filing (not re-typeset).
-ffmpeg -v error -xerror -y -i "$p/oracle-page9.png" -vf 'crop=520:37:37:365' -frames:v 1 "$p/oracle-664.png"
-ffmpeg -v error -xerror -y -i "$p/oracle-page9.png" -vf 'crop=435:37:1054:365' -frames:v 1 "$p/oracle-13.png"
+ffmpeg -v error -xerror -y -i "$p/oracle-page9.png" -vf 'crop=504:37:37:365' -frames:v 1 "$p/oracle-664.png"
+ffmpeg -v error -xerror -y -i "$p/oracle-page9.png" -vf 'crop=299:37:1054:365' -frames:v 1 "$p/oracle-13.png"
