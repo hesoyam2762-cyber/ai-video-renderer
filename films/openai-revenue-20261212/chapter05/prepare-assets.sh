@@ -23,7 +23,8 @@ if needed 21034 21530; then plate rack 'https://videos.pexels.com/video-files/50
 if needed 21530 21765; then plate bank1 'https://videos.pexels.com/video-files/8135874/8135874-hd_1920_1080_25fps.mp4' .5 235; fi
 if needed 21765 22164; then plate bank2 'https://videos.pexels.com/video-files/7504241/7504241-uhd_3840_2160_25fps.mp4' .5 399; fi
 if needed 22164 22494; then plate office 'https://videos.pexels.com/video-files/38826215/16503885_1920_1080_25fps.mp4' .5 330; fi
-if needed 22992 23368; then plate cafe 'https://videos.pexels.com/video-files/3775068/3775068-hd_1920_1080_25fps.mp4' .8 376; fi
+if needed 22992 23182; then plate cafe 'https://videos.pexels.com/video-files/20559735/20559735-hd_1920_1080_60fps.mp4' 1.0 190; fi
+if needed 23182 23368; then plate waiter 'https://videos.pexels.com/video-files/8922353/8922353-uhd_4096_2160_25fps.mp4' 3.0 186; fi
 if needed 24060 24595; then plate planner 'https://videos.pexels.com/video-files/5364818/5364818-uhd_4096_2160_30fps.mp4' 1.0 535; fi
 if needed 24770 24995; then plate calendar1 'https://videos.pexels.com/video-files/6173155/6173155-hd_1920_1080_30fps.mp4' .4 225; fi
 if needed 25266 25476; then plate calendar2 'https://videos.pexels.com/video-files/7844929/7844929-hd_1920_1080_30fps.mp4' .35 210; fi
