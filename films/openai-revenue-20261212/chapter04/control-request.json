@@ -1,0 +1,10 @@
+{
+  "retry_of": 49075653179,
+  "issue": "External runner denied an evidence request",
+  "checked_inputs": [
+    "NVIDIA actual public first-page print view",
+    "BLS initial release crop",
+    "Seoul licensed archive",
+    "Tokyo licensed archive"
+  ]
+}
