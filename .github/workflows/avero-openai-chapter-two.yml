@@ -1,0 +1,88 @@
+name: AVERO Revenue chapter two picture
+on:
+  push:
+    branches: ['film/openai-revenue-20261212']
+    paths: ['films/openai-revenue-20261212/chapter02/render-approved.json']
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    working-directory: films/openai-revenue-20261212/chapter02
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Validate visual receipt and install Blender and FFmpeg
+        run: |
+          python3 -c 'import json; d=json.load(open("render-approved.json")); assert d.get("stills_reviewed") is True and d.get("start_frame")==2500 and d.get("end_exclusive")==5968'
+          sudo timeout 260 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends blender ffmpeg >/dev/null || {
+            sudo timeout 240 apt-get update -qq
+            sudo timeout 280 apt-get install -y --no-install-recommends blender ffmpeg >/dev/null
+          }
+      - name: Render contiguous Blender chapter range
+        env:
+          AVERO_FRAMES: /tmp/avero-ch02
+          AVERO_FRIAR_PORTRAIT: /tmp/avero-revenue-ch02-assets/friar.jpg
+          AVERO_FLORIST_PLATES: /tmp/avero-revenue-ch02-assets/florist
+          AVERO_SALMON_PLATES: /tmp/avero-revenue-ch02-assets/salmon
+          RANGE_INDEX: ${{ matrix.idx }}
+        run: |
+          set -euo pipefail
+          a=$((2500+3468*RANGE_INDEX/20))
+          b=$((2500+3468*(RANGE_INDEX+1)/20))
+          echo "Blender frame range [$a,$b)"
+          if (( a<2893 || (a<3434 && b>3204) || (a<5035 && b>4951) )); then bash prepare-assets.sh; fi
+          blender -b -t 4 --python-exit-code 17 -P dispatch.py -- frames "$a" "$b"
+          mkdir -p pieces
+          stem=$(printf 'pieces/ch02-%02d' "$RANGE_INDEX")
+          sha256sum /tmp/avero-ch02/shot*.jpg > "$stem.sha"
+          test "$(wc -l < "$stem.sha")" -eq "$((b-a))"
+          ffmpeg -y -loglevel warning -framerate 30 -start_number "$a" -i /tmp/avero-ch02/shot%05d.jpg -c:v libx264 -preset fast -crf 15 -bf 0 -threads 4 -pix_fmt yuv420p -video_track_timescale 90000 "$stem.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revenue-ch02-range-${{ matrix.idx }}
+          path: films/openai-revenue-20261212/chapter02/pieces
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: revenue-ch02-range-*
+          merge-multiple: true
+          path: films/openai-revenue-20261212/chapter02/pieces
+      - uses: actions/download-artifact@v4
+        with:
+          name: openai-revenue-20261212-avero-timed-narration
+          github-token: ${{ github.token }}
+          run-id: 49024183185
+          path: films/openai-revenue-20261212/chapter02/audio
+      - name: Confirm every frame and mix the original English QA voice
+        run: |
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo timeout 260 apt-get update -qq
+            sudo timeout 260 apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 assemble.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-Revenue-Ch02-QA
+          path: films/openai-revenue-20261212/chapter02/AVERO-Revenue-Ch02-QA.mp4
+          if-no-files-found: error
+          retention-days: 14
