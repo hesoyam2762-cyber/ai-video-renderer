@@ -22,8 +22,8 @@ def florist(f):
     credit(p,"FLORIST EXAMPLE",121,950)
     if f>=3250:
         q=ramp(f,3250,3275)
-        rect(p,INK,1233+56*(1-q),169,507,176,1)
-        label(p,"FEB 14",1268+56*(1-q),292,86,WHITE,"SemiBold",2)
+        rect(p,INK,97-45*(1-q),139,378,123,1)
+        label(p,"FEB 14",117-45*(1-q),227,70,WHITE,"SemiBold",2)
 def clocks(f):
     desk()
     p=rig(0,0,180)
@@ -95,6 +95,16 @@ def dinners(f):
         label(p,"42% below target.",96,956,48,WHITE,"SemiBold",3)
     if f>=4848:
         label(p,"16 more than the night before.",640,956,48,AMBER,"SemiBold",3)
+def salmon(f):
+    path=Path(os.environ["AVERO_SALMON_PLATES"])/("salmon%04d.jpg"%(f-4951))
+    if not path.is_file(): raise FileNotFoundError(path)
+    base=rig(960,540,-150,1.015)
+    quad(base,mat(str(path)),-960,-540,1920,1080)
+    p=rig(0,0,180)
+    rect(p,INK,83,858,721,124,1)
+    credit(p,"ILLUSTRATIVE DINNER SERVICE",106,909)
+    label(p,"84 PORTIONS LEFT",131,963,50,WHITE,"SemiBold",3)
+
 def commitments(f):
     desk()
     p=rig(0,0,120)
@@ -122,7 +132,8 @@ def picture(f):
     elif 3434<=f<3809: clocks(f)
     elif 3809<=f<4262: growth(f)
     elif 4262<=f<4568: target(f)
-    elif 4568<=f<5035: dinners(f)
+    elif 4568<=f<4951: dinners(f)
+    elif 4951<=f<5035: salmon(f)
     elif 5035<=f<5968: commitments(f)
     else: raise ValueError(f)
 if __name__=="__main__":
