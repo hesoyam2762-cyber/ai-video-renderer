@@ -1,0 +1,3 @@
+# Live source
+
+Video by Jesus Rodriguez, DoD Cyber Crime Center, via [DVIDS](https://www.dvidshub.net/video/916020/cyber-forensics-laboratory-highlight-b-roll-video). DVIDS lists this resource as public domain. The appearance of U.S. Department of Defense visual information does not imply or constitute DoD endorsement. Clips are editorial illustrations from a forensics lab, not footage of an incident covered by this documentary. Four moving windows total 380 frames (12.667 seconds), before overall episode ratio calculation. The tray, queue and paper graphic are original illustrations. IBM Plex Sans, SIL OFL.

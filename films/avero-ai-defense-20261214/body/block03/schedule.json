@@ -1,0 +1,55 @@
+{
+  "frame_rate": 30,
+  "absolute_first": 3326,
+  "absolute_end_exclusive": 4299,
+  "source": "https://www.reuters.com/legal/government/how-one-hacker-used-ai-agents-few-thousand-dollars-break-into-scores-sites-2026-10-19/",
+  "scenes": [
+    {
+      "id": "liveLab",
+      "start": 3326,
+      "stop": 3434,
+      "source_start": 75.8
+    },
+    {
+      "id": "scale",
+      "start": 3434,
+      "stop": 3590
+    },
+    {
+      "id": "liveTalk",
+      "start": 3590,
+      "stop": 3692,
+      "source_start": 41
+    },
+    {
+      "id": "liveDesk",
+      "start": 3692,
+      "stop": 3786,
+      "source_start": 1.04
+    },
+    {
+      "id": "queue",
+      "start": 3786,
+      "stop": 3884
+    },
+    {
+      "id": "liveHands",
+      "start": 3884,
+      "stop": 3960,
+      "source_start": 86.2
+    },
+    {
+      "id": "bill",
+      "start": 3960,
+      "stop": 4299
+    }
+  ],
+  "frames": 973,
+  "voice_sha256": "16d6a61afab5de74704ea4acf6c95e92b2780d67490ca11f4c83707363be281a",
+  "sound_marks": [
+    108,
+    264,
+    460,
+    634
+  ]
+}
