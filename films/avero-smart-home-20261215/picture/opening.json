@@ -1,0 +1,723 @@
+{
+  "status": "authored preflight cut, not final review",
+  "frame_rate": 30,
+  "absolute_first": 0,
+  "absolute_end_exclusive": 3219,
+  "narration_artifact": 16815192729,
+  "voice_sha256": "37d54d5466303b64ba92d2b749547bb5ea5cd7378fa8d9aaa0ff709f5f77aa54",
+  "words_sha256": "45531f9c47c7e65466725a5edb186eed805e2721033e180d24519a66b85b8ab9",
+  "scenes": [
+    {
+      "id": "sm-001",
+      "start": 0,
+      "stop": 125,
+      "kind": "live",
+      "asset": "close_drum",
+      "source_start": 0.0,
+      "action": "Start on actual turning cloth. Date appears after the narrator first says birthday; the word is a premise, not evidence.",
+      "cues": [
+        {
+          "at": 66,
+          "word": "birthday",
+          "index": 5,
+          "text": "BIRTHDAY?",
+          "position": "right"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-002",
+      "start": 125,
+      "stop": 255,
+      "kind": "live",
+      "asset": "load",
+      "source_start": 0.05,
+      "action": "Hands load real fabric; a visual punch on wet socks. Clip verified at 4.52s, never stretched.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-003",
+      "start": 255,
+      "stop": 386,
+      "kind": "live",
+      "asset": "spin",
+      "source_start": 0.5,
+      "action": "Hard cut to a room-scale washer, distant hose and clutter distinguish it from the glass macro. This is not LG test footage.",
+      "cues": [
+        {
+          "at": 302,
+          "word": "and",
+          "index": 17,
+          "text": "ILLUSTRATION",
+          "position": "footer"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-004",
+      "start": 386,
+      "stop": 589,
+      "kind": "graphics",
+      "asset": "which",
+      "source_start": 0,
+      "action": "Publication year drops into an independent contextual investigation view; a phone-shaped boundary shows this concerns setup software.",
+      "cues": [
+        {
+          "at": 392,
+          "word": "twenty",
+          "index": 30,
+          "text": "2023",
+          "position": "lead"
+        },
+        {
+          "at": 455,
+          "word": "which",
+          "index": 37,
+          "text": "WHICH?",
+          "position": "lead2"
+        },
+        {
+          "at": 540,
+          "word": "apps",
+          "index": 44,
+          "text": "SMART-DEVICE APPS",
+          "position": "sub"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "sm-005",
+      "start": 589,
+      "stop": 686,
+      "kind": "still",
+      "asset": "lg",
+      "source_start": 0,
+      "action": "Exact company product photo, explicitly not the tested unit; mandatory item anchored on birth date.",
+      "cues": [
+        {
+          "at": 589,
+          "word": "l",
+          "index": 49,
+          "text": "LG PRODUCT EXAMPLE",
+          "position": "footer"
+        },
+        {
+          "at": 659,
+          "word": "birth",
+          "index": 57,
+          "text": "BIRTH DATE REQUIRED",
+          "position": "right"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "sm-006",
+      "start": 686,
+      "stop": 987,
+      "kind": "graphics",
+      "asset": "permissions",
+      "source_start": 0,
+      "action": "Data requests leave the phone plane in two lanes. A hard coral inset stays with mandatory birth date; other requests are visually separate, not asserted all mandatory.",
+      "cues": [
+        {
+          "at": 686,
+          "word": "requested",
+          "index": 60,
+          "text": "OTHER REQUESTS",
+          "position": "head"
+        },
+        {
+          "at": 751,
+          "word": "name",
+          "index": 65,
+          "text": "NAME",
+          "position": "detail"
+        },
+        {
+          "at": 771,
+          "word": "email",
+          "index": 67,
+          "text": "EMAIL",
+          "position": "detail"
+        },
+        {
+          "at": 801,
+          "word": "phone",
+          "index": 70,
+          "text": "PHONE NUMBER",
+          "position": "detail"
+        },
+        {
+          "at": 830,
+          "word": "precise",
+          "index": 72,
+          "text": "PRECISE LOCATION",
+          "position": "detail"
+        },
+        {
+          "at": 890,
+          "word": "phone",
+          "index": 77,
+          "text": "PHONE CONTACTS",
+          "position": "detail"
+        },
+        {
+          "at": 949,
+          "word": "app",
+          "index": 80,
+          "text": "APP SETUP, NOT THE DRUM",
+          "position": "foot"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "sm-007",
+      "start": 987,
+      "stop": 1100,
+      "kind": "live",
+      "asset": "laundromat",
+      "source_start": 8.55,
+      "action": "A real turn of the drum supplies the visual reply to “not the drum.” No interface appears over the generic footage.",
+      "cues": [
+        {
+          "at": 1000,
+          "word": "drum",
+          "index": 83,
+          "text": "ILLUSTRATION",
+          "position": "footer"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-008",
+      "start": 1100,
+      "stop": 1214,
+      "kind": "live",
+      "asset": "kitchen",
+      "source_start": 3.3,
+      "action": "Domestic wide shot serves as a calm setup to the question; it depicts no identified subjects in the cases.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-009",
+      "start": 1214,
+      "stop": 1301,
+      "kind": "live",
+      "asset": "laundromat",
+      "source_start": 18.1,
+      "action": "Step back to a real laundromat wall; the earlier source window is not repeated.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-010",
+      "start": 1301,
+      "stop": 1428,
+      "kind": "graphics",
+      "asset": "house",
+      "source_start": 0,
+      "action": "Four separate rooms illuminate in a cutaway, but their possible data trails are not yet visible. The question organizes the subjects instead of listing them out of context.",
+      "cues": [
+        {
+          "at": 1301,
+          "word": "what",
+          "index": 103,
+          "text": "WHAT DO THEY KNOW?",
+          "position": "head"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "sm-011",
+      "start": 1428,
+      "stop": 1466,
+      "kind": "live",
+      "asset": "doorbell",
+      "source_start": 1.25,
+      "action": "Vertical close-up held in a native center cut; the pressing hand crosses the door trim.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-012",
+      "start": 1466,
+      "stop": 1511,
+      "kind": "live",
+      "asset": "tv",
+      "source_start": 0.55,
+      "action": "Actual television screen with program imagery covered if any appears; an example only.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-013",
+      "start": 1511,
+      "stop": 1580,
+      "kind": "live",
+      "asset": "echo",
+      "source_start": 1.25,
+      "action": "The real Echo light ring illuminates, physically distinct from the laundry drum and TV.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-014",
+      "start": 1580,
+      "stop": 1671,
+      "kind": "live",
+      "asset": "vacuum",
+      "source_start": 2.4,
+      "action": "Wide low floor angle tracks an actual cleaner rather than a staged victim.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-015",
+      "start": 1671,
+      "stop": 1797,
+      "kind": "graphics",
+      "asset": "camera",
+      "source_start": 0,
+      "action": "Illustrated camera field of view reaches a house interior; never show a bedroom victim or suggest this is actual footage.",
+      "cues": [
+        {
+          "at": 1720,
+          "word": "settlement",
+          "index": 142,
+          "text": "FTC SETTLEMENT",
+          "position": "head"
+        },
+        {
+          "at": 1742,
+          "word": "cameras",
+          "index": 144,
+          "text": "INDOOR CAMERA",
+          "position": "right"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "sm-016",
+      "start": 1797,
+      "stop": 1932,
+      "kind": "live",
+      "asset": "remote",
+      "source_start": 0.55,
+      "action": "Close thumb and remote with unrecognizable screen; data strip appears at “writing down” and is illustrative.",
+      "cues": [
+        {
+          "at": 1846,
+          "word": "writing",
+          "index": 155,
+          "text": "VIEWING DATA?",
+          "position": "right"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-017",
+      "start": 1932,
+      "stop": 2032,
+      "kind": "still",
+      "asset": "roomba",
+      "source_start": 0,
+      "action": "Exact retail brand example; no leaked photos and not identified as a development model.",
+      "cues": [
+        {
+          "at": 1945,
+          "word": "leaked",
+          "index": 166,
+          "text": "TEST IMAGES",
+          "position": "right"
+        },
+        {
+          "at": 1981,
+          "word": "robot",
+          "index": 170,
+          "text": "RETAIL EXAMPLE • NOT A TEST UNIT",
+          "position": "footer"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "sm-018",
+      "start": 2032,
+      "stop": 2164,
+      "kind": "graphics",
+      "asset": "five",
+      "source_start": 0,
+      "action": "Five physical counters step in to announce five checks; elapsed-time mark appears at ten minutes.",
+      "cues": [
+        {
+          "at": 2062,
+          "word": "five",
+          "index": 178,
+          "text": "5 PRIVACY CHECKS",
+          "position": "head"
+        },
+        {
+          "at": 2110,
+          "word": "ten",
+          "index": 186,
+          "text": "ABOUT 10 MINUTES",
+          "position": "foot"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "sm-019",
+      "start": 2164,
+      "stop": 2279,
+      "kind": "live",
+      "asset": "breakfast",
+      "source_start": 4.2,
+      "action": "Real tabletop context; a held calm breath in the story, no allegation associated with the people on screen.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-020",
+      "start": 2279,
+      "stop": 2362,
+      "kind": "live",
+      "asset": "phone_pen",
+      "source_start": 0.9,
+      "action": "A hand pauses above a familiar screen; foreground control retained rather than a literal fake lake.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-021",
+      "start": 2362,
+      "stop": 2543,
+      "kind": "graphics",
+      "asset": "scope",
+      "source_start": 0,
+      "action": "Text in two separate relief levels distinguishes allegations from company responses. No visual arrow implying a court finding.",
+      "cues": [
+        {
+          "at": 2384,
+          "word": "allegation",
+          "index": 215,
+          "text": "ALLEGATION",
+          "position": "lead"
+        },
+        {
+          "at": 2448,
+          "word": "company",
+          "index": 221,
+          "text": "COMPANY RESPONSE",
+          "position": "lead2"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "sm-022",
+      "start": 2543,
+      "stop": 2676,
+      "kind": "live",
+      "asset": "phone_table",
+      "source_start": 2.2,
+      "action": "Overhead phone in use sets up how much owners understand, not an actual survey participant.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-023",
+      "start": 2676,
+      "stop": 2838,
+      "kind": "graphics",
+      "asset": "ico",
+      "source_start": 0,
+      "action": "Actual ICO survey identity and verified respondent base before any statistic appears; no claim to show an actual publication screenshot.",
+      "cues": [
+        {
+          "at": 2677,
+          "word": "in",
+          "index": 245,
+          "text": "UK ICO RESEARCH",
+          "position": "head"
+        },
+        {
+          "at": 2723,
+          "word": "the",
+          "index": 250,
+          "text": "JUNE 2026  /  2,080 ADULTS",
+          "position": "foot"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "sm-024",
+      "start": 2838,
+      "stop": 3219,
+      "kind": "graphics",
+      "asset": "survey",
+      "source_start": 0,
+      "action": "Two equivalent untruncated scales with independent values; 97 only on spoken first figure, 14 only on spoken second.",
+      "cues": [
+        {
+          "at": 2845,
+          "word": "ninety",
+          "index": 259,
+          "text": "97%",
+          "position": "upper_number"
+        },
+        {
+          "at": 2998,
+          "word": "fourteen",
+          "index": 274,
+          "text": "14%",
+          "position": "lower_number"
+        }
+      ],
+      "cost_per_frame": 1.68
+    }
+  ],
+  "assets": {
+    "close_drum": {
+      "id": "close_drum",
+      "source_url": "https://www.pexels.com/download/video/15432350/",
+      "sha256": "3f5d5e01493c69f069627b84bc330bee8d8d1e88e66627c40cdf9fd9da273449",
+      "bytes": 10226620,
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24000/1001",
+        "duration": "14.013333"
+      },
+      "duration": 14.015,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Pexels contributor, clip 15432350",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/"
+    },
+    "load": {
+      "id": "load",
+      "source_url": "https://videos.pexels.com/video-files/4440711/4440711-hd_1920_1080_25fps.mp4",
+      "sha256": "cc36832d5c2f5e6591ac4725eb01146b57ddacf6bdcffeffeb51e33b5086caeb",
+      "duration": 4.52,
+      "video": {
+        "width": 1280,
+        "height": 720
+      },
+      "credit": "Pexels contributor, clip 4440711",
+      "license": "Pexels License"
+    },
+    "spin": {
+      "id": "spin",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Washing_machine_120fps.webm",
+      "sha256": "06ce9f4f7bfa390c3c12bfe1a566e1637f0e05b06edb41bcfd3ee2f2d4b1c4c3",
+      "bytes": 48472938,
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "120/1"
+      },
+      "duration": 26.915,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Golha / Wikimedia Commons",
+      "license": "CC BY-SA 4.0"
+    },
+    "lg": {
+      "id": "lg",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/LG_washing_machine.jpg",
+      "sha256": "9784d3406f60a4b6d1816411405cf86da184eb3352bf98037be9dfb52c8572f0",
+      "duration": null,
+      "video": {
+        "width": 3072,
+        "height": 4096
+      },
+      "credit": "DiwangPingkian / Wikimedia Commons",
+      "license": "CC BY-SA 3.0"
+    },
+    "laundromat": {
+      "id": "laundromat",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/The_washing_machine_that_is_being_operated.webm",
+      "sha256": "cf060289b3fbfd4a3ce824797ad7ae80ead4f2bab43ce2d93d60d2c7a7768ffd",
+      "duration": 24,
+      "video": {
+        "width": 1920,
+        "height": 1080
+      },
+      "credit": "Fitrah 9131 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0"
+    },
+    "kitchen": {
+      "id": "kitchen",
+      "source_url": "https://www.pexels.com/download/video/5124579/",
+      "sha256": "310ab841f094da5c6baadb10ef9781ccbd3bd5e21fc3562a9a6f775632163c3c",
+      "bytes": 15389273,
+      "video": {
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "25/1",
+        "duration": "16.320000"
+      },
+      "duration": 16.32,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Pexels contributor, clip 5124579",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/"
+    },
+    "doorbell": {
+      "id": "doorbell",
+      "source_url": "https://www.pexels.com/download/video/7701961/",
+      "sha256": "ccac319718e28ed5229b43854b9a4bbd7364a3a6d799a58cc5b407d2eb915d9c",
+      "bytes": 5342746,
+      "video": {
+        "width": 1440,
+        "height": 2732,
+        "r_frame_rate": "25/1",
+        "duration": "14.920000"
+      },
+      "duration": 14.92,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Pexels contributor, clip 7701961",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/"
+    },
+    "tv": {
+      "id": "tv",
+      "source_url": "https://www.pexels.com/download/video/7184588/",
+      "sha256": "9a55843e9a7a51a8bc5191f09bfc52e1a9a149e5e71a38e9ad95f5769a61c041",
+      "bytes": 2598278,
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24000/1001",
+        "duration": "10.510500"
+      },
+      "duration": 10.5105,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Pexels contributor, clip 7184588",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/"
+    },
+    "echo": {
+      "id": "echo",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Amazon_Echo_Dot_5th_generation_plugged_in_for_first_time_-_and_you_think_a_UFO_has_just_landed_%28video%29.webm",
+      "sha256": "266e21bdc27cb7fbec1b59f495e997e30868a1048260ac0704964e9086520377",
+      "bytes": 2978498,
+      "video": {
+        "width": 868,
+        "height": 1280,
+        "r_frame_rate": "25/1"
+      },
+      "duration": 7.523,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Pittigrilli / Wikimedia Commons",
+      "license": "CC0"
+    },
+    "vacuum": {
+      "id": "vacuum",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Robot_vacuum_cleaner_-_Japan_-_2024_June_24.webm",
+      "sha256": "806e8e0ed2409d324533a1d431c14a04ce0acba2336679448b802b47a622c40b",
+      "bytes": 39733969,
+      "video": {
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "25/1"
+      },
+      "duration": 15.45,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Nesnad / Wikimedia Commons",
+      "license": "CC BY 4.0"
+    },
+    "remote": {
+      "id": "remote",
+      "source_url": "https://www.pexels.com/download/video/35999382/",
+      "sha256": "5bdd8c37cdbee629fe91544c604d1f1f0c128874172dffa0567b2ed70ad0b5b8",
+      "bytes": 16482920,
+      "video": {
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "60/1",
+        "duration": "7.200000"
+      },
+      "duration": 7.2,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Pexels contributor, clip 35999382",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/"
+    },
+    "roomba": {
+      "id": "roomba",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Irobot_Roomba_Combo_505_plus.jpg",
+      "sha256": "c188141902713d3ef69567ca72e65d30288d4ca874a87bee880aa8090cf19fe0",
+      "duration": null,
+      "video": {
+        "width": 4032,
+        "height": 3024
+      },
+      "credit": "Alessio de la cote / Wikimedia Commons",
+      "license": "CC0"
+    },
+    "breakfast": {
+      "id": "breakfast",
+      "source_url": "https://www.pexels.com/download/video/5147312/",
+      "sha256": "50b84f5176ec0f828efef374b6a218ad07827bb1c49d629dcf69bf2325fa4ac7",
+      "bytes": 110081922,
+      "video": {
+        "width": 4096,
+        "height": 2160,
+        "r_frame_rate": "25/1",
+        "duration": "41.320000"
+      },
+      "duration": 41.32,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Pexels contributor, clip 5147312",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/"
+    },
+    "phone_pen": {
+      "id": "phone_pen",
+      "source_url": "https://www.pexels.com/download/video/6278832/",
+      "sha256": "56968165e4fe53750755311ce096325a50ca10011fd4eac79d34b00989b7d455",
+      "bytes": 38245864,
+      "video": {
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "30/1",
+        "duration": "14.300000"
+      },
+      "duration": 14.3,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Pexels contributor, clip 6278832",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/"
+    },
+    "phone_table": {
+      "id": "phone_table",
+      "source_url": "https://www.pexels.com/download/video/8546880/",
+      "sha256": "5b29ed23968e748db237c9faecea2fa13f7fdfcce6974c826c70c9830732e0c9",
+      "bytes": 16528571,
+      "video": {
+        "width": 4096,
+        "height": 2160,
+        "r_frame_rate": "25/1",
+        "duration": "11.720000"
+      },
+      "duration": 11.72,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Pexels contributor, clip 8546880",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/"
+    }
+  }
+}
