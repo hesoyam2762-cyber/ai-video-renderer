@@ -80,6 +80,14 @@ def plane_caption(s, x,y,z, size, material, weight='SemiBold'):
     return label(s,(x,y,z),size,material,weight,True)
 def title(s,x,y,z,size,material):
     return label(s,(x,y,z),size,material,'SemiBold',True,.012)
+def emissive(name, h):
+    m=bpy.data.materials.new(name);m.use_nodes=True
+    g=m.node_tree;g.nodes.clear()
+    e=g.nodes.new('ShaderNodeEmission');e.inputs['Color'].default_value=(*rgb(h),1)
+    o=g.nodes.new('ShaderNodeOutputMaterial');g.links.new(e.outputs[0],o.inputs['Surface'])
+    return m
+plate_ink=emissive('Video label ink','171625')
+plate_white=emissive('Video label ivory','F0F5FF')
 def scene_for(k):
     drop()
     sc=bpy.context.scene
@@ -89,8 +97,8 @@ def scene_for(k):
         sc.view_settings.view_transform='Standard'
         flatcam(scale=16)
         pic, o['node']=cardframe(MEDIA/f'{k}-000001.jpg')
-        box('Lower third',(-4.39,-3.87,.035),(6.64,.52,.05),ink,.008)
-        plane_caption('ILLUSTRATION  /  DC3 LAB FOOTAGE',-7.53,-3.98,.075,.29,white)
+        box('Lower third',(-4.39,-3.87,.035),(7.23,.58,.05),plate_ink,.008)
+        plane_caption('ILLUSTRATION  /  DC3 LAB FOOTAGE',-7.53,-4.00,.075,.43,plate_white)
     elif k=='direction':
         floor(ink); lights(); camera((-.9,-6.8,11.3),(0,0,.24),39)
         for j in range(10):
@@ -182,6 +190,18 @@ for i in range(FIRST,LAST+1):
     row=next(x for x in SCHED['scenes'] if x['start']<=i<x['stop']); k=row['id']; f=i-row['start']
     if mode!=k: mode=k; info=scene_for(mode)
     p=ease(f/max(1,row['stop']-row['start']-1))
+
+    if os.environ.get('AVERO_GEOMETRY_CHECK')=='1':
+        if f==0:
+            from bpy_extras.object_utils import world_to_camera_view
+            bpy.context.view_layer.update()
+            for obj in bpy.context.scene.objects:
+                if obj.type!='FONT':continue
+                bounds=[world_to_camera_view(sc,sc.camera,obj.matrix_world@Vector(v)) for v in obj.bound_box]
+                x=[v.x for v in bounds];y=[v.y for v in bounds]
+                assert .02<=min(x) and max(x)<=.98 and .035<=min(y) and max(y)<=.965, (mode,obj.data.body,x,y)
+                print('TITLE_BOUNDS',mode,repr(obj.data.body),min(x),max(x),min(y),max(y),flush=True)
+        continue
     if mode.startswith('live'):
         node=info['node'];old=node.image
         path=MEDIA/f"{mode}-{f+1:06d}.jpg"

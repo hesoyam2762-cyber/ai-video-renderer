@@ -1,0 +1,5 @@
+# Material and attribution
+- Anthropic, November 2025, https://www.anthropic.com/news/disrupting-AI-espionage. The approx. count refers to targets; the assessment and limited number of successful intrusions are attributed in frame. No original technical imagery.
+- Neutral real footage: Jesus Rodriguez / DoD Cyber Crime Center via DVIDS, https://www.dvidshub.net/video/916020/cyber-forensics-laboratory-highlight-b-roll-video, public domain. The lab footage does not depict any reported intrusion or imply agency endorsement. The chosen source windows were checked at sample intervals and are non-operational.
+- Original Blender scenes and clearly labelled props. IBM Plex Sans fonts hash-pinned by assets.sh. 521 verified scheduled main-track live frames (source extraction count is gated in CI).
+- Exact frames 4299..6853 inclusive; 20 contiguous matrix ranges. Preliminary 3D geometry projected safely into frame with available IBM Plex fonts; CI repeats the check using pinned exact weights before rendering.

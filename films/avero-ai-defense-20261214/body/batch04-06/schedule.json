@@ -8,8 +8,8 @@
       "id": "liveOpening",
       "start": 4299,
       "stop": 4499,
-      "direction": "Desk and shoulder, no legible screen; retain original perspective. Lower-third marks illustrative lab footage.",
-      "source_status": "Select an unused, inspected and attributable real shot before enabling render."
+      "direction": "Instrument and analyst at work; stock lab footage.",
+      "source_start": 97.5
     },
     {
       "id": "direction",
@@ -21,8 +21,8 @@
       "id": "liveDirection",
       "start": 4664,
       "stop": 4817,
-      "direction": "Neutral human action. Cut on movement, no terminal, company association, or device-specific instruction.",
-      "source_status": "Select an unused, inspected and attributable real shot before enabling render."
+      "direction": "Gloved hand under bench light; illustrative nonincident insert.",
+      "source_start": 27.9
     },
     {
       "id": "separate",
@@ -70,8 +70,8 @@
       "id": "liveReview",
       "start": 6127,
       "stop": 6295,
-      "direction": "Human reviewing a document, no readable screen text or identity claim.",
-      "source_status": "Select an unused, inspected and attributable real shot before enabling render."
+      "direction": "Analyst inspecting physical evidence in a blue-lit laboratory; not an incident depiction.",
+      "source_start": 104.4
     },
     {
       "id": "public",
