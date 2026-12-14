@@ -1,0 +1,36 @@
+name: Smart home body scene static review
+on:
+  push:
+    branches: [film/avero-smart-home-20261215]
+    paths: [films/avero-smart-home-20261215/body/body-look-request.json]
+permissions:
+  contents: read
+jobs:
+  body-static-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FILM: films/avero-smart-home-20261215
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/avero-render
+          key: avero-blender-official-linux-x64-4.3.2-4da1c956
+      - name: Validate Blender and licensed exact fonts
+        run: |
+          bash "$FILM/look/install-blender.sh"
+          bash "$FILM/picture/font_setup.sh"
+      - name: Export three representative stills, no sound
+        run: |
+          mkdir -p body-stills
+          B="$RUNNER_TEMP/avero-blender/blender"
+          "$B" -b -t 4 --python-exit-code 1 --python "$FILM/body/texas_cues.py" -- texas-orient --still "$PWD/body-stills/texas-orient.png"
+          "$B" -b -t 4 --python-exit-code 1 --python "$FILM/body/devices_cues.py" -- trial-image-departs --still "$PWD/body-stills/trial-image-departs.png"
+          "$B" -b -t 4 --python-exit-code 1 --python "$FILM/body/devices_cues.py" -- combine-day-pattern --still "$PWD/body-stills/combine-day-pattern.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-body-geometry-static-proof
+          path: body-stills
+          if-no-files-found: error
+          retention-days: 7

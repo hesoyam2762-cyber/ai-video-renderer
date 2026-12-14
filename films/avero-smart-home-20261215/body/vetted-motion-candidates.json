@@ -1,0 +1,761 @@
+{
+  "curious-dog-frame": {
+    "id": "curious-dog-frame",
+    "source_url": "https://www.pexels.com/download/video/31147382/",
+    "sha256": "2908cac477c02aef56d6ead501762f48450cfb1f66980ed7c22397d41127adeb",
+    "bytes": 19825066,
+    "video": {
+      "width": 2160,
+      "height": 3840,
+      "r_frame_rate": "24/1",
+      "duration": "12.416667"
+    },
+    "duration": 12.416667,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "dog-threshold",
+      "approximate_in_seconds": 0.6,
+      "context": "Portrait dog peeks around white frame, keep face and frame in deliberate panel; do not identify breed."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 31147382"
+  },
+  "toaster_inside": {
+    "id": "toaster_inside",
+    "source_url": "https://www.pexels.com/download/video/4061915/",
+    "sha256": "ff0d19cbd8e50a51a73718b50d1deed5ce34fa5a822e6643416d6387fd552827",
+    "bytes": 7261373,
+    "video": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "24/1",
+      "duration": "11.166667"
+    },
+    "duration": 11.178333,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16814503846,
+    "edit_hint": {
+      "scene": "toaster-inside",
+      "approximate_in_seconds": 0.9,
+      "context": "Actual illuminated toaster interior, differ from final toaster lever."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 4061915"
+  },
+  "vacuum_alt": {
+    "id": "vacuum_alt",
+    "source_url": "https://www.pexels.com/download/video/8566378/",
+    "sha256": "2353d80953c79c80b7afd1d5f1821e9b71fb7724eb320ce1e9fccf8f5c08675e",
+    "bytes": 27145583,
+    "video": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "30/1",
+      "duration": "9.766667"
+    },
+    "duration": 9.77,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16815528743,
+    "edit_hint": {
+      "scene": "real-vacuum-wide",
+      "approximate_in_seconds": 0.9,
+      "context": "Unspecific floor-level cleaner use; read shape in contrast, no featured case."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 8566378"
+  },
+  "receipt_shopping_pair": {
+    "id": "receipt_shopping_pair",
+    "source_url": "https://www.pexels.com/download/video/7735861/",
+    "sha256": "ee1435f9449ec041b6e9626645edbcd9ddd33160c868c2cd0564b326e80af51a",
+    "bytes": 5907482,
+    "video": {
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "25/1",
+      "duration": "22.760000"
+    },
+    "duration": 22.76,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "price-receipt",
+      "approximate_in_seconds": 4.2,
+      "context": "Real 720p receipt interaction; place smaller native area and cover personal figures/marks if readable."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 7735861"
+  },
+  "viewer_tv_sofa": {
+    "id": "viewer_tv_sofa",
+    "source_url": "https://www.pexels.com/download/video/9883681/",
+    "sha256": "c08d21da3f6d9ebf7bd5a28cbf7865095a4d422772c940cebee11b77e3121453",
+    "bytes": 15336657,
+    "video": {
+      "width": 2560,
+      "height": 1440,
+      "r_frame_rate": "30/1",
+      "duration": "9.566667"
+    },
+    "duration": 9.578333,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "remote-room",
+      "approximate_in_seconds": 0.82,
+      "context": "Distinct man on sofa with arm movement; TV viewed off-camera. Frame scope ordinary watching, not a feature demonstration."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 9883681"
+  },
+  "viewer_tv_dim": {
+    "id": "viewer_tv_dim",
+    "source_url": "https://www.pexels.com/download/video/29734536/",
+    "sha256": "df3d9c9b08ede2e75c8ad92b9e9cd83b5c697c33880d823d6494075f1a958bd8",
+    "bytes": 14225579,
+    "video": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "30000/1001",
+      "duration": "24.858167"
+    },
+    "duration": 24.858167,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "data-routes",
+      "approximate_in_seconds": 4.88,
+      "context": "Real room plate if TV can anchor, select ONE shot only across viewer_tv_* and remote_room because the same seated woman/setup repeats. If TV not in frame choose a different source."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 29734536"
+  },
+  "remote_detail": {
+    "id": "remote_detail",
+    "source_url": "https://www.pexels.com/download/video/6975845/",
+    "sha256": "90a4ad0aa5a3110643ccf4bbcf43bf62e5436b4988da6f269ba243f6038bd0e0",
+    "bytes": 35410346,
+    "video": {
+      "width": 4096,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "21.320000"
+    },
+    "duration": 21.333333,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16814503846,
+    "edit_hint": {
+      "scene": "screen-sampling",
+      "approximate_in_seconds": 2.4,
+      "context": "Candidate hand controller at same claimed topic; use only if screen can be shown clear and neutral; POV marks only use needed."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 6975845"
+  },
+  "screen_remote": {
+    "id": "screen_remote",
+    "source_url": "https://www.pexels.com/download/video/5813772/",
+    "sha256": "ce2cf5b3699909b21ecaf05836e12b9530643f88a75d1d513189b72c5791d35a",
+    "bytes": 27387346,
+    "video": {
+      "width": 2160,
+      "height": 3840,
+      "r_frame_rate": "25/1",
+      "duration": "9.520000"
+    },
+    "duration": 9.52,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16814503846,
+    "edit_hint": {
+      "scene": "screen-remote",
+      "approximate_in_seconds": 0.49,
+      "context": "Portrait peripheral screen/remote. Ensure screen contents can be masked; if not, substitute correctly scoped real shot."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 5813772"
+  },
+  "empty_neighborhood_street": {
+    "id": "empty_neighborhood_street",
+    "source_url": "https://www.pexels.com/download/video/4203565/",
+    "sha256": "706c2f1fa9af8a3d3410565e1e2c9351e0cc448ff3a5db086d3ac248dc4a3d4e",
+    "bytes": 14997423,
+    "video": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "24000/1001",
+      "duration": "22.396667"
+    },
+    "duration": 22.4,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "neighborhood-view-perspective",
+      "approximate_in_seconds": 5.04,
+      "context": "Quiet public-street wide, generic context. Keep exact homes and any plate/address markings de-identified before any home-camera network overlay."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 4203565"
+  },
+  "quiet_suburban_motion": {
+    "id": "quiet_suburban_motion",
+    "source_url": "https://www.pexels.com/download/video/35425071/",
+    "sha256": "f6b5270042536c9193c2d40e6d6f0f0644928a03b051c41f194bbb500ec57511",
+    "bytes": 11408491,
+    "video": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "30000/1001",
+      "duration": "9.976633"
+    },
+    "duration": 9.976633,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "tv-room-bridge reviewer stock alternative only",
+      "approximate_in_seconds": 0.4,
+      "context": "Aerial is usable only under neighborhood context, not as TV room substitute, and avoid inferences about homes."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 35425071"
+  },
+  "door_view": {
+    "id": "door_view",
+    "source_url": "https://www.pexels.com/download/video/2108274/",
+    "sha256": "ef99b4eb03c1548b3d1ce5ffd9f1da9effd75e4c99111d0b8cab900812561fcb",
+    "bytes": 3678960,
+    "video": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "25/1",
+      "duration": "5.800000"
+    },
+    "duration": 5.801667,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817093140,
+    "edit_hint": {
+      "scene": "lens-edge-match (door side)",
+      "approximate_in_seconds": 0.41,
+      "context": "True horizontal doorway handle crosses edge naturally. Scope no real victim or investigation."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 2108274"
+  },
+  "door_contact": {
+    "id": "door_contact",
+    "source_url": "https://www.pexels.com/download/video/7702049/",
+    "sha256": "980eefe1f1d4af01286d611768dab3defe8789dceb15694cbdc1956366d0c1c6",
+    "bytes": 24218104,
+    "video": {
+      "width": 4096,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "13.680000"
+    },
+    "duration": 13.68,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817093140,
+    "edit_hint": {
+      "scene": "true-doorbell-press",
+      "approximate_in_seconds": 1.22,
+      "context": "Separate real contact on doorbell in household doorway; plain category footage, not Ring case."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 7702049"
+  },
+  "door_lock_exit": {
+    "id": "door_lock_exit",
+    "source_url": "https://www.pexels.com/download/video/4066287/",
+    "sha256": "b4249e093098fab9c3be5f09c1a5f6b72eda0c0c2b464184942ea85ca2d280b6",
+    "bytes": 8566757,
+    "video": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "30/1",
+      "duration": "12.066667"
+    },
+    "duration": 12.073333,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817093140,
+    "edit_hint": {
+      "scene": "home-door-close-safe",
+      "approximate_in_seconds": 5.25,
+      "context": "True exterior ordinary exit; person never labeled as actual case."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 4066287"
+  },
+  "frontdoor_enter": {
+    "id": "frontdoor_enter",
+    "source_url": "https://www.pexels.com/download/video/7646797/",
+    "sha256": "aa933a01d7337e0a14ecf93093d952e27530f21c258c69019834f8cca76b2d8d",
+    "bytes": 14039343,
+    "video": {
+      "width": 2160,
+      "height": 3840,
+      "r_frame_rate": "25/1",
+      "duration": "5.080000"
+    },
+    "duration": 5.08,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817093140,
+    "edit_hint": {
+      "scene": "ordinary-door-lights",
+      "approximate_in_seconds": 0.24,
+      "context": "Portrait hand or frame occlusion. Inspect exposure and cropped action."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 7646797"
+  },
+  "switch_hand": {
+    "id": "switch_hand",
+    "source_url": "https://www.pexels.com/download/video/5498990/",
+    "sha256": "c9bc1d09290c429733c76aab271d1946b92c9f67805a4ff178c3742cb037a6f8",
+    "bytes": 3835049,
+    "video": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "25/1",
+      "duration": "10.080000"
+    },
+    "duration": 10.09,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817093140,
+    "edit_hint": {
+      "scene": "empty-threshold",
+      "approximate_in_seconds": 2.0,
+      "context": "Switch and room action as generic corridor context only; avoid showing a stock resident next to camera-victim narration."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 5498990"
+  },
+  "golden-retriever-lakeside": {
+    "id": "golden-retriever-lakeside",
+    "source_url": "https://www.pexels.com/download/video/35459385/",
+    "sha256": "26e5a54ef80b257843593639b23f64225d4202689b6487b986ec6658f6798ab6",
+    "bytes": 14568062,
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "30000/1001",
+      "duration": "7.807800"
+    },
+    "duration": 7.8078,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "lost-dog-context",
+      "approximate_in_seconds": 0.6,
+      "context": "Actual dog in neutral outdoor footage; no claim it is lost or from Ring ad. Vertical must be framed as honest insert."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 35459385"
+  },
+  "golden-retriever-snow": {
+    "id": "golden-retriever-snow",
+    "source_url": "https://www.pexels.com/download/video/35634029/",
+    "sha256": "e15637f767d65e161f11bf8c22e0ec53253e3899cd167b98ba77c7edd256d9e6",
+    "bytes": 81982841,
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "1000000/33333",
+      "duration": "25.466412"
+    },
+    "duration": 25.466412,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "dog-returns-lens alternative",
+      "approximate_in_seconds": 2.2,
+      "context": "Non-repeating dog context, not home specific; reject if winter setting would confuse temporal scene match."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 35634029"
+  },
+  "robot_wood_2026": {
+    "id": "robot_wood_2026",
+    "source_url": "https://www.pexels.com/download/video/37686282/",
+    "sha256": "f4edcedecb3e5548d933741bc15a7cb43e400f29176b618ae8c6e3fb880b3711",
+    "bytes": 4416983,
+    "video": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "6.040000"
+    },
+    "duration": 6.04,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "roomba-floor-low-angle",
+      "approximate_in_seconds": 0.17,
+      "context": "Actual low running cleaner moving across exposed wood, no brand claim."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 37686282"
+  },
+  "robot_clean_low": {
+    "id": "robot_clean_low",
+    "source_url": "https://www.pexels.com/download/video/4109338/",
+    "sha256": "cd2852f2ccf5f2ed51a52734e3ea60f7258626a22570cd906e6c4787bf1da329",
+    "bytes": 77646102,
+    "video": {
+      "width": 4096,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "50.800000"
+    },
+    "duration": 50.8,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "real-unbranded-robot",
+      "approximate_in_seconds": 4.8,
+      "context": "Real horizontal cleaner clips from different location than opening established baseboards."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 4109338"
+  },
+  "robot_floor_alt": {
+    "id": "robot_floor_alt",
+    "source_url": "https://www.pexels.com/download/video/8566780/",
+    "sha256": "3a558b16afc73c18ae4e469e80a241b9922f343b8c95cbd825022b4cac70a507",
+    "bytes": 38621589,
+    "video": {
+      "width": 2160,
+      "height": 3840,
+      "r_frame_rate": "30/1",
+      "duration": "15.733333"
+    },
+    "duration": 15.743333,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "dust-and-clean-floor",
+      "approximate_in_seconds": 4.0,
+      "context": "True top-down wooden-floor path, portrait; exactly a short dust/cut context and no real trial victim."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 8566780"
+  },
+  "robot_reading_room": {
+    "id": "robot_reading_room",
+    "source_url": "https://www.pexels.com/download/video/4109320/",
+    "sha256": "ace9fef2588c1e8d92b7cc09199a2e2eb99a998d0ad7087b5763b51f33a9e244",
+    "bytes": 28610282,
+    "video": {
+      "width": 2160,
+      "height": 4096,
+      "r_frame_rate": "25/1",
+      "duration": "13.160000"
+    },
+    "duration": 13.16,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "low-nature-context alternative",
+      "approximate_in_seconds": 1.75,
+      "context": "Robovac & person nearby but no personally sensitive claim. Use only under generic routine, not sock label if no sock visible."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 4109320"
+  },
+  "speaker_turns_on": {
+    "id": "speaker_turns_on",
+    "source_url": "https://www.pexels.com/download/video/6855615/",
+    "sha256": "75187023e7aaf856a8166ce8612c1c8b56499150c3562b063bf500d5e98a9fbb",
+    "bytes": 56203954,
+    "video": {
+      "width": 2160,
+      "height": 4096,
+      "r_frame_rate": "25/1",
+      "duration": "27.120000"
+    },
+    "duration": 27.12,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "exact-echo-independent-take alternative",
+      "approximate_in_seconds": 2.3,
+      "context": "Real actor command and device in frame. Confirm form before naming Echo, use generic if brand unverified."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 6855615"
+  },
+  "speaker_other_angle": {
+    "id": "speaker_other_angle",
+    "source_url": "https://www.pexels.com/download/video/6856837/",
+    "sha256": "0de97756a08c2bd35dca30af422ac69620c4870e288ce433d82971cb71bf09be",
+    "bytes": 68025361,
+    "video": {
+      "width": 4096,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "34.640000"
+    },
+    "duration": 34.64,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "speaker-by-window",
+      "approximate_in_seconds": 5.4,
+      "context": "Different speaker setup, name Echo only if verified. Silence any source conversation."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 6856837"
+  },
+  "speaker_person_distinct": {
+    "id": "speaker_person_distinct",
+    "source_url": "https://www.pexels.com/download/video/6855620/",
+    "sha256": "a0c99d4b17bdde7279e2be51af78b45b1a041bc6159d65f4876321261ad0f443",
+    "bytes": 57734165,
+    "video": {
+      "width": 4096,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "27.960000"
+    },
+    "duration": 27.96,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "old-local-loop candidate texture",
+      "approximate_in_seconds": 2.1,
+      "context": "Real counter interaction; resembles other speaker samples. Do not select more than one from a clearly repeated setup. Mark not actual feature demo."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 6855620"
+  },
+  "lamp_switch": {
+    "id": "lamp_switch",
+    "source_url": "https://www.pexels.com/download/video/6634585/",
+    "sha256": "196c3b47caf70701338e773ebcffeb5651d27cd72e86c2f8538d589073c6fc23",
+    "bytes": 1664290,
+    "video": {
+      "width": 720,
+      "height": 1280,
+      "r_frame_rate": "50/1",
+      "duration": "13.560000"
+    },
+    "duration": 13.56,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817093140,
+    "edit_hint": {
+      "scene": "pattern-lamp-click",
+      "approximate_in_seconds": 3.3,
+      "context": "Real warm lamp turns on in portrait; combine in honest panel while the pattern accumulates."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 6634585"
+  },
+  "lamp_couch": {
+    "id": "lamp_couch",
+    "source_url": "https://www.pexels.com/download/video/6263196/",
+    "sha256": "918343c0441725a00c41d44e7aa293aca157c711585ec525ccc08f5881c7f4f1",
+    "bytes": 41596132,
+    "video": {
+      "width": 4096,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "21.000000"
+    },
+    "duration": 21.0,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817093140,
+    "edit_hint": {
+      "scene": "quiet-action-diary-lead",
+      "approximate_in_seconds": 5.3,
+      "context": "True neutral lamp-use context, different environment, no personal data displayed."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 6263196"
+  },
+  "door_latch": {
+    "id": "door_latch",
+    "source_url": "https://www.pexels.com/download/video/35999369/",
+    "sha256": "1af21d0e1b11a5e0221f38930005f538b1edfdfbe95f250308e6db59d7ae0d00",
+    "bytes": 21550656,
+    "video": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "60/1",
+      "duration": "6.833333"
+    },
+    "duration": 6.833333,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817093140,
+    "edit_hint": {
+      "scene": "fix-controls-real-fixtures",
+      "approximate_in_seconds": 1.6,
+      "context": "Real lock mechanism, not necessarily smart; avoid claims about device security or manufacturer."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 35999369"
+  },
+  "door_key": {
+    "id": "door_key",
+    "source_url": "https://www.pexels.com/download/video/2070044/",
+    "sha256": "71c56d67c94a30b8d845f690741f1b2d641000717d39bff13db407b3ba39fc86",
+    "bytes": 4596373,
+    "video": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "25/1",
+      "duration": "7.400000"
+    },
+    "duration": 7.401667,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817093140,
+    "edit_hint": {
+      "scene": "fix-password-reuse",
+      "approximate_in_seconds": 1.28,
+      "context": "True common key and ordinary lock use as analogy. Different visual action than latch, not a lock-use technique guide."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 2070044"
+  },
+  "blank_phone_action": {
+    "id": "blank_phone_action",
+    "source_url": "https://www.pexels.com/download/video/6994864/",
+    "sha256": "a4753a75899007b552e8bb7280913507dc6d4281ac57592950cca7528e137237",
+    "bytes": 37151116,
+    "video": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "30/1",
+      "duration": "12.033333"
+    },
+    "duration": 12.053333,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "fix-phone-in-hand",
+      "approximate_in_seconds": 2.5,
+      "context": "Phone at work with app content removed/defocused as necessary; do not show private details."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 6994864"
+  },
+  "phone_application_scroll": {
+    "id": "phone_application_scroll",
+    "source_url": "https://www.pexels.com/download/video/5700371/",
+    "sha256": "ca10436db4f7bfdc59b13303e705d1fd0ccb7c92de4db2fef16b56cf91db9bbe",
+    "bytes": 13832805,
+    "video": {
+      "width": 2560,
+      "height": 1440,
+      "r_frame_rate": "24000/1001",
+      "duration": "8.883875"
+    },
+    "duration": 8.883875,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "outro-tactile-setup",
+      "approximate_in_seconds": 1.2,
+      "context": "Actual app thumb motion, cannot display protected photo or identity data; cover only UI content and retain reliable real motion."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 5700371"
+  },
+  "washer_detergent": {
+    "id": "washer_detergent",
+    "source_url": "https://www.pexels.com/download/video/36017453/",
+    "sha256": "70e6acc214f95b852a4e82e8d72d8883a230542b849b53b014cbe3c90dda71ca",
+    "bytes": 17551126,
+    "video": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "60/1",
+      "duration": "9.616667"
+    },
+    "duration": 9.616667,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "fix-return-washer",
+      "approximate_in_seconds": 2.8,
+      "context": "Actual drawer/hand, composition separate from turning-drum opener; no feature/model claim."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 36017453"
+  },
+  "washer_white_rotation": {
+    "id": "washer_white_rotation",
+    "source_url": "https://www.pexels.com/download/video/8756639/",
+    "sha256": "4427e2e1025d780f681cf36504ec3e47a7df430051538102dd0a0f0a7148fbc7",
+    "bytes": 15889625,
+    "video": {
+      "width": 4096,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "6.280000"
+    },
+    "duration": 6.28,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "outro-washer-signature",
+      "approximate_in_seconds": 2.5,
+      "context": "Actual white fabric through washer aperture in cold light, distinguish from original opener."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 8756639"
+  },
+  "washer_inside_alternate": {
+    "id": "washer_inside_alternate",
+    "source_url": "https://www.pexels.com/download/video/8756891/",
+    "sha256": "207856ceb1a286f9ab2572165ac4f2415483235d8ef76029049b7f3e914b921d",
+    "bytes": 23619417,
+    "video": {
+      "width": 2732,
+      "height": 1440,
+      "r_frame_rate": "25/1",
+      "duration": "15.880000"
+    },
+    "duration": 15.88,
+    "state": "contact sheet and provenance candidate; confirm exact in/out, revealing screens, attribution and rights at shot review",
+    "probe_artifact": 16817843123,
+    "edit_hint": {
+      "scene": "ordinary-outside-light not suitable; retain for optional washer beat",
+      "approximate_in_seconds": 3.4,
+      "context": "Only use on appliance reference; do not substitute for unrelated door illustration."
+    },
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "credit": "Pexels contributor, clip 8756891"
+  }
+}

@@ -12,3 +12,5 @@ The first treatment sketches would rely too strongly on graphics (35.8% live / 4
 
 ## Body draft animation geometry
 Added seven distinct Texas/Ring treatments and eight distinct device/closing treatments. Local Blender 4.3.2 and exact-font geometry dry-runs passed. No local production renditions or picture/audio approval claimed. Texas geography uses actual Census 2024 1:20 million boundary, projected to NAD83 / Conus Albers; the original Census input URL and JSON SHA binding are included. Ring and household examples show no private or leaked images, only device geometry and anonymous conceptual objects. These implementations do not supersede the future footage ratio; where a shot is a conditional live/still host, composite the meaningful layer into the vetted footage or hold until the real material exists.
+
+TV release visual QA v2 (run 49411919764, actual PNGs artifact 16818536520): independent reviewer passed source-scope legibility, invented geometric example thumbnails, and corrected arrows toward actual television matching. This is a static phone-size proof only, not video, factual completeness or synchronized playback.
