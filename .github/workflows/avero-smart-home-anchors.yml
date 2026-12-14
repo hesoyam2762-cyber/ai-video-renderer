@@ -1,0 +1,27 @@
+name: Smart home exact story anchors
+on:
+  push:
+    branches: [film/avero-smart-home-20261215]
+    paths: [films/avero-smart-home-20261215/edit/anchors-request.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  anchors:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49404309526
+          name: avero-smart-home-clean-timed-narration
+          path: clean
+      - run: python films/avero-smart-home-20261215/edit/anchor_map.py films/avero-smart-home-20261215/narration/sections.json clean/words.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-exact-story-anchors
+          path: map/
+          if-no-files-found: error
+          retention-days: 10
