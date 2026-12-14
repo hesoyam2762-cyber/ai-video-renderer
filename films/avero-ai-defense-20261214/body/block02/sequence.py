@@ -1,7 +1,7 @@
 import bpy, math, sys
 from mathutils import Vector
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2]/'opening'
+ROOT=Path(__file__).resolve().parent
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
 def rgb(h):
     s=[int(h[i:i+2],16)/255 for i in (0,2,4)]

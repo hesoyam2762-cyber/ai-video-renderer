@@ -69,6 +69,7 @@ jobs:
           bash "$OPENING/install-blender.sh"
           bash "$OPENING/install-ffmpeg.sh"
           bash "$FILM/assets.sh" "$RUNNER_TEMP/media"
+          for weight in Regular Medium SemiBold; do test -s "$FILM/fonts/$weight.ttf"; done
       - name: Render assigned native Blender range
         env:
           FIRST: ${{ matrix.first }}
