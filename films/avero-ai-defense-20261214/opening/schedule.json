@@ -1,0 +1,56 @@
+{
+  "frame_rate": 30,
+  "frames": 1783,
+  "voice_sha256": "16d6a61afab5de74704ea4acf6c95e92b2780d67490ca11f4c83707363be281a",
+  "script_sha256": "3070a6e82ba745f2875bc54a7ef2ff9dcdd00d40c688867ed6ad8b0f54b42fb8",
+  "sound_marks": [
+    388,
+    531,
+    906,
+    1275
+  ],
+  "scenes": [
+    {
+      "id": "record",
+      "start": 0,
+      "stop": 276
+    },
+    {
+      "id": "burrito",
+      "start": 276,
+      "hot": 388,
+      "cold": 423,
+      "stop": 531
+    },
+    {
+      "id": "source",
+      "start": 531,
+      "stop": 827
+    },
+    {
+      "id": "change",
+      "start": 827,
+      "reveal": 906,
+      "stop": 1000
+    },
+    {
+      "id": "average",
+      "start": 1000,
+      "reveal": 1092,
+      "stop": 1192
+    },
+    {
+      "id": "live",
+      "start": 1192,
+      "reveal": 1275,
+      "ticket": 1332,
+      "morning": 1419,
+      "stop": 1451
+    },
+    {
+      "id": "resolve",
+      "start": 1451,
+      "stop": 1783
+    }
+  ]
+}
