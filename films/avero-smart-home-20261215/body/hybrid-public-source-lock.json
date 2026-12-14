@@ -1,0 +1,252 @@
+{
+  "ring-indoor-product": {
+    "id": "ring-indoor-product",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/8/86/Ring_Indoor_Cam.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ring_Indoor_Cam.jpg",
+    "artist": "CrabcakesCreator",
+    "license": "CC BY-SA 4.0",
+    "source_sha256": "d50e3f9b5649c0a5fca02cecee4a178629d3730603c93ee75ab1000858be4dc3"
+  },
+  "speaker-reference-view": {
+    "id": "speaker-reference-view",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Amazon_Echo_Dot_%28RS03QR%29-0480.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Amazon_Echo_Dot_%28RS03QR%29-0480.jpg",
+    "artist": "Raimond Spekking",
+    "license": "CC BY-SA 4.0",
+    "source_sha256": "c2d9d9d05a521c4727855ca9c3304652a1fba42097f5eda20535499e1901bc3c"
+  },
+  "generic-server-photo": {
+    "id": "generic-server-photo",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Datacenter_Rack.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Datacenter_Rack.jpg",
+    "artist": "Edmondo",
+    "license": "CC BY-SA 3.0",
+    "source_sha256": "d963b910a5cb5d55f15357e5f7c957b2576d70d227f93b034c3d0afd381bea4e"
+  },
+  "page-notebook-a": {
+    "id": "page-notebook-a",
+    "direct": "https://www.pexels.com/download/video/7710419/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/7710419/",
+    "artist": "Pexels contributor, clip 7710419",
+    "license": "Pexels License",
+    "source_sha256": "50c65ca0f3cbaff506ff534ea0d3c89a9790f95ecf246e53ab416303c2dcc360",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 4096,
+          "height": 2160
+        }
+      ],
+      "format": {
+        "duration": "18.320000"
+      }
+    },
+    "status": "use cropped blank/non-identifying portion only; overlay is fictional"
+  },
+  "page-notebook-b": {
+    "id": "page-notebook-b",
+    "direct": "https://www.pexels.com/download/video/5124981/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/5124981/",
+    "artist": "Pexels contributor, clip 5124981",
+    "license": "Pexels License",
+    "source_sha256": "0f706317a6924a44c9345bfd30d5bc8247a6a54f0562937979d878dc054e04ef",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1440,
+          "height": 2732
+        }
+      ],
+      "format": {
+        "duration": "32.240000"
+      }
+    }
+  },
+  "notebook-pen": {
+    "id": "notebook-pen",
+    "direct": "https://www.pexels.com/download/video/6143546/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/6143546/",
+    "artist": "Pexels contributor, clip 6143546",
+    "license": "Pexels License",
+    "source_sha256": "a751fad67adfd0a22ffb43271a16baa6a386d053aa0d083ddee476f560d00b4a",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 2160,
+          "height": 4096
+        }
+      ],
+      "format": {
+        "duration": "3.775000"
+      }
+    }
+  },
+  "plain-kettle-warm": {
+    "id": "plain-kettle-warm",
+    "direct": "https://www.pexels.com/download/video/5452937/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/5452937/",
+    "artist": "Pexels contributor, clip 5452937",
+    "license": "Pexels License",
+    "source_sha256": "662932ecc422ebb174dcc0fa458573889e0ca402656c6b8eb151cae04130ec33",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "format": {
+        "duration": "10.090000"
+      }
+    }
+  },
+  "hallway-reveal": {
+    "id": "hallway-reveal",
+    "direct": "https://www.pexels.com/download/video/7546664/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/7546664/",
+    "artist": "Pexels contributor, clip 7546664",
+    "license": "Pexels License",
+    "source_sha256": "ea94099c54c5ea918d66566e021cb0d29f369962e4b700b39caf8542ded61483",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 2160,
+          "height": 3840
+        }
+      ],
+      "format": {
+        "duration": "10.280000"
+      }
+    }
+  },
+  "front-door-leave": {
+    "id": "front-door-leave",
+    "direct": "https://www.pexels.com/download/video/4010080/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/4010080/",
+    "artist": "Pexels contributor, clip 4010080",
+    "license": "Pexels License",
+    "source_sha256": "b0b063ce4f0d0129e7570a56906a25d83896e1502f16f3cbf694700e3c67a676",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "format": {
+        "duration": "7.338333"
+      }
+    }
+  },
+  "inside-server-room": {
+    "id": "inside-server-room",
+    "direct": "https://www.pexels.com/download/video/5028622/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/5028622/",
+    "artist": "Pexels contributor, clip 5028622",
+    "license": "Pexels License",
+    "source_sha256": "a5b58393bebe28787d075d230347e0706686974d4b2bc9c4ca8a3d8f90b805b9",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "format": {
+        "duration": "31.573333"
+      }
+    },
+    "status": "actual generic racks, explicitly not company servers or a known network route"
+  },
+  "cable-physical": {
+    "id": "cable-physical",
+    "direct": "https://www.pexels.com/download/video/1085656/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/1085656/",
+    "artist": "Pexels contributor, clip 1085656",
+    "license": "Pexels License",
+    "source_sha256": "cad30123977d318d0cba1f5573fa41f2083458615f5a6d55975ede0aa46f8765",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "format": {
+        "duration": "23.551667"
+      }
+    }
+  },
+  "actual-electronic": {
+    "id": "actual-electronic",
+    "direct": "https://www.pexels.com/download/video/7140931/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/7140931/",
+    "artist": "Pexels contributor, clip 7140931",
+    "license": "Pexels License",
+    "source_sha256": "d302e68e3354dc3769f632b18bb987c17ddd8c532b38df801ffcc2b9ffaef070",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 2560,
+          "height": 1440
+        }
+      ],
+      "format": {
+        "duration": "9.173333"
+      }
+    }
+  },
+  "room-camera-new": {
+    "id": "room-camera-new",
+    "direct": "https://www.pexels.com/download/video/19233861/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/19233861/",
+    "artist": "Pexels contributor, clip 19233861",
+    "license": "Pexels License",
+    "source_sha256": "bf3c0f192555488ef899b1f19e00422af3ec1c5cd900ba0e73962654d919bc46",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 2560,
+          "height": 1440
+        }
+      ],
+      "format": {
+        "duration": "10.010000"
+      }
+    },
+    "status": "reject: recording/video-production camera, not home security"
+  }
+}

@@ -1,0 +1,1843 @@
+{
+  "frame_rate": 30,
+  "in": 16718,
+  "out": 23095,
+  "scenes": [
+    {
+      "id": "fin-01",
+      "start": 16718,
+      "stop": 16844,
+      "kind": "live",
+      "asset": "ordinary-outside-light",
+      "action": "Clean natural shot into a doorway, contrast domestic protection with ordinary street, no true camera threat alleged.",
+      "cues": [
+        {
+          "index": 1527,
+          "word": "nothing",
+          "at": 16786,
+          "label": "NOTHING TO HIDE?"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "door_lock_exit",
+      "source_start": 6.82,
+      "display": "ILLUSTRATION"
+    },
+    {
+      "id": "fin-02",
+      "start": 16844,
+      "stop": 16965,
+      "kind": "hybrid_live",
+      "asset": "life-type-behind-wall",
+      "action": "Deep spatial type along a home wall with door-edge occlusion. Let large PATTERN OF LIFE come fully into view before next example.",
+      "cues": [
+        {
+          "index": 1537,
+          "word": "pattern",
+          "at": 16918,
+          "label": "PATTERN OF LIFE"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "front-door-leave",
+      "source_start": 1.58,
+      "anchor": "upperleft",
+      "treatment": "spatial",
+      "display": "Generic home routine"
+    },
+    {
+      "id": "fin-03",
+      "start": 16965,
+      "stop": 17074,
+      "kind": "live",
+      "asset": "pattern-thermostat",
+      "action": "Real thermostat dial or radiator thermostatic control illustrating the first fixture. No claims this particular unit logs data.",
+      "cues": [
+        {
+          "index": 1547,
+          "word": "thermostat",
+          "at": 17025,
+          "label": "THERMOSTAT / EXAMPLE"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "radiator-thermostat",
+      "source_start": 2.5,
+      "display": "TEMPERATURE DIAL / EXAMPLE"
+    },
+    {
+      "id": "fin-04",
+      "start": 17074,
+      "stop": 17101,
+      "kind": "live",
+      "asset": "pattern-lamp-click",
+      "action": "True lamp comes on exactly on lamp phrase. Brief shot works as an accumulating picture-in-picture with later fragments; hold visibility through their arrival.",
+      "cues": [
+        {
+          "index": 1549,
+          "word": "lamp",
+          "at": 17074,
+          "label": "LAMP"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "lamp_switch",
+      "source_start": 5.62,
+      "display": "LAMP / EXAMPLE"
+    },
+    {
+      "id": "fin-05",
+      "start": 17101,
+      "stop": 17137,
+      "kind": "live",
+      "asset": "pattern-television-glass",
+      "action": "Real remote pressed and TV light reflected. Display in accumulating comparison; no viewing data shown as authentic household record.",
+      "cues": [
+        {
+          "index": 1551,
+          "word": "viewing",
+          "at": 17101,
+          "label": "TV"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "viewer_tv_dim",
+      "source_start": 17.2,
+      "display": "VIEWING / EXAMPLE"
+    },
+    {
+      "id": "fin-06",
+      "start": 17137,
+      "stop": 17163,
+      "kind": "live",
+      "asset": "pattern-doorbell-threshold",
+      "action": "True hand presses a distinct protected doorway. One third device activity, no residents identified.",
+      "cues": [
+        {
+          "index": 1553,
+          "word": "doorbell",
+          "at": 17137,
+          "label": "DOORBELL"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "door_contact",
+      "source_start": 7.6,
+      "display": "DOORBELL / EXAMPLE"
+    },
+    {
+      "id": "fin-07",
+      "start": 17163,
+      "stop": 17272,
+      "kind": "live",
+      "asset": "pattern-speaker-context",
+      "action": "Real light ring, combine five prior accumulated glimpses into one across the spoken sentence, not five overly brief isolated titles.",
+      "cues": [
+        {
+          "index": 1556,
+          "word": "voice",
+          "at": 17163,
+          "label": "SPEAKER"
+        },
+        {
+          "index": 1562,
+          "word": "small",
+          "at": 17220,
+          "label": "A SMALL PART OF THE ROUTINE"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "speaker_person_distinct",
+      "source_start": 11.0,
+      "display": "SMART SPEAKER / EXAMPLE"
+    },
+    {
+      "id": "fin-08",
+      "start": 17272,
+      "stop": 17455,
+      "kind": "graphics",
+      "asset": "combine-day-pattern",
+      "action": "Five isolated activity marks align onto one fictional day line at brought together. Reveal wake, leave and visitor only as possibilities. Physical household colors, no example private zip/address data.",
+      "cues": [
+        {
+          "index": 1572,
+          "word": "together",
+          "at": 17303,
+          "label": "TOGETHER"
+        },
+        {
+          "index": 1579,
+          "word": "wakes",
+          "at": 17366,
+          "label": "WAKES UP"
+        },
+        {
+          "index": 1581,
+          "word": "leaves",
+          "at": 17390,
+          "label": "LEAVES"
+        },
+        {
+          "index": 1584,
+          "word": "visitors",
+          "at": 17424,
+          "label": "VISITORS"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-09",
+      "start": 17455,
+      "stop": 17632,
+      "kind": "still",
+      "asset": "pattern-non-universal",
+      "action": "Neutral home appliance arrangement, readable label says illustrative combination, not that every brand combines records. No stock person attached to real case.",
+      "cues": [
+        {
+          "index": 1588,
+          "word": "every",
+          "at": 17474,
+          "label": "NOT EVERY BRAND COMBINES THESE"
+        },
+        {
+          "index": 1599,
+          "word": "together",
+          "at": 17568,
+          "label": "MORE REVEALING TOGETHER"
+        }
+      ],
+      "cost_per_frame": 0.7,
+      "transfer": "blank_phone_action",
+      "freeze_s": 8.49,
+      "display": "ILLUSTRATION / DIFFERENT DEVICES, NOT AN ACTUAL PROFILE"
+    },
+    {
+      "id": "fin-10",
+      "start": 17632,
+      "stop": 17759,
+      "kind": "live",
+      "asset": "quiet-action-diary-lead",
+      "action": "Close actual time passing in room via light and activity, not reenacted spy drama.",
+      "cues": [],
+      "cost_per_frame": 0.52,
+      "transfer": "keep-home-calm",
+      "source_start": 4.01,
+      "display": "ILLUSTRATION"
+    },
+    {
+      "id": "fin-11",
+      "start": 17759,
+      "stop": 17930,
+      "kind": "hybrid_live",
+      "asset": "marks-to-paper-diary",
+      "action": "Earlier date marks become lines on clean physical paper on phrase diary. Paper occludes line briefly then empty example page ends the metaphor.",
+      "cues": [
+        {
+          "index": 1616,
+          "word": "clues",
+          "at": 17817,
+          "label": "SMALL CLUES"
+        },
+        {
+          "index": 1622,
+          "word": "diary",
+          "at": 17880,
+          "label": "A DIARY"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "page-notebook-a",
+      "source_start": 3.17,
+      "anchor": "upperleft",
+      "treatment": "diary",
+      "display": "No real household records / illustration"
+    },
+    {
+      "id": "fin-12",
+      "start": 17930,
+      "stop": 18058,
+      "kind": "live",
+      "asset": "neutral-data-shelf",
+      "action": "Real wide device shelf or ordinary desk hardware; context for storage risk, no hacked workstation visual.",
+      "cues": [],
+      "cost_per_frame": 0.52,
+      "transfer": "empty_neighborhood_street",
+      "source_start": 2.41,
+      "display": "ILLUSTRATION"
+    },
+    {
+      "id": "fin-13",
+      "start": 18058,
+      "stop": 18294,
+      "kind": "hybrid_live",
+      "asset": "retained-vs-uncollected",
+      "action": "Physical storage bins clearly labeled. One retained copy can detach across a second depth, while the never-collected bin has nothing to detach. Conditional not inevitable breach.",
+      "cues": [
+        {
+          "index": 1635,
+          "word": "retained",
+          "at": 18058,
+          "label": "RETAINED DATA"
+        },
+        {
+          "index": 1642,
+          "word": "breach",
+          "at": 18107,
+          "label": "COULD BE EXPOSED"
+        },
+        {
+          "index": 1647,
+          "word": "collected",
+          "at": 18164,
+          "label": "NEVER COLLECTED"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "actual-electronic",
+      "source_start": 1.1,
+      "anchor": "upperleft",
+      "treatment": "retain",
+      "display": "Storage example, no actual incident"
+    },
+    {
+      "id": "fin-14",
+      "start": 18294,
+      "stop": 18409,
+      "kind": "graphics",
+      "asset": "five-checks-physical-map",
+      "action": "Fresh typographic beat, return to five anchored actions with accelerated but readable cadence. Reuse earlier concept only, not a template.",
+      "cues": [
+        {
+          "index": 1664,
+          "word": "ten",
+          "at": 18363,
+          "label": "FIVE CHECKS / ABOUT TEN MINUTES"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-15",
+      "start": 18409,
+      "stop": 18530,
+      "kind": "live",
+      "asset": "fix-remote-close",
+      "action": "Actual TV privacy menu context or generic TV hardware and hand. Do not have a real person in a case example. Settings label proved separately.",
+      "cues": [
+        {
+          "index": 1667,
+          "word": "first",
+          "at": 18409,
+          "label": "1 / YOUR TV"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "remote_detail",
+      "source_start": 17.0,
+      "display": "TV REMOTE / ILLUSTRATION"
+    },
+    {
+      "id": "fin-16",
+      "start": 18530,
+      "stop": 18727,
+      "kind": "still",
+      "asset": "fix-menu-accurate-options",
+      "action": "Verified example setting still for real TV model if available, otherwise clearly separated example showing the four narrated phrases without fake brand logo.",
+      "cues": [
+        {
+          "index": 1678,
+          "word": "viewing",
+          "at": 18530,
+          "label": "VIEWING INFORMATION"
+        },
+        {
+          "index": 1680,
+          "word": "content",
+          "at": 18585,
+          "label": "CONTENT RECOGNITION"
+        },
+        {
+          "index": 1682,
+          "word": "interactive",
+          "at": 18609,
+          "label": "INTERACTIVE FEATURES"
+        },
+        {
+          "index": 1685,
+          "word": "personalized",
+          "at": 18668,
+          "label": "PERSONALIZED ADS"
+        }
+      ],
+      "cost_per_frame": 0.7,
+      "transfer": null,
+      "design": "fix-tv-menu",
+      "card": [
+        "YOUR TV / EXAMPLE MENU",
+        "VIEWING INFORMATION • CONTENT RECOGNITION",
+        "Brand names and settings vary",
+        "Look under Privacy or Advertising. Not a real product interface."
+      ]
+    },
+    {
+      "id": "fin-17",
+      "start": 18727,
+      "stop": 18985,
+      "kind": "hybrid_live",
+      "asset": "fix-separate-controls",
+      "action": "Explicit brand-name variation note. Recognition moves from on to off while streaming remains its own unchanged track; defensively scoped consumer action.",
+      "cues": [
+        {
+          "index": 1687,
+          "word": "names",
+          "at": 18727,
+          "label": "NAMES VARY BY BRAND"
+        },
+        {
+          "index": 1691,
+          "word": "turn",
+          "at": 18771,
+          "label": "TURN OFF UNWANTED SETTINGS"
+        },
+        {
+          "index": 1711,
+          "word": "streaming",
+          "at": 18940,
+          "label": "STREAMING APPS ARE SEPARATE"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "viewer_tv_dim",
+      "source_start": 7.3,
+      "anchor": "right",
+      "treatment": "controls",
+      "display": "Separate settings concept / not actual menu"
+    },
+    {
+      "id": "fin-18",
+      "start": 18985,
+      "stop": 19072,
+      "kind": "live",
+      "asset": "fix-phone-in-hand",
+      "action": "Real phone hand angle unlike opening; no actual address/birthdate displayed.",
+      "cues": [
+        {
+          "index": 1713,
+          "word": "second",
+          "at": 18985,
+          "label": "2 / YOUR ACCOUNTS"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "blank_phone_action",
+      "source_start": 2.51,
+      "display": "ILLUSTRATION"
+    },
+    {
+      "id": "fin-19",
+      "start": 19072,
+      "stop": 19251,
+      "kind": "still",
+      "asset": "fix-phone-permissions",
+      "action": "Reconstructed permission list close on one field after another; no model-specific operating-system claim or instruction to enter actual personal information.",
+      "cues": [
+        {
+          "index": 1722,
+          "word": "birthday",
+          "at": 19072,
+          "label": "BIRTHDAY"
+        },
+        {
+          "index": 1724,
+          "word": "gender",
+          "at": 19103,
+          "label": "GENDER"
+        },
+        {
+          "index": 1726,
+          "word": "contact",
+          "at": 19131,
+          "label": "CONTACTS"
+        },
+        {
+          "index": 1730,
+          "word": "precise",
+          "at": 19165,
+          "label": "PRECISE LOCATION"
+        }
+      ],
+      "cost_per_frame": 0.7,
+      "transfer": null,
+      "design": "fix-app-menu",
+      "card": [
+        "PERMISSION EXAMPLES",
+        "BIRTHDAY • GENDER • CONTACTS • LOCATION",
+        "Illustrative selections—not a screenshot",
+        "Skip fields or permissions that are optional and unnecessary."
+      ]
+    },
+    {
+      "id": "fin-20",
+      "start": 19251,
+      "stop": 19386,
+      "kind": "graphics",
+      "asset": "fix-optional-skip",
+      "action": "Question appears independent from phone then explicitly optional field closes. Does not promise bypass of mandatory entry.",
+      "cues": [
+        {
+          "index": 1735,
+          "word": "what",
+          "at": 19251,
+          "label": "DOES THE DEVICE NEED IT?"
+        },
+        {
+          "index": 1744,
+          "word": "optional",
+          "at": 19340,
+          "label": "OPTIONAL"
+        },
+        {
+          "index": 1745,
+          "word": "skip",
+          "at": 19359,
+          "label": "SKIP IF OPTIONAL"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-21",
+      "start": 19386,
+      "stop": 19514,
+      "kind": "live",
+      "asset": "fix-return-washer",
+      "action": "Distinct real cloth/washer angle as narrated example. Do not silently repeat opener or imply actual modern LG requirements.",
+      "cues": [],
+      "cost_per_frame": 0.52,
+      "transfer": "washer_detergent",
+      "source_start": 2.82,
+      "display": "ILLUSTRATION"
+    },
+    {
+      "id": "fin-22",
+      "start": 19514,
+      "stop": 19712,
+      "kind": "live",
+      "asset": "fix-camera-livingroom",
+      "action": "Real empty living-room doorway or secured known camera product plane, no prerecorded people. Label general illustration.",
+      "cues": [
+        {
+          "index": 1761,
+          "word": "third",
+          "at": 19514,
+          "label": "3 / YOUR CAMERAS"
+        },
+        {
+          "index": 1773,
+          "word": "living",
+          "at": 19664,
+          "label": "LIVING ROOM"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "camera-corridor",
+      "source_start": 19.12,
+      "display": "ILLUSTRATION / NOT CASE FOOTAGE"
+    },
+    {
+      "id": "fin-23",
+      "start": 19712,
+      "stop": 19843,
+      "kind": "still",
+      "asset": "fix-camera-private-room",
+      "action": "Actual neutral empty interior threshold still, no manufactured recording laid over private person. Consider not placing cameras in private rooms.",
+      "cues": [
+        {
+          "index": 1782,
+          "word": "bedroom",
+          "at": 19732,
+          "label": "BEDROOM OR BATHROOM"
+        }
+      ],
+      "cost_per_frame": 0.7,
+      "transfer": "quiet-corridor",
+      "freeze_s": 13.55,
+      "display": "PRIVATE ROOMS / GENERIC LOCATION EXAMPLE"
+    },
+    {
+      "id": "fin-24",
+      "start": 19843,
+      "stop": 20016,
+      "kind": "hybrid_still",
+      "asset": "fix-camera-optional-controls",
+      "action": "Reconstructed accessible controls with independent toggles that turn off only optional unused features. Words align but hold all three labels briefly for legibility.",
+      "cues": [
+        {
+          "index": 1793,
+          "word": "optional",
+          "at": 19876,
+          "label": "OPTIONAL CLOUD FEATURES"
+        },
+        {
+          "index": 1796,
+          "word": "face",
+          "at": 19924,
+          "label": "FACE RECOGNITION"
+        },
+        {
+          "index": 1800,
+          "word": "ai",
+          "at": 19972,
+          "label": "UNUSED AI FEATURES"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "ring-indoor-product",
+      "source_start": 0,
+      "anchor": "right",
+      "treatment": "optional",
+      "display": "Optional settings vary; separate product image"
+    },
+    {
+      "id": "fin-25",
+      "start": 20016,
+      "stop": 20122,
+      "kind": "hybrid_still",
+      "asset": "fix-camera-retention-clock",
+      "action": "Use a material time dial to shorten retention with no universal number or claim all manufacturers can do it.",
+      "cues": [
+        {
+          "index": 1808,
+          "word": "short",
+          "at": 20042,
+          "label": "SHORTER RETENTION, IF AVAILABLE"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "ring-stone",
+      "source_start": 0,
+      "anchor": "right",
+      "treatment": "retention",
+      "display": "Camera-family context, not a feature claim or settings screenshot"
+    },
+    {
+      "id": "fin-26",
+      "start": 20122,
+      "stop": 20207,
+      "kind": "live",
+      "asset": "fix-update-device",
+      "action": "Show harmless verified software update screen only or maintain illustrative interface labeling. If possible show device rather than generic IT people.",
+      "cues": [
+        {
+          "index": 1814,
+          "word": "fourth",
+          "at": 20122,
+          "label": "4 / SECURE YOUR ACCOUNTS"
+        },
+        {
+          "index": 1815,
+          "word": "update",
+          "at": 20156,
+          "label": "UPDATE DEVICES"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "phone_application_scroll",
+      "source_start": 0.68,
+      "display": "ILLUSTRATION / NOT A PRODUCT TUTORIAL"
+    },
+    {
+      "id": "fin-27",
+      "start": 20207,
+      "stop": 20290,
+      "kind": "hybrid_live",
+      "asset": "fix-distinct-key-factors",
+      "action": "Separate distinct keys illustrate different passwords, then second confirmation as independent step; no real token/code, intrusion or bypass.",
+      "cues": [
+        {
+          "index": 1819,
+          "word": "unique",
+          "at": 20207,
+          "label": "UNIQUE PASSWORDS"
+        },
+        {
+          "index": 1822,
+          "word": "two",
+          "at": 20244,
+          "label": "TWO-FACTOR AUTHENTICATION"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "door_latch",
+      "source_start": 3.5,
+      "anchor": "upperleft",
+      "treatment": "factors",
+      "display": "Physical lock is an analogy for account security"
+    },
+    {
+      "id": "fin-28-0",
+      "start": 20290,
+      "stop": 20354,
+      "kind": "live",
+      "asset": "camera-account-example",
+      "action": "One separate real local device example at its actual narration mention, not actual case footage.",
+      "cues": [
+        {
+          "index": 1831,
+          "word": "camera",
+          "at": 20332,
+          "label": "CAMERA"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "door-quiet-actuation",
+      "source_start": 9.01,
+      "display": "DOOR CAMERA / EXAMPLE"
+    },
+    {
+      "id": "fin-28-1",
+      "start": 20354,
+      "stop": 20374,
+      "kind": "live",
+      "asset": "lock-account-example",
+      "action": "One separate real local device example at its actual narration mention, not actual case footage.",
+      "cues": [
+        {
+          "index": 1833,
+          "word": "lock",
+          "at": 20355,
+          "label": "LOCK"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "door_latch",
+      "source_start": 1.59,
+      "display": "LOCK / EXAMPLE"
+    },
+    {
+      "id": "fin-28-2",
+      "start": 20374,
+      "stop": 20415,
+      "kind": "live",
+      "asset": "speaker-account-example",
+      "action": "One separate real local device example at its actual narration mention, not actual case footage.",
+      "cues": [
+        {
+          "index": 1836,
+          "word": "speaker",
+          "at": 20383,
+          "label": "SPEAKER"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "speaker_turns_on",
+      "source_start": 15.0,
+      "display": "SPEAKER / EXAMPLE"
+    },
+    {
+      "id": "fin-29",
+      "start": 20415,
+      "stop": 20566,
+      "kind": "hybrid_live",
+      "asset": "fix-password-reuse",
+      "action": "One identical generic pattern silhouette fits too many doors; contrast with visually different unique keys. No instructions for testing/stuffing credentials.",
+      "cues": [
+        {
+          "index": 1848,
+          "word": "reused",
+          "at": 20503,
+          "label": "PASSWORD REUSE"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "door_key",
+      "source_start": 0.6,
+      "anchor": "upperleft",
+      "treatment": "reuse",
+      "display": "A reused physical key is an analogy, not instruction"
+    },
+    {
+      "id": "fin-30",
+      "start": 20566,
+      "stop": 20738,
+      "kind": "still",
+      "asset": "fix-store-no-internet-needed",
+      "action": "Neutral exact plain home appliance product decisions. One category and explicit callout ask if internet is necessary, not an endorsement of current model.",
+      "cues": [
+        {
+          "index": 1851,
+          "word": "fifth",
+          "at": 20570,
+          "label": "5 / DOES IT NEED INTERNET?"
+        }
+      ],
+      "cost_per_frame": 0.7,
+      "transfer": "toaster-lever-fx",
+      "freeze_s": 0.8,
+      "display": "PRODUCT EXAMPLE / DOES IT NEED INTERNET?"
+    },
+    {
+      "id": "fin-31",
+      "start": 20738,
+      "stop": 20826,
+      "kind": "live",
+      "asset": "fix-toaster-lever-fall",
+      "action": "Real toaster lever click and metal as a material only because the device needs it. A brief true action at toaster wording.",
+      "cues": [
+        {
+          "index": 1866,
+          "word": "toaster",
+          "at": 20742,
+          "label": "TOASTER"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "toaster-lever-fx",
+      "source_start": 2.62,
+      "display": "TOASTER / EXAMPLE"
+    },
+    {
+      "id": "fin-32",
+      "start": 20826,
+      "stop": 20923,
+      "kind": "hybrid_live",
+      "asset": "fix-mailing-address-gag",
+      "action": "Paper label slides over original illustrated toaster, lands halfway and flaps uselessly. No real address text; one wry beat.",
+      "cues": [
+        {
+          "index": 1879,
+          "word": "mailing",
+          "at": 20859,
+          "label": "A MAILING ADDRESS"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "toaster-lever-fx",
+      "source_start": 4.4,
+      "anchor": "upperleft",
+      "treatment": "joke",
+      "display": "Fictional address joke, no real address"
+    },
+    {
+      "id": "fin-33",
+      "start": 20923,
+      "stop": 21096,
+      "kind": "live",
+      "asset": "general-guidance-calm",
+      "action": "Natural sunlight or unplugged toaster in a materially different frame. No result or legal guarantee presented.",
+      "cues": [
+        {
+          "index": 1889,
+          "word": "legal",
+          "at": 20970,
+          "label": "GENERAL PRIVACY HABITS"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "toaster-ordinary-a",
+      "source_start": 3.2,
+      "display": "ILLUSTRATION"
+    },
+    {
+      "id": "fin-34",
+      "start": 21096,
+      "stop": 21292,
+      "kind": "live",
+      "asset": "final-door-view",
+      "action": "Real camera draws close to closing door and foreground panel occludes frame for the next transition; very different from opener.",
+      "cues": [
+        {
+          "index": 1920,
+          "word": "door",
+          "at": 21251,
+          "label": "THE DOOR"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "quiet-corridor",
+      "source_start": 0.74,
+      "display": "ILLUSTRATION"
+    },
+    {
+      "id": "fin-35-0",
+      "start": 21292,
+      "stop": 21353,
+      "kind": "live",
+      "asset": "final-camera",
+      "action": "One separate real local device example at its actual narration mention, not actual case footage.",
+      "cues": [
+        {
+          "index": 1927,
+          "word": "camera",
+          "at": 21330,
+          "label": "CAMERA"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "door_contact",
+      "source_start": 3.31,
+      "display": "DOOR CAMERA / EXAMPLE"
+    },
+    {
+      "id": "fin-35-1",
+      "start": 21353,
+      "stop": 21404,
+      "kind": "live",
+      "asset": "final-television",
+      "action": "One separate real local device example at its actual narration mention, not actual case footage.",
+      "cues": [
+        {
+          "index": 1933,
+          "word": "viewing",
+          "at": 21376,
+          "label": "VIEWING HISTORY"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "viewer_tv_dim",
+      "source_start": 21.33,
+      "display": "TELEVISION / EXAMPLE"
+    },
+    {
+      "id": "fin-35-2",
+      "start": 21404,
+      "stop": 21497,
+      "kind": "live",
+      "asset": "final-vacuum",
+      "action": "One separate real local device example at its actual narration mention, not actual case footage.",
+      "cues": [
+        {
+          "index": 1941,
+          "word": "map",
+          "at": 21438,
+          "label": "ROOM MAP"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "robot_clean_low",
+      "source_start": 19.8,
+      "display": "ROBOT VACUUM / EXAMPLE"
+    },
+    {
+      "id": "fin-36",
+      "start": 21497,
+      "stop": 21627,
+      "kind": "still",
+      "asset": "final-no-single-moment",
+      "action": "Real domestic scene, one still focus purposeful for contrast before movement leak chain returns, no surplus logos.",
+      "cues": [],
+      "cost_per_frame": 0.7,
+      "transfer": "washer_detergent",
+      "freeze_s": 1.31,
+      "display": "ORDINARY SETUP / ILLUSTRATION"
+    },
+    {
+      "id": "fin-37",
+      "start": 21627,
+      "stop": 21778,
+      "kind": "hybrid_live",
+      "asset": "final-small-trades",
+      "action": "At each keyed press visible clean swatch slides one layer outward. The cumulative picture matters, not every activation transmits the same data.",
+      "cues": [
+        {
+          "index": 1956,
+          "word": "traded",
+          "at": 21640,
+          "label": "A LITTLE PRIVACY"
+        },
+        {
+          "index": 1962,
+          "word": "setup",
+          "at": 21685,
+          "label": "ONE SETUP SCREEN AT A TIME"
+        },
+        {
+          "index": 1968,
+          "word": "convenience",
+          "at": 21727,
+          "label": "FOR CONVENIENCE"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "phone_application_scroll",
+      "source_start": 3.65,
+      "anchor": "right",
+      "treatment": "choice",
+      "display": "Phone usage illustration, no personal data"
+    },
+    {
+      "id": "fin-38-0",
+      "start": 21778,
+      "stop": 21876,
+      "kind": "live",
+      "asset": "final-camera-advantage",
+      "action": "One separate real local device example at its actual narration mention, not actual case footage.",
+      "cues": [
+        {
+          "index": 1980,
+          "word": "camera",
+          "at": 21866,
+          "label": "DOOR CAMERA"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "door-quiet-actuation",
+      "source_start": 0.88,
+      "display": "DOOR CAMERA / EXAMPLE"
+    },
+    {
+      "id": "fin-38-1",
+      "start": 21876,
+      "stop": 21956,
+      "kind": "live",
+      "asset": "final-thermostat-advantage",
+      "action": "One separate real local device example at its actual narration mention, not actual case footage.",
+      "cues": [
+        {
+          "index": 1984,
+          "word": "thermostat",
+          "at": 21896,
+          "label": "SMART THERMOSTAT"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "radiator-thermostat",
+      "source_start": 1.1,
+      "display": "THERMOSTAT / EXAMPLE"
+    },
+    {
+      "id": "fin-39",
+      "start": 21956,
+      "stop": 22109,
+      "kind": "hybrid_live",
+      "asset": "final-choice-not-default",
+      "action": "One clear tall physical switch comes closer and remains accessible on the choice cue. A stack slides back on menus, no dark pattern branded to a pictured company.",
+      "cues": [
+        {
+          "index": 1993,
+          "word": "choice",
+          "at": 21994,
+          "label": "A CHOICE"
+        },
+        {
+          "index": 1996,
+          "word": "default",
+          "at": 22020,
+          "label": "NOT A DEFAULT"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "switch_hand",
+      "source_start": 1.6,
+      "anchor": "upperleft",
+      "treatment": "switch",
+      "display": "A physical switch is an analogy for consent"
+    },
+    {
+      "id": "fin-40",
+      "start": 22109,
+      "stop": 22221,
+      "kind": "live",
+      "asset": "invite-natural-setup",
+      "action": "Real living-room or hand clip provides concrete context for question rather than familiar CTA slide.",
+      "cues": [
+        {
+          "index": 2014,
+          "word": "comments",
+          "at": 22188,
+          "label": "WHERE DO YOU STAND?"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "viewer_tv_sofa",
+      "source_start": 4.69,
+      "display": "ILLUSTRATION"
+    },
+    {
+      "id": "fin-41",
+      "start": 22221,
+      "stop": 22316,
+      "kind": "still",
+      "asset": "invite-smart-home",
+      "action": "Distinct product or clean arrangement as users choosing connected control, real exact media. One dominant phrase in perspective, brief hold.",
+      "cues": [
+        {
+          "index": 2015,
+          "word": "team",
+          "at": 22221,
+          "label": "SMART HOME FOREVER"
+        }
+      ],
+      "cost_per_frame": 0.7,
+      "transfer": "radiator-thermostat",
+      "freeze_s": 7.23,
+      "display": "SMART HOME FOREVER?"
+    },
+    {
+      "id": "fin-42",
+      "start": 22316,
+      "stop": 22394,
+      "kind": "live",
+      "asset": "invite-offline",
+      "action": "Actual toaster working without network assumptions of this specific unit; turn logo away if unknown internals.",
+      "cues": [
+        {
+          "index": 2025,
+          "word": "team",
+          "at": 22316,
+          "label": "DUMB HOME"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "toaster-plain-b",
+      "source_start": 4.31,
+      "display": "TOASTER / EXAMPLE"
+    },
+    {
+      "id": "fin-43",
+      "start": 22394,
+      "stop": 22512,
+      "kind": "hybrid_still",
+      "asset": "invite-check-tv",
+      "action": "Third choice is physically highlighted under a short TV privacy strip. End shape stable by actual phrase; no reused template.",
+      "cues": [
+        {
+          "index": 2040,
+          "word": "check",
+          "at": 22446,
+          "label": "CHECK MY TV SETTINGS"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "tv-close-real",
+      "source_start": 0,
+      "anchor": "right",
+      "treatment": "invite",
+      "display": "Product category example, not real settings on this unit"
+    },
+    {
+      "id": "fin-44",
+      "start": 22512,
+      "stop": 22640,
+      "kind": "live",
+      "asset": "invite-comments-action",
+      "action": "Real device interaction timed with viewer prompt. Generic context, no real usernames, devices data or fake comments.",
+      "cues": [
+        {
+          "index": 2050,
+          "word": "weirdest",
+          "at": 22530,
+          "label": "WEIRDEST REQUEST?"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "blank_phone_action",
+      "source_start": 6.43,
+      "display": "ILLUSTRATION"
+    },
+    {
+      "id": "fin-45",
+      "start": 22640,
+      "stop": 22805,
+      "kind": "live",
+      "asset": "outro-last-room",
+      "action": "Distinct wide home scene moving gently through frame with one direct cut as narrator mentions like, without burning a fixed platform UI.",
+      "cues": [
+        {
+          "index": 2076,
+          "word": "hit",
+          "at": 22728,
+          "label": "LIKE"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "quiet_suburban_motion",
+      "source_start": 2.22,
+      "display": "ILLUSTRATION"
+    },
+    {
+      "id": "fin-46",
+      "start": 22805,
+      "stop": 22995,
+      "kind": "hybrid_live",
+      "asset": "outro-tactile-setup",
+      "action": "Physical reconstructed Accept button appears on voice and moves through foreground occlusion. Add follow tag at subscribe; reserve unobstructed area for cards if needed.",
+      "cues": [
+        {
+          "index": 2087,
+          "word": "accept",
+          "at": 22822,
+          "label": "ACCEPT"
+        },
+        {
+          "index": 2093,
+          "word": "subscribe",
+          "at": 22888,
+          "label": "SUBSCRIBE"
+        }
+      ],
+      "cost_per_frame": 1.68,
+      "transfer": "blank_phone_action",
+      "source_start": 3.9,
+      "anchor": "right",
+      "treatment": "outro",
+      "display": "Illustrative generic screen, mask unreadable page content"
+    },
+    {
+      "id": "fin-47",
+      "start": 22995,
+      "stop": 23095,
+      "kind": "live",
+      "asset": "outro-washer-signature",
+      "action": "Return to distinct real laundry close, no repeat opener footage. Quiet point at birthday exactly, then 1080p cut on complete sentence.",
+      "cues": [
+        {
+          "index": 2114,
+          "word": "birthday",
+          "at": 23080,
+          "label": "NO BIRTHDAY REQUIRED FOR THE DRUM"
+        }
+      ],
+      "cost_per_frame": 0.52,
+      "transfer": "washer_white_rotation",
+      "source_start": 2.21,
+      "display": "ILLUSTRATION"
+    }
+  ],
+  "assets": {
+    "robot_clean_low": {
+      "direct": "https://www.pexels.com/download/video/4109338/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 4109338",
+      "source_sha256": "cd2852f2ccf5f2ed51a52734e3ea60f7258626a22570cd906e6c4787bf1da329",
+      "geometry": {
+        "streams": [
+          {
+            "width": 4096,
+            "height": 2160,
+            "r_frame_rate": "25/1",
+            "duration": "50.800000"
+          }
+        ],
+        "format": {
+          "duration": 50.8
+        }
+      }
+    },
+    "speaker_turns_on": {
+      "direct": "https://www.pexels.com/download/video/6855615/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 6855615",
+      "source_sha256": "75187023e7aaf856a8166ce8612c1c8b56499150c3562b063bf500d5e98a9fbb",
+      "geometry": {
+        "streams": [
+          {
+            "width": 2160,
+            "height": 4096,
+            "r_frame_rate": "25/1",
+            "duration": "27.120000"
+          }
+        ],
+        "format": {
+          "duration": 27.12
+        }
+      }
+    },
+    "door-quiet-actuation": {
+      "id": "door-quiet-actuation",
+      "direct": "https://www.pexels.com/download/video/7702049/",
+      "ext": "mp4",
+      "page": "https://www.pexels.com/video/7702049/",
+      "artist": "Pexels contributor, clip 7702049",
+      "license": "Pexels License",
+      "source_sha256": "980eefe1f1d4af01286d611768dab3defe8789dceb15694cbdc1956366d0c1c6",
+      "geometry": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 4096,
+            "height": 2160
+          }
+        ],
+        "format": {
+          "duration": "13.680000"
+        }
+      }
+    },
+    "door_lock_exit": {
+      "direct": "https://www.pexels.com/download/video/4066287/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 4066287",
+      "source_sha256": "b4249e093098fab9c3be5f09c1a5f6b72eda0c0c2b464184942ea85ca2d280b6",
+      "geometry": {
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "30/1",
+            "duration": "12.066667"
+          }
+        ],
+        "format": {
+          "duration": 12.073333
+        }
+      }
+    },
+    "radiator-thermostat": {
+      "id": "radiator-thermostat",
+      "direct": "https://www.pexels.com/download/video/35999366/",
+      "ext": "mp4",
+      "page": "https://www.pexels.com/video/35999366/",
+      "artist": "Pexels contributor, clip 35999366",
+      "license": "Pexels License",
+      "source_sha256": "da173fee536e4db08c8d57ec7c7b94a25d18df9199a231dd51943c5bcfacd767",
+      "geometry": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 3840,
+            "height": 2160
+          }
+        ],
+        "format": {
+          "duration": "8.733333"
+        }
+      }
+    },
+    "lamp_switch": {
+      "direct": "https://www.pexels.com/download/video/6634585/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 6634585",
+      "source_sha256": "196c3b47caf70701338e773ebcffeb5651d27cd72e86c2f8538d589073c6fc23",
+      "geometry": {
+        "streams": [
+          {
+            "width": 720,
+            "height": 1280,
+            "r_frame_rate": "50/1",
+            "duration": "13.560000"
+          }
+        ],
+        "format": {
+          "duration": 13.56
+        }
+      }
+    },
+    "viewer_tv_dim": {
+      "direct": "https://www.pexels.com/download/video/29734536/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 29734536",
+      "source_sha256": "df3d9c9b08ede2e75c8ad92b9e9cd83b5c697c33880d823d6494075f1a958bd8",
+      "geometry": {
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "30000/1001",
+            "duration": "24.858167"
+          }
+        ],
+        "format": {
+          "duration": 24.858167
+        }
+      }
+    },
+    "door_contact": {
+      "direct": "https://www.pexels.com/download/video/7702049/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 7702049",
+      "source_sha256": "980eefe1f1d4af01286d611768dab3defe8789dceb15694cbdc1956366d0c1c6",
+      "geometry": {
+        "streams": [
+          {
+            "width": 4096,
+            "height": 2160,
+            "r_frame_rate": "25/1",
+            "duration": "13.680000"
+          }
+        ],
+        "format": {
+          "duration": 13.68
+        }
+      }
+    },
+    "speaker_person_distinct": {
+      "direct": "https://www.pexels.com/download/video/6855620/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 6855620",
+      "source_sha256": "a0c99d4b17bdde7279e2be51af78b45b1a041bc6159d65f4876321261ad0f443",
+      "geometry": {
+        "streams": [
+          {
+            "width": 4096,
+            "height": 2160,
+            "r_frame_rate": "25/1",
+            "duration": "27.960000"
+          }
+        ],
+        "format": {
+          "duration": 27.96
+        }
+      }
+    },
+    "blank_phone_action": {
+      "direct": "https://www.pexels.com/download/video/6994864/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 6994864",
+      "source_sha256": "a4753a75899007b552e8bb7280913507dc6d4281ac57592950cca7528e137237",
+      "geometry": {
+        "streams": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "r_frame_rate": "30/1",
+            "duration": "12.033333"
+          }
+        ],
+        "format": {
+          "duration": 12.053333
+        }
+      }
+    },
+    "keep-home-calm": {
+      "id": "keep-home-calm",
+      "direct": "https://www.pexels.com/download/video/8085430/",
+      "ext": "mp4",
+      "page": "https://www.pexels.com/video/8085430/",
+      "artist": "Pexels contributor, clip 8085430",
+      "license": "Pexels License",
+      "source_sha256": "3a3445bd2ec61b661b824647551e0ab31ccdfe29cda9cafa14aab2624d2f0a57",
+      "geometry": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1080,
+            "height": 1920
+          }
+        ],
+        "format": {
+          "duration": "17.641667"
+        }
+      }
+    },
+    "empty_neighborhood_street": {
+      "direct": "https://www.pexels.com/download/video/4203565/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 4203565",
+      "source_sha256": "706c2f1fa9af8a3d3410565e1e2c9351e0cc448ff3a5db086d3ac248dc4a3d4e",
+      "geometry": {
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24000/1001",
+            "duration": "22.396667"
+          }
+        ],
+        "format": {
+          "duration": 22.4
+        }
+      }
+    },
+    "remote_detail": {
+      "direct": "https://www.pexels.com/download/video/6975845/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 6975845",
+      "source_sha256": "90a4ad0aa5a3110643ccf4bbcf43bf62e5436b4988da6f269ba243f6038bd0e0",
+      "geometry": {
+        "streams": [
+          {
+            "width": 4096,
+            "height": 2160,
+            "r_frame_rate": "25/1",
+            "duration": "21.320000"
+          }
+        ],
+        "format": {
+          "duration": 21.333333
+        }
+      }
+    },
+    "washer_detergent": {
+      "direct": "https://www.pexels.com/download/video/36017453/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 36017453",
+      "source_sha256": "70e6acc214f95b852a4e82e8d72d8883a230542b849b53b014cbe3c90dda71ca",
+      "geometry": {
+        "streams": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "r_frame_rate": "60/1",
+            "duration": "9.616667"
+          }
+        ],
+        "format": {
+          "duration": 9.616667
+        }
+      }
+    },
+    "camera-corridor": {
+      "id": "camera-corridor",
+      "direct": "https://www.pexels.com/download/video/9658661/",
+      "ext": "mp4",
+      "page": "https://www.pexels.com/video/9658661/",
+      "artist": "Pexels contributor, clip 9658661",
+      "license": "Pexels License",
+      "source_sha256": "0625ef1a6b4581e3925e3a809be9150dab076dc49014584d2bf4a371f9fa8640",
+      "geometry": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 2560,
+            "height": 1440
+          }
+        ],
+        "format": {
+          "duration": "31.146667"
+        }
+      },
+      "status": "candidate: generic empty white corridor; no connection to Ring cases and no actual victim house. Scope as illustration."
+    },
+    "quiet-corridor": {
+      "id": "quiet-corridor",
+      "direct": "https://www.pexels.com/download/video/1509536/",
+      "ext": "mp4",
+      "page": "https://www.pexels.com/video/1509536/",
+      "artist": "Pexels contributor, clip 1509536",
+      "license": "Pexels License",
+      "source_sha256": "67a59109741e76747e7e31cb3ad61ae5aaa50d69cceb84819cf82be0670856df",
+      "geometry": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 3840,
+            "height": 2160
+          }
+        ],
+        "format": {
+          "duration": "19.605000"
+        }
+      },
+      "status": "candidate: generic empty carpeted corridor; illustrative only, frame out door number/identifiers"
+    },
+    "phone_application_scroll": {
+      "direct": "https://www.pexels.com/download/video/5700371/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 5700371",
+      "source_sha256": "ca10436db4f7bfdc59b13303e705d1fd0ccb7c92de4db2fef16b56cf91db9bbe",
+      "geometry": {
+        "streams": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "r_frame_rate": "24000/1001",
+            "duration": "8.883875"
+          }
+        ],
+        "format": {
+          "duration": 8.883875
+        }
+      }
+    },
+    "door_latch": {
+      "direct": "https://www.pexels.com/download/video/35999369/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 35999369",
+      "source_sha256": "1af21d0e1b11a5e0221f38930005f538b1edfdfbe95f250308e6db59d7ae0d00",
+      "geometry": {
+        "streams": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "r_frame_rate": "60/1",
+            "duration": "6.833333"
+          }
+        ],
+        "format": {
+          "duration": 6.833333
+        }
+      }
+    },
+    "toaster-lever-fx": {
+      "id": "toaster-lever-fx",
+      "direct": "https://www.pexels.com/download/video/4571348/",
+      "ext": "mp4",
+      "page": "https://www.pexels.com/video/4571348/",
+      "artist": "Pexels contributor, clip 4571348",
+      "license": "Pexels License",
+      "source_sha256": "7049ee183d7fd764b3a7c8ca2f9a6bbe7f76f4d2b0fbbfd2dbe525cdb89b2ead",
+      "geometry": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 3840,
+            "height": 2160
+          }
+        ],
+        "format": {
+          "duration": "9.001667"
+        }
+      }
+    },
+    "toaster-ordinary-a": {
+      "id": "toaster-ordinary-a",
+      "direct": "https://www.pexels.com/download/video/7931712/",
+      "ext": "mp4",
+      "page": "https://www.pexels.com/video/7931712/",
+      "artist": "Pexels contributor, clip 7931712",
+      "license": "Pexels License",
+      "source_sha256": "853035ec5f9312125d622694b244513facacff911ca441edd70df10ed4c2ce36",
+      "geometry": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 2160,
+            "height": 3840
+          }
+        ],
+        "format": {
+          "duration": "10.010000"
+        }
+      }
+    },
+    "viewer_tv_sofa": {
+      "direct": "https://www.pexels.com/download/video/9883681/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 9883681",
+      "source_sha256": "c08d21da3f6d9ebf7bd5a28cbf7865095a4d422772c940cebee11b77e3121453",
+      "geometry": {
+        "streams": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "r_frame_rate": "30/1",
+            "duration": "9.566667"
+          }
+        ],
+        "format": {
+          "duration": 9.578333
+        }
+      }
+    },
+    "toaster-plain-b": {
+      "id": "toaster-plain-b",
+      "direct": "https://www.pexels.com/download/video/4386681/",
+      "ext": "mp4",
+      "page": "https://www.pexels.com/video/4386681/",
+      "artist": "Pexels contributor, clip 4386681",
+      "license": "Pexels License",
+      "source_sha256": "82fcd787f99d31f8084c707feae7ad5f340a3aa15f911ee1393d2fac40ebcbf9",
+      "geometry": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "format": {
+          "duration": "8.908900"
+        }
+      }
+    },
+    "quiet_suburban_motion": {
+      "direct": "https://www.pexels.com/download/video/35425071/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 35425071",
+      "source_sha256": "f6b5270042536c9193c2d40e6d6f0f0644928a03b051c41f194bbb500ec57511",
+      "geometry": {
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "30000/1001",
+            "duration": "9.976633"
+          }
+        ],
+        "format": {
+          "duration": 9.976633
+        }
+      }
+    },
+    "washer_white_rotation": {
+      "direct": "https://www.pexels.com/download/video/8756639/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 8756639",
+      "source_sha256": "4427e2e1025d780f681cf36504ec3e47a7df430051538102dd0a0f0a7148fbc7",
+      "geometry": {
+        "streams": [
+          {
+            "width": 4096,
+            "height": 2160,
+            "r_frame_rate": "25/1",
+            "duration": "6.280000"
+          }
+        ],
+        "format": {
+          "duration": 6.28
+        }
+      }
+    },
+    "ring-indoor-product": {
+      "id": "ring-indoor-product",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/8/86/Ring_Indoor_Cam.jpg",
+      "ext": "jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ring_Indoor_Cam.jpg",
+      "artist": "CrabcakesCreator",
+      "license": "CC BY-SA 4.0",
+      "source_sha256": "d50e3f9b5649c0a5fca02cecee4a178629d3730603c93ee75ab1000858be4dc3"
+    },
+    "front-door-leave": {
+      "id": "front-door-leave",
+      "direct": "https://www.pexels.com/download/video/4010080/",
+      "ext": "mp4",
+      "page": "https://www.pexels.com/video/4010080/",
+      "artist": "Pexels contributor, clip 4010080",
+      "license": "Pexels License",
+      "source_sha256": "b0b063ce4f0d0129e7570a56906a25d83896e1502f16f3cbf694700e3c67a676",
+      "geometry": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "7.338333"
+        }
+      }
+    },
+    "page-notebook-a": {
+      "id": "page-notebook-a",
+      "direct": "https://www.pexels.com/download/video/7710419/",
+      "ext": "mp4",
+      "page": "https://www.pexels.com/video/7710419/",
+      "artist": "Pexels contributor, clip 7710419",
+      "license": "Pexels License",
+      "source_sha256": "50c65ca0f3cbaff506ff534ea0d3c89a9790f95ecf246e53ab416303c2dcc360",
+      "geometry": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 4096,
+            "height": 2160
+          }
+        ],
+        "format": {
+          "duration": "18.320000"
+        }
+      },
+      "status": "use cropped blank/non-identifying portion only; overlay is fictional"
+    },
+    "actual-electronic": {
+      "id": "actual-electronic",
+      "direct": "https://www.pexels.com/download/video/7140931/",
+      "ext": "mp4",
+      "page": "https://www.pexels.com/video/7140931/",
+      "artist": "Pexels contributor, clip 7140931",
+      "license": "Pexels License",
+      "source_sha256": "d302e68e3354dc3769f632b18bb987c17ddd8c532b38df801ffcc2b9ffaef070",
+      "geometry": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 2560,
+            "height": 1440
+          }
+        ],
+        "format": {
+          "duration": "9.173333"
+        }
+      }
+    },
+    "ring-stone": {
+      "id": "ring-stone",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Ring_video_doorbell_on_stone.jpg",
+      "ext": "jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ring_video_doorbell_on_stone.jpg",
+      "artist": "Robert Nelson",
+      "license": "CC BY 2.0",
+      "source_sha256": "f654a8627aff2ce349e3e073a99abef1568259e49cd549b9327ae8f5f2e006b4"
+    },
+    "door_key": {
+      "direct": "https://www.pexels.com/download/video/2070044/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 2070044",
+      "source_sha256": "71c56d67c94a30b8d845f690741f1b2d641000717d39bff13db407b3ba39fc86",
+      "geometry": {
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "25/1",
+            "duration": "7.400000"
+          }
+        ],
+        "format": {
+          "duration": 7.401667
+        }
+      }
+    },
+    "switch_hand": {
+      "direct": "https://www.pexels.com/download/video/5498990/",
+      "ext": "mp4",
+      "license": "Pexels License",
+      "artist": "Pexels contributor, clip 5498990",
+      "source_sha256": "c9bc1d09290c429733c76aab271d1946b92c9f67805a4ff178c3742cb037a6f8",
+      "geometry": {
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "25/1",
+            "duration": "10.080000"
+          }
+        ],
+        "format": {
+          "duration": 10.09
+        }
+      }
+    },
+    "tv-close-real": {
+      "id": "tv-close-real",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Smart_tv.jpg",
+      "ext": "jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Smart_tv.jpg",
+      "artist": "Aldestyo",
+      "license": "CC0",
+      "source_sha256": "d6ab4efb1711dc10b5718d0b3a21c6e321275828f1232400164b79fa1406d931"
+    }
+  },
+  "status": "Dominant primary host visuals plus timed overlay; candidate, not passed until actual crop, proportion and action review."
+}

@@ -1,0 +1,213 @@
+{
+  "status": "Primary source behind authored motion treatment, counted by the actual final base plane. All locations are illustrations unless exact, no protected on-screen content.",
+  "treatments": {
+    "missing-private-image": [
+      "live",
+      "camera-corridor",
+      25.5,
+      "upperleft",
+      "withhold",
+      "No victim or actual test image. Suppress identifiers"
+    ],
+    "labeling-sock-workflow": [
+      "live",
+      "floor-socks-b",
+      5.2,
+      "upperleft",
+      "label",
+      "Generic cleaning footage, not the actual labeling setup"
+    ],
+    "copy-leaves-chain": [
+      "still",
+      "roomba-retail",
+      0,
+      "right",
+      "copy",
+      "Retail product photo, not test unit"
+    ],
+    "data-physical-drum": [
+      "live",
+      "floor-socks-a",
+      8.0,
+      "lowerleft",
+      "sample",
+      "Illustration, not part of any test set"
+    ],
+    "looked-at-copy": [
+      "live",
+      "page-notebook-b",
+      13.1,
+      "right",
+      "copy",
+      "Fictional placeholder, no private photo"
+    ],
+    "house-to-server-view": [
+      "live",
+      "inside-server-room",
+      7.7,
+      "upperleft",
+      "chain",
+      "Example server hardware, not case infrastructure"
+    ],
+    "old-local-loop": [
+      "live",
+      "speaker_turns_on",
+      7.75,
+      "right",
+      "channel",
+      "Former setting shown separately from illustration"
+    ],
+    "small-use-cloud": [
+      "still",
+      "speaker-reference-view",
+      0,
+      "right",
+      "measure",
+      "Manufacturer-reported usage, generic model example"
+    ],
+    "retain-not-process": [
+      "live",
+      "speaker_other_angle",
+      24.1,
+      "left",
+      "storage",
+      "Conceptual control only; not a brand settings screen"
+    ],
+    "cloud-choice-two-views": [
+      "still",
+      "generic-server-photo",
+      0,
+      "right",
+      "dual",
+      "Illustrative rack—two interpretations, not a measured pairing"
+    ],
+    "data-geography-uk-china": [
+      "still",
+      "tower-airfryer",
+      0,
+      "right",
+      "which",
+      "Generic air-fryer interior; not a tested brand"
+    ],
+    "tracker-sample-bounds": [
+      "still",
+      "ring-indoor-product",
+      0,
+      "right",
+      "scoped",
+      "Camera example, not necessarily in the sample"
+    ],
+    "purpose-vs-data": [
+      "live",
+      "plain-kettle-warm",
+      2.0,
+      "upperleft",
+      "purpose",
+      "Ordinary appliance / illustration"
+    ],
+    "life-type-behind-wall": [
+      "live",
+      "front-door-leave",
+      1.58,
+      "upperleft",
+      "spatial",
+      "Generic home routine"
+    ],
+    "marks-to-paper-diary": [
+      "live",
+      "page-notebook-a",
+      3.17,
+      "upperleft",
+      "diary",
+      "No real household records / illustration"
+    ],
+    "retained-vs-uncollected": [
+      "live",
+      "actual-electronic",
+      1.1,
+      "upperleft",
+      "retain",
+      "Storage example, no actual incident"
+    ],
+    "fix-separate-controls": [
+      "live",
+      "viewer_tv_dim",
+      7.3,
+      "right",
+      "controls",
+      "Separate settings concept / not actual menu"
+    ],
+    "fix-camera-optional-controls": [
+      "still",
+      "ring-indoor-product",
+      0,
+      "right",
+      "optional",
+      "Optional settings vary; separate product image"
+    ],
+    "fix-camera-retention-clock": [
+      "still",
+      "ring-stone",
+      0,
+      "right",
+      "retention",
+      "Camera-family context, not a feature claim or settings screenshot"
+    ],
+    "fix-distinct-key-factors": [
+      "live",
+      "door_latch",
+      3.5,
+      "upperleft",
+      "factors",
+      "Physical lock is an analogy for account security"
+    ],
+    "fix-password-reuse": [
+      "live",
+      "door_key",
+      0.6,
+      "upperleft",
+      "reuse",
+      "A reused physical key is an analogy, not instruction"
+    ],
+    "fix-mailing-address-gag": [
+      "live",
+      "toaster-lever-fx",
+      4.4,
+      "upperleft",
+      "joke",
+      "Fictional address joke, no real address"
+    ],
+    "final-small-trades": [
+      "live",
+      "phone_application_scroll",
+      3.65,
+      "right",
+      "choice",
+      "Phone usage illustration, no personal data"
+    ],
+    "final-choice-not-default": [
+      "live",
+      "switch_hand",
+      1.6,
+      "upperleft",
+      "switch",
+      "A physical switch is an analogy for consent"
+    ],
+    "invite-check-tv": [
+      "still",
+      "tv-close-real",
+      0,
+      "right",
+      "invite",
+      "Product category example, not real settings on this unit"
+    ],
+    "outro-tactile-setup": [
+      "live",
+      "blank_phone_action",
+      3.9,
+      "right",
+      "outro",
+      "Illustrative generic screen, mask unreadable page content"
+    ]
+  }
+}

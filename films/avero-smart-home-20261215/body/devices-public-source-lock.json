@@ -1,0 +1,316 @@
+{
+  "roomba-retail": {
+    "id": "roomba-retail",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Roomba_Combo_2_Essential.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Roomba_Combo_2_Essential.jpg",
+    "artist": "Piperpet",
+    "license": "CC BY-SA 4.0",
+    "source_sha256": "b21de0ea37996a0731f0822bc2e704e63ce9b71ad1957fb6ecf4efd74b50ca9f"
+  },
+  "echo-privacy-red": {
+    "id": "echo-privacy-red",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/4/46/Red_Ring_on_Amazon_Echo_Dot_-_Alexa_Device_-_Microphone_Off_%2831501674177%29.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Red_Ring_on_Amazon_Echo_Dot_-_Alexa_Device_-_Microphone_Off_%2831501674177%29.jpg",
+    "artist": "Tony Webster",
+    "license": "CC BY-SA 2.0",
+    "source_sha256": "0fe09ae220df03863ef50292b0017e014606d79be2d98086fa519e88a89c0daa",
+    "status": "microphone mute example only / no claim that mute mode changes cloud retention settings"
+  },
+  "echo-privacy-product": {
+    "id": "echo-privacy-product",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Amazon_Echo_Dot_%2827716286638%29.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Amazon_Echo_Dot_%2827716286638%29.jpg",
+    "artist": "Mack Male",
+    "license": "CC BY-SA 2.0",
+    "source_sha256": "9bf85d78d0369c2eebbfa07215a129a39e9fc58ef5445314af39585b72521c66"
+  },
+  "tower-airfryer": {
+    "id": "tower-airfryer",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/2/26/Inside_a_Tower_air_fryer.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Inside_a_Tower_air_fryer.jpg",
+    "artist": "Philafrenzy",
+    "license": "CC BY-SA 4.0",
+    "source_sha256": "ff2d7f7271a0c6de8c0fc1b6d48187de8f521e506a3fc35c5fcb757472071ed7",
+    "status": "exact general air-fryer interior; not one of the tested Xiaomi/Aigostar cases"
+  },
+  "tv-close-real": {
+    "id": "tv-close-real",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Smart_tv.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Smart_tv.jpg",
+    "artist": "Aldestyo",
+    "license": "CC0",
+    "source_sha256": "d6ab4efb1711dc10b5718d0b3a21c6e321275828f1232400164b79fa1406d931"
+  },
+  "floor-socks-a": {
+    "id": "floor-socks-a",
+    "direct": "https://www.pexels.com/download/video/4169284/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/4169284/",
+    "artist": "Pexels contributor, clip 4169284",
+    "license": "Pexels License",
+    "source_sha256": "0ab5fad216aff279aa4ff0d39a640b4f2711f3d5610520622dba3e49e4a7c96b",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "format": {
+        "duration": "15.640000"
+      }
+    }
+  },
+  "floor-socks-b": {
+    "id": "floor-socks-b",
+    "direct": "https://www.pexels.com/download/video/6594037/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/6594037/",
+    "artist": "Pexels contributor, clip 6594037",
+    "license": "Pexels License",
+    "source_sha256": "4732313c45a7a0c519c8e0da803e49ae6e3691acbf4fb984ca3c2cb0862da885",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 4096,
+          "height": 2160
+        }
+      ],
+      "format": {
+        "duration": "40.640000"
+      }
+    }
+  },
+  "toaster-lever-fx": {
+    "id": "toaster-lever-fx",
+    "direct": "https://www.pexels.com/download/video/4571348/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/4571348/",
+    "artist": "Pexels contributor, clip 4571348",
+    "license": "Pexels License",
+    "source_sha256": "7049ee183d7fd764b3a7c8ca2f9a6bbe7f76f4d2b0fbbfd2dbe525cdb89b2ead",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "format": {
+        "duration": "9.001667"
+      }
+    }
+  },
+  "toaster-ordinary-a": {
+    "id": "toaster-ordinary-a",
+    "direct": "https://www.pexels.com/download/video/7931712/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/7931712/",
+    "artist": "Pexels contributor, clip 7931712",
+    "license": "Pexels License",
+    "source_sha256": "853035ec5f9312125d622694b244513facacff911ca441edd70df10ed4c2ce36",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 2160,
+          "height": 3840
+        }
+      ],
+      "format": {
+        "duration": "10.010000"
+      }
+    }
+  },
+  "toaster-plain-b": {
+    "id": "toaster-plain-b",
+    "direct": "https://www.pexels.com/download/video/4386681/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/4386681/",
+    "artist": "Pexels contributor, clip 4386681",
+    "license": "Pexels License",
+    "source_sha256": "82fcd787f99d31f8084c707feae7ad5f340a3aa15f911ee1393d2fac40ebcbf9",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "8.908900"
+      }
+    }
+  },
+  "temperature-dial-alt": {
+    "id": "temperature-dial-alt",
+    "direct": "https://www.pexels.com/download/video/6269000/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/6269000/",
+    "artist": "Pexels contributor, clip 6269000",
+    "license": "Pexels License",
+    "source_sha256": "d68e58da906d6fcbd794ca52ab2aa82f581ad5f768f4611eeb72fb2cb115fa51",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1080,
+          "height": 2048
+        }
+      ],
+      "format": {
+        "duration": "10.080000"
+      }
+    },
+    "status": "reject for thermostat: stovetop/oven controls, not smart radiator"
+  },
+  "radiator-thermostat": {
+    "id": "radiator-thermostat",
+    "direct": "https://www.pexels.com/download/video/35999366/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/35999366/",
+    "artist": "Pexels contributor, clip 35999366",
+    "license": "Pexels License",
+    "source_sha256": "da173fee536e4db08c8d57ec7c7b94a25d18df9199a231dd51943c5bcfacd767",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "format": {
+        "duration": "8.733333"
+      }
+    }
+  },
+  "camera-room-check": {
+    "id": "camera-room-check",
+    "direct": "https://www.pexels.com/download/video/19233861/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/19233861/",
+    "artist": "Pexels contributor, clip 19233861",
+    "license": "Pexels License",
+    "source_sha256": "bf3c0f192555488ef899b1f19e00422af3ec1c5cd900ba0e73962654d919bc46",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 2560,
+          "height": 1440
+        }
+      ],
+      "format": {
+        "duration": "10.010000"
+      }
+    },
+    "status": "reject: recording/video-production camera, not home security"
+  },
+  "keep-home-calm": {
+    "id": "keep-home-calm",
+    "direct": "https://www.pexels.com/download/video/8085430/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/8085430/",
+    "artist": "Pexels contributor, clip 8085430",
+    "license": "Pexels License",
+    "source_sha256": "3a3445bd2ec61b661b824647551e0ab31ccdfe29cda9cafa14aab2624d2f0a57",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1080,
+          "height": 1920
+        }
+      ],
+      "format": {
+        "duration": "17.641667"
+      }
+    }
+  },
+  "counter-kettle": {
+    "id": "counter-kettle",
+    "direct": "https://www.pexels.com/download/video/6263304/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/6263304/",
+    "artist": "Pexels contributor, clip 6263304",
+    "license": "Pexels License",
+    "source_sha256": "85459ce36d2006b82378376a2055fd533adf0d4f098bc5a5504669fc52ebbfd2",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "format": {
+        "duration": "7.338333"
+      }
+    }
+  },
+  "door-quiet-actuation": {
+    "id": "door-quiet-actuation",
+    "direct": "https://www.pexels.com/download/video/7702049/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/7702049/",
+    "artist": "Pexels contributor, clip 7702049",
+    "license": "Pexels License",
+    "source_sha256": "980eefe1f1d4af01286d611768dab3defe8789dceb15694cbdc1956366d0c1c6",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 4096,
+          "height": 2160
+        }
+      ],
+      "format": {
+        "duration": "13.680000"
+      }
+    }
+  },
+  "thermo_oven_context": {
+    "id": "thermo_oven_context",
+    "direct": "https://www.pexels.com/download/video/35999384/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/35999384/",
+    "artist": "Pexels contributor, clip 35999384",
+    "license": "Pexels License",
+    "source_sha256": "5daf762552e56a9c3ca4074638d18f04bf344ad25b4e84df0f9c4b500fd8ec96",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "format": {
+        "duration": "11.366667"
+      }
+    },
+    "status": "candidate kitchen appliance context only; not a thermostat or air fryer"
+  }
+}
