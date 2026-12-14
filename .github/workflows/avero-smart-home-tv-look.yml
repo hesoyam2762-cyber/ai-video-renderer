@@ -1,0 +1,35 @@
+name: Smart home body TV static art proof
+on:
+  push:
+    branches: [film/avero-smart-home-20261215]
+    paths: [films/avero-smart-home-20261215/body/tv-look-request.json]
+permissions:
+  contents: read
+jobs:
+  body-static-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      FILM: films/avero-smart-home-20261215
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/avero-render
+          key: avero-blender-official-linux-x64-4.3.2-4da1c956
+      - name: Validate official Blender and exact licensed typography
+        run: |
+          bash "$FILM/look/install-blender.sh"
+          bash "$FILM/picture/font_setup.sh"
+      - name: Save separate silent static color proofs
+        run: |
+          mkdir -p body-stills
+          for shot in data-routes screen-sampling acr-inputs; do
+            "$RUNNER_TEMP/avero-blender/blender" -b -t 4 --python-exit-code 1 --python "$FILM/body/tv_cues.py" -- "$shot" --still "$PWD/body-stills/$shot.png"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-tv-static-color-proof
+          path: body-stills
+          if-no-files-found: error
+          retention-days: 7

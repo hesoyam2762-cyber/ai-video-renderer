@@ -1,0 +1,430 @@
+{
+  "status": "authored frame-exact first body section; individual source/animation and art preflight gates still pending",
+  "frame_rate": 30,
+  "in": 3219,
+  "out": 5949,
+  "voice_sha256": "37d54d5466303b64ba92d2b749547bb5ea5cd7378fa8d9aaa0ff709f5f77aa54",
+  "word_data_sha256": "45531f9c47c7e65466725a5edb186eed805e2721033e180d24519a66b85b8ab9",
+  "scenes": [
+    {
+      "id": "tv-01",
+      "start": 3219,
+      "stop": 3346,
+      "kind": "motion",
+      "asset": "survey-takeaway",
+      "subject": "survey tail",
+      "cues": [
+        {
+          "index": 290,
+          "word": "ninety",
+          "at": 3224,
+          "label": "97%"
+        },
+        {
+          "index": 293,
+          "word": "fourteen",
+          "at": 3243,
+          "label": "14%"
+        }
+      ],
+      "action": "Both survey results remain visible, then a short history of the first rail recedes to make the lower rail the immediate comparison.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-02",
+      "start": 3346,
+      "stop": 3478,
+      "kind": "motion",
+      "asset": "one-in-seven",
+      "subject": "same ratio separate cue",
+      "cues": [
+        {
+          "index": 304,
+          "word": "one",
+          "at": 3372,
+          "label": "ABOUT 1 IN 7"
+        }
+      ],
+      "action": "Seven equally spaced measuring teeth with one bright; a separately labeled approximation of 14%, not an exact redefinition of it.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-03",
+      "start": 3478,
+      "stop": 3556,
+      "kind": "live",
+      "asset": "dog-threshold",
+      "subject": "domestic dog",
+      "cues": [],
+      "action": "Verified household dog entering or looking around a threshold; visual context for a joke, not affected household.",
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "tv-04",
+      "start": 3556,
+      "stop": 3596,
+      "kind": "still",
+      "asset": "real-retriever",
+      "subject": "golden retriever",
+      "cues": [
+        {
+          "index": 327,
+          "word": "golden",
+          "at": 3556,
+          "label": "GOLDEN RETRIEVER"
+        }
+      ],
+      "action": "Exact breed full silhouette as second reaction; brief insert opens on the word.",
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "tv-05",
+      "start": 3596,
+      "stop": 3656,
+      "kind": "illustration",
+      "asset": "raccoon-portrait",
+      "subject": "raccoon joke",
+      "cues": [
+        {
+          "index": 331,
+          "word": "raccoon",
+          "at": 3596,
+          "label": "ILLUSTRATION"
+        }
+      ],
+      "action": "Actual raccoon head on deliberately drawn coat silhouette with cutout collar; the joke is not passed off as a real animal wearing a coat.",
+      "cost_per_frame": 1.4
+    },
+    {
+      "id": "tv-06",
+      "start": 3656,
+      "stop": 3711,
+      "kind": "live",
+      "asset": "toaster-inside",
+      "subject": "toaster interior",
+      "cues": [],
+      "action": "Hot bread drops into a real toaster mechanism; source separate from conclusion.",
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "tv-07",
+      "start": 3711,
+      "stop": 3741,
+      "kind": "still",
+      "asset": "air-fryer-commons",
+      "subject": "air fryer not deep fryer",
+      "cues": [],
+      "action": "Exact air fryer example, do not use the probe’s deep fryer.",
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "tv-08",
+      "start": 3741,
+      "stop": 3814,
+      "kind": "live",
+      "asset": "real-vacuum-wide",
+      "subject": "floor-level actual cleaner",
+      "cues": [],
+      "action": "Wheel clears a domestic floor reflecting a window, subject remains visible through handover to information.",
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "tv-09",
+      "start": 3814,
+      "stop": 3883,
+      "kind": "motion",
+      "asset": "price-receipt",
+      "subject": "separate gross revenue cue",
+      "cues": [
+        {
+          "index": 354,
+          "word": "money",
+          "at": 3844,
+          "label": "AFTER THE SALE"
+        }
+      ],
+      "action": "Receipt length changes only at money line; not an invented model cost or profit percentage.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-10",
+      "start": 3883,
+      "stop": 4060,
+      "kind": "live",
+      "asset": "remote-room",
+      "subject": "viewer and television",
+      "cues": [],
+      "action": "Actual person using an ordinary television. Defocus or mask any protected program or identifiable account information.",
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "tv-11",
+      "start": 4060,
+      "stop": 4246,
+      "kind": "motion",
+      "asset": "data-routes",
+      "subject": "television behind diffuser",
+      "cues": [
+        {
+          "index": 378,
+          "word": "learn",
+          "at": 4095,
+          "label": "VIEWING HISTORY"
+        },
+        {
+          "index": 388,
+          "word": "ads",
+          "at": 4180,
+          "label": "AD TARGETING"
+        },
+        {
+          "index": 393,
+          "word": "partners",
+          "at": 4217,
+          "label": "PARTNERS"
+        }
+      ],
+      "action": "Hardware is physically separate from information. One etched visible path splits only when the two possible uses are spoken.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-12",
+      "start": 4246,
+      "stop": 4369,
+      "kind": "still",
+      "asset": "direct-tv-example",
+      "subject": "TV and price",
+      "cues": [],
+      "action": "Real smart-TV product image plus designed empty price tag; no real figure because the script does not name one.",
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "tv-13",
+      "start": 4369,
+      "stop": 4489,
+      "kind": "live",
+      "asset": "screen-remote",
+      "subject": "television reveal",
+      "cues": [
+        {
+          "index": 415,
+          "word": "the",
+          "at": 4449,
+          "label": "THE TELEVISION"
+        }
+      ],
+      "action": "Center-screen TV view; use own placeholder if its content is protected. Visible silhouette differs from prior viewer close-up.",
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "tv-14",
+      "start": 4489,
+      "stop": 4601,
+      "kind": "still",
+      "asset": "ftc-vizio-complaint",
+      "subject": "named source exhibit",
+      "cues": [
+        {
+          "index": 418,
+          "word": "twenty",
+          "at": 4496,
+          "label": "2017"
+        },
+        {
+          "index": 421,
+          "word": "federal",
+          "at": 4522,
+          "label": "FTC + NEW JERSEY"
+        }
+      ],
+      "action": "One public document insert; cite cover and switch to product at Vizio, not another successive document.",
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "tv-15",
+      "start": 4601,
+      "stop": 4708,
+      "kind": "still",
+      "asset": "vizio-remote",
+      "subject": "brand subject",
+      "cues": [
+        {
+          "index": 432,
+          "word": "vizio",
+          "at": 4601,
+          "label": "VIZIO PRODUCT EXAMPLE"
+        }
+      ],
+      "action": "Actual brand remote; do not identify it as an affected unit.",
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "tv-16",
+      "start": 4708,
+      "stop": 4983,
+      "kind": "motion",
+      "asset": "screen-sampling",
+      "subject": "screen samples",
+      "cues": [
+        {
+          "index": 452,
+          "word": "second",
+          "at": 4812,
+          "label": "SECOND-BY-SECOND"
+        },
+        {
+          "index": 463,
+          "word": "eleven",
+          "at": 4928,
+          "label": "11 MILLION TVS"
+        }
+      ],
+      "action": "Three visible successive samples extracted from an illustrative display, then FTC allegation scope appears in a separate dial. Not a real product UI.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-17",
+      "start": 4983,
+      "stop": 5223,
+      "kind": "motion",
+      "asset": "ip-zip-association",
+      "subject": "set data linkage",
+      "cues": [
+        {
+          "index": 470,
+          "word": "complaint",
+          "at": 5010,
+          "label": "FTC COMPLAINT"
+        },
+        {
+          "index": 479,
+          "word": "ip",
+          "at": 5104,
+          "label": "IP ADDRESS"
+        },
+        {
+          "index": 482,
+          "word": "zip",
+          "at": 5134,
+          "label": "ZIP CODE"
+        },
+        {
+          "index": 485,
+          "word": "shared",
+          "at": 5164,
+          "label": "SHARED WITH COMPANIES"
+        }
+      ],
+      "action": "Visible neutral pseudonymous tokens pair; no real household identifiers or implication data was always paired with names.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-18",
+      "start": 5223,
+      "stop": 5361,
+      "kind": "motion",
+      "asset": "settlement-vizio",
+      "subject": "settlement conditions",
+      "cues": [
+        {
+          "index": 492,
+          "word": "two",
+          "at": 5234,
+          "label": "$2.2 MILLION"
+        },
+        {
+          "index": 501,
+          "word": "clearer",
+          "at": 5317,
+          "label": "CLEARER CONSENT"
+        }
+      ],
+      "action": "Bright settlement amount separated from earlier allegation, then consent condition physically locks into place; do not show as admission.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-19",
+      "start": 5361,
+      "stop": 5554,
+      "kind": "still",
+      "asset": "vizio-product-second-angle",
+      "subject": "company response",
+      "cues": [
+        {
+          "index": 506,
+          "word": "admit",
+          "at": 5382,
+          "label": "NO ADMISSION OF WRONGDOING"
+        },
+        {
+          "index": 518,
+          "word": "names",
+          "at": 5488,
+          "label": "NO NAMES OR CONTACT INFO, VIZIO SAID"
+        }
+      ],
+      "action": "Use a distinct product image and attribute both claims in title. This is not a second legal insert.",
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "tv-20",
+      "start": 5554,
+      "stop": 5769,
+      "kind": "motion",
+      "asset": "acr-name",
+      "subject": "why ACR",
+      "cues": [
+        {
+          "index": 530,
+          "word": "automatic",
+          "at": 5625,
+          "label": "AUTOMATIC CONTENT RECOGNITION"
+        },
+        {
+          "index": 539,
+          "word": "a",
+          "at": 5732,
+          "label": "ACR"
+        }
+      ],
+      "action": "Camera passes through side relief of a generic screen to isolate content matching instead of a static title.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-21",
+      "start": 5769,
+      "stop": 5949,
+      "kind": "motion",
+      "asset": "acr-inputs",
+      "subject": "identify screen sample",
+      "cues": [
+        {
+          "index": 544,
+          "word": "recognize",
+          "at": 5779,
+          "label": "MATCH AT THE TV"
+        },
+        {
+          "index": 555,
+          "word": "cable",
+          "at": 5865,
+          "label": "CABLE BOX"
+        },
+        {
+          "index": 557,
+          "word": "game",
+          "at": 5885,
+          "label": "GAME CONSOLE"
+        },
+        {
+          "index": 560,
+          "word": "streaming",
+          "at": 5912,
+          "label": "STREAMING STICK"
+        }
+      ],
+      "action": "Accumulating split on real inputs when each is named, so previous identification remains visible. Generic diagram only for continuous matching at the screen.",
+      "cost_per_frame": 1.68
+    }
+  ]
+}
