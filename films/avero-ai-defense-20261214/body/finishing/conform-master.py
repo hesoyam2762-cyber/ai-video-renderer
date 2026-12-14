@@ -77,6 +77,39 @@ for i,f in enumerate((55,65.406,49,58.27,73.416,55,61.735)):
         color=.0038*np.sin(2*np.pi*1.503*f*z)
         left[a:b]+=env*(.0095*base+color)
         right[a:b]+=env*(.0095*base-color*.55)
+# Quiet designed accents at selected authored edit marks; never implied to be field sound.
+cues=[
+    (1934,'tap'),      # Scale visual takes over
+    (3786,'air'),      # Queue explanation
+    (5067,'paper'),    # Folded citation
+    (7707,'paper'),    # Report reconstruction appears
+    (9101,'impact'),   # Extreme time, not the average
+    (10236,'paper'),   # Page enters
+    (10576,'tap'),     # Split permission surfaces
+    (14477,'air'),     # Summary assembles
+    (16881,'tap'),     # Response surfaces
+]
+rng=np.random.default_rng(20261214)
+for fr,kind in cues:
+    k=(fr-o)*1600
+    seconds={'tap':.12,'paper':.23,'air':.32,'impact':.26}[kind]
+    z=np.arange(round(seconds*48000),dtype=np.float64)/48000
+    assert 0<=k and k+len(z)<=len(left)
+    window=np.clip(z/.012,0,1)*np.clip((seconds-z)/.035,0,1)
+    raw=rng.standard_normal(len(z))
+    soft=np.convolve(raw,np.hanning(65)/32,mode='same')
+    if kind=='tap':
+        accent=.035*np.sin(2*np.pi*580*z)*np.exp(-45*z)
+    elif kind=='paper':
+        accent=.065*soft*np.sin(np.pi*z/seconds)**2
+    elif kind=='air':
+        accent=.048*soft*np.sin(np.pi*z/seconds)**2
+    else:
+        accent=.047*np.sin(2*np.pi*(93*z-48*z*z))*np.exp(-16*z)
+    accent*=window
+    assert np.max(np.abs(accent))<.08
+    left[k:k+len(z)]+=accent*.91
+    right[k:k+len(z)]+=accent
 env=np.clip(t/.75,0,1)*np.clip((t[-1]-t)/2.0,0,1)
 pad=WORK/'body-bed.wav'
 with wave.open(str(pad),'wb') as w:
@@ -142,4 +175,4 @@ for i,(a,b) in enumerate(zip(cfg['releases'],cfg['releases'][1:]),1):
     assert pa['channels']==2 and abs(float(pa['duration'])-span)<.08,pa
     run(FF+['-xerror','-i',output,'-f','null','-'])
     parts.append(dict(number=i,first=a,end_exclusive=b,bytes=output.stat().st_size,sha256=sha(output)))
-(OUT/'master-verification.json').write_text(json.dumps(dict(master_sha256=sha(master),frames=n,ranges_only='conform',real_moving_footage_frames=cfg['nat_live_frames'],parts=parts),indent=2))
+(OUT/'master-verification.json').write_text(json.dumps(dict(master_sha256=sha(master),frames=n,ranges_only='conform',real_moving_footage_frames=cfg['nat_live_frames'],sound_cues=[dict(frame=fr,kind=kind) for fr,kind in cues],parts=parts),indent=2))
