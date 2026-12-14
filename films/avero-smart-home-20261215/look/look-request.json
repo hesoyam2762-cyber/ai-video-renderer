@@ -1,1 +1,5 @@
-{"purpose":"Three static art preflight plates; no opening-approval gate or video render"}
+{
+  "purpose": "Three static art preflight plates; no opening-approval gate or video render",
+  "revision": 2,
+  "changes": "crop unrelated visible brand, larger overlay labels, grouped survey scale, independent consent rail"
+}
