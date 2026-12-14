@@ -62,22 +62,23 @@ def align_to_phone(o, parent):
 if KEY=='live':
     photo(MEDIA/'laundry.jpg')
     scene_light()
-    # Pure illustrated phone rests on a dedicated satin worktop in perspective;
-    # shop footage is not presented as the scene where the app test happened.
-    block('Laundry bench', (4.22,-3.00,-.05),(8.2,3.54,.47),'plum',.08)
-    rig=bpy.data.objects.new('Handset XY pivot',None);SC.collection.objects.link(rig)
-    rig.location=(4.49,-.50,.24);rig.rotation_euler.z=-.141
+    # Editorial split, not an object pretending to be in the stock photo.
+    # A true right-hand cylindrical handset rests on a separate physical,
+    # frosted tabletop. Let the crisp separating blade run to the edge of frame.
+    block('Right reconstruction tabletop', (5.00,0,-.34),(7.83,10.05,.79),'lilac',.07)
+    block('Physical edge at split', (1.11,0,.053),(.10,10,.065),'cobalt',.02)
+    rig=bpy.data.objects.new('Handset lying on right inset surface',None);SC.collection.objects.link(rig)
+    rig.location=(4.79,-.67,.08);rig.rotation_euler.z=-.141
     for o in [
-        block('Black glass-edge housing',(0,0,.03),(4.65,5.64,.26),'plum',.16),
-        block('Matte pale handset backing',(0,.05,.22),(4.38,5.31,.10),'lilac',.125),
-        block('Field selection only',(0,-.08,.31),(4.05,1.34,.045),'cobalt',.085),
-        block('Top lens notch',(0,2.52,.31),(.77,.12,.02),'plum',.03),
-        label('DATE OF BIRTH',-1.89,-.26,.39,.45,'paper'),
+        block('Black glass-edge housing',(0,0,.05),(4.57,5.67,.30),'plum',.16),
+        block('Matte pale handset backing',(0,.05,.22),(4.30,5.38,.10),'paper',.125),
+        block('Field selection only',(0,-.08,.31),(4.00,1.31,.045),'cobalt',.085),
+        block('Top lens notch',(0,2.50,.31),(.78,.12,.02),'plum',.03),
+        label('DATE OF BIRTH',-1.80,-.23,.39,.45,'paper'),
     ]:align_to_phone(o,rig)
-    block('Disclosure base',(3.95,3.31,.28),(7.35,1.53,.1),'plum',.055)
-    label('APP RECONSTRUCTION',.57,3.38,.42,.49,'paper')
-    label('Which? / 2023 app test',.57,2.79,.42,.45,'lilac',True)
-    block('Real shot disclosure base',(-5.41,-3.80,.24),(4.03,.82,.055),'plum',.035)
+    label('APP RECONSTRUCTION',1.69,3.54,.40,.48,'plum')
+    label('Which? / 2023 app test',1.70,2.95,.40,.45,'plum',True)
+    block('Live wash disclosure',(-5.41,-3.80,.24),(4.03,.82,.055),'plum',.035)
     label('ILLUSTRATION',-7.12,-3.94,.39,.45,'paper')
 elif KEY=='survey':
     lamp('Large overhead window',(-5,5,8),1080,7,'cold')

@@ -1,0 +1,180 @@
+name: Smart home opening picture preflight
+on:
+  push:
+    branches: [film/avero-smart-home-20261215]
+    paths: [films/avero-smart-home-20261215/picture/preflight.json]
+permissions:
+  contents: read
+jobs:
+  verify-source-and-scene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FILM: films/avero-smart-home-20261215
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/avero-render
+          key: avero-blender-official-linux-x64-4.3.2-4da1c956
+      - name: Fetch and check Blender and fonts
+        run: |
+          bash "$FILM/look/install-blender.sh"
+          bash "$FILM/picture/font_setup.sh"
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get -qq install --no-install-recommends -y ffmpeg; fi
+      - name: Fetch sources once and create lossless range-local inputs
+        run: python "$FILM/picture/prepare_opening.py" source-stage
+      - name: Open each range in Blender without rendering
+        run: |
+          set -euo pipefail
+          for j in {0..19}; do
+            python "$FILM/picture/job_opening.py" "source-stage/bundles/$j" "$RUNNER_TEMP/unused" "$RUNNER_TEMP/avero-blender/blender" preflight
+          done
+          cd source-stage/bundles
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../bundle-checksums.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-0
+          path: source-stage/bundles/0/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-1
+          path: source-stage/bundles/1/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-2
+          path: source-stage/bundles/2/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-3
+          path: source-stage/bundles/3/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-4
+          path: source-stage/bundles/4/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-5
+          path: source-stage/bundles/5/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-6
+          path: source-stage/bundles/6/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-7
+          path: source-stage/bundles/7/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-8
+          path: source-stage/bundles/8/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-9
+          path: source-stage/bundles/9/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-10
+          path: source-stage/bundles/10/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-11
+          path: source-stage/bundles/11/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-12
+          path: source-stage/bundles/12/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-13
+          path: source-stage/bundles/13/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-14
+          path: source-stage/bundles/14/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-15
+          path: source-stage/bundles/15/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-16
+          path: source-stage/bundles/16/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-17
+          path: source-stage/bundles/17/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-18
+          path: source-stage/bundles/18/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-inputs-19
+          path: source-stage/bundles/19/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-opening-checksums
+          path: source-stage/bundle-checksums.txt
+          if-no-files-found: error
+          retention-days: 7
