@@ -30,7 +30,7 @@ jobs:
           c51119b25f4a296da2b66edf3201b9aa1735091ed7efc1fca0313346f3851a4d  study-input/IBM.ttf
           b47ebd72b5ce53b60f909033ff84d6fc12358cc147e2981f8c321ad3f36246b6  study-input/IBM-Regular.ttf
           CHECKSUM
-          ffmpeg -v error -y -ss 8.6 -i study-input/laundry.webm -frames:v 1 study-input/laundry.jpg
+          ffmpeg -v error -y -ss 8.6 -i study-input/laundry.webm -vf 'crop=1600:900:160:180,scale=1920:1080' -frames:v 1 study-input/laundry.jpg
           bash "$STUDY/install-blender.sh"
       - name: Verify the three static compositions with the exact font
         run: |
