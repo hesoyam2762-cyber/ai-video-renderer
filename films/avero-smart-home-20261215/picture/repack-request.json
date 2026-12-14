@@ -1,1 +1,1 @@
-{"render_run":49408640233,"scope":"Read only hashed silent opener-frames checkpoints. Do not copy any audio-bearing artifact or download any voice into GitHub."}
+{"render_run":49408640233,"scope":"Read only hashed silent opener-frames checkpoints. Do not copy any audio-bearing artifact or download any voice into GitHub.","revision":2,"reason":"Isolate range iterator file descriptor from FFmpeg stdin, verified first range restored correctly"}
