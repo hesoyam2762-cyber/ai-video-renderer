@@ -1,5 +1,6 @@
 {
   "inputArtifact": 16813164887,
   "run": 49401069519,
-  "scope": "numeric alignment and diagnosis, reuse unchanged voice"
+  "scope": "numeric alignment and diagnosis, reuse unchanged voice",
+  "retry": "runner ffmpeg dependency now installed; original WAV unchanged"
 }
