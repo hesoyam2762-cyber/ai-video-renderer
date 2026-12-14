@@ -246,6 +246,224 @@ elif key=='final-small-trades':
     title_panel('ONE SETUP SCREEN AT A TIME',(-6.97,3.11),.64,'ink','ONE SETUP SCREEN AT A TIME')
     title_panel('A LITTLE PRIVACY',(-6.09,-3.10),.55,'ink','A LITTLE PRIVACY')
     title_panel('FOR CONVENIENCE',(1.42,-3.10),.53,'ink','FOR CONVENIENCE')
+elif key=='missing-private-image':
+    room('aub','ice')
+    # No figures, no private image; deliberate evidence withholding, not mock leaked footage.
+    plate('Empty illustrative thumbnail frame',0,.32,10.8,5.87,'ink',.07)
+    for x,y in [(-4.83,2.77),(4.15,2.77),(-4.83,-2.16),(4.15,-2.16)]:
+        line('File corner opening',[(x,y,.54),(x+.46,y,.54),(x+.46,y-.42,.54)],'ice',.023)
+    title_panel('PRIVATE PHOTOS',(-4.09,.75),.99,'white','PRIVATE PHOTOS NOT SHOWN')
+    title_panel('NOT SHOWN',(-3.52,-.65),1.01,'ice','PRIVATE PHOTOS NOT SHOWN')
+elif key=='data-physical-drum':
+    room('paper')
+    plate('Synthetic sample inlet',-3.93,.77,5.04,3.54,'lilac',-.01)
+    plate('Model training example housing',3.13,.77,5.31,4.42,'teal',.01)
+    for i in range(7):
+        a=slab('One illustrated data swatch',(-5.65+i*.62,.58,.47),(0.52,1.14,.20),'cobalt' if i%2 else 'mint',.052)
+        f=cue['TRAINING DATA']+i*4
+        a.keyframe_insert('location',frame=f+1)
+        a.location.x+=6.12; a.location.z=.83;a.keyframe_insert('location',frame=f+27)
+    title_panel('TRAINING DATA',(-6.97,3.16),.69,'ink','TRAINING DATA')
+    title_panel('HUMAN CONTEXT',(-6.87,-2.99),.63,'ink','HUMAN CONTEXT')
+    foot('Conceptual illustration / no private media')
+elif key=='looked-at-copy':
+    room('aub','ice')
+    plate('Authorized working surface',-3.03,.22,6.51,4.21,'pine',.03)
+    plate('A visibly separate location',4.38,.22,4.94,4.21,'ink',.08)
+    copy=plate('Synthetic image placeholder',-3.0,.62,3.31,2.03,'lilac',.50)
+    f=cue['A PHOTO NOT MEANT FOR THEM']
+    copy.keyframe_insert('location',frame=f+1);copy.location.x=4.48;copy.keyframe_insert('location',frame=f+19)
+    title_panel('SUPPLY CHAIN',(-6.90,3.02),.72,'white','SUPPLY CHAIN')
+    title_panel('COPY OUTSIDE INTENDED USE',(-6.87,-3.39),.52,'ice','A PHOTO NOT MEANT FOR THEM')
+elif key=='house-to-server-view':
+    room('paper','teal')
+    for i,(tag,col) in enumerate([('MAKER','cobalt'),('SERVER','teal'),('OUTSIDE CHAIN','pink')]):
+        x=-4.53+i*4.54
+        o=slab('A different part of the depicted relationship',(x,.21,-.19),(4.03,4.01,.57),col,.13)
+        enter(o,tag,delta=(0,.34,0),length=12)
+        title_panel(tag,(x-1.74,.07),.51,'white',tag)
+    title_panel('NOT JUST THE DEVICE',(-6.95,3.21),.68,'ink','MAKER')
+    foot('Conceptual supplier roles / no company infrastructure pictured')
+elif key=='small-use-cloud':
+    room('pine','mint')
+    plate('Measured use claim separate from argument',-3.58,.53,6.38,4.02,'ink',.10)
+    plate('Separate cloud role',3.57,.54,6.12,3.38,'teal',.06)
+    tag='FEWER THAN 0.03% USED IT, AMAZON SAID'
+    title_panel('<0.03%',(-6.57,.44),1.19,'mint',tag)
+    title_panel('USAGE / AMAZON SAID',(-6.56,-.88),.51,'white',tag)
+    title_panel('CLOUD PROCESSING',(.88,.31),.63,'white','CLOUD PROCESSING')
+    title_panel('FORMER ECHO SETTING',(-7.02,3.15),.62,'white',tag)
+    foot('Company explanation / March 2025','white')
+elif key=='cloud-choice-two-views':
+    room('paper','lilac')
+    plate('Cloud advantages are real but separate',-3.41,.63,6.51,4.06,'teal',.02)
+    plate('Remaining choice goes on own surface',3.61,.14,6.16,4.77,'cobalt',-.13)
+    for n,(tag,x,y) in enumerate([('MORE CAPABILITY',-6.49,1.27),('MORE CLOUD',-6.41,-.16),('FEWER CHOICES',.86,.02)]):
+        title_panel(tag,(x,y),.66,'white',tag)
+    sign('TWO THINGS CAN BE TRUE',(-6.85,3.15,.66),.68,'ink')
+    foot('Interpretation / not a measured pairing')
+elif key=='data-geography-uk-china':
+    from mathutils.geometry import tessellate_polygon
+    room('paper','lilac')
+    data=json.loads((root/'uk-china-110m.json').read_text())
+    for name in ('GBR','CHN'):
+        polys=data['regions'][name]
+        xx=[p[0] for ring in polys for p in ring];yy=[p[1] for ring in polys for p in ring]
+        midx=(max(xx)+min(xx))/2;midy=(max(yy)+min(yy))/2
+        scale= .46 if name=='GBR' else .155
+        xc=-3.9 if name=='GBR' else 3.8
+        color='teal' if name=='GBR' else 'cobalt'
+        for i,ring in enumerate(polys):
+            v=[Vector(((x-midx)*scale+xc,(y-midy)*scale+.46,0)) for x,y in ring]
+            ix={tuple(p):i for i,p in enumerate(v)}
+            faces=[tuple(j if isinstance(j,int) else ix[tuple(j)] for j in face) for face in tessellate_polygon([v])]
+            m=bpy.data.meshes.new(name+' official boundary');m.from_pydata(v,[],faces);m.update()
+            o=bpy.data.objects.new(name+str(i),m);s.collection.objects.link(o);o.data.materials.append(mat(color))
+            so=o.modifiers.new('Thin map relief','SOLIDIFY');so.thickness=.045
+        sign('UK TEST' if name=='GBR' else 'CHINA',(-5.3 if name=='GBR' else 2.19,2.95,.59),.64,'ink')
+    title_panel('TWO TESTED BRANDS',(-6.88,-1.89),.61,'ink','TWO TESTED BRANDS')
+    title_panel('SERVERS IN CHINA',(1.06,-2.17),.61,'ink','SERVERS IN CHINA')
+    title_panel('DISCLOSED IN PRIVACY NOTICES',(-6.87,-3.04),.53,'ink','DISCLOSED IN PRIVACY NOTICES')
+    foot('Which? / 2024 test. Country boundaries: Natural Earth.')
+elif key=='tracker-sample-bounds':
+    room('ink','ice')
+    band=plate('Tested set scope',-.06,1.18,13.83,1.91,'cobalt',.04)
+    title_panel('GOOGLE',(-6.69,.99),.91,'white','GOOGLE / ALL ASSESSED BRANDS')
+    title_panel('ALL ASSESSED BRANDS',(-.81,.94),.56,'white','GOOGLE / ALL ASSESSED BRANDS')
+    foot('Cameras and doorbells in the Which? sample','white')
+    title_panel('SOME DEVICES',(-6.66,-1.52),.68,'ice','SOME DEVICES')
+    title_panel('META',(.22,-1.50),.66,'white','META')
+    title_panel('TIKTOK',(3.67,-1.51),.66,'white','TIKTOK')
+    slab('Subset divider',(-.05,-.65,.24),(13.10,.046,.09),'ice',.018)
+elif key=='purpose-vs-data':
+    room('paper','lilac')
+    plate('Appliance task, nearest scope',-3.73,.54,5.89,4.38,'cobalt',-.03)
+    plate('Remote request',3.55,.23,5.98,3.22,'lilac',.03)
+    sign('WHAT IT DOES',(-5.85,.29,.57),.67,'white')
+    sign('WHAT IT ASKS',(.91,.21,.56),.66,'ink')
+    edge=slab('Deliberate gap becomes visible',(-.02,.37,.09),(.33,4.78,.41),'teal',.06)
+    enter(edge,'DOES THE REQUEST MATCH THE JOB?',delta=(0,.76,0))
+    title_panel('DOES THE REQUEST MATCH THE JOB?',(-6.89,-3.42),.63,'ink','DOES THE REQUEST MATCH THE JOB?')
+elif key=='life-type-behind-wall':
+    room('pine','mint')
+    plate('Room wall opens from shadow',0,.22,13.89,6.66,'teal',-.22)
+    title_panel('PATTERN OF LIFE',(-6.66,-.42),1.27,'white','PATTERN OF LIFE')
+    wall=slab('Foreground jamb occludes the words',(-6.83,.21,1.30),(2.62,8.35,.41),'ink',.07)
+    q=cue['PATTERN OF LIFE']
+    wall.keyframe_insert('location',frame=q+1);wall.location.x=-8.55;wall.keyframe_insert('location',frame=q+26)
+elif key=='marks-to-paper-diary':
+    room('paper','lilac')
+    base=plate('Blank non-private flat diary page',-.14,.30,10.22,5.52,'lilac',-.03)
+    stripe=slab('Overlapping real-shaped folded page corner',(3.08,.97,.45),(2.7,3.2,.10),'white',.046)
+    stripe.rotation_euler.z=-.13
+    for i in range(7):
+        ln=line('Only fictional ruled abstract marks',[(-4.75,1.80-.52*i,.39),(2.61,1.80-.52*i,.39)],'cobalt',.024)
+        enter(ln,frame=cue['SMALL CLUES']+3*i,delta=(-.43,0,0),length=7)
+    title_panel('SMALL CLUES',(-6.96,3.18),.58,'ink','SMALL CLUES')
+    title_panel('A DIARY',(-6.96,-3.42),.72,'ink','A DIARY')
+elif key=='retained-vs-uncollected':
+    room('aub','ice')
+    plate('Stored folder left survives',-3.61,.13,6.36,4.53,'cobalt',.04)
+    plate('Empty storage turned into comparison',3.62,.13,6.28,4.53,'ink',.04)
+    title_panel('RETAINED DATA',(-6.44,2.06),.62,'ice','RETAINED DATA')
+    title_panel('NEVER COLLECTED',(.95,2.06),.58,'ice','NEVER COLLECTED')
+    fx=slab('Anonymous stored copy detaches left',(-3.6,.02,.46),(4.43,1.41,.20),'lilac',.079)
+    t=cue['COULD BE EXPOSED']
+    fx.keyframe_insert('location',frame=t+1);fx.location.y=-1.87;fx.keyframe_insert('location',frame=t+21)
+    title_panel('COULD BE EXPOSED',(-6.40,-3.12),.55,'white','COULD BE EXPOSED')
+    title_panel('NOT THERE TO LEAK',(.95,-3.12),.55,'white','NEVER COLLECTED')
+elif key=='five-checks-physical-map':
+    room('paper','mint')
+    for i,tag in enumerate(('TV','ACCOUNTS','CAMERAS','SECURITY','SHOPPING')):
+        x=-5.79+i*2.88
+        card=slab('Separate check visible from different angles',(x,.17,-.14),(2.61,3.40,.38),'cobalt' if i%2 else 'teal',.09)
+        card.rotation_euler.z=(-.035+i*.016)
+        reveal=cue['FIVE CHECKS / ABOUT TEN MINUTES']+4*i
+        enter(card,frame=reveal,delta=(0,-.58,0),length=10)
+        num=sign(str(i+1),(x-.64,.52,.79),.91,'white')
+        txt=sign(tag,(x-1.05,-.62,.77),.43,'white')
+        enter(num,frame=reveal); enter(txt,frame=reveal)
+    sign('FIVE CHECKS',(-6.95,3.08,.63),.88,'ink')
+    foot('About ten minutes to start')
+elif key=='fix-optional-skip':
+    room('aub','ice')
+    plate('Permission sample panel without brand',.12,.36,12.41,4.45,'ink',.05)
+    title_panel('DOES THE DEVICE NEED IT?',(-6.74,2.97),.69,'white','DOES THE DEVICE NEED IT?')
+    title_panel('OPTIONAL',(-5.65,.83),.73,'ice','OPTIONAL')
+    wedge=slab('Optional row slides off along groove',(.38,-.22,.27),(10.17,1.19,.25),'lilac',.09)
+    t=cue['SKIP IF OPTIONAL'];wedge.keyframe_insert('location',frame=t+1)
+    wedge.location.x=2.04;wedge.location.z=-.81;wedge.keyframe_insert('location',frame=t+17)
+    title_panel('SKIP IF OPTIONAL',(-5.55,-2.52),.60,'white','SKIP IF OPTIONAL')
+elif key=='fix-camera-optional-controls':
+    room('paper','mint')
+    names=['OPTIONAL CLOUD FEATURES','FACE RECOGNITION','UNUSED AI FEATURES']
+    for i,k in enumerate(names):
+        y=2.23-i*1.72
+        plate('Separate configurable facility',-.12,y,13.13,1.11,'teal' if i!=1 else 'cobalt',.02)
+        title_panel(k,(-6.24,y-.16),.57,'white',k)
+        c=cylinder('One illustrated optional state',(5.73,y),.31,.24,'lime',.48)
+        f=cue[k];c.keyframe_insert('location',frame=f+1);c.location.x=4.64;c.keyframe_insert('location',frame=f+13)
+    foot('Reconstruction / optional controls vary by camera')
+elif key=='fix-camera-retention-clock':
+    room('pine','mint')
+    for i in range(9):
+        x=-4.83+.93*i
+        bar=slab('One generic interval mark',(x,.94,-.03),(.51,2.18,.39),'lilac' if i<4 else 'teal',.05)
+        if i>=4:
+            t=cue['SHORTER RETENTION, IF AVAILABLE']+(i-4)*5
+            bar.keyframe_insert('scale',frame=t+1);bar.scale.y=.21;bar.keyframe_insert('scale',frame=t+15)
+    title_panel('SHORTER RETENTION',(-6.88,-1.52),.88,'white','SHORTER RETENTION, IF AVAILABLE')
+    sign('IF THE SETTING IS AVAILABLE',(-6.82,-2.82,.81),.57,'mint')
+    foot('No universal retention time / no real camera interface','white')
+elif key=='fix-distinct-key-factors':
+    room('paper','lilac')
+    for x,col,tag in [(-3.52,'cobalt','UNIQUE PASSWORDS'),(3.83,'teal','TWO-FACTOR AUTHENTICATION')]:
+        pl=plate('Independent account protection',x,.41,6.20,3.98,col,.07)
+        enter(pl,tag,delta=(0,.70,0),length=10)
+    title_panel('UNIQUE PASSWORDS',(-6.39,.16),.64,'white','UNIQUE PASSWORDS')
+    title_panel('TWO-FACTOR',(.89,.82),.59,'white','TWO-FACTOR AUTHENTICATION')
+    title_panel('AUTHENTICATION',(.86,-.04),.59,'white','TWO-FACTOR AUTHENTICATION')
+    foot('Defensive examples / no real account details')
+elif key=='fix-password-reuse':
+    room('aub','ice')
+    plate('Example password-reuse path',0,.09,13.26,3.11,'ink',.03)
+    for i in range(3):
+        x=-4.76+i*4.57
+        d=slab('Reused placeholder abstract key shaft',(x,.66,.30),(2.51,.34,.19),'amber',.055)
+        tooth=slab('Same key shape',(x+.62,.36,.33),(.62,.44,.17),'amber',.051)
+        for o in (d,tooth):enter(o,frame=cue['PASSWORD REUSE']+7*i,delta=(.73,0,0),length=9)
+    title_panel('PASSWORD REUSE',(-6.90,-2.88),.84,'ice','PASSWORD REUSE')
+    foot('Conceptual analogy / no real passwords or attack steps','white')
+elif key=='fix-mailing-address-gag':
+    room('paper','lilac')
+    plate('Toaster enamel outer shell',-.10,.40,9.42,4.43,'teal',.01)
+    plate('Dark two-slot top silhouette',-.10,2.05,8.36,.63,'ink',.30)
+    pointer=slab('Fictional mailing label',(.03,.16,.53),(5.83,1.38,.04),'white',.06)
+    enter(pointer,'A MAILING ADDRESS',delta=(-3.15,.39,0),length=13)
+    title_panel('A MAILING ADDRESS',(-2.51,.01),.61,'ink','A MAILING ADDRESS')
+    sign('THE TOASTER JOKE',(-6.93,3.18,.65),.65,'ink')
+elif key=='final-choice-not-default':
+    room('pine','mint')
+    plate('One accessible privacy control',.01,.60,8.88,2.44,'mint',.01)
+    o=cylinder('Choice control',(1.77,.60),.90,.45,'teal',.46)
+    q=cue['A CHOICE'];o.keyframe_insert('location',frame=q+1)
+    o.location.x=-1.79;o.keyframe_insert('location',frame=q+14)
+    title_panel('A CHOICE',(-6.77,3.04),.84,'white','A CHOICE')
+    title_panel('NOT A DEFAULT',(-6.75,-2.96),.80,'mint','NOT A DEFAULT')
+elif key=='invite-check-tv':
+    room('paper','ice')
+    plate('One actionable choice surface',.04,.01,12.73,4.16,'cobalt',.02)
+    title_panel('CHECK MY TV',(-5.85,1.03),1.13,'white','CHECK MY TV SETTINGS')
+    title_panel('SETTINGS',(-5.80,-.71),1.13,'ice','CHECK MY TV SETTINGS')
+    foot('Your next step / privacy or advertising menu')
+elif key=='outro-tactile-setup':
+    room('ink','lilac')
+    plate('Plain conceptual phone shell',-2.42,.09,6.33,6.32,'teal',-.05)
+    btn=slab('Illustrated acceptance button',(-2.48,-.64,.34),(4.98,1.31,.21),'lilac',.075)
+    t=cue['ACCEPT'];btn.keyframe_insert('location',frame=t+1);btn.location.z=.14;btn.keyframe_insert('location',frame=t+10)
+    title_panel('ACCEPT',(-4.38,-.85),.86,'ink','ACCEPT')
+    title_panel('SUBSCRIBE',(2.28,.52),.79,'white','SUBSCRIBE')
+    foot('Reconstruction / no actual setup screen','white')
 else: raise SystemExit('Not a motion scene')
 s.frame_set(scene['stop'])
 bpy.context.view_layer.update()
