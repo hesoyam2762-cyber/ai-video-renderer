@@ -1,0 +1,27 @@
+name: Smart home clean retained Algenib voice
+on:
+  push:
+    branches: [film/avero-smart-home-20261215]
+    paths: [films/avero-smart-home-20261215/narration/clean-request.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  clean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49402381296
+          name: avero-smart-home-alignment-review
+          path: input
+      - run: python films/avero-smart-home-20261215/narration/clean_retained.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-clean-timed-narration
+          path: clean/
+          retention-days: 10
+          if-no-files-found: error
