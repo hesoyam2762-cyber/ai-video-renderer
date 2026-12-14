@@ -1,0 +1,61 @@
+name: AVERO recover locked voice and align
+
+on:
+  push:
+    branches: [film/avero-ai-defense-20261214]
+    paths: [films/avero-ai-defense-20261214/narration/alignment-recovery.json]
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-timed-narration-avero-ai-defense-20261214
+  cancel-in-progress: false
+
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      FILM: avero-ai-defense-20261214
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate input path
+        run: |
+          set -euo pipefail
+          [[ "$FILM" =~ ^[a-z0-9][a-z0-9-]{0,80}$ ]]
+          test -s "films/$FILM/narration/sections.json"
+      - name: Install alignment dependencies
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Check WAV decoding before requesting Google narration
+        run: python scripts/align_avero_narration.py --preflight
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          name: avero-ai-defense-20261214-narration-checkpoint
+          run-id: 49232174627
+          path: build
+      - name: Check recovered narration
+        run: echo 'd4f5d779cea0d680a63aff7581c7dab6529e9dade7d8e0007690ec66a5b0cff9  build/voice.wav' | sha256sum -c
+      - name: Align the actual spoken words to the locked script
+        run: python scripts/align_avero_narration.py --spoken-numbers build/voice.wav "films/$FILM/narration/sections.json" build/words.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: avero-ai-defense-20261214-avero-timed-narration
+          path: |
+            build/voice.wav
+            build/narration.json
+            build/words.json
+            build/recognized-words.json
+          if-no-files-found: error
+          retention-days: 7
