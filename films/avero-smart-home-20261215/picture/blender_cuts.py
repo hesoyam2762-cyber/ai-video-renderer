@@ -3,7 +3,7 @@ import bpy, json, os, sys
 from pathlib import Path
 args=sys.argv[sys.argv.index('--')+1:]
 root=Path(__file__).parent
-manifest=json.loads((root/'opening.json').read_text())
+manifest=json.loads(Path(os.environ.get('AVERO_OPEN_PATCH_MANIFEST',root/'opening.json')).read_text())
 scene=next(p for p in manifest['scenes'] if p['id']==args[0])
 assert scene['kind'] in {'still','live'}
 media=Path(args[1]).resolve()

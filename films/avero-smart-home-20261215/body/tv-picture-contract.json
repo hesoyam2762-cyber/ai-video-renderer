@@ -1,0 +1,678 @@
+{
+  "status": "TV workprint candidate, picture only. Source crop/evidence at 400px independent review still required before launch. This is not a master.",
+  "frame_rate": 30,
+  "in": 3219,
+  "out": 5949,
+  "voice_sha256": "37d54d5466303b64ba92d2b749547bb5ea5cd7378fa8d9aaa0ff709f5f77aa54",
+  "word_data_sha256": "45531f9c47c7e65466725a5edb186eed805e2721033e180d24519a66b85b8ab9",
+  "scenes": [
+    {
+      "id": "tv-01",
+      "start": 3219,
+      "stop": 3346,
+      "kind": "graphics",
+      "asset": "survey-takeaway",
+      "subject": "survey tail",
+      "cues": [
+        {
+          "index": 290,
+          "word": "ninety",
+          "at": 3224,
+          "label": "97%",
+          "text": "97%",
+          "position": "lowerleft"
+        },
+        {
+          "index": 293,
+          "word": "fourteen",
+          "at": 3243,
+          "label": "14%",
+          "text": "14%",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Both survey results remain visible, then a short history of the first rail recedes to make the lower rail the immediate comparison.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-02",
+      "start": 3346,
+      "stop": 3478,
+      "kind": "graphics",
+      "asset": "one-in-seven",
+      "subject": "same ratio separate cue",
+      "cues": [
+        {
+          "index": 304,
+          "word": "one",
+          "at": 3372,
+          "label": "ABOUT 1 IN 7",
+          "text": "ABOUT 1 IN 7",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Seven equally spaced measuring teeth with one bright; a separately labeled approximation of 14%, not an exact redefinition of it.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-03",
+      "start": 3478,
+      "stop": 3556,
+      "kind": "live",
+      "asset": "dog-threshold",
+      "subject": "domestic dog",
+      "cues": [],
+      "action": "Verified household dog entering or looking around a threshold; visual context for a joke, not affected household.",
+      "cost_per_frame": 0.52,
+      "source_key": "dog-threshold",
+      "source_start": 0.65,
+      "mode": "portrait",
+      "attribution": "DOG / ILLUSTRATION"
+    },
+    {
+      "id": "tv-04",
+      "start": 3556,
+      "stop": 3596,
+      "kind": "still",
+      "asset": "real-retriever",
+      "subject": "golden retriever",
+      "cues": [
+        {
+          "index": 327,
+          "word": "golden",
+          "at": 3556,
+          "label": "GOLDEN RETRIEVER",
+          "text": "GOLDEN RETRIEVER",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Exact breed full silhouette as second reaction; brief insert opens on the word.",
+      "cost_per_frame": 0.7,
+      "source_key": "real-retriever",
+      "source_start": 0,
+      "mode": "photo",
+      "attribution": "Johannnes89 / CC BY-SA 4.0"
+    },
+    {
+      "id": "tv-05",
+      "start": 3596,
+      "stop": 3656,
+      "kind": "still",
+      "asset": "raccoon-portrait",
+      "subject": "raccoon joke",
+      "cues": [
+        {
+          "index": 331,
+          "word": "raccoon",
+          "at": 3596,
+          "label": "ILLUSTRATION",
+          "text": "ILLUSTRATION",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Actual raccoon head on deliberately drawn coat silhouette with cutout collar; the joke is not passed off as a real animal wearing a coat.",
+      "cost_per_frame": 1.4,
+      "source_key": "raccoon-portrait",
+      "source_start": 0,
+      "mode": "illustrated",
+      "attribution": "Clément Bardot / CC BY-SA 4.0"
+    },
+    {
+      "id": "tv-06",
+      "start": 3656,
+      "stop": 3711,
+      "kind": "live",
+      "asset": "toaster-inside",
+      "subject": "toaster interior",
+      "cues": [],
+      "action": "Hot bread drops into a real toaster mechanism; source separate from conclusion.",
+      "cost_per_frame": 0.52,
+      "source_key": "toaster-inside",
+      "source_start": 1.14,
+      "mode": "wide",
+      "attribution": ""
+    },
+    {
+      "id": "tv-07",
+      "start": 3711,
+      "stop": 3741,
+      "kind": "still",
+      "asset": "air-fryer-commons",
+      "subject": "air fryer not deep fryer",
+      "cues": [],
+      "action": "Exact air fryer example, do not use the probe’s deep fryer.",
+      "cost_per_frame": 0.7,
+      "source_key": "air-fryer-commons",
+      "source_start": 0,
+      "mode": "photo",
+      "attribution": "AirFryerFanatic / CC BY-SA 4.0"
+    },
+    {
+      "id": "tv-08",
+      "start": 3741,
+      "stop": 3814,
+      "kind": "live",
+      "asset": "real-vacuum-wide",
+      "subject": "floor-level actual cleaner",
+      "cues": [],
+      "action": "Wheel clears a domestic floor reflecting a window, subject remains visible through handover to information.",
+      "cost_per_frame": 0.52,
+      "source_key": "real-vacuum-wide",
+      "source_start": 1.3,
+      "mode": "wide",
+      "attribution": "ROBOT VACUUM / ILLUSTRATION"
+    },
+    {
+      "id": "tv-09",
+      "start": 3814,
+      "stop": 3883,
+      "kind": "graphics",
+      "asset": "price-receipt",
+      "subject": "separate gross revenue cue",
+      "cues": [
+        {
+          "index": 354,
+          "word": "money",
+          "at": 3844,
+          "label": "AFTER THE SALE",
+          "text": "AFTER THE SALE",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Receipt length changes only at money line; not an invented model cost or profit percentage.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-10",
+      "start": 3883,
+      "stop": 4060,
+      "kind": "live",
+      "asset": "remote-room",
+      "subject": "viewer and television",
+      "cues": [],
+      "action": "Actual person using an ordinary television. Defocus or mask any protected program or identifiable account information.",
+      "cost_per_frame": 0.52,
+      "source_key": "remote-room",
+      "source_start": 0.89,
+      "mode": "wide",
+      "attribution": ""
+    },
+    {
+      "id": "tv-11",
+      "start": 4060,
+      "stop": 4246,
+      "kind": "graphics",
+      "asset": "data-routes",
+      "subject": "television behind diffuser",
+      "cues": [
+        {
+          "index": 378,
+          "word": "learn",
+          "at": 4095,
+          "label": "VIEWING HISTORY",
+          "text": "VIEWING HISTORY",
+          "position": "lowerleft"
+        },
+        {
+          "index": 388,
+          "word": "ads",
+          "at": 4180,
+          "label": "AD TARGETING",
+          "text": "AD TARGETING",
+          "position": "lowerleft"
+        },
+        {
+          "index": 393,
+          "word": "partners",
+          "at": 4217,
+          "label": "PARTNERS",
+          "text": "PARTNERS",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Hardware is physically separate from information. One etched visible path splits only when the two possible uses are spoken.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-12",
+      "start": 4246,
+      "stop": 4369,
+      "kind": "still",
+      "asset": "direct-tv-example",
+      "subject": "TV and price",
+      "cues": [],
+      "action": "Real smart-TV product image plus designed empty price tag; no real figure because the script does not name one.",
+      "cost_per_frame": 0.7,
+      "source_key": "direct-tv-example",
+      "source_start": 0,
+      "mode": "photo",
+      "attribution": "Aldestyo / CC0"
+    },
+    {
+      "id": "tv-13",
+      "start": 4369,
+      "stop": 4489,
+      "kind": "live",
+      "asset": "screen-remote",
+      "subject": "television reveal",
+      "cues": [
+        {
+          "index": 415,
+          "word": "the",
+          "at": 4449,
+          "label": "THE TELEVISION",
+          "text": "THE TELEVISION",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Center-screen TV view; use own placeholder if its content is protected. Visible silhouette differs from prior viewer close-up.",
+      "cost_per_frame": 0.52,
+      "source_key": "screen-remote-hand",
+      "source_start": 1.1,
+      "mode": "wide",
+      "attribution": "TELEVISION / ILLUSTRATION"
+    },
+    {
+      "id": "tv-14",
+      "start": 4489,
+      "stop": 4601,
+      "kind": "still",
+      "asset": "ftc-vizio-complaint",
+      "subject": "named source exhibit",
+      "cues": [
+        {
+          "index": 418,
+          "word": "twenty",
+          "at": 4496,
+          "label": "2017",
+          "text": "2017",
+          "position": "lowerleft"
+        },
+        {
+          "index": 421,
+          "word": "federal",
+          "at": 4522,
+          "label": "FTC + NEW JERSEY",
+          "text": "FTC + NEW JERSEY",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "One public document insert; cite cover and switch to product at Vizio, not another successive document.",
+      "cost_per_frame": 0.7,
+      "source_key": null,
+      "plate": "vizio-case-summary",
+      "attribution": "",
+      "mode": "official-summary"
+    },
+    {
+      "id": "tv-15",
+      "start": 4601,
+      "stop": 4708,
+      "kind": "still",
+      "asset": "vizio-remote",
+      "subject": "brand subject",
+      "cues": [
+        {
+          "index": 432,
+          "word": "vizio",
+          "at": 4601,
+          "label": "VIZIO PRODUCT EXAMPLE",
+          "text": "VIZIO PRODUCT EXAMPLE",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Actual brand remote; do not identify it as an affected unit.",
+      "cost_per_frame": 0.7,
+      "source_key": "vizio-remote",
+      "source_start": 0,
+      "mode": "photo",
+      "attribution": "TaurusEmerald / CC BY-SA 4.0"
+    },
+    {
+      "id": "tv-16",
+      "start": 4708,
+      "stop": 4983,
+      "kind": "graphics",
+      "asset": "screen-sampling",
+      "subject": "screen samples",
+      "cues": [
+        {
+          "index": 452,
+          "word": "second",
+          "at": 4812,
+          "label": "SECOND-BY-SECOND",
+          "text": "SECOND-BY-SECOND",
+          "position": "lowerleft"
+        },
+        {
+          "index": 463,
+          "word": "eleven",
+          "at": 4928,
+          "label": "11 MILLION TVS",
+          "text": "11 MILLION TVS",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Three visible successive samples extracted from an illustrative display, then FTC allegation scope appears in a separate dial. Not a real product UI.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-17",
+      "start": 4983,
+      "stop": 5223,
+      "kind": "graphics",
+      "asset": "ip-zip-association",
+      "subject": "set data linkage",
+      "cues": [
+        {
+          "index": 470,
+          "word": "complaint",
+          "at": 5010,
+          "label": "FTC COMPLAINT",
+          "text": "FTC COMPLAINT",
+          "position": "lowerleft"
+        },
+        {
+          "index": 479,
+          "word": "ip",
+          "at": 5104,
+          "label": "IP ADDRESS",
+          "text": "IP ADDRESS",
+          "position": "lowerleft"
+        },
+        {
+          "index": 482,
+          "word": "zip",
+          "at": 5134,
+          "label": "ZIP CODE",
+          "text": "ZIP CODE",
+          "position": "lowerleft"
+        },
+        {
+          "index": 485,
+          "word": "shared",
+          "at": 5164,
+          "label": "SHARED WITH COMPANIES",
+          "text": "SHARED WITH COMPANIES",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Visible neutral pseudonymous tokens pair; no real household identifiers or implication data was always paired with names.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-18",
+      "start": 5223,
+      "stop": 5361,
+      "kind": "graphics",
+      "asset": "settlement-vizio",
+      "subject": "settlement conditions",
+      "cues": [
+        {
+          "index": 492,
+          "word": "two",
+          "at": 5234,
+          "label": "$2.2 MILLION",
+          "text": "$2.2 MILLION",
+          "position": "lowerleft"
+        },
+        {
+          "index": 501,
+          "word": "clearer",
+          "at": 5317,
+          "label": "CLEARER CONSENT",
+          "text": "CLEARER CONSENT",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Bright settlement amount separated from earlier allegation, then consent condition physically locks into place; do not show as admission.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-19",
+      "start": 5361,
+      "stop": 5554,
+      "kind": "still",
+      "asset": "vizio-product-second-angle",
+      "subject": "company response",
+      "cues": [
+        {
+          "index": 506,
+          "word": "admit",
+          "at": 5382,
+          "label": "NO ADMISSION OF WRONGDOING",
+          "text": "NO ADMISSION OF WRONGDOING",
+          "position": "lowerleft"
+        },
+        {
+          "index": 518,
+          "word": "names",
+          "at": 5488,
+          "label": "NO NAMES OR CONTACT INFO, VIZIO SAID",
+          "text": "NO NAMES OR CONTACT INFO, VIZIO SAID",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Use a distinct product image and attribute both claims in title. This is not a second legal insert.",
+      "cost_per_frame": 0.7,
+      "source_key": null,
+      "plate": "vizio-company-position",
+      "attribution": "",
+      "mode": "official-summary"
+    },
+    {
+      "id": "tv-20",
+      "start": 5554,
+      "stop": 5769,
+      "kind": "graphics",
+      "asset": "acr-name",
+      "subject": "why ACR",
+      "cues": [
+        {
+          "index": 530,
+          "word": "automatic",
+          "at": 5625,
+          "label": "AUTOMATIC CONTENT RECOGNITION",
+          "text": "AUTOMATIC CONTENT RECOGNITION",
+          "position": "lowerleft"
+        },
+        {
+          "index": 539,
+          "word": "a",
+          "at": 5732,
+          "label": "ACR",
+          "text": "ACR",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Camera passes through side relief of a generic screen to isolate content matching instead of a static title.",
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "tv-21",
+      "start": 5769,
+      "stop": 5949,
+      "kind": "graphics",
+      "asset": "acr-inputs",
+      "subject": "identify screen sample",
+      "cues": [
+        {
+          "index": 544,
+          "word": "recognize",
+          "at": 5779,
+          "label": "MATCH AT THE TV",
+          "text": "MATCH AT THE TV",
+          "position": "lowerleft"
+        },
+        {
+          "index": 555,
+          "word": "cable",
+          "at": 5865,
+          "label": "CABLE BOX",
+          "text": "CABLE BOX",
+          "position": "lowerleft"
+        },
+        {
+          "index": 557,
+          "word": "game",
+          "at": 5885,
+          "label": "GAME CONSOLE",
+          "text": "GAME CONSOLE",
+          "position": "lowerleft"
+        },
+        {
+          "index": 560,
+          "word": "streaming",
+          "at": 5912,
+          "label": "STREAMING STICK",
+          "text": "STREAMING STICK",
+          "position": "lowerleft"
+        }
+      ],
+      "action": "Accumulating split on real inputs when each is named, so previous identification remains visible. Generic diagram only for continuous matching at the screen.",
+      "cost_per_frame": 1.68
+    }
+  ],
+  "assets": {
+    "dog-threshold": {
+      "id": "dog-threshold",
+      "source_kind": "Pexels video",
+      "ext": "mp4",
+      "direct": "https://www.pexels.com/download/video/31147382/",
+      "photo_page": "https://www.pexels.com/video/31147382/",
+      "source_sha256": "2908cac477c02aef56d6ead501762f48450cfb1f66980ed7c22397d41127adeb",
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 31147382",
+      "in_s": 0.55,
+      "duration": 12.416667,
+      "safe_crop": "portrait-ui-safe"
+    },
+    "real-retriever": {
+      "id": "real-retriever",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Golden_Retriever_2019.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_2019.jpg",
+      "source_sha256": "8989ccfef206ad6b4dea9deb34e60678165d51ba4e0066bafd88f0b759032079",
+      "license": "CC BY-SA 4.0",
+      "credit": "Johannnes89"
+    },
+    "raccoon-portrait": {
+      "id": "raccoon-portrait",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Raton_laveur_commun_%28Procyon_lotor%29.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:Raton_laveur_commun_(Procyon_lotor).jpg",
+      "source_sha256": "386b82f374e8a0539a0c4078db813f032ea0c2ef021470ab66deeed60e2a5608",
+      "license": "CC BY-SA 4.0",
+      "credit": "Clément Bardot"
+    },
+    "toaster-inside": {
+      "id": "toaster-inside",
+      "source_kind": "Pexels video",
+      "ext": "mp4",
+      "direct": "https://www.pexels.com/download/video/4061915/",
+      "photo_page": "https://www.pexels.com/video/4061915/",
+      "source_sha256": "ff0d19cbd8e50a51a73718b50d1deed5ce34fa5a822e6643416d6387fd552827",
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 4061915",
+      "in_s": 0.88,
+      "duration": 11.178333,
+      "safe_crop": "fit-raster"
+    },
+    "air-fryer-commons": {
+      "id": "air-fryer-commons",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/f/fe/AirFryer2021.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:AirFryer2021.jpg",
+      "source_sha256": "02cf88a1a47da4f3017bd0c5274a6d6cc694a912cceb05ef1640091c4c898b98",
+      "license": "CC BY-SA 4.0",
+      "credit": "AirFryerFanatic"
+    },
+    "real-vacuum-wide": {
+      "id": "real-vacuum-wide",
+      "source_kind": "Pexels video",
+      "ext": "mp4",
+      "direct": "https://www.pexels.com/download/video/8566378/",
+      "photo_page": "https://www.pexels.com/video/8566378/",
+      "source_sha256": "2353d80953c79c80b7afd1d5f1821e9b71fb7724eb320ce1e9fccf8f5c08675e",
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 8566378",
+      "in_s": 1.14,
+      "duration": 9.77,
+      "safe_crop": "fit-raster"
+    },
+    "remote-room": {
+      "id": "remote-room",
+      "source_kind": "Pexels video",
+      "ext": "mp4",
+      "direct": "https://www.pexels.com/download/video/9883681/",
+      "photo_page": "https://www.pexels.com/video/9883681/",
+      "source_sha256": "c08d21da3f6d9ebf7bd5a28cbf7865095a4d422772c940cebee11b77e3121453",
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 9883681",
+      "in_s": 0.7,
+      "duration": 9.578333,
+      "safe_crop": "fit-raster"
+    },
+    "direct-tv-example": {
+      "id": "direct-tv-example",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Smart_tv.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:Smart_tv.jpg",
+      "source_sha256": "d6ab4efb1711dc10b5718d0b3a21c6e321275828f1232400164b79fa1406d931",
+      "license": "CC0",
+      "credit": "Aldestyo"
+    },
+    "screen-remote-hand": {
+      "direct": "https://www.pexels.com/download/video/6975845/",
+      "source_sha256": "90a4ad0aa5a3110643ccf4bbcf43bf62e5436b4988da6f269ba243f6038bd0e0",
+      "ext": "mp4",
+      "duration": 21.333333,
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 6975845"
+    },
+    "vizio-remote": {
+      "id": "vizio-remote",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Vizio_Smart_TV_Remote_Model_XRT140.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:Vizio_Smart_TV_Remote_Model_XRT140.jpg",
+      "source_sha256": "db656c011ad0f66ad83d80979df3c65082384be7efed2823861fd03f12b76724",
+      "license": "CC BY-SA 4.0",
+      "credit": "TaurusEmerald"
+    },
+    "exact-cable-box": {
+      "id": "exact-cable-box",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Cable_TV_Box_%2849045039997%29.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:Cable_TV_Box_%2849045039997%29.jpg",
+      "source_sha256": "fc624f8e360daeb4c399216dd519ad52d905f99224a391da7bd57ba9a0625d49",
+      "license": "CC BY 2.0",
+      "credit": "Tony Webster"
+    },
+    "real-game-console": {
+      "id": "real-game-console",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/0/00/PlayStation_5_and_DualSense.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense.jpg",
+      "source_sha256": "08905d5f2bbb73fd08c4f1e21463052d9c2f7d260d083eb2114a47247a2943db",
+      "license": "CC BY-SA 4.0",
+      "credit": "Osh33m"
+    },
+    "exact-streaming-stick": {
+      "id": "exact-streaming-stick",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Chromecast_dongle.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:Chromecast_dongle.jpg",
+      "source_sha256": "e20a51b1f0797bde995c1819ce62b2aff707a712725d84e24bbdb0b40541a1fa",
+      "license": "CC BY-SA 2.0",
+      "credit": "EricaJoy"
+    }
+  }
+}

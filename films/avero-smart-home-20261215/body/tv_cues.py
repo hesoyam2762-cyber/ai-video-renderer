@@ -105,6 +105,24 @@ def reveal_path(name,coords,k,f,length):
     o.data.bevel_factor_end=1;o.data.keyframe_insert('bevel_factor_end',frame=f+1+length)
     return o
 
+def example_photo(path, center, max_width=1.52, max_height=.91):
+    img=bpy.data.images.load(str(path),check_existing=True)
+    w0,h0=img.size
+    assert w0>0 and h0>0,path
+    fac=min(max_width/w0,max_height/h0)
+    bpy.ops.mesh.primitive_plane_add(size=2,location=center)
+    o=bpy.context.object;o.name=path.stem+' / actual licensed device photo'
+    o.scale=(w0*fac/2,h0*fac/2,1)
+    mat_=bpy.data.materials.new(o.name)
+    mat_.use_nodes=True
+    nd=mat_.node_tree.nodes;nd.clear()
+    tex=nd.new('ShaderNodeTexImage');tex.image=img
+    em=nd.new('ShaderNodeEmission');out=nd.new('ShaderNodeOutputMaterial')
+    mat_.node_tree.links.new(tex.outputs['Color'],em.inputs['Color'])
+    mat_.node_tree.links.new(em.outputs[0],out.inputs['Surface'])
+    o.data.materials.append(mat_)
+    return o
+
 key=args[0]
 if key=='survey-takeaway':
     room('paper')
@@ -230,7 +248,15 @@ elif key=='acr-inputs':
     title_panel('MATCH AT THE TV',(1.36,3.06),.61,'ink','MATCH AT THE TV')
     for i,(tag,col) in enumerate((('CABLE BOX','cobalt'),('GAME CONSOLE','pink'),('STREAMING STICK','teal'))):
         y=1.87-i*1.66
-        box=slab(tag+' different connector shell',(-6.11,y,.19),(1.69,.55+.13*i,.31),col,.07)
+        media=os.environ.get('AVERO_TV_MEDIA')
+        photo_name=('exact-cable-box.jpg','real-game-console.jpg','exact-streaming-stick.jpg')[i]
+        if media:
+            # Hash-pinned source photos, not photos of devices involved in a case.
+            box=plate(tag+' photo mount',-6.1,y,1.66,1.08,col,.02)
+            photo=example_photo(Path(media)/photo_name,(-6.1,y,.33))
+            enter(photo,tag,delta=(-.46,0,0))
+        else:
+            box=slab(tag+' different connector shell',(-6.11,y,.19),(1.69,.55+.13*i,.31),col,.07)
         enter(box,tag,delta=(-.46,0,0))
         title_panel(tag,(-5.10,y+.35),.52,'ink',tag)
         pts=[(-5.25,y,.66),(-1.16,y,.66),(.04,.34,.66),(.88,.34,.66)]

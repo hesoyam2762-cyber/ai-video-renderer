@@ -1,0 +1,311 @@
+{
+  "status": "Actual workprint fixes only. Original 3219 frame count remains fixed. No audio in GitHub batch.",
+  "frame_rate": 30,
+  "scenes": [
+    {
+      "id": "sm-003",
+      "start": 255,
+      "stop": 386,
+      "kind": "live",
+      "asset": "spin",
+      "source_start": 0.5,
+      "action": "Hard cut to a room-scale washer, distant hose and clutter distinguish it from the glass macro. This is not LG test footage.",
+      "cues": [
+        {
+          "at": 255,
+          "text": "ILLUSTRATION",
+          "position": "footer",
+          "source": "editorial context per actual workprint QA"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-005",
+      "start": 589,
+      "stop": 686,
+      "kind": "still",
+      "asset": "lg",
+      "source_start": 0,
+      "action": "Exact company product photo, explicitly not the tested unit; mandatory item anchored on birth date.",
+      "cues": [
+        {
+          "at": 589,
+          "text": "LG PRODUCT EXAMPLE",
+          "position": "footer",
+          "source": "editorial context per actual workprint QA"
+        },
+        {
+          "at": 659,
+          "text": "TESTED APP: BIRTH DATE REQUIRED",
+          "position": "right",
+          "source": "editorial context per actual workprint QA"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "sm-007",
+      "start": 987,
+      "stop": 1100,
+      "kind": "live",
+      "asset": "laundromat",
+      "source_start": 8.55,
+      "action": "A real turn of the drum supplies the visual reply to “not the drum.” No interface appears over the generic footage.",
+      "cues": [
+        {
+          "at": 987,
+          "text": "ILLUSTRATION",
+          "position": "footer",
+          "source": "editorial context per actual workprint QA"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-009",
+      "start": 1214,
+      "stop": 1301,
+      "kind": "live",
+      "asset": "laundromat",
+      "source_start": 18.1,
+      "action": "Step back to a real laundromat wall; the earlier source window is not repeated.",
+      "cues": [
+        {
+          "at": 1214,
+          "text": "ILLUSTRATION",
+          "position": "footer",
+          "source": "editorial context per actual workprint QA"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-012",
+      "start": 1466,
+      "stop": 1511,
+      "kind": "live",
+      "asset": "tv",
+      "source_start": 1.8,
+      "action": "Actual television screen with program imagery covered if any appears; an example only.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "sm-017",
+      "start": 1932,
+      "stop": 2032,
+      "kind": "still",
+      "asset": "roomba",
+      "source_start": 0,
+      "action": "Exact retail brand example; no leaked photos and not identified as a development model.",
+      "cues": [
+        {
+          "at": 1932,
+          "text": "RETAIL EXAMPLE • NOT A TEST UNIT",
+          "position": "footer",
+          "source": "editorial context per actual workprint QA"
+        },
+        {
+          "at": 1945,
+          "text": "CASE: DEVELOPMENT TEST IMAGES",
+          "position": "right",
+          "source": "editorial context per actual workprint QA"
+        }
+      ],
+      "cost_per_frame": 0.7
+    }
+  ],
+  "assets": {
+    "spin": {
+      "id": "spin",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Washing_machine_120fps.webm",
+      "sha256": "06ce9f4f7bfa390c3c12bfe1a566e1637f0e05b06edb41bcfd3ee2f2d4b1c4c3",
+      "bytes": 48472938,
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "120/1"
+      },
+      "duration": 26.915,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Golha / Wikimedia Commons",
+      "license": "CC BY-SA 4.0"
+    },
+    "lg": {
+      "id": "lg",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/LG_washing_machine.jpg",
+      "sha256": "9784d3406f60a4b6d1816411405cf86da184eb3352bf98037be9dfb52c8572f0",
+      "duration": null,
+      "video": {
+        "width": 3072,
+        "height": 4096
+      },
+      "credit": "DiwangPingkian / Wikimedia Commons",
+      "license": "CC BY-SA 3.0"
+    },
+    "laundromat": {
+      "id": "laundromat",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/The_washing_machine_that_is_being_operated.webm",
+      "sha256": "cf060289b3fbfd4a3ce824797ad7ae80ead4f2bab43ce2d93d60d2c7a7768ffd",
+      "duration": 24,
+      "video": {
+        "width": 1920,
+        "height": 1080
+      },
+      "credit": "Fitrah 9131 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0"
+    },
+    "tv": {
+      "id": "tv",
+      "source_url": "https://www.pexels.com/download/video/7184588/",
+      "sha256": "9a55843e9a7a51a8bc5191f09bfc52e1a9a149e5e71a38e9ad95f5769a61c041",
+      "bytes": 2598278,
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24000/1001",
+        "duration": "10.510500"
+      },
+      "duration": 10.5105,
+      "state": "downloaded-needs-visual-license-review",
+      "credit": "Pexels contributor, clip 7184588",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/"
+    },
+    "roomba": {
+      "id": "roomba",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Irobot_Roomba_Combo_505_plus.jpg",
+      "sha256": "c188141902713d3ef69567ca72e65d30288d4ca874a87bee880aa8090cf19fe0",
+      "duration": null,
+      "video": {
+        "width": 4032,
+        "height": 3024
+      },
+      "credit": "Alessio de la cote / Wikimedia Commons",
+      "license": "CC0"
+    }
+  },
+  "changes": [
+    {
+      "i": 0,
+      "first": 255,
+      "last": 286,
+      "shot": "sm-003"
+    },
+    {
+      "i": 1,
+      "first": 287,
+      "last": 319,
+      "shot": "sm-003"
+    },
+    {
+      "i": 2,
+      "first": 320,
+      "last": 352,
+      "shot": "sm-003"
+    },
+    {
+      "i": 3,
+      "first": 353,
+      "last": 385,
+      "shot": "sm-003"
+    },
+    {
+      "i": 4,
+      "first": 589,
+      "last": 620,
+      "shot": "sm-005"
+    },
+    {
+      "i": 5,
+      "first": 621,
+      "last": 652,
+      "shot": "sm-005"
+    },
+    {
+      "i": 6,
+      "first": 653,
+      "last": 685,
+      "shot": "sm-005"
+    },
+    {
+      "i": 7,
+      "first": 987,
+      "last": 1014,
+      "shot": "sm-007"
+    },
+    {
+      "i": 8,
+      "first": 1015,
+      "last": 1042,
+      "shot": "sm-007"
+    },
+    {
+      "i": 9,
+      "first": 1043,
+      "last": 1070,
+      "shot": "sm-007"
+    },
+    {
+      "i": 10,
+      "first": 1071,
+      "last": 1099,
+      "shot": "sm-007"
+    },
+    {
+      "i": 11,
+      "first": 1214,
+      "last": 1242,
+      "shot": "sm-009"
+    },
+    {
+      "i": 12,
+      "first": 1243,
+      "last": 1271,
+      "shot": "sm-009"
+    },
+    {
+      "i": 13,
+      "first": 1272,
+      "last": 1300,
+      "shot": "sm-009"
+    },
+    {
+      "i": 14,
+      "first": 1466,
+      "last": 1487,
+      "shot": "sm-012"
+    },
+    {
+      "i": 15,
+      "first": 1488,
+      "last": 1510,
+      "shot": "sm-012"
+    },
+    {
+      "i": 16,
+      "first": 1932,
+      "last": 1956,
+      "shot": "sm-017"
+    },
+    {
+      "i": 17,
+      "first": 1957,
+      "last": 1981,
+      "shot": "sm-017"
+    },
+    {
+      "i": 18,
+      "first": 1982,
+      "last": 2006,
+      "shot": "sm-017"
+    },
+    {
+      "i": 19,
+      "first": 2007,
+      "last": 2031,
+      "shot": "sm-017"
+    }
+  ]
+}
