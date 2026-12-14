@@ -191,6 +191,74 @@ elif key=='alexa-retention-order':
     title_panel('DELETION REQUESTS',(-5.96,-1.23),.60,'ink','DELETION REQUESTS')
     title_panel('$25 MILLION',(1.13,-2.56),.88,'ink','$25 MILLION')
     sign('SEPARATE ALEXA CASE / FTC + DOJ',(-6.94,3.05,.61),.57,'ink')
+elif key=='agreement-lanes':
+    room('paper','mint')
+    # The other three remain independent, not visually adjudicated or counted as denied.
+    for i,(tag,col) in enumerate([('Samsung','cobalt'),('LG','teal'),('Other cases','lilac')]):
+        y=2.16-i*1.72
+        pl=plate(tag+' separate case lane',-.23,y,13.3,1.24,col)
+        if i<2:
+            enter(pl,tag,delta=(-.90,0,0))
+            title_panel(tag,(-6.20,y-.17),.61,'white',tag)
+            title_panel('Agreement',(2.30,y-.17),.49,'white',tag)
+        else:
+            title_panel('Other cases',( -6.20,y-.17),.60,'ink','TEXAS AGREEMENTS')
+            title_panel('Not decided by these agreements',(-.74,y-.15),.40,'ink','TEXAS AGREEMENTS')
+    sign('TEXAS / SEPARATE AGREEMENTS',(-7.02,-3.70,.57),.48,'ink')
+elif key=='lens-edge-match':
+    room('aub','ice')
+    # Geometry is original and deliberately not depicted as a recording.
+    for x,k,y in [(-3.48,'cobalt',.12),(3.48,'pine',.12)]:
+        plate('Black device edge',x,y,5.63,4.0,'ink',.11)
+        plate('Distinct observation frame',x,y,5.22,3.54,k,.24)
+    plate('TV screen',-3.48,.21,4.77,3.14,'lilac',.37)
+    plate('Interior door jamb',3.49,.21,3.82,3.14,'paper',.36)
+    slab('Opaque moving doorway frame',(4.87,.22,.57),(.49,3.29,.35),'ink',.04)
+    title_panel('WHAT YOU WATCH',(-6.05,2.77),.57,'ice','WHAT YOU WATCH')
+    title_panel('WHAT YOU DO',(1.12,-2.62),.59,'ice','WHAT YOU DO')
+elif key=='ring-one-employee':
+    room('pine','mint')
+    plate('Limited observation role',-3.86,.42,4.88,3.6,'teal')
+    slab('Access token without identity',(-3.96,.21,.23),(3.83,1.42,.23),'mint',.05)
+    title_panel('ONE EMPLOYEE',(-5.65,.11),.57,'ink','ONE EMPLOYEE')
+    for i in range(10):
+        xx=1.55+(i%5)*1.02; yy=1.76-(i//5)*1.06
+        shade_=slab('Anonymous window, no person depicted',(xx,yy,.09),(.80,.82,.22),'lilac',.06)
+        enter(shade_,'MORE THAN 80 WOMEN / FTC ALLEGATION',delta=(-.48,0,0),length=15)
+    title_panel('MORE THAN 80 WOMEN',(.53,-.90),.62,'white','MORE THAN 80 WOMEN / FTC ALLEGATION')
+    title_panel('FTC ALLEGATION',(.56,-1.82),.57,'mint','MORE THAN 80 WOMEN / FTC ALLEGATION')
+    sign('Conceptual illustration / no customer images',(-6.97,-3.75,.67),.49)
+elif key=='ring-penalty-and-deletion':
+    room('paper','ice')
+    plate('Settlement amount surface',-3.62,.21,6.42,3.12,'cobalt')
+    plate('Separate retention condition surface',3.50,.19,6.27,3.18,'teal')
+    title_panel('$5.8 MILLION',(-6.57,.14),.90,'white','$5.8 MILLION')
+    title_panel('DELETE CERTAIN DATA',(1.04,-.83),.54,'white','DELETE CERTAIN DATA')
+    for i in range(3):
+        file=slab('Anonymous conceptual file',(1.63+i*1.89,.59,.19),(1.59,1.11,.22),'lilac',.06)
+        file.keyframe_insert('location',frame=cue['DELETE CERTAIN DATA']+i*3+1)
+        file.location.z=-.42;file.keyframe_insert('location',frame=cue['DELETE CERTAIN DATA']+i*3+16)
+    sign('RING / FTC SETTLEMENT',(-7.01,3.05,.65),.74,'ink')
+elif key=='unauthorized-view-meaning':
+    room('aub','ice')
+    plate('Empty conceptual private home floor',.26,.33,12.9,5.3,'ink')
+    plate('Opaque internal door',.82,.31,1.09,4.80,'lilac',.22)
+    slab('Room edge',(-.31,-.77,.27),(9.65,.31,.52),'cobalt',.07)
+    cage=plate('Illustrative camera housing',-5.01,1.44,2.18,1.39,'pine',.26)
+    reveal_path('Why camera placement matters',[(-4.18,1.44,.68),(-1.90,1.44,.68),(1.31,.10,.68),(4.36,.10,.68)],'ice',cue['UNINVITED ACCESS / FTC ALLEGATION'],18)
+    title_panel('INDOOR CAMERA',(-7.01,3.20),.67,'white','INDOOR CAMERA')
+    title_panel('UNINVITED ACCESS / FTC ALLEGATION',(-6.96,-3.69),.51,'ice','UNINVITED ACCESS / FTC ALLEGATION')
+elif key=='neighborhood-view-perspective':
+    room('paper','teal')
+    # This generic neighborhood model must not depict real street addresses.
+    plate('Street without identifiers',.03,-.12,12.17,2.13,'lilac',-.20)
+    for i,(x,y) in enumerate([(-4.12,1.77),(-.11,2.01),(4.34,1.54),(-3.11,-2.32),(2.92,-2.21)]):
+        col='teal' if i in (0,1,3) else 'cobalt'
+        plate('Generic home, no actual plan',x,y,2.3,1.4,col,.03)
+        which=cue['HOME CAMERAS']+i*6
+        reveal_path('Illustration of perspective '+str(i),[(x,y,.51),(x-.39,y*.52,.51),(x-.79,y*.31,.51)],col,which,10)
+    title_panel('HOME CAMERAS',(-6.97,3.12),.76,'ink','HOME CAMERAS')
+    title_panel('ILLUSTRATION',(-6.93,-3.83),.56,'ink','ILLUSTRATION')
 else: raise SystemExit('Not a motion scene')
 s.frame_set(scene['stop'])
 bpy.context.view_layer.update()
