@@ -1,0 +1,39 @@
+name: Smart home retained narration alignment
+on:
+  push:
+    branches: [film/avero-smart-home-20261215]
+    paths: [films/avero-smart-home-20261215/narration/repair-request.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49401069519
+          name: avero-smart-home-20261215-narration-checkpoint
+          path: build
+      - name: Verify the original WAV and install alignment tools
+        run: |
+          echo 'dba8c69098eaa5be9e3bccd207b8c0b155b6b4e4bf285052fb9093485b59012e  build/voice.wav' | sha256sum -c
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2
+      - name: Align retained narration without changing audio or lowering the gate
+        run: python films/avero-smart-home-20261215/narration/align_checked.py build/voice.wav films/avero-smart-home-20261215/narration/sections.json build/words.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: avero-smart-home-alignment-review
+          path: |
+            build/voice.wav
+            build/narration.json
+            build/words.json
+          retention-days: 10
+          if-no-files-found: warn
