@@ -66,7 +66,7 @@ jobs:
       - name: Prepare Blender, fonts and hash-checked image sources
         run: |
           bash "$FILM/install-blender.sh"
-          command -v ffmpeg
+          bash "$FILM/install-ffmpeg.sh"
           bash "$FILM/assets.sh" "$RUNNER_TEMP/media"
       - name: Render assigned native Blender range
         env:
@@ -104,7 +104,7 @@ jobs:
           path: voice
       - name: Join and verify actual picture and sound
         run: |
-          command -v ffmpeg
+          bash "$FILM/install-ffmpeg.sh"
           python -m pip install --disable-pip-version-check numpy==2.2.6
           python "$FILM/score.py"
           python "$FILM/join.py"
