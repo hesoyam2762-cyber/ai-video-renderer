@@ -1,0 +1,192 @@
+{
+  "stills": {
+    "real-retriever": {
+      "k": "real-retriever",
+      "title": "Golden_Retriever_2019.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_2019.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Golden_Retriever_2019.jpg",
+      "artist": "Johannnes89",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "sha256": "8989ccfef206ad6b4dea9deb34e60678165d51ba4e0066bafd88f0b759032079",
+      "bytes": 954122,
+      "state": "identity and licensing verified; comparative crop review still required"
+    },
+    "raccoon-portrait": {
+      "k": "raccoon-portrait",
+      "title": "Raccoon_(Procyon_lotor),_portrait.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Raccoon_%28Procyon_lotor%29%2C_portrait.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Raccoon_%28Procyon_lotor%29%2C_portrait.jpg",
+      "artist": "California Department of Water Resources",
+      "licenses": [
+        "US public domain, California public record"
+      ],
+      "sha256": "c91129716f4ec68e92f96b51583303e2ab292aef5c3dd8f0a170210b71964844",
+      "bytes": 9033200,
+      "state": "rights not locked for global delivery; seek explicit worldwide alternative"
+    },
+    "air-fryer-commons": {
+      "k": "air-fryer-commons",
+      "title": "AirFryer2021.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:AirFryer2021.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/AirFryer2021.jpg",
+      "artist": "AirFryerFanatic",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "sha256": "02cf88a1a47da4f3017bd0c5274a6d6cc694a912cceb05ef1640091c4c898b98",
+      "bytes": 1298038,
+      "state": "identity and licensing verified; comparative crop review still required"
+    },
+    "direct-tv-example": {
+      "k": "direct-tv-example",
+      "title": "Smart_tv.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Smart_tv.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Smart_tv.jpg",
+      "artist": "Aldestyo",
+      "licenses": [
+        "CC0"
+      ],
+      "sha256": "d6ab4efb1711dc10b5718d0b3a21c6e321275828f1232400164b79fa1406d931",
+      "bytes": 51337,
+      "state": "approved license, inspect reflection/crop; panel is 1024x768, use deliberately small"
+    },
+    "vizio-remote": {
+      "k": "vizio-remote",
+      "title": "Vizio_Smart_TV_Remote_Model_XRT140.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Vizio_Smart_TV_Remote_Model_XRT140.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Vizio_Smart_TV_Remote_Model_XRT140.jpg",
+      "artist": "TaurusEmerald",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "sha256": "db656c011ad0f66ad83d80979df3c65082384be7efed2823861fd03f12b76724",
+      "bytes": 2147393,
+      "state": "identity and licensing verified; comparative crop review still required"
+    },
+    "vizio-product-second-angle": {
+      "k": "vizio-product-second-angle",
+      "title": "Vizio_V6_7603B0-CFE3_Package.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Vizio_V6_7603B0-CFE3_Package.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Vizio_V6_7603B0-CFE3_Package.png",
+      "artist": "Brendan Crain",
+      "licenses": [
+        "Author marked public domain; worldwide release not assumed"
+      ],
+      "sha256": "373202b242d1a1a39758dbce7cd32e9acf37293e8318f78d118ee3241cb52d82",
+      "bytes": 1575325,
+      "state": "rights not locked for global delivery; seek explicit worldwide alternative"
+    },
+    "exact-cable-box": {
+      "k": "exact-cable-box",
+      "title": "Cable_TV_Box_(49045039997).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Cable_TV_Box_%2849045039997%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Cable_TV_Box_%2849045039997%29.jpg",
+      "artist": "Tony Webster",
+      "licenses": [
+        "CC BY 2.0"
+      ],
+      "sha256": "fc624f8e360daeb4c399216dd519ad52d905f99224a391da7bd57ba9a0625d49",
+      "bytes": 10679848,
+      "state": "identity and licensing verified; comparative crop review still required"
+    },
+    "real-game-console": {
+      "k": "real-game-console",
+      "title": "PlayStation_5_and_DualSense.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/PlayStation_5_and_DualSense.jpg",
+      "artist": "Osh33m",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "sha256": "08905d5f2bbb73fd08c4f1e21463052d9c2f7d260d083eb2114a47247a2943db",
+      "bytes": 134247,
+      "state": "identity and licensing verified; comparative crop review still required"
+    },
+    "exact-streaming-stick": {
+      "k": "exact-streaming-stick",
+      "title": "Chromecast_dongle.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Chromecast_dongle.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Chromecast_dongle.jpg",
+      "artist": "EricaJoy",
+      "licenses": [
+        "CC BY-SA 2.0"
+      ],
+      "sha256": "e20a51b1f0797bde995c1819ce62b2aff707a712725d84e24bbdb0b40541a1fa",
+      "bytes": 6474458,
+      "state": "identity and licensing verified; comparative crop review still required"
+    }
+  },
+  "live": {
+    "vacuum": {
+      "id": "vacuum",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Robot_vacuum_cleaner_-_Japan_-_2024_June_24.webm",
+      "sha256": "806e8e0ed2409d324533a1d431c14a04ce0acba2336679448b802b47a622c40b",
+      "bytes": 39733969,
+      "video": {
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "25/1"
+      },
+      "duration": 15.45,
+      "state": "candidate contact sheet reviewed; moving in/out and screen clearance required"
+    },
+    "toaster_inside": {
+      "id": "toaster_inside",
+      "source_url": "https://www.pexels.com/download/video/4061915/",
+      "sha256": "ff0d19cbd8e50a51a73718b50d1deed5ce34fa5a822e6643416d6387fd552827",
+      "bytes": 7261373,
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1",
+        "duration": "11.166667"
+      },
+      "duration": 11.178333,
+      "state": "candidate contact sheet reviewed; moving in/out and screen clearance required"
+    },
+    "dog_door": {
+      "id": "dog_door",
+      "source_url": "https://www.pexels.com/download/video/5357501/",
+      "sha256": "b3260575de263224579bd60ac591a172e2fce893428b134927f32132d4563bb2",
+      "bytes": 12145070,
+      "video": {
+        "width": 2560,
+        "height": 1440,
+        "r_frame_rate": "30000/1001",
+        "duration": "8.173333"
+      },
+      "duration": 8.191667,
+      "state": "candidate contact sheet reviewed; moving in/out and screen clearance required"
+    },
+    "remote_room": {
+      "id": "remote_room",
+      "source_url": "https://www.pexels.com/download/video/29734553/",
+      "sha256": "1a2c7fdf02ca67e161ed848f4336b978d8c8ee0d01d5290883ad39006150d9d2",
+      "bytes": 59676146,
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "60000/1001",
+        "duration": "84.050633"
+      },
+      "duration": 84.050633,
+      "state": "candidate contact sheet reviewed; moving in/out and screen clearance required"
+    },
+    "screen_remote": {
+      "id": "screen_remote",
+      "source_url": "https://www.pexels.com/download/video/5813772/",
+      "sha256": "ce2cf5b3699909b21ecaf05836e12b9530643f88a75d1d513189b72c5791d35a",
+      "bytes": 27387346,
+      "video": {
+        "width": 2160,
+        "height": 3840,
+        "r_frame_rate": "25/1",
+        "duration": "9.520000"
+      },
+      "duration": 9.52,
+      "state": "candidate contact sheet reviewed; moving in/out and screen clearance required"
+    }
+  }
+}

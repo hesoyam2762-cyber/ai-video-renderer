@@ -1,0 +1,857 @@
+{
+  "status": "frame-exact authored picture intentions; some assets and rendered looks pending",
+  "frame_rate": 30,
+  "in": 5949,
+  "out": 12026,
+  "voice_sha256": "37d54d5466303b64ba92d2b749547bb5ea5cd7378fa8d9aaa0ff709f5f77aa54",
+  "word_data_sha256": "45531f9c47c7e65466725a5edb186eed805e2721033e180d24519a66b85b8ab9",
+  "scenes": [
+    {
+      "id": "txr-01",
+      "start": 5949,
+      "stop": 6086,
+      "kind": "live",
+      "asset": "tv-room-bridge",
+      "action": "Glide along TV glass reflection; do not show protected program. Continue the previous technical explanation into an ordinary living room.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-02",
+      "start": 6086,
+      "stop": 6183,
+      "kind": "motion",
+      "asset": "texas-orient",
+      "action": "Geographically actual Texas border rises from USA outline only at named state; public boundary data, no caricature.",
+      "cues": [
+        {
+          "index": 577,
+          "word": "texas",
+          "at": 6086,
+          "label": "TEXAS / DECEMBER 2025"
+        },
+        {
+          "index": 581,
+          "word": "five",
+          "at": 6125,
+          "label": "FIVE LAWSUITS"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-03",
+      "start": 6183,
+      "stop": 6308,
+      "kind": "still",
+      "asset": "five-brands-separate",
+      "action": "Five real product examples or official wordmarks, sourced separately, accumulate on dates; never imply they are the sets specified in complaints.",
+      "cues": [
+        {
+          "index": 584,
+          "word": "samsung",
+          "at": 6183,
+          "label": "Samsung"
+        },
+        {
+          "index": 585,
+          "word": "l",
+          "at": 6201,
+          "label": "LG"
+        },
+        {
+          "index": 587,
+          "word": "sony",
+          "at": 6222,
+          "label": "Sony"
+        },
+        {
+          "index": 588,
+          "word": "hisense",
+          "at": 6250,
+          "label": "Hisense"
+        },
+        {
+          "index": 590,
+          "word": "t",
+          "at": 6270,
+          "label": "TCL"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "txr-04",
+      "start": 6308,
+      "stop": 6460,
+      "kind": "live",
+      "asset": "texas-ordinary-screen",
+      "action": "Real screen with protected content removed. Anchor ALLEGED to separate shallow plane not in actual app interface; sufficient hold to read.",
+      "cues": [
+        {
+          "index": 594,
+          "word": "alleged",
+          "at": 6316,
+          "label": "TEXAS ALLEGATION"
+        },
+        {
+          "index": 602,
+          "word": "meaningful",
+          "at": 6394,
+          "label": "CONSENT DISPUTED"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-05",
+      "start": 6460,
+      "stop": 6593,
+      "kind": "still",
+      "asset": "two-temporary-orders",
+      "action": "Exact Texas AG named activity shown as concise plain attribution using official image if rights checked. Keep company names and temporary scope.",
+      "cues": [
+        {
+          "index": 605,
+          "word": "temporarily",
+          "at": 6460,
+          "label": "TEMPORARY LIMITS"
+        },
+        {
+          "index": 611,
+          "word": "samsung",
+          "at": 6532,
+          "label": "Samsung"
+        },
+        {
+          "index": 613,
+          "word": "hisense",
+          "at": 6552,
+          "label": "Hisense"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "txr-06",
+      "start": 6593,
+      "stop": 6812,
+      "kind": "motion",
+      "asset": "texas-agreement-different",
+      "action": "Two distinct settlement dates from the state, with guide stable and calibrated. Show Samsung and LG as agreements only for Texas consumers; no generic US result.",
+      "cues": [
+        {
+          "index": 618,
+          "word": "separate",
+          "at": 6624,
+          "label": "SEPARATE AGREEMENTS"
+        },
+        {
+          "index": 621,
+          "word": "samsung",
+          "at": 6655,
+          "label": "Samsung / Feb. 2026"
+        },
+        {
+          "index": 623,
+          "word": "l",
+          "at": 6674,
+          "label": "LG / May 2026"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-07",
+      "start": 6812,
+      "stop": 6906,
+      "kind": "still",
+      "asset": "hisense-complaint-page14",
+      "action": "Real Texas petition page 14 crop. Lower third reads State of Texas allegation. One document insert only.",
+      "cues": [
+        {
+          "index": 639,
+          "word": "hisense",
+          "at": 6836,
+          "label": "TEXAS v. HISENSE / p. 14"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "txr-08",
+      "start": 6906,
+      "stop": 7052,
+      "kind": "motion",
+      "asset": "menu-depth",
+      "action": "Reconstructed navigation pages at four visibly separated depth levels. Find opt-out choice without depicting the claimed read count as changing the toggle.",
+      "cues": [
+        {
+          "index": 646,
+          "word": "alleges",
+          "at": 6918,
+          "label": "TEXAS ALLEGES"
+        },
+        {
+          "index": 655,
+          "word": "four",
+          "at": 6992,
+          "label": "4+ SEPARATE MENUS"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-09",
+      "start": 7052,
+      "stop": 7263,
+      "kind": "motion",
+      "asset": "reading-effort",
+      "action": "Under visible 200+ show TO READ DISCLOSURES. A falling paper stack accumulates reading effort, not opt-out presses; keep same disclosure at spoken repeat.",
+      "cues": [
+        {
+          "index": 661,
+          "word": "reading",
+          "at": 7052,
+          "label": "TO READ DISCLOSURES"
+        },
+        {
+          "index": 670,
+          "word": "two",
+          "at": 7114,
+          "label": "200+ CLICKS"
+        },
+        {
+          "index": 673,
+          "word": "two",
+          "at": 7187,
+          "label": "TEXAS ALLEGATION"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-10",
+      "start": 7263,
+      "stop": 7380,
+      "kind": "live",
+      "asset": "remote-escalation",
+      "action": "Falling cadence over observed thumb on a controller. Mount no simulated 200-click counter on actual TV.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-11",
+      "start": 7380,
+      "stop": 7462,
+      "kind": "live",
+      "asset": "actual-cheese-sample",
+      "action": "Hands serve real cheese, brief cutaway gag. Cannot substitute an unrelated food plate.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-12",
+      "start": 7462,
+      "stop": 7630,
+      "kind": "still",
+      "asset": "texas-defined-scope",
+      "action": "Legible case name over genuine Hisense product example, no document repeat. Case allegation, not every TV.",
+      "cues": [
+        {
+          "index": 704,
+          "word": "allegations",
+          "at": 7492,
+          "label": "ALLEGATION, NOT A FINDING"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "txr-13",
+      "start": 7630,
+      "stop": 7786,
+      "kind": "motion",
+      "asset": "agreement-lanes",
+      "action": "Samsung and LG marked as own lanes meeting a line; other case lanes left neutral, not preemptively decided.",
+      "cues": [
+        {
+          "index": 717,
+          "word": "agreements",
+          "at": 7645,
+          "label": "TEXAS AGREEMENTS"
+        },
+        {
+          "index": 719,
+          "word": "samsung",
+          "at": 7664,
+          "label": "Samsung"
+        },
+        {
+          "index": 721,
+          "word": "l",
+          "at": 7680,
+          "label": "LG"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-14",
+      "start": 7786,
+      "stop": 7928,
+      "kind": "live",
+      "asset": "quiet-living-room",
+      "action": "Empty room glance falls behind nearby TV control; visual subject is choice at home, not a fictional victim.",
+      "cues": [
+        {
+          "index": 736,
+          "word": "informed",
+          "at": 7844,
+          "label": "INFORMED CONSENT?"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-15",
+      "start": 7928,
+      "stop": 8077,
+      "kind": "live",
+      "asset": "tv-off-closer",
+      "action": "Natural TV remote idle close. Distinct from earlier thumb action and no brand claim.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-16",
+      "start": 8077,
+      "stop": 8268,
+      "kind": "motion",
+      "asset": "lens-edge-match",
+      "action": "A display edge becomes doorway frame rather than suggesting one physical device does both. Brief dark occlusion, practical cream fills at reveal.",
+      "cues": [
+        {
+          "index": 752,
+          "word": "watches",
+          "at": 8082,
+          "label": "WHAT YOU WATCH"
+        },
+        {
+          "index": 762,
+          "word": "watches",
+          "at": 8184,
+          "label": "WHAT YOU DO"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-17",
+      "start": 8268,
+      "stop": 8331,
+      "kind": "live",
+      "asset": "true-doorbell-press",
+      "action": "Real separate doorbell actuation as short category cue. No implication this device participated in case.",
+      "cues": [
+        {
+          "index": 767,
+          "word": "doorbell",
+          "at": 8282,
+          "label": "DOORBELL"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-18",
+      "start": 8331,
+      "stop": 8451,
+      "kind": "still",
+      "asset": "ring-real-product",
+      "action": "Actual Ring exterior product shot with title and Amazon ownership. Not an affected indoor unit.",
+      "cues": [
+        {
+          "index": 768,
+          "word": "ring",
+          "at": 8331,
+          "label": "RING"
+        },
+        {
+          "index": 771,
+          "word": "amazon",
+          "at": 8364,
+          "label": "OWNED BY AMAZON"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "txr-19",
+      "start": 8451,
+      "stop": 8565,
+      "kind": "live",
+      "asset": "home-door-close-safe",
+      "action": "Normal hand closes door on true footage, avoiding identification. Contemporary footage only neutral category context.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-20",
+      "start": 8565,
+      "stop": 8745,
+      "kind": "still",
+      "asset": "ring-ftc-public-source",
+      "action": "Use verified FTC primary case notice as sparse source insert. Allegation, not agency footage of a home.",
+      "cues": [
+        {
+          "index": 786,
+          "word": "twenty",
+          "at": 8576,
+          "label": "2023"
+        },
+        {
+          "index": 790,
+          "word": "ftc",
+          "at": 8604,
+          "label": "FTC COMPLAINT"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "txr-21",
+      "start": 8745,
+      "stop": 8919,
+      "kind": "motion",
+      "asset": "ring-broad-access",
+      "action": "In original cutaway one intended ring of access widens into employee and contractor lanes, not a technical surveillance method.",
+      "cues": [
+        {
+          "index": 798,
+          "word": "complaint",
+          "at": 8765,
+          "label": "FTC ALLEGATION"
+        },
+        {
+          "index": 801,
+          "word": "employees",
+          "at": 8800,
+          "label": "EMPLOYEES"
+        },
+        {
+          "index": 803,
+          "word": "contractors",
+          "at": 8817,
+          "label": "CONTRACTORS"
+        },
+        {
+          "index": 804,
+          "word": "broad",
+          "at": 8835,
+          "label": "BROAD ACCESS"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-22",
+      "start": 8919,
+      "stop": 9058,
+      "kind": "motion",
+      "asset": "ring-one-employee",
+      "action": "One abstract generic access token and separate group of opaque windows; privacy-preserving, never reconstruct victim faces.",
+      "cues": [
+        {
+          "index": 816,
+          "word": "single",
+          "at": 8978,
+          "label": "ONE EMPLOYEE"
+        },
+        {
+          "index": 823,
+          "word": "eighty",
+          "at": 9035,
+          "label": "MORE THAN 80 WOMEN / FTC ALLEGATION"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-23",
+      "start": 9058,
+      "stop": 9216,
+      "kind": "live",
+      "asset": "empty-threshold",
+      "action": "True stock empty hallway/bedroom threshold only. Label ILLUSTRATION on frame one, no victim photos, no bathroom bodies or in-case implication.",
+      "cues": [
+        {
+          "index": 826,
+          "word": "cameras",
+          "at": 9074,
+          "label": "ILLUSTRATION"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-24",
+      "start": 9216,
+      "stop": 9329,
+      "kind": "motion",
+      "asset": "ring-penalty-and-deletion",
+      "action": "Two independent object actions, namely settling amount displayed on plate and selected anonymous blocks removed only on deletion words.",
+      "cues": [
+        {
+          "index": 838,
+          "word": "five",
+          "at": 9231,
+          "label": "$5.8 MILLION"
+        },
+        {
+          "index": 844,
+          "word": "delete",
+          "at": 9280,
+          "label": "DELETE CERTAIN DATA"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-25",
+      "start": 9329,
+      "stop": 9579,
+      "kind": "still",
+      "asset": "ring-company-response",
+      "action": "Separate exact Ring indoor camera still if licensed; clearly name company position, model not alleged.",
+      "cues": [
+        {
+          "index": 848,
+          "word": "amazon",
+          "at": 9330,
+          "label": "AMAZON / RING RESPONSE"
+        },
+        {
+          "index": 851,
+          "word": "disagreed",
+          "at": 9350,
+          "label": "DISAGREED WITH CLAIMS"
+        },
+        {
+          "index": 865,
+          "word": "fixed",
+          "at": 9476,
+          "label": "RING SAID IT HAD FIXED THE ISSUES"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "txr-26",
+      "start": 9579,
+      "stop": 9816,
+      "kind": "live",
+      "asset": "ordinary-door-changing-light",
+      "action": "Quiet transition footage into fair qualification; hold label not a finding, then distinctly cut to speaker case.",
+      "cues": [
+        {
+          "index": 878,
+          "word": "earlier",
+          "at": 9673,
+          "label": "EARLIER PRACTICES"
+        },
+        {
+          "index": 885,
+          "word": "since",
+          "at": 9748,
+          "label": "RING SAYS POLICIES CHANGED"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-27",
+      "start": 9816,
+      "stop": 9953,
+      "kind": "still",
+      "asset": "alexa-separate-order",
+      "action": "Exact Amazon Echo product photo (not affected unit) and one visible case attribution, separate from Ring amount.",
+      "cues": [
+        {
+          "index": 890,
+          "word": "separate",
+          "at": 9827,
+          "label": "SEPARATE ALEXA CASE"
+        },
+        {
+          "index": 900,
+          "word": "justice",
+          "at": 9897,
+          "label": "FTC / JUSTICE DEPARTMENT"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "txr-28",
+      "start": 9953,
+      "stop": 10181,
+      "kind": "motion",
+      "asset": "alexa-retention-order",
+      "action": "A retention strip persists beyond a drawn deletion boundary; then separate monetary outcome, avoid simulated sensitive recordings or voices.",
+      "cues": [
+        {
+          "index": 907,
+          "word": "alexa",
+          "at": 9967,
+          "label": "CHILD VOICE RECORDINGS"
+        },
+        {
+          "index": 913,
+          "word": "deletion",
+          "at": 10042,
+          "label": "DELETION REQUESTS"
+        },
+        {
+          "index": 919,
+          "word": "twenty",
+          "at": 10115,
+          "label": "$25 MILLION"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-29",
+      "start": 10181,
+      "stop": 10265,
+      "kind": "live",
+      "asset": "ordinary-door-lights",
+      "action": "Real closed doorway before spatial reconstruction.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-30",
+      "start": 10265,
+      "stop": 10425,
+      "kind": "motion",
+      "asset": "unauthorized-view-meaning",
+      "action": "A foreground wall occludes part of a line indicating seeing through an inside camera; none of the people or identities rendered.",
+      "cues": [
+        {
+          "index": 931,
+          "word": "camera",
+          "at": 10268,
+          "label": "INDOOR CAMERA"
+        },
+        {
+          "index": 943,
+          "word": "invited",
+          "at": 10370,
+          "label": "UNINVITED ACCESS / FTC ALLEGATION"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-31",
+      "start": 10425,
+      "stop": 10674,
+      "kind": "live",
+      "asset": "home-private-threshold",
+      "action": "Empty space close with slight aperture change, no real target footage. Keep visual caveat through regulator reference.",
+      "cues": [
+        {
+          "index": 960,
+          "word": "federal",
+          "at": 10597,
+          "label": "DESCRIBED BY THE FTC"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-32",
+      "start": 10674,
+      "stop": 10821,
+      "kind": "still",
+      "asset": "official-search-party-image",
+      "action": "Actually verified Ring campaign evidence if reusable; otherwise sourced title superimposed on neutral licensed dog-in-neighborhood context, not re-created ad.",
+      "cues": [
+        {
+          "index": 966,
+          "word": "twenty",
+          "at": 10691,
+          "label": "FEBRUARY 2026"
+        },
+        {
+          "index": 973,
+          "word": "bowl",
+          "at": 10748,
+          "label": "SUPER BOWL AD"
+        },
+        {
+          "index": 976,
+          "word": "search",
+          "at": 10766,
+          "label": "RING SEARCH PARTY"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "txr-33",
+      "start": 10821,
+      "stop": 10961,
+      "kind": "live",
+      "asset": "lost-dog-context",
+      "action": "Real dog crossing a porch in neutral footage, not captured by that feature; licensed illustration.",
+      "cues": [
+        {
+          "index": 987,
+          "word": "dogs",
+          "at": 10874,
+          "label": "ILLUSTRATION"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-34",
+      "start": 10961,
+      "stop": 11160,
+      "kind": "motion",
+      "asset": "neighborhood-view-perspective",
+      "action": "Visualize discrete possible camera cones only from viewer perspective, not actual network deployment or people detection.",
+      "cues": [
+        {
+          "index": 1000,
+          "word": "network",
+          "at": 11051,
+          "label": "HOME CAMERAS"
+        },
+        {
+          "index": 1008,
+          "word": "other",
+          "at": 11106,
+          "label": "ILLUSTRATION"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-35",
+      "start": 11160,
+      "stop": 11395,
+      "kind": "still",
+      "asset": "flock-ring-announcement",
+      "action": "Exact Ring statement anchored to date as independent event. Show party names as sourced labels and only their stated reason.",
+      "cues": [
+        {
+          "index": 1010,
+          "word": "days",
+          "at": 11160,
+          "label": "DAYS LATER"
+        },
+        {
+          "index": 1016,
+          "word": "flock",
+          "at": 11203,
+          "label": "RING + FLOCK SAFETY"
+        },
+        {
+          "index": 1021,
+          "word": "planned",
+          "at": 11240,
+          "label": "PLANNED PARTNERSHIP ENDED"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "txr-36",
+      "start": 11395,
+      "stop": 11479,
+      "kind": "motion",
+      "asset": "no-causal-arrow",
+      "action": "Ad and partnership announcement held as two dated physical notes with a clear empty space. Label no stated causal link.",
+      "cues": [
+        {
+          "index": 1036,
+          "word": "not",
+          "at": 11400,
+          "label": "NO STATED CAUSAL LINK"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "txr-37",
+      "start": 11479,
+      "stop": 11651,
+      "kind": "live",
+      "asset": "look-through-empty-porch",
+      "action": "True empty porch with casual camera movement; the script asks a question then answers no, no footage ever depicting actual tracking.",
+      "cues": [
+        {
+          "index": 1054,
+          "word": "no",
+          "at": 11599,
+          "label": "NO"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-38",
+      "start": 11651,
+      "stop": 11765,
+      "kind": "still",
+      "asset": "ring-search-party-scope",
+      "action": "Second distinct exact supporting brand image only if reusable, with explicitly attributed limits. Reuse no ad footage.",
+      "cues": [
+        {
+          "index": 1061,
+          "word": "human",
+          "at": 11687,
+          "label": "NO HUMAN BIOMETRICS, RING SAYS"
+        },
+        {
+          "index": 1064,
+          "word": "track",
+          "at": 11727,
+          "label": "NO TRACKING PEOPLE, RING SAYS"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "txr-39",
+      "start": 11765,
+      "stop": 11904,
+      "kind": "live",
+      "asset": "look-from-other-side",
+      "action": "Real camera-facing doorbell housing or blank architectural sill, distinct shot, no real data consequences inferred.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "txr-40",
+      "start": 11904,
+      "stop": 12026,
+      "kind": "live",
+      "asset": "dog-returns-lens",
+      "action": "Another actual dog in a wide driveway view (no other case stock identity). Move attention from dog at doorway to floor-level transition.",
+      "cues": [
+        {
+          "index": 1086,
+          "word": "dog",
+          "at": 11941,
+          "label": "ILLUSTRATION"
+        }
+      ],
+      "cost_per_frame": 0.52
+    }
+  ]
+}
