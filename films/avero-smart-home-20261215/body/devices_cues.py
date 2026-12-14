@@ -125,14 +125,26 @@ if key=='trial-image-departs':
     cylinder('Illustrative test robot outer shell',(-3.76,-.07),2.02,.52,'pine',.06)
     cylinder('Illustrative sensor cap',(-3.76,.67),.36,.17,'mint',.40)
     slab('Sensor slot',(-2.08,-.05,.34),(.55,.18,.11),'mint',.033)
-    fabric=[(-.83,-.59,.18),(-.64,-.77,.18),(.04,-.76,.18),(.18,-.34,.18),(.01,.05,.18),(-.49,-.13,.18)]
-    line('Harmless illustration of a sock',fabric,'pink',.16)
+    # First reveal shows a neutral "thumbnail", not supposed evidence. The
+    # intermediate contractor role is disclosed in its own later shot.
+    card=plate('Neutral illustrated test image',-.88,.05,2.52,1.88,'white',.24)
+    floor=slab('Thumbnail wall',(-.88,-.15,.54),(2.24,1.20,.06),'lilac',.022)
+    line('Floor seam',[(-1.91,-.21,.68),(.15,-.21,.68)],'teal',.02)
+    line('Recognizable harmless sock',[(-1.52,-.12,.69),(-1.29,-.40,.69),(-.42,-.45,.69),(-.30,-.27,.69),(-.71,-.07,.69),(-.92,.28,.69)],'pine',.071)
     title_panel('DEVELOPMENT UNITS',(-7.11,3.01),.65,'ink','DEVELOPMENT UNITS')
-    reveal_path('Camera direction not an actual capture', [(-2.06,-.07,.46),(-1.32,-.27,.46),(-.54,-.54,.46)],'teal',cue['DEVELOPMENT UNITS'],16)
-    b=plate('Separate copy surface',4.55,.18,4.49,3.64,'lilac',.14)
-    enter(b,'PRIVATE ONLINE GROUPS',delta=(-3.39,0,0))
-    title_panel('PRIVATE ONLINE',(2.77,.63),.54,'ink','PRIVATE ONLINE GROUPS')
-    title_panel('GROUPS',(2.81,-.32),.58,'ink','PRIVATE ONLINE GROUPS')
+    title_panel('TEST IMAGE',(-1.91,-1.34),.51,'ink','DEVELOPMENT UNITS')
+    reveal_path('Camera direction not an actual capture', [(-2.06,-.07,.46),(-1.96,-.07,.46)],'teal',cue['DEVELOPMENT UNITS'],16)
+    group=plate('Separate online-group destination',4.55,.18,4.49,3.64,'lilac',.14)
+    enter(group,'PRIVATE ONLINE GROUPS',delta=(1.03,0,0))
+    title_panel('PRIVATE ONLINE',(2.77,1.30),.55,'ink','PRIVATE ONLINE GROUPS')
+    title_panel('GROUPS',(2.81,.61),.56,'ink','PRIVATE ONLINE GROUPS')
+    when=cue['PRIVATE ONLINE GROUPS']
+    reveal_path('A visible copy, not the physical device',[(.49,.02,.71),(1.78,.02,.71),(2.47,-.66,.71),(3.24,-.66,.71)],'teal',when,12)
+    arrow=line('Destination arrow',[(2.92,-.51,.71),(3.24,-.66,.71),(2.92,-.82,.71)],'teal',.032)
+    enter(arrow,frame=when+12,delta=(-.07,0,0))
+    copy=plate('Copy of the neutral image',4.70,-.70,2.24,1.27,'white',.39)
+    enter(copy,frame=when+8,delta=(-2.62,0,0),length=14)
+    title_panel('COPY',(3.91,-.87),.47,'ink','PRIVATE ONLINE GROUPS')
     foot('Illustration / no leaked photographs')
 elif key=='labeling-sock-workflow':
     room('aub','ice')
@@ -189,20 +201,22 @@ elif key=='retain-not-process':
 elif key=='combine-day-pattern':
     room('paper','lilac')
     t=cue['TOGETHER']
-    palette=['teal','cobalt','pink','amber','pine']
-    for i,(n,height) in enumerate(zip(['Heat','Lamp','TV','Door','Voice'],[1.46,2.02,1.31,2.21,1.65])):
+    palette=['teal','teal','teal','teal','teal']
+    for i,(n,height) in enumerate(zip(['Thermostat','Lamp','TV','Doorbell','Speaker'],[1.46,2.02,1.45,2.21,1.65])):
         x=-5.85+i*2.85
-        pl=slab('One part of a routine',(x,height,-.04),(2.25,1.44,.43),palette[i],.069)
-        p=sign(n,(x-.86,height-.17,.36),.54,'white' if i in (0,1,2,4) else 'ink')
-        for o in (pl,p):
-            o.keyframe_insert('location',frame=t+1)
-            o.location.y-=height+.32
-            o.keyframe_insert('location',frame=t+1+18+i*3)
-    reveal_path('One hypothetical day',[(-7.08,-1.60,.53),(6.9,-1.60,.53)],'cobalt',t,23)
-    for k,x in [('WAKES UP',-6.18),('LEAVES',-2.85),('VISITORS',2.08)]:
-        title_panel(k,(x,-2.43),.52,'ink',k)
-    sign('POSSIBLE DAILY PATTERN',(-7.01,3.11,.72),.75,'ink')
-    foot('Illustration / not actual household records')
+        pl=slab('One anonymized device signal',(x,height,-.04),(2.57,1.08,.40),palette[i],.069)
+        p=sign(n,(x-1.10,height-.14,.36),.45,'white')
+        xx=[-5.06,-4.59,-1.11,2.05,3.74][i]
+        reveal_path('Hypothetical chart contribution '+n,[(x,height-.55,.56),(x,.19,.56),(xx,-.43,.56),(xx,-1.29,.56)],'teal',t+i*6,20)
+    slab('Separate fictional time-axis plate',(0,-2.14,-.16),(14.05,2.48,.26),'lilac',.08)
+    reveal_path('One hypothetical day',[(-6.60,-1.29,.54),(6.54,-1.29,.54)],'cobalt',t,23)
+    for txt,x in [('06:00',-6.57),('09:00',-3.63),('12:00',-.56),('15:00',2.52),('18:00',5.49)]:
+        line('Illustrative clock tick',[(x,-1.31,.57),(x,-1.48,.57)],'ink',.023)
+        sign(txt,(x,-1.94,.58),.41,'ink',True)
+    for k,x in [('WAKES UP',-6.12),('LEAVES',-2.70),('VISITORS',2.46)]:
+        title_panel(k,(x,-2.91),.49,'ink',k)
+    sign('POSSIBLE DAILY PATTERN',(-7.01,3.11,.72),.71,'ink')
+    foot('Fictional times / not household records')
 elif key=='fix-separate-controls':
     room('pine','mint')
     plate('Separated privacy control tracks',0,1.42,13.2,1.60,'mint')

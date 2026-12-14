@@ -15,16 +15,15 @@
     },
     "raccoon-portrait": {
       "k": "raccoon-portrait",
-      "title": "Raccoon_(Procyon_lotor),_portrait.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Raccoon_%28Procyon_lotor%29%2C_portrait.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Raccoon_%28Procyon_lotor%29%2C_portrait.jpg",
-      "artist": "California Department of Water Resources",
+      "title": "Raton laveur commun (Procyon lotor).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Raton_laveur_commun_(Procyon_lotor).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Raton_laveur_commun_%28Procyon_lotor%29.jpg",
+      "artist": "Clément Bardot",
       "licenses": [
-        "US public domain, California public record"
+        "CC BY-SA 4.0"
       ],
-      "sha256": "c91129716f4ec68e92f96b51583303e2ab292aef5c3dd8f0a170210b71964844",
-      "bytes": 9033200,
-      "state": "rights not locked for global delivery; seek explicit worldwide alternative"
+      "sha256": "386b82f374e8a0539a0c4078db813f032ea0c2ef021470ab66deeed60e2a5608",
+      "state": "global CC license verified; credit exact changes in visibly labeled illustration"
     },
     "air-fryer-commons": {
       "k": "air-fryer-commons",
@@ -188,5 +187,19 @@
       "duration": 9.52,
       "state": "candidate contact sheet reviewed; moving in/out and screen clearance required"
     }
-  }
+  },
+  "documents": [
+    {
+      "id": "ftc-vizio",
+      "source": "https://www.ftc.gov/system/files/documents/cases/170206_vizio_2017.02.06_complaint.pdf",
+      "sha256": "64f938f44b8b5ba10c3482456e089ac5b27741ff6507a6368f9ef835adcb750f",
+      "use": "FTC original federal complaint, sparse cover or specific small evidence snippet only, not a basis for a hindsight finding. Assess footage/images separately."
+    },
+    {
+      "id": "texas-hisense",
+      "source": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Hisense%20TV%20Petition%20Filed.pdf",
+      "sha256": "8cb081530fcd9475376f76ee5b4f63a17761463d05d30d55f5a6f46c9d3fcce4",
+      "use": "Actual published petition p. 14 confirmed: 200+ to read through in full, separate from opt-out configuration. Source linkage/evidentiary words only; no unrelated third-party petition media."
+    }
+  ]
 }

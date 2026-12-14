@@ -1,0 +1,26 @@
+name: Smart home body TV media verification
+on:
+  push:
+    branches: [film/avero-smart-home-20261215]
+    paths: [films/avero-smart-home-20261215/body/tv-media-preflight.json]
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      FILM: films/avero-smart-home-20261215
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v pdftotext >/dev/null; then sudo apt-get -qq update; sudo apt-get -qq install --no-install-recommends -y ffmpeg poppler-utils; fi
+          python -m pip install Pillow
+          python "$FILM/body/tv-prepare-safe.py" tv-media-review
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-tv-media-geometry
+          path: tv-media-review/tv-media-geometry.json
+          if-no-files-found: error
+          retention-days: 7

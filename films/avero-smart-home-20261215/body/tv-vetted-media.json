@@ -1,0 +1,209 @@
+{
+  "status": "public picture preflight only; no private content or audio",
+  "assets": {
+    "dog-threshold": {
+      "id": "dog-threshold",
+      "source_kind": "Pexels video",
+      "ext": "mp4",
+      "direct": "https://www.pexels.com/download/video/31147382/",
+      "photo_page": "https://www.pexels.com/video/31147382/",
+      "source_sha256": "2908cac477c02aef56d6ead501762f48450cfb1f66980ed7c22397d41127adeb",
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 31147382",
+      "in_s": 0.55,
+      "duration": 12.416667,
+      "safe_crop": "portrait-ui-safe"
+    },
+    "toaster-inside": {
+      "id": "toaster-inside",
+      "source_kind": "Pexels video",
+      "ext": "mp4",
+      "direct": "https://www.pexels.com/download/video/4061915/",
+      "photo_page": "https://www.pexels.com/video/4061915/",
+      "source_sha256": "ff0d19cbd8e50a51a73718b50d1deed5ce34fa5a822e6643416d6387fd552827",
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 4061915",
+      "in_s": 0.88,
+      "duration": 11.178333,
+      "safe_crop": "fit-raster"
+    },
+    "real-vacuum-wide": {
+      "id": "real-vacuum-wide",
+      "source_kind": "Pexels video",
+      "ext": "mp4",
+      "direct": "https://www.pexels.com/download/video/8566378/",
+      "photo_page": "https://www.pexels.com/video/8566378/",
+      "source_sha256": "2353d80953c79c80b7afd1d5f1821e9b71fb7724eb320ce1e9fccf8f5c08675e",
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 8566378",
+      "in_s": 1.14,
+      "duration": 9.77,
+      "safe_crop": "fit-raster"
+    },
+    "remote-room": {
+      "id": "remote-room",
+      "source_kind": "Pexels video",
+      "ext": "mp4",
+      "direct": "https://www.pexels.com/download/video/9883681/",
+      "photo_page": "https://www.pexels.com/video/9883681/",
+      "source_sha256": "c08d21da3f6d9ebf7bd5a28cbf7865095a4d422772c940cebee11b77e3121453",
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 9883681",
+      "in_s": 0.7,
+      "duration": 9.578333,
+      "safe_crop": "fit-raster"
+    },
+    "screen-remote": {
+      "id": "screen-remote",
+      "source_kind": "Pexels video",
+      "ext": "mp4",
+      "direct": "https://www.pexels.com/download/video/5813772/",
+      "photo_page": "https://www.pexels.com/video/5813772/",
+      "source_sha256": "ce2cf5b3699909b21ecaf05836e12b9530643f88a75d1d513189b72c5791d35a",
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 5813772",
+      "in_s": 0.32,
+      "duration": 9.52,
+      "safe_crop": "portrait-mask-media"
+    },
+    "price-receipt": {
+      "id": "price-receipt",
+      "source_kind": "Pexels video",
+      "ext": "mp4",
+      "direct": "https://www.pexels.com/download/video/7735861/",
+      "photo_page": "https://www.pexels.com/video/7735861/",
+      "source_sha256": "ee1435f9449ec041b6e9626645edbcd9ddd33160c868c2cd0564b326e80af51a",
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 7735861",
+      "in_s": 3.31,
+      "duration": 22.76,
+      "safe_crop": "crop-blank-receipt"
+    },
+    "data-routes": {
+      "id": "data-routes",
+      "source_kind": "Pexels video",
+      "ext": "mp4",
+      "direct": "https://www.pexels.com/download/video/29734536/",
+      "photo_page": "https://www.pexels.com/video/29734536/",
+      "source_sha256": "df3d9c9b08ede2e75c8ad92b9e9cd83b5c697c33880d823d6494075f1a958bd8",
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 29734536",
+      "in_s": 5.64,
+      "duration": 24.858167,
+      "safe_crop": "anchor-screen-pending"
+    },
+    "screen-sampling": {
+      "id": "screen-sampling",
+      "source_kind": "Pexels video",
+      "ext": "mp4",
+      "direct": "https://www.pexels.com/download/video/6975845/",
+      "photo_page": "https://www.pexels.com/video/6975845/",
+      "source_sha256": "90a4ad0aa5a3110643ccf4bbcf43bf62e5436b4988da6f269ba243f6038bd0e0",
+      "license": "Pexels License",
+      "credit": "Pexels contributor, clip 6975845",
+      "in_s": 2.45,
+      "duration": 21.333333,
+      "safe_crop": "anchor-screen-pending"
+    },
+    "real-retriever": {
+      "id": "real-retriever",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Golden_Retriever_2019.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_2019.jpg",
+      "source_sha256": "8989ccfef206ad6b4dea9deb34e60678165d51ba4e0066bafd88f0b759032079",
+      "license": "CC BY-SA 4.0",
+      "credit": "Johannnes89"
+    },
+    "raccoon-portrait": {
+      "id": "raccoon-portrait",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Raton_laveur_commun_%28Procyon_lotor%29.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:Raton_laveur_commun_(Procyon_lotor).jpg",
+      "source_sha256": "386b82f374e8a0539a0c4078db813f032ea0c2ef021470ab66deeed60e2a5608",
+      "license": "CC BY-SA 4.0",
+      "credit": "Clément Bardot"
+    },
+    "air-fryer-commons": {
+      "id": "air-fryer-commons",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/f/fe/AirFryer2021.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:AirFryer2021.jpg",
+      "source_sha256": "02cf88a1a47da4f3017bd0c5274a6d6cc694a912cceb05ef1640091c4c898b98",
+      "license": "CC BY-SA 4.0",
+      "credit": "AirFryerFanatic"
+    },
+    "direct-tv-example": {
+      "id": "direct-tv-example",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Smart_tv.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:Smart_tv.jpg",
+      "source_sha256": "d6ab4efb1711dc10b5718d0b3a21c6e321275828f1232400164b79fa1406d931",
+      "license": "CC0",
+      "credit": "Aldestyo"
+    },
+    "vizio-remote": {
+      "id": "vizio-remote",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Vizio_Smart_TV_Remote_Model_XRT140.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:Vizio_Smart_TV_Remote_Model_XRT140.jpg",
+      "source_sha256": "db656c011ad0f66ad83d80979df3c65082384be7efed2823861fd03f12b76724",
+      "license": "CC BY-SA 4.0",
+      "credit": "TaurusEmerald"
+    },
+    "exact-cable-box": {
+      "id": "exact-cable-box",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Cable_TV_Box_%2849045039997%29.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:Cable_TV_Box_%2849045039997%29.jpg",
+      "source_sha256": "fc624f8e360daeb4c399216dd519ad52d905f99224a391da7bd57ba9a0625d49",
+      "license": "CC BY 2.0",
+      "credit": "Tony Webster"
+    },
+    "real-game-console": {
+      "id": "real-game-console",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/0/00/PlayStation_5_and_DualSense.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense.jpg",
+      "source_sha256": "08905d5f2bbb73fd08c4f1e21463052d9c2f7d260d083eb2114a47247a2943db",
+      "license": "CC BY-SA 4.0",
+      "credit": "Osh33m"
+    },
+    "exact-streaming-stick": {
+      "id": "exact-streaming-stick",
+      "source_kind": "Wikimedia still",
+      "ext": "jpg",
+      "direct": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Chromecast_dongle.jpg",
+      "photo_page": "https://commons.wikimedia.org/wiki/File:Chromecast_dongle.jpg",
+      "source_sha256": "e20a51b1f0797bde995c1819ce62b2aff707a712725d84e24bbdb0b40541a1fa",
+      "license": "CC BY-SA 2.0",
+      "credit": "EricaJoy"
+    },
+    "ftc-vizio": {
+      "id": "ftc-vizio",
+      "source_kind": "Official public document",
+      "ext": "pdf",
+      "direct": "https://www.ftc.gov/system/files/documents/cases/170206_vizio_2017.02.06_complaint.pdf",
+      "source_sha256": "64f938f44b8b5ba10c3482456e089ac5b27741ff6507a6368f9ef835adcb750f",
+      "license": "Citation / narrow identified evidence excerpt",
+      "credit": "FTC",
+      "page": 1
+    },
+    "texas-hisense": {
+      "id": "texas-hisense",
+      "source_kind": "Official public document",
+      "ext": "pdf",
+      "direct": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Hisense%20TV%20Petition%20Filed.pdf",
+      "source_sha256": "8cb081530fcd9475376f76ee5b4f63a17761463d05d30d55f5a6f46c9d3fcce4",
+      "license": "Citation / narrow identified evidence excerpt",
+      "credit": "Texas AG",
+      "page": 14
+    }
+  }
+}
