@@ -1,0 +1,42 @@
+{
+  "vacuum": [
+    "https://upload.wikimedia.org/wikipedia/commons/3/32/Robot_vacuum_cleaner_-_Japan_-_2024_June_24.webm",
+    "webm"
+  ],
+  "spin": [
+    "https://upload.wikimedia.org/wikipedia/commons/b/b4/Washing_machine_120fps.webm",
+    "webm"
+  ],
+  "echo": [
+    "https://upload.wikimedia.org/wikipedia/commons/4/4c/Amazon_Echo_Dot_5th_generation_plugged_in_for_first_time_-_and_you_think_a_UFO_has_just_landed_%28video%29.webm",
+    "webm"
+  ],
+  "speaks": [
+    "https://www.pexels.com/download/video/6855616/",
+    "mp4"
+  ],
+  "close_drum": [
+    "https://www.pexels.com/download/video/15432350/",
+    "mp4"
+  ],
+  "remote": [
+    "https://www.pexels.com/download/video/35999382/",
+    "mp4"
+  ],
+  "thermostat": [
+    "https://www.pexels.com/download/video/35999366/",
+    "mp4"
+  ],
+  "vacuum_alt": [
+    "https://www.pexels.com/download/video/8566378/",
+    "mp4"
+  ],
+  "doorbell": [
+    "https://www.pexels.com/download/video/7701961/",
+    "mp4"
+  ],
+  "tv": [
+    "https://www.pexels.com/download/video/7184588/",
+    "mp4"
+  ]
+}
