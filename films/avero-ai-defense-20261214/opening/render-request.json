@@ -1,1 +1,12 @@
-{"name":"avero-ai-defense-opening-v2","frames":1783,"voice_run":49236181361,"voice_artifact_id":16727640950,"visibility":"approval_only","change":"Bootstrap FFmpeg when missing."}
+{
+  "recover_from": 49239512821,
+  "reuse_ready_ranges": 16,
+  "rerender": [
+    1,
+    2,
+    11,
+    19
+  ],
+  "frames": 1783,
+  "timeout_minutes": 215
+}

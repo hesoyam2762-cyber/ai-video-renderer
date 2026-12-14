@@ -1,4 +1,4 @@
-name: AVERO Blender opening render
+name: AVERO Blender opening recovery
 on:
   push:
     branches: [film/avero-ai-defense-20261214]
@@ -42,7 +42,7 @@ jobs:
   watchdog:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 165
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - name: Monitor the 20 ranges independently every two minutes
@@ -52,23 +52,33 @@ jobs:
   render:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 165
+    timeout-minutes: 240
     strategy:
       max-parallel: 20
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: ${{ !contains(fromJSON('[1,2,11,19]'), matrix.i) }}
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49239512821
+          name: avero-ai-defense-opening-range-${{ matrix.i }}
+          path: part
       - uses: actions/cache/restore@v4
+        if: contains(fromJSON('[1,2,11,19]'), matrix.i)
         with:
           path: ~/.cache/avero-render
           key: avero-blender-official-linux-x64-4.3.2-4da1c956
       - name: Prepare Blender, fonts and hash-checked image sources
+        if: contains(fromJSON('[1,2,11,19]'), matrix.i)
         run: |
           bash "$FILM/install-blender.sh"
           bash "$FILM/install-ffmpeg.sh"
           bash "$FILM/assets.sh" "$RUNNER_TEMP/media"
       - name: Render assigned native Blender range
+        if: contains(fromJSON('[1,2,11,19]'), matrix.i)
         env:
           FIRST: ${{ matrix.first }}
           LAST: ${{ matrix.last }}
@@ -76,7 +86,7 @@ jobs:
         run: |
           export AVERO_MEDIA="$RUNNER_TEMP/media" AVERO_FRAMES="$RUNNER_TEMP/frames"
           mkdir -p "$AVERO_FRAMES" part
-          timeout 90m "$RUNNER_TEMP/avero-blender/blender" -b -t 4 --python-exit-code 1 --python "$FILM/sequence.py" -- "$FIRST" "$LAST" "$FILM/schedule.json" > "$RUNNER_TEMP/progress.log" 2>&1 || { tail -45 "$RUNNER_TEMP/progress.log"; exit 1; }
+          timeout --verbose 215m "$RUNNER_TEMP/avero-blender/blender" -b -t 4 --python-exit-code 1 --python "$FILM/sequence.py" -- "$FIRST" "$LAST" "$FILM/schedule.json" > "$RUNNER_TEMP/progress.log" 2>&1 || { rc=$?; echo "Blender render exited with code $rc"; tail -45 "$RUNNER_TEMP/progress.log"; exit 1; }
           python "$FILM/check-part.py" "$AVERO_FRAMES" "$FIRST" "$LAST" "part/index-$IDX.json"
           ffmpeg -hide_banner -loglevel error -framerate 30 -start_number "$FIRST" -i "$AVERO_FRAMES/f%06d.png" -frames:v "$((LAST-FIRST+1))" -an -c:v libx264 -pix_fmt yuv420p -preset fast -crf 15 -threads 4 "part/part-$IDX.mp4"
       - uses: actions/upload-artifact@v4
