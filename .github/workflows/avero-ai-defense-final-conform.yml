@@ -1,0 +1,110 @@
+name: AVERO final picture and sound conform
+on:
+  push:
+    branches: [film/avero-ai-defense-20261214]
+    paths: [films/avero-ai-defense-20261214/body/finishing/master-request.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-ai-defense-final-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  conform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch checked opening picture or audio
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49267706833
+          name: avero-ai-defense-opening-for-approval
+          path: inputs/opening
+      - name: Fetch checked body01 picture or audio
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49285825666
+          name: avero-ai-defense-body01-for-review
+          path: inputs/body01
+      - name: Fetch checked body02 picture or audio
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49285825561
+          name: avero-ai-defense-body02-for-review
+          path: inputs/body02
+      - name: Fetch checked body03 picture or audio
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49287594058
+          name: avero-ai-defense-body03-for-review
+          path: inputs/body03
+      - name: Fetch checked body0406 picture or audio
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49299143927
+          name: avero-ai-defense-body0406-for-review
+          path: inputs/body0406
+      - name: Fetch checked body0710 picture or audio
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49305089142
+          name: avero-ai-defense-body0710-for-review
+          path: inputs/body0710
+      - name: Fetch checked body1115 picture or audio
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49311296122
+          name: avero-ai-defense-body1115-for-review
+          path: inputs/body1115
+      - name: Fetch checked body1621 picture or audio
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49317783614
+          name: avero-ai-defense-body1621-for-review
+          path: inputs/body1621
+      - name: Fetch checked patch picture or audio
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49311414830
+          name: avero-ai-defense-art-corrections-for-review
+          path: inputs/patch
+      - name: Fetch checked voice picture or audio
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49236181361
+          name: avero-ai-defense-20261214-clean-timed-narration
+          path: inputs/voice
+      - name: Verify the bound artifact inventory before assembling
+        run: |
+          bash films/avero-ai-defense-20261214/opening/install-ffmpeg.sh
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          python films/avero-ai-defense-20261214/body/finishing/preflight.py
+      - name: Assemble verified Blender picture with continuous English audio
+        run: python films/avero-ai-defense-20261214/body/finishing/conform-master.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-final-master-review
+          path: |
+            output/AVERO-27-Second-Warning.mp4
+            output/AVERO-27-Second-Warning.en.srt
+            output/master-verification.json
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-final-five-parts
+          path: output/AVERO-27-Second-Warning-Part-*.mp4
+          retention-days: 14
+          if-no-files-found: error

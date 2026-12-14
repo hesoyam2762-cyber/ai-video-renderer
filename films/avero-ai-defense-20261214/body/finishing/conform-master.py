@@ -93,6 +93,12 @@ with wave.open(str(mix),'rb') as m: assert m.getnframes()==times
 master=OUT/'AVERO-27-Second-Warning.mp4'
 run(FF+['-i',picture,'-i',mix,'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',master])
 picture_check(master,n)
+ma=next(s for s in probe(master) if s['codec_type']=='audio')
+assert ma['channels']==2 and int(ma['sample_rate'])==48000 and abs(float(ma['duration'])-n/30)<.04,ma
+def opening_proof(path,frames):
+    raw=subprocess.check_output(FF+['-threads','3','-i',str(path),'-map','0:v:0','-frames:v',str(frames),'-f','framemd5','-'])
+    return [l.split(b',')[-1].strip() for l in raw.splitlines() if not l.startswith(b'#')]
+assert opening_proof(opening,1783)==opening_proof(master,1783), 'Approved opener pixels changed'
 run(FF+['-xerror','-i',master,'-f','null','-'])
 # Write English subtitles from verified words, with tame phone-width lines.
 records=json.loads(get_path('words.json').read_text())
@@ -132,6 +138,8 @@ for i,(a,b) in enumerate(zip(cfg['releases'],cfg['releases'][1:]),1):
     run(common+['-map','0:v:0','-an','-pass','1','-f','mp4',os.devnull])
     run(common+['-map','0:v:0','-map','0:a:0','-pass','2','-c:a','aac','-b:a','112k','-movflags','+faststart',output])
     picture_check(output,b-a);assert output.stat().st_size<20*1024**2
+    pa=next(s for s in probe(output) if s['codec_type']=='audio')
+    assert pa['channels']==2 and abs(float(pa['duration'])-span)<.08,pa
     run(FF+['-xerror','-i',output,'-f','null','-'])
     parts.append(dict(number=i,first=a,end_exclusive=b,bytes=output.stat().st_size,sha256=sha(output)))
 (OUT/'master-verification.json').write_text(json.dumps(dict(master_sha256=sha(master),frames=n,ranges_only='conform',real_moving_footage_frames=cfg['nat_live_frames'],parts=parts),indent=2))
