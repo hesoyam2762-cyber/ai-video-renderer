@@ -1,0 +1,220 @@
+{
+  "status": "rough authored timeline vs primary-media revision target only; do not report either as achieved on screen; do not fill with weak assets",
+  "fps": 30,
+  "frame_count": 23095,
+  "before_frames": {
+    "live": 8277,
+    "motion": 10297,
+    "still": 4521
+  },
+  "target_frames": {
+    "live": 11902,
+    "motion": 5294,
+    "still": 5899
+  },
+  "conditional_changes": [
+    {
+      "asset": "price-receipt",
+      "start": 3814,
+      "stop": 3883,
+      "request_primary": "live",
+      "condition": "Real hands lifting a receipt with details masked. Place the after-sale cue at the edge and keep receipt physical."
+    },
+    {
+      "asset": "data-routes",
+      "start": 4060,
+      "stop": 4246,
+      "request_primary": "live",
+      "condition": "Real unbranded TV in clean living room. Place receiving traces on actual screen edge, match shadow; no on-screen licensed programs."
+    },
+    {
+      "asset": "screen-sampling",
+      "start": 4708,
+      "stop": 4983,
+      "request_primary": "live",
+      "condition": "Real TV front shot with screen content owned by production or removed. Relate the three overlays to its actual screen sample position."
+    },
+    {
+      "asset": "ip-zip-association",
+      "start": 4983,
+      "stop": 5223,
+      "request_primary": "still",
+      "condition": "Use licensed exact Vizio hardware close-up at legible size, non-real ID placeholders physically attach; not an actual affected device."
+    },
+    {
+      "asset": "acr-inputs",
+      "start": 5769,
+      "stop": 5949,
+      "request_primary": "still",
+      "condition": "Host the entire primary visual on three real identified, cleared device photos in accumulating split. Lines animate between them and an explanatory TV endpoint."
+    },
+    {
+      "asset": "menu-depth",
+      "start": 6906,
+      "stop": 7052,
+      "request_primary": "live",
+      "condition": "Real remote or real photo-room movement stays clear; explicitly illustrative menu geometry over cleaned TV screen."
+    },
+    {
+      "asset": "lens-edge-match",
+      "start": 8077,
+      "stop": 8268,
+      "request_primary": "live",
+      "condition": "Use two matched real dark edges: actual TV and actual doorway. Overlay tracks in perspective if needed."
+    },
+    {
+      "asset": "unauthorized-view-meaning",
+      "start": 10265,
+      "stop": 10425,
+      "request_primary": "live",
+      "condition": "True stock empty threshold, no actual victim depiction. Case attribution and understated line through depth provide meaning."
+    },
+    {
+      "asset": "neighborhood-view-perspective",
+      "start": 10961,
+      "stop": 11160,
+      "request_primary": "live",
+      "condition": "Real generic empty suburban street. Original cones as what-if layer with no registered faces, houses or active system implied."
+    },
+    {
+      "asset": "no-causal-arrow",
+      "start": 11395,
+      "stop": 11479,
+      "request_primary": "still",
+      "condition": "Use two distinct real attributed campaign/announcement source stills, only when licensed; keep dates discrete."
+    },
+    {
+      "asset": "missing-private-image",
+      "start": 12583,
+      "stop": 12719,
+      "request_primary": "live",
+      "condition": "Actual neutral floor and skirting detail; no person, household details or private footage. Reconstruction visibly separate."
+    },
+    {
+      "asset": "labeling-sock-workflow",
+      "start": 12921,
+      "stop": 13122,
+      "request_primary": "live",
+      "condition": "Purpose-made or properly licensed live close view of sock against floor while original moving label traces edge."
+    },
+    {
+      "asset": "copy-leaves-chain",
+      "start": 13122,
+      "stop": 13289,
+      "request_primary": "still",
+      "condition": "Actual sourced neutral floor-object image (no private photo) remains main plate as a separate simulated copy peels away."
+    },
+    {
+      "asset": "data-physical-drum",
+      "start": 13655,
+      "stop": 13800,
+      "request_primary": "live",
+      "condition": "Show real floor fabric and actual room context behind the layer so the diagram never replaces lived subjects."
+    },
+    {
+      "asset": "house-to-server-view",
+      "start": 13952,
+      "stop": 14183,
+      "request_primary": "live",
+      "condition": "Licensed real server fixture or appliance workbench with separate exemplary pathway overlay; not the case location."
+    },
+    {
+      "asset": "old-local-loop",
+      "start": 14451,
+      "stop": 14600,
+      "request_primary": "live",
+      "condition": "Verified authentic moving Echo interaction, no implication this is one of three models; local route overlay."
+    },
+    {
+      "asset": "small-use-cloud",
+      "start": 14600,
+      "stop": 14806,
+      "request_primary": "still",
+      "condition": "Actual Echo product still is the main surface, with dimensional route change and company statistic as overlay."
+    },
+    {
+      "asset": "retain-not-process",
+      "start": 14806,
+      "stop": 15002,
+      "request_primary": "live",
+      "condition": "Actual Echo live product shot as primary; separate process and storage timeline overlay."
+    },
+    {
+      "asset": "cloud-choice-two-views",
+      "start": 15294,
+      "stop": 15516,
+      "request_primary": "still",
+      "condition": "Two distinct verifiable still photos of devices/source read side by side; animated emphasis rotates; company rationale attributed."
+    },
+    {
+      "asset": "purpose-vs-data",
+      "start": 16572,
+      "stop": 16718,
+      "request_primary": "live",
+      "condition": "True relevant appliance action shown first, permission leaf secondary; reject unrelated device where it changes the claim."
+    },
+    {
+      "asset": "life-type-behind-wall",
+      "start": 16844,
+      "stop": 16965,
+      "request_primary": "live",
+      "condition": "Shoot or use a cleared true interior plane with a doorframe mask; then add physically anchored spatial text."
+    },
+    {
+      "asset": "marks-to-paper-diary",
+      "start": 17759,
+      "stop": 17930,
+      "request_primary": "live",
+      "condition": "Real illustrated/synthetic diary prop filmed turning paper, no readable private information. Add only day marks aligned to sheet."
+    },
+    {
+      "asset": "fix-separate-controls",
+      "start": 18727,
+      "stop": 18985,
+      "request_primary": "live",
+      "condition": "Show actual settings shown on actual television if clear and sourced, then show verified normal streaming remains a separate path."
+    },
+    {
+      "asset": "fix-camera-optional-controls",
+      "start": 19843,
+      "stop": 20016,
+      "request_primary": "still",
+      "condition": "Use cleared real camera product image beside accurate options, names scoped to device or labeled as example."
+    },
+    {
+      "asset": "fix-camera-retention-clock",
+      "start": 20016,
+      "stop": 20122,
+      "request_primary": "still",
+      "condition": "A stable camera settings example or real camera hardware photo carries the explanatory timeline."
+    },
+    {
+      "asset": "fix-password-reuse",
+      "start": 20415,
+      "stop": 20566,
+      "request_primary": "live",
+      "condition": "Real hands with distinct physical keys, not a hacker scene. Original repeated key geometry overlays the analogy."
+    },
+    {
+      "asset": "final-small-trades",
+      "start": 21627,
+      "stop": 21778,
+      "request_primary": "live",
+      "condition": "Real consent setup physical phone motion with protected content redacted. Simulated choice labels not passed off as actual app."
+    },
+    {
+      "asset": "final-choice-not-default",
+      "start": 21956,
+      "stop": 22109,
+      "request_primary": "live",
+      "condition": "Real thermostat and door control, close on a physical switch; contextual overlay not conflated with actual software control."
+    },
+    {
+      "asset": "outro-tactile-setup",
+      "start": 22805,
+      "stop": 22995,
+      "request_primary": "live",
+      "condition": "Sourced real touch motion in setup context with clean tracked button reconstruction; retain real image as primary."
+    }
+  ]
+}

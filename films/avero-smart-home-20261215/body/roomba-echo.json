@@ -1,0 +1,659 @@
+{
+  "status": "authored chapter picture sequence; media parity and visual gate pending",
+  "frame_rate": 30,
+  "in": 12026,
+  "out": 16718,
+  "voice_sha256": "37d54d5466303b64ba92d2b749547bb5ea5cd7378fa8d9aaa0ff709f5f77aa54",
+  "word_data_sha256": "45531f9c47c7e65466725a5edb186eed805e2721033e180d24519a66b85b8ab9",
+  "scenes": [
+    {
+      "id": "re-01",
+      "start": 12026,
+      "stop": 12198,
+      "kind": "live",
+      "asset": "roomba-floor-low-angle",
+      "action": "Different actual robot crosses light at floor level; no reuse of prior robot cut. Keep full physical action rather than punctuating several arbitrary trims.",
+      "cues": [
+        {
+          "index": 1106,
+          "word": "robot",
+          "at": 12145,
+          "label": "ROBOT VACUUM"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "re-02",
+      "start": 12198,
+      "stop": 12321,
+      "kind": "still",
+      "asset": "mit-report-credit",
+      "action": "Actual publication identification plus a sourced headline only if rights allow. Never reproduce article preview containing any leaked image.",
+      "cues": [
+        {
+          "index": 1110,
+          "word": "twenty",
+          "at": 12209,
+          "label": "LATE 2022"
+        },
+        {
+          "index": 1113,
+          "word": "mit",
+          "at": 12246,
+          "label": "MIT TECHNOLOGY REVIEW"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "re-03",
+      "start": 12321,
+      "stop": 12493,
+      "kind": "motion",
+      "asset": "trial-image-departs",
+      "action": "Empty stylized development unit captures a harmless sock next to a baseboard. Then the image frame slides through an illustrated group boundary.",
+      "cues": [
+        {
+          "index": 1120,
+          "word": "development",
+          "at": 12321,
+          "label": "DEVELOPMENT UNITS"
+        },
+        {
+          "index": 1129,
+          "word": "private",
+          "at": 12429,
+          "label": "PRIVATE ONLINE GROUPS"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-04",
+      "start": 12493,
+      "stop": 12583,
+      "kind": "live",
+      "asset": "dust-and-clean-floor",
+      "action": "Real wheel or floor dust angle, not an actual leak photo; intentional short visual joke.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "re-05",
+      "start": 12583,
+      "stop": 12719,
+      "kind": "motion",
+      "asset": "missing-private-image",
+      "action": "A neutral blank thumbnail remains matte while a thin camera wedge passes over an empty corridor. Explicitly states leaked images not shown. No person, toilet, or reenacted moment.",
+      "cues": [
+        {
+          "index": 1141,
+          "word": "people",
+          "at": 12592,
+          "label": "PRIVATE PHOTOS NOT SHOWN"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-06",
+      "start": 12719,
+      "stop": 12828,
+      "kind": "still",
+      "asset": "retail-vs-test",
+      "action": "Exact iRobot retail Roomba product with still labeled not a test unit. Do not mix sterile real product with claims about trial unit hardware geometry.",
+      "cues": [
+        {
+          "index": 1154,
+          "word": "test",
+          "at": 12731,
+          "label": "DEVELOPMENT UNITS"
+        },
+        {
+          "index": 1158,
+          "word": "retail",
+          "at": 12780,
+          "label": "RETAIL EXAMPLE / NOT THE TEST UNIT"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "re-07",
+      "start": 12828,
+      "stop": 12921,
+      "kind": "still",
+      "asset": "test-consent-company",
+      "action": "Actual iRobot context separate from journalist paragraph. Label company says participants agreed to data collection, not that they agreed to the later sharing.",
+      "cues": [
+        {
+          "index": 1160,
+          "word": "irobot",
+          "at": 12828,
+          "label": "IROBOT SAID"
+        },
+        {
+          "index": 1164,
+          "word": "agreed",
+          "at": 12863,
+          "label": "PARTICIPANTS CONSENTED TO COLLECTION"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "re-08",
+      "start": 12921,
+      "stop": 13122,
+      "kind": "motion",
+      "asset": "labeling-sock-workflow",
+      "action": "Look straight down as harmless original floor image slides into labeling unit. Actual outline marks one visible sock and a separate object only when named, not hidden images.",
+      "cues": [
+        {
+          "index": 1173,
+          "word": "contractor",
+          "at": 12949,
+          "label": "EXTERNAL CONTRACTOR"
+        },
+        {
+          "index": 1175,
+          "word": "labeling",
+          "at": 12968,
+          "label": "LABELING"
+        },
+        {
+          "index": 1185,
+          "word": "socks",
+          "at": 13046,
+          "label": "SOCK"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-09",
+      "start": 13122,
+      "stop": 13289,
+      "kind": "motion",
+      "asset": "copy-leaves-chain",
+      "action": "Clearly show one copied synthetic image separates from legitimate label workflow into another layer, then article attribution in smaller type. No insight about real group locations or credentials.",
+      "cues": [
+        {
+          "index": 1191,
+          "word": "workers",
+          "at": 13132,
+          "label": "SOME WORKERS SHARED IMAGES"
+        },
+        {
+          "index": 1202,
+          "word": "journalists",
+          "at": 13248,
+          "label": "REACHED REPORTERS"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-10",
+      "start": 13289,
+      "stop": 13396,
+      "kind": "still",
+      "asset": "irobot-says-cut-ties",
+      "action": "Explicit attribution to iRobot’s statement about ending that contractor relationship. Not an image of the contractor or the actual leaked material.",
+      "cues": [
+        {
+          "index": 1203,
+          "word": "irobot",
+          "at": 13289,
+          "label": "IROBOT SAID"
+        },
+        {
+          "index": 1206,
+          "word": "ended",
+          "at": 13310,
+          "label": "ENDED CONTRACTOR RELATIONSHIP"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "re-11",
+      "start": 13396,
+      "stop": 13523,
+      "kind": "live",
+      "asset": "real-unbranded-robot",
+      "action": "Grounded real wheels and ordinary swerving routine. Emphasis this is ordinary cleaning, not reconstructed villain surveillance.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "re-12",
+      "start": 13523,
+      "stop": 13655,
+      "kind": "live",
+      "asset": "low-nature-context",
+      "action": "Different household context: a single sock visibly left on the floor, no realistic private imagery. Use an actual relevant clip only if the object is identifiable.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "re-13",
+      "start": 13655,
+      "stop": 13800,
+      "kind": "motion",
+      "asset": "data-physical-drum",
+      "action": "A row of small image swatches feeds into tactile translucent rack; visual scale increases as machine is named, not an unsupported count.",
+      "cues": [
+        {
+          "index": 1238,
+          "word": "enormous",
+          "at": 13691,
+          "label": "TRAINING DATA"
+        },
+        {
+          "index": 1243,
+          "word": "human",
+          "at": 13750,
+          "label": "HUMAN CONTEXT"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-14",
+      "start": 13800,
+      "stop": 13952,
+      "kind": "motion",
+      "asset": "looked-at-copy",
+      "action": "One opaque card crosses its permitted track into a shadowed viewing edge and stops. A subtle disclosure remains. Never illustrate an identifiable subject inside home.",
+      "cues": [
+        {
+          "index": 1252,
+          "word": "supply",
+          "at": 13830,
+          "label": "SUPPLY CHAIN"
+        },
+        {
+          "index": 1259,
+          "word": "photo",
+          "at": 13892,
+          "label": "A PHOTO NOT MEANT FOR THEM"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-15",
+      "start": 13952,
+      "stop": 14183,
+      "kind": "motion",
+      "asset": "house-to-server-view",
+      "action": "Widen the path to show device → maker → outside contractor; evidence scope is earlier account, no suggestion all home devices share such a chain.",
+      "cues": [
+        {
+          "index": 1282,
+          "word": "company",
+          "at": 14087,
+          "label": "MAKER"
+        },
+        {
+          "index": 1285,
+          "word": "server",
+          "at": 14105,
+          "label": "SERVER"
+        },
+        {
+          "index": 1289,
+          "word": "chain",
+          "at": 14153,
+          "label": "OUTSIDE CHAIN"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-16",
+      "start": 14183,
+      "stop": 14282,
+      "kind": "live",
+      "asset": "exact-echo-independent-take",
+      "action": "True differently sourced Echo interaction on mention of voices; product may not be one of three models; strip source audible voices.",
+      "cues": [
+        {
+          "index": 1296,
+          "word": "voices",
+          "at": 14238,
+          "label": "VOICE"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "re-17",
+      "start": 14282,
+      "stop": 14451,
+      "kind": "still",
+      "asset": "echo-removal-date",
+      "action": "Real Echo context held in photo tile with separate large truthful historical feature-title. Do not use too-small literal app screenshot with unverified setting.",
+      "cues": [
+        {
+          "index": 1298,
+          "word": "march",
+          "at": 14285,
+          "label": "MARCH 2025"
+        },
+        {
+          "index": 1305,
+          "word": "echo",
+          "at": 14352,
+          "label": "AMAZON ECHO"
+        },
+        {
+          "index": 1308,
+          "word": "do",
+          "at": 14385,
+          "label": "DO NOT SEND VOICE RECORDINGS"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "re-18",
+      "start": 14451,
+      "stop": 14600,
+      "kind": "motion",
+      "asset": "old-local-loop",
+      "action": "Place speaker on isolated plane and loop voice only into device processing. Tiny model scope appears at exact time, no suggestion all Echo devices worked this way.",
+      "cues": [
+        {
+          "index": 1316,
+          "word": "local",
+          "at": 14468,
+          "label": "ON-DEVICE PROCESSING"
+        },
+        {
+          "index": 1319,
+          "word": "three",
+          "at": 14496,
+          "label": "3 COMPATIBLE MODELS"
+        },
+        {
+          "index": 1327,
+          "word": "english",
+          "at": 14562,
+          "label": "U.S. CUSTOMERS USING ENGLISH"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-19",
+      "start": 14600,
+      "stop": 14806,
+      "kind": "motion",
+      "asset": "small-use-cloud",
+      "action": "One large qualifier with <0.03%, Amazon said. Animate local branch fade and a separate cloud route lighting at Amazon’s explanation. Do not show guessed denominator of compatible owners.",
+      "cues": [
+        {
+          "index": 1330,
+          "word": "fewer",
+          "at": 14615,
+          "label": "FEWER THAN 0.03% USED IT, AMAZON SAID"
+        },
+        {
+          "index": 1347,
+          "word": "cloud",
+          "at": 14761,
+          "label": "CLOUD PROCESSING"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-20",
+      "start": 14806,
+      "stop": 15002,
+      "kind": "motion",
+      "asset": "retain-not-process",
+      "action": "After graph shows cloud processing as physical boundary, move optional storage gate out of path on not save, then dissolve retained record on deleted. No claim data never reaches cloud.",
+      "cues": [
+        {
+          "index": 1353,
+          "word": "still",
+          "at": 14835,
+          "label": "STILL A STORAGE CHOICE"
+        },
+        {
+          "index": 1357,
+          "word": "save",
+          "at": 14860,
+          "label": "DO NOT SAVE"
+        },
+        {
+          "index": 1367,
+          "word": "deleted",
+          "at": 14949,
+          "label": "DELETED AFTER PROCESSING"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-21",
+      "start": 15002,
+      "stop": 15116,
+      "kind": "live",
+      "asset": "speaker-by-window",
+      "action": "Real second speaker composition contrasted with algorithm traces; two perspectives begin after the pause. Product context only.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "re-22",
+      "start": 15116,
+      "stop": 15294,
+      "kind": "still",
+      "asset": "small-use-stat-context",
+      "action": "Different image evidence of actual device among daily electronics; reuse user statistic only with explicit Amazon attribution and clear unit.",
+      "cues": [
+        {
+          "index": 1383,
+          "word": "tiny",
+          "at": 15156,
+          "label": "RARELY USED"
+        },
+        {
+          "index": 1395,
+          "word": "cloud",
+          "at": 15269,
+          "label": "NEW FEATURES USE CLOUD, AMAZON SAYS"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "re-23",
+      "start": 15294,
+      "stop": 15516,
+      "kind": "motion",
+      "asset": "cloud-choice-two-views",
+      "action": "Show parallel options independent and then overlapping as narrator says both can be true. One comparison rail changes capacity, other choices, not a false causal equation.",
+      "cues": [
+        {
+          "index": 1402,
+          "word": "capability",
+          "at": 15372,
+          "label": "MORE CAPABILITY"
+        },
+        {
+          "index": 1404,
+          "word": "cloud",
+          "at": 15405,
+          "label": "MORE CLOUD"
+        },
+        {
+          "index": 1406,
+          "word": "choices",
+          "at": 15434,
+          "label": "FEWER CHOICES"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-24",
+      "start": 15516,
+      "stop": 15645,
+      "kind": "live",
+      "asset": "airfryer-approach",
+      "action": "Only actual air fryer opening in kitchen; not deep-fat device. Use exact manufacture attribution only if known.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "re-25",
+      "start": 15645,
+      "stop": 15801,
+      "kind": "still",
+      "asset": "tested-fryers-which",
+      "action": "Verified model image(s) and historical Which? attribution. Explicit no inference to pictured model if exact identity or scope uncertain.",
+      "cues": [
+        {
+          "index": 1424,
+          "word": "twenty",
+          "at": 15656,
+          "label": "WHICH? / 2024 TEST"
+        },
+        {
+          "index": 1436,
+          "word": "unnecessary",
+          "at": 15756,
+          "label": "REQUESTED DATA"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "re-26",
+      "start": 15801,
+      "stop": 16016,
+      "kind": "motion",
+      "asset": "data-geography-uk-china",
+      "action": "Verified geographic boundaries, two tracks from tested device context to China; avoid depicting a specific London location, route, or endpoint if not established; sources acknowledge privacy notices.",
+      "cues": [
+        {
+          "index": 1439,
+          "word": "two",
+          "at": 15807,
+          "label": "TWO TESTED BRANDS"
+        },
+        {
+          "index": 1447,
+          "word": "china",
+          "at": 15877,
+          "label": "SERVERS IN CHINA"
+        },
+        {
+          "index": 1453,
+          "word": "disclosed",
+          "at": 15940,
+          "label": "DISCLOSED IN PRIVACY NOTICES"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-27",
+      "start": 16016,
+      "stop": 16158,
+      "kind": "live",
+      "asset": "assessed-door-camera-generic",
+      "action": "Actual generic doorbell close or camera hardware focus with separate reporting overlay; not particular Which sample unless matched.",
+      "cues": [
+        {
+          "index": 1464,
+          "word": "every",
+          "at": 16076,
+          "label": "TESTED CAMERAS & DOORBELLS"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "re-28",
+      "start": 16158,
+      "stop": 16324,
+      "kind": "motion",
+      "asset": "tracker-sample-bounds",
+      "action": "Put separate Google service indicator for all assessed products, and Meta/TikTok subordinate under Some Devices. Do not imply same hardware uses every tracker.",
+      "cues": [
+        {
+          "index": 1475,
+          "word": "google",
+          "at": 16194,
+          "label": "GOOGLE / ALL ASSESSED BRANDS"
+        },
+        {
+          "index": 1478,
+          "word": "some",
+          "at": 16222,
+          "label": "SOME DEVICES"
+        },
+        {
+          "index": 1482,
+          "word": "meta",
+          "at": 16261,
+          "label": "META"
+        },
+        {
+          "index": 1484,
+          "word": "tiktok",
+          "at": 16277,
+          "label": "TIKTOK"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "re-29",
+      "start": 16324,
+      "stop": 16572,
+      "kind": "live",
+      "asset": "honest-product-use",
+      "action": "Household device performs useful actual job with clean real footage; phrase recognizes the stated reasons, not a testimonial from stock subjects.",
+      "cues": [
+        {
+          "index": 1495,
+          "word": "improving",
+          "at": 16424,
+          "label": "PRODUCT IMPROVEMENT"
+        },
+        {
+          "index": 1498,
+          "word": "personalizing",
+          "at": 16465,
+          "label": "PERSONALIZATION"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "re-30",
+      "start": 16572,
+      "stop": 16718,
+      "kind": "motion",
+      "asset": "purpose-vs-data",
+      "action": "Keep product operation on one tangible plane while permission leaf is physically elsewhere; ask whether the item is needed, not all data always pointless.",
+      "cues": [
+        {
+          "index": 1510,
+          "word": "data",
+          "at": 16610,
+          "label": "DOES THE REQUEST MATCH THE JOB?"
+        }
+      ],
+      "cost_per_frame": 1.68
+    }
+  ]
+}

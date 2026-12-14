@@ -158,21 +158,35 @@ elif key=='data-routes':
         f=cue[k]
         reveal_path('Branch for '+k, [start,(1.89,.44,.47),(2.65,y,.47),(6.22,y,.47)],col,f,15)
         title_panel(k,(3.0,y+.38),.49,'white',k)
-    sign('Possible uses, not every TV',(-6.83,-3.64,.77),.45,'white',True)
+    slab('Recessed right decoder contact',(-.45,.44,.53),(.47,.32,.15),'mint',.05)
+    sign('POSSIBLE USES / NOT EVERY TV',(-7.02,-3.61,.77),.61,'white')
     title_panel('VIEWING HISTORY',(-6.22,2.98),.59,'white','VIEWING HISTORY')
 elif key=='screen-sampling':
     room('aub','ice')
     plate('TV hardware profile',-3.23,.14,6.66,4.55,'ink',-.04)
     plate('Screen photograph plane, graphic reconstruction',-3.22,.19,6.2,3.98,'cobalt',.24)
-    wave=[(-5.73,-.65,.53),(-4.87,-.22,.53),(-4.35,-.84,.53),(-3.56,.98,.53),(-2.87,.36,.53),(-1.83,.91,.53),(-.74,-.31,.53)]
-    line('Example screen illumination',wave,'ice',.061)
+    def mock_landscape(x,y,sx,sy,z,moment=None,si=0):
+        sky=slab('Fictional broadcast sky',(x,y,z),(sx,sy,.06),'lilac',.028)
+        ground=slab('Fictional broadcast ground',(x,y-sy*.29,z+.05),(sx,sy*.41,.05),'teal',.03)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=32,radius=min(sx,sy)*.157,depth=.044,
+          location=(x-sx*.26+sx*.245*si,y+sy*.14,z+.084))
+        sun=shade(bpy.context.object,'amber')
+        door=slab('Illustrated building',(x+sx*.22,y-sy*.15,z+.082),(sx*.24,sy*.40,.04),'aub',.012)
+        for o in (sky,ground,sun,door):
+            if moment is not None:enter(o,frame=moment,delta=(-.62,.08,0),length=12)
+        return sun
+    sun=mock_landscape(-3.23,.24,5.86,3.67,.51)
     for i in range(3):
-        x=1.96+i*1.68;y=.55+i*.26
-        for o in (plate('Physical sample '+str(i),x,y,1.36,2.03,'teal',-.11+i*.09),sign(str(i)+'s',(x-.45,y-.12,.62),.56,'white')):
-            enter(o,frame=cue['SECOND-BY-SECOND']+i*30,delta=(-.67,.2,0),length=12)
-    title_panel('SECOND-BY-SECOND',(.6,2.96),.55,'ice','SECOND-BY-SECOND')
-    title_panel('11 MILLION TVS',(.7,-2.19),.84,'white','11 MILLION TVS')
-    sign('2017 FTC complaint / illustration',(-7.08,-3.72,.52),.46,'white',True)
+        at=cue['SECOND-BY-SECOND']+i*30
+        sun.keyframe_insert('location',frame=at+1)
+        sun.location.x+=1.02
+        x=1.77+i*1.79
+        mock_landscape(x,.73,1.58,1.20,.46,moment=at,si=i)
+        enter(sign(str(i)+'s',(x-.46,-.30,.62),.56,'white'),frame=at,delta=(-.62,0,0))
+    title_panel('SECOND-BY-SECOND',(.71,2.88),.61,'ice','SECOND-BY-SECOND')
+    title_panel('ABOUT 11 MILLION',(.66,-1.80),.65,'white','11 MILLION TVS')
+    title_panel('TVS',(.67,-2.62),.67,'white','11 MILLION TVS')
+    sign('2017 FTC COMPLAINT / ILLUSTRATION',(-7.10,-3.81,.59),.56,'white')
 elif key=='ip-zip-association':
     room('paper')
     base=plate('Folder pressboard',-.38,.07,12.76,3.92,'ink')
@@ -192,26 +206,37 @@ elif key=='settlement-vizio':
     title_panel('CLEARER',(1.35,.30),.57,'ink','CLEARER CONSENT')
     title_panel('CONSENT',(1.35,-.59),.57,'ink','CLEARER CONSENT')
     sign('2017 settlement / Vizio, FTC and New Jersey',(-6.97,2.92,.68),.47,'ink',True)
-elif key in ('acr-name','acr-inputs'):
-    room('ink','ice')
-    plate('Protective outer shell',-3.25,.44,7.88,4.64,'cobalt',.07)
-    plate('Front glass',-3.26,.51,7.62,4.39,'aub',.32)
-    plate('Illumination of LCD panel',-3.30,.57,7.14,3.98,'ink',.52)
-    line('Visible frame watermark',[(-6.29,-.13,.77),(-5.34,1.45,.77),(-4.65,.28,.77),(-3.48,.81,.77),(-1.56,-.92,.77),(-.39,.31,.77)],'ice',.066)
-    if key=='acr-name':
-        sign('Reconstructed display',(-6.78,-3.7,.76),.44,'ice',True)
-        t=cue['AUTOMATIC CONTENT RECOGNITION']
-        for i,name in enumerate(('AUTOMATIC','CONTENT','RECOGNITION')):
-            o=sign(name,(1.19,1.83-i*.89,.64),.64,'white')
-            enter(o,frame=t+i*15,delta=(.49,0,0))
-        title_panel('ACR',(1.14,-1.98),1.21,'ice','ACR')
-    else:
-        title_panel('MATCH AT THE TV',(-6.83,3.14),.60,'ice','MATCH AT THE TV')
-        for i,(tag,col) in enumerate((('CABLE BOX','lilac'),('GAME CONSOLE','mint'),('STREAMING STICK','ice'))):
-            y=1.87-i*1.57
-            reveal_path('Only cable representation '+tag,[(.42,.51,.57),(1.16,.51,.57),(2.03,y,.57),(6.57,y,.57)],col,cue[tag],13)
-            title_panel(tag,(2.21,y+.27),.46,'white',tag)
-        sign('Conceptual diagram / not a product interface',(-6.81,-3.81,.78),.44,'ice',True)
+elif key=='acr-name':
+    room('pine','mint')
+    plate('Protective outer shell',-3.34,.46,7.77,4.62,'teal',.07)
+    plate('Front glass',-3.35,.55,7.50,4.18,'ink',.35)
+    slab('Cold pale visible plane',(-3.35,.57,.67),(7.02,3.91,.04),'pine',.044)
+    for n in range(3):
+        slab('Separated panel depth segment',(-5.71+n*1.74,.56,.81),(1.6,2.4,.08),
+             ['cobalt','lilac','teal'][n],.09)
+    sign('CONCEPTUAL DISPLAY',(-6.78,-3.7,.76),.56,'ice')
+    t=cue['AUTOMATIC CONTENT RECOGNITION']
+    for i,name in enumerate(('AUTOMATIC','CONTENT','RECOGNITION')):
+        o=sign(name,(1.02,1.78-i*.82,.64),.64,'white')
+        enter(o,frame=t+i*15,delta=(.49,0,0))
+    title_panel('ACR',(1.0,-2.02),1.21,'ice','ACR')
+elif key=='acr-inputs':
+    room('paper','lilac')
+    plate('Micro-textured display housing',3.76,.14,5.72,4.36,'ink',-.08)
+    plate('Backlit matte display',3.76,.24,5.34,3.89,'lilac',.23)
+    slab('Printed panel arch cutout',(3.53,.38,.50),(3.24,2.34,.14),'cobalt',.20)
+    slab('Inset optical aperture',(1.05,.34,.65),(.49,.39,.2),'pine',.055)
+    sign('CONCEPTUAL DIAGRAM',(-6.89,-3.83,.77),.55,'ink')
+    title_panel('MATCH AT THE TV',(1.36,3.06),.61,'ink','MATCH AT THE TV')
+    for i,(tag,col) in enumerate((('CABLE BOX','cobalt'),('GAME CONSOLE','pink'),('STREAMING STICK','teal'))):
+        y=1.87-i*1.66
+        box=slab(tag+' different connector shell',(-6.11,y,.19),(1.69,.55+.13*i,.31),col,.07)
+        enter(box,tag,delta=(-.46,0,0))
+        title_panel(tag,(-5.10,y+.35),.52,'ink',tag)
+        pts=[(-5.25,y,.66),(-1.16,y,.66),(.04,.34,.66),(.88,.34,.66)]
+        reveal_path('Direction to screen '+tag,pts,col,cue[tag],12)
+        marker=line('Arrow to display '+tag,[(.42,.51,.73),(.77,.34,.73),(.42,.17,.73)],col,.038)
+        enter(marker,frame=cue[tag]+10,delta=(-.17,0,0))
 else: raise SystemExit('Not a motion scene')
 s.frame_set(scene['stop'])
 bpy.context.view_layer.update()

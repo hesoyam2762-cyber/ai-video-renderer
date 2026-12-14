@@ -1,0 +1,973 @@
+{
+  "status": "authored finale timings; picture actors/source and graphic proof not yet locked",
+  "frame_rate": 30,
+  "in": 16718,
+  "out": 23095,
+  "voice_sha256": "37d54d5466303b64ba92d2b749547bb5ea5cd7378fa8d9aaa0ff709f5f77aa54",
+  "word_data_sha256": "45531f9c47c7e65466725a5edb186eed805e2721033e180d24519a66b85b8ab9",
+  "scenes": [
+    {
+      "id": "fin-01",
+      "start": 16718,
+      "stop": 16844,
+      "kind": "live",
+      "asset": "ordinary-outside-light",
+      "action": "Clean natural shot into a doorway, contrast domestic protection with ordinary street, no true camera threat alleged.",
+      "cues": [
+        {
+          "index": 1527,
+          "word": "nothing",
+          "at": 16786,
+          "label": "NOTHING TO HIDE?"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-02",
+      "start": 16844,
+      "stop": 16965,
+      "kind": "motion",
+      "asset": "life-type-behind-wall",
+      "action": "Deep spatial type along a home wall with door-edge occlusion. Let large PATTERN OF LIFE come fully into view before next example.",
+      "cues": [
+        {
+          "index": 1537,
+          "word": "pattern",
+          "at": 16918,
+          "label": "PATTERN OF LIFE"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-03",
+      "start": 16965,
+      "stop": 17074,
+      "kind": "live",
+      "asset": "pattern-thermostat",
+      "action": "Real thermostat dial or radiator thermostatic control illustrating the first fixture. No claims this particular unit logs data.",
+      "cues": [
+        {
+          "index": 1547,
+          "word": "thermostat",
+          "at": 17025,
+          "label": "THERMOSTAT / EXAMPLE"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-04",
+      "start": 17074,
+      "stop": 17101,
+      "kind": "live",
+      "asset": "pattern-lamp-click",
+      "action": "True lamp comes on exactly on lamp phrase. Brief shot works as an accumulating picture-in-picture with later fragments; hold visibility through their arrival.",
+      "cues": [
+        {
+          "index": 1549,
+          "word": "lamp",
+          "at": 17074,
+          "label": "LAMP"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-05",
+      "start": 17101,
+      "stop": 17137,
+      "kind": "live",
+      "asset": "pattern-television-glass",
+      "action": "Real remote pressed and TV light reflected. Display in accumulating comparison; no viewing data shown as authentic household record.",
+      "cues": [
+        {
+          "index": 1551,
+          "word": "viewing",
+          "at": 17101,
+          "label": "TV"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-06",
+      "start": 17137,
+      "stop": 17163,
+      "kind": "live",
+      "asset": "pattern-doorbell-threshold",
+      "action": "True hand presses a distinct protected doorway. One third device activity, no residents identified.",
+      "cues": [
+        {
+          "index": 1553,
+          "word": "doorbell",
+          "at": 17137,
+          "label": "DOORBELL"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-07",
+      "start": 17163,
+      "stop": 17272,
+      "kind": "live",
+      "asset": "pattern-speaker-context",
+      "action": "Real light ring, combine five prior accumulated glimpses into one across the spoken sentence, not five overly brief isolated titles.",
+      "cues": [
+        {
+          "index": 1556,
+          "word": "voice",
+          "at": 17163,
+          "label": "SPEAKER"
+        },
+        {
+          "index": 1562,
+          "word": "small",
+          "at": 17220,
+          "label": "A SMALL PART OF THE ROUTINE"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-08",
+      "start": 17272,
+      "stop": 17455,
+      "kind": "motion",
+      "asset": "combine-day-pattern",
+      "action": "Five isolated activity marks align onto one fictional day line at brought together. Reveal wake, leave and visitor only as possibilities. Physical household colors, no example private zip/address data.",
+      "cues": [
+        {
+          "index": 1572,
+          "word": "together",
+          "at": 17303,
+          "label": "TOGETHER"
+        },
+        {
+          "index": 1579,
+          "word": "wakes",
+          "at": 17366,
+          "label": "WAKES UP"
+        },
+        {
+          "index": 1581,
+          "word": "leaves",
+          "at": 17390,
+          "label": "LEAVES"
+        },
+        {
+          "index": 1584,
+          "word": "visitors",
+          "at": 17424,
+          "label": "VISITORS"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-09",
+      "start": 17455,
+      "stop": 17632,
+      "kind": "still",
+      "asset": "pattern-non-universal",
+      "action": "Neutral home appliance arrangement, readable label says illustrative combination, not that every brand combines records. No stock person attached to real case.",
+      "cues": [
+        {
+          "index": 1588,
+          "word": "every",
+          "at": 17474,
+          "label": "NOT EVERY BRAND COMBINES THESE"
+        },
+        {
+          "index": 1599,
+          "word": "together",
+          "at": 17568,
+          "label": "MORE REVEALING TOGETHER"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "fin-10",
+      "start": 17632,
+      "stop": 17759,
+      "kind": "live",
+      "asset": "quiet-action-diary-lead",
+      "action": "Close actual time passing in room via light and activity, not reenacted spy drama.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-11",
+      "start": 17759,
+      "stop": 17930,
+      "kind": "motion",
+      "asset": "marks-to-paper-diary",
+      "action": "Earlier date marks become lines on clean physical paper on phrase diary. Paper occludes line briefly then empty example page ends the metaphor.",
+      "cues": [
+        {
+          "index": 1616,
+          "word": "clues",
+          "at": 17817,
+          "label": "SMALL CLUES"
+        },
+        {
+          "index": 1622,
+          "word": "diary",
+          "at": 17880,
+          "label": "A DIARY"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-12",
+      "start": 17930,
+      "stop": 18058,
+      "kind": "live",
+      "asset": "neutral-data-shelf",
+      "action": "Real wide device shelf or ordinary desk hardware; context for storage risk, no hacked workstation visual.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-13",
+      "start": 18058,
+      "stop": 18294,
+      "kind": "motion",
+      "asset": "retained-vs-uncollected",
+      "action": "Physical storage bins clearly labeled. One retained copy can detach across a second depth, while the never-collected bin has nothing to detach. Conditional not inevitable breach.",
+      "cues": [
+        {
+          "index": 1635,
+          "word": "retained",
+          "at": 18058,
+          "label": "RETAINED DATA"
+        },
+        {
+          "index": 1642,
+          "word": "breach",
+          "at": 18107,
+          "label": "COULD BE EXPOSED"
+        },
+        {
+          "index": 1647,
+          "word": "collected",
+          "at": 18164,
+          "label": "NEVER COLLECTED"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-14",
+      "start": 18294,
+      "stop": 18409,
+      "kind": "motion",
+      "asset": "five-checks-physical-map",
+      "action": "Fresh typographic beat, return to five anchored actions with accelerated but readable cadence. Reuse earlier concept only, not a template.",
+      "cues": [
+        {
+          "index": 1664,
+          "word": "ten",
+          "at": 18363,
+          "label": "FIVE CHECKS / ABOUT TEN MINUTES"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-15",
+      "start": 18409,
+      "stop": 18530,
+      "kind": "live",
+      "asset": "fix-remote-close",
+      "action": "Actual TV privacy menu context or generic TV hardware and hand. Do not have a real person in a case example. Settings label proved separately.",
+      "cues": [
+        {
+          "index": 1667,
+          "word": "first",
+          "at": 18409,
+          "label": "1 / YOUR TV"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-16",
+      "start": 18530,
+      "stop": 18727,
+      "kind": "still",
+      "asset": "fix-menu-accurate-options",
+      "action": "Verified example setting still for real TV model if available, otherwise clearly separated example showing the four narrated phrases without fake brand logo.",
+      "cues": [
+        {
+          "index": 1678,
+          "word": "viewing",
+          "at": 18530,
+          "label": "VIEWING INFORMATION"
+        },
+        {
+          "index": 1680,
+          "word": "content",
+          "at": 18585,
+          "label": "CONTENT RECOGNITION"
+        },
+        {
+          "index": 1682,
+          "word": "interactive",
+          "at": 18609,
+          "label": "INTERACTIVE FEATURES"
+        },
+        {
+          "index": 1685,
+          "word": "personalized",
+          "at": 18668,
+          "label": "PERSONALIZED ADS"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "fin-17",
+      "start": 18727,
+      "stop": 18985,
+      "kind": "motion",
+      "asset": "fix-separate-controls",
+      "action": "Explicit brand-name variation note. Recognition moves from on to off while streaming remains its own unchanged track; defensively scoped consumer action.",
+      "cues": [
+        {
+          "index": 1687,
+          "word": "names",
+          "at": 18727,
+          "label": "NAMES VARY BY BRAND"
+        },
+        {
+          "index": 1691,
+          "word": "turn",
+          "at": 18771,
+          "label": "TURN OFF UNWANTED SETTINGS"
+        },
+        {
+          "index": 1711,
+          "word": "streaming",
+          "at": 18940,
+          "label": "STREAMING APPS ARE SEPARATE"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-18",
+      "start": 18985,
+      "stop": 19072,
+      "kind": "live",
+      "asset": "fix-phone-in-hand",
+      "action": "Real phone hand angle unlike opening; no actual address/birthdate displayed.",
+      "cues": [
+        {
+          "index": 1713,
+          "word": "second",
+          "at": 18985,
+          "label": "2 / YOUR ACCOUNTS"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-19",
+      "start": 19072,
+      "stop": 19251,
+      "kind": "still",
+      "asset": "fix-phone-permissions",
+      "action": "Reconstructed permission list close on one field after another; no model-specific operating-system claim or instruction to enter actual personal information.",
+      "cues": [
+        {
+          "index": 1722,
+          "word": "birthday",
+          "at": 19072,
+          "label": "BIRTHDAY"
+        },
+        {
+          "index": 1724,
+          "word": "gender",
+          "at": 19103,
+          "label": "GENDER"
+        },
+        {
+          "index": 1726,
+          "word": "contact",
+          "at": 19131,
+          "label": "CONTACTS"
+        },
+        {
+          "index": 1730,
+          "word": "precise",
+          "at": 19165,
+          "label": "PRECISE LOCATION"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "fin-20",
+      "start": 19251,
+      "stop": 19386,
+      "kind": "motion",
+      "asset": "fix-optional-skip",
+      "action": "Question appears independent from phone then explicitly optional field closes. Does not promise bypass of mandatory entry.",
+      "cues": [
+        {
+          "index": 1735,
+          "word": "what",
+          "at": 19251,
+          "label": "DOES THE DEVICE NEED IT?"
+        },
+        {
+          "index": 1744,
+          "word": "optional",
+          "at": 19340,
+          "label": "OPTIONAL"
+        },
+        {
+          "index": 1745,
+          "word": "skip",
+          "at": 19359,
+          "label": "SKIP IF OPTIONAL"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-21",
+      "start": 19386,
+      "stop": 19514,
+      "kind": "live",
+      "asset": "fix-return-washer",
+      "action": "Distinct real cloth/washer angle as narrated example. Do not silently repeat opener or imply actual modern LG requirements.",
+      "cues": [],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-22",
+      "start": 19514,
+      "stop": 19712,
+      "kind": "live",
+      "asset": "fix-camera-livingroom",
+      "action": "Real empty living-room doorway or secured known camera product plane, no prerecorded people. Label general illustration.",
+      "cues": [
+        {
+          "index": 1761,
+          "word": "third",
+          "at": 19514,
+          "label": "3 / YOUR CAMERAS"
+        },
+        {
+          "index": 1773,
+          "word": "living",
+          "at": 19664,
+          "label": "LIVING ROOM"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-23",
+      "start": 19712,
+      "stop": 19843,
+      "kind": "still",
+      "asset": "fix-camera-private-room",
+      "action": "Actual neutral empty interior threshold still, no manufactured recording laid over private person. Consider not placing cameras in private rooms.",
+      "cues": [
+        {
+          "index": 1782,
+          "word": "bedroom",
+          "at": 19732,
+          "label": "BEDROOM OR BATHROOM"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "fin-24",
+      "start": 19843,
+      "stop": 20016,
+      "kind": "motion",
+      "asset": "fix-camera-optional-controls",
+      "action": "Reconstructed accessible controls with independent toggles that turn off only optional unused features. Words align but hold all three labels briefly for legibility.",
+      "cues": [
+        {
+          "index": 1793,
+          "word": "optional",
+          "at": 19876,
+          "label": "OPTIONAL CLOUD FEATURES"
+        },
+        {
+          "index": 1796,
+          "word": "face",
+          "at": 19924,
+          "label": "FACE RECOGNITION"
+        },
+        {
+          "index": 1800,
+          "word": "ai",
+          "at": 19972,
+          "label": "UNUSED AI FEATURES"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-25",
+      "start": 20016,
+      "stop": 20122,
+      "kind": "motion",
+      "asset": "fix-camera-retention-clock",
+      "action": "Use a material time dial to shorten retention with no universal number or claim all manufacturers can do it.",
+      "cues": [
+        {
+          "index": 1808,
+          "word": "short",
+          "at": 20042,
+          "label": "SHORTER RETENTION, IF AVAILABLE"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-26",
+      "start": 20122,
+      "stop": 20207,
+      "kind": "live",
+      "asset": "fix-update-device",
+      "action": "Show harmless verified software update screen only or maintain illustrative interface labeling. If possible show device rather than generic IT people.",
+      "cues": [
+        {
+          "index": 1814,
+          "word": "fourth",
+          "at": 20122,
+          "label": "4 / SECURE YOUR ACCOUNTS"
+        },
+        {
+          "index": 1815,
+          "word": "update",
+          "at": 20156,
+          "label": "UPDATE DEVICES"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-27",
+      "start": 20207,
+      "stop": 20290,
+      "kind": "motion",
+      "asset": "fix-distinct-key-factors",
+      "action": "Separate distinct keys illustrate different passwords, then second confirmation as independent step; no real token/code, intrusion or bypass.",
+      "cues": [
+        {
+          "index": 1819,
+          "word": "unique",
+          "at": 20207,
+          "label": "UNIQUE PASSWORDS"
+        },
+        {
+          "index": 1822,
+          "word": "two",
+          "at": 20244,
+          "label": "TWO-FACTOR AUTHENTICATION"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-28",
+      "start": 20290,
+      "stop": 20415,
+      "kind": "live",
+      "asset": "fix-controls-real-fixtures",
+      "action": "Accumulating real camera, lock, and speaker footage; distinguish device ownership and operations. No hardcode password or attack demo.",
+      "cues": [
+        {
+          "index": 1831,
+          "word": "camera",
+          "at": 20332,
+          "label": "CAMERA"
+        },
+        {
+          "index": 1833,
+          "word": "lock",
+          "at": 20355,
+          "label": "LOCK"
+        },
+        {
+          "index": 1836,
+          "word": "speaker",
+          "at": 20383,
+          "label": "SPEAKER"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-29",
+      "start": 20415,
+      "stop": 20566,
+      "kind": "motion",
+      "asset": "fix-password-reuse",
+      "action": "One identical generic pattern silhouette fits too many doors; contrast with visually different unique keys. No instructions for testing/stuffing credentials.",
+      "cues": [
+        {
+          "index": 1848,
+          "word": "reused",
+          "at": 20503,
+          "label": "PASSWORD REUSE"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-30",
+      "start": 20566,
+      "stop": 20738,
+      "kind": "still",
+      "asset": "fix-store-no-internet-needed",
+      "action": "Neutral exact plain home appliance product decisions. One category and explicit callout ask if internet is necessary, not an endorsement of current model.",
+      "cues": [
+        {
+          "index": 1851,
+          "word": "fifth",
+          "at": 20570,
+          "label": "5 / DOES IT NEED INTERNET?"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "fin-31",
+      "start": 20738,
+      "stop": 20826,
+      "kind": "live",
+      "asset": "fix-toaster-lever-fall",
+      "action": "Real toaster lever click and metal as a material only because the device needs it. A brief true action at toaster wording.",
+      "cues": [
+        {
+          "index": 1866,
+          "word": "toaster",
+          "at": 20742,
+          "label": "TOASTER"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-32",
+      "start": 20826,
+      "stop": 20923,
+      "kind": "motion",
+      "asset": "fix-mailing-address-gag",
+      "action": "Paper label slides over original illustrated toaster, lands halfway and flaps uselessly. No real address text; one wry beat.",
+      "cues": [
+        {
+          "index": 1879,
+          "word": "mailing",
+          "at": 20859,
+          "label": "A MAILING ADDRESS"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-33",
+      "start": 20923,
+      "stop": 21096,
+      "kind": "live",
+      "asset": "general-guidance-calm",
+      "action": "Natural sunlight or unplugged toaster in a materially different frame. No result or legal guarantee presented.",
+      "cues": [
+        {
+          "index": 1889,
+          "word": "legal",
+          "at": 20970,
+          "label": "GENERAL PRIVACY HABITS"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-34",
+      "start": 21096,
+      "stop": 21292,
+      "kind": "live",
+      "asset": "final-door-view",
+      "action": "Real camera draws close to closing door and foreground panel occludes frame for the next transition; very different from opener.",
+      "cues": [
+        {
+          "index": 1920,
+          "word": "door",
+          "at": 21251,
+          "label": "THE DOOR"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-35",
+      "start": 21292,
+      "stop": 21497,
+      "kind": "live",
+      "asset": "final-three-real-devices",
+      "action": "Three verified device clips accumulating into split: camera, TV, robot. Overlay original icons only as possible records, not evidence of actual log.",
+      "cues": [
+        {
+          "index": 1927,
+          "word": "camera",
+          "at": 21330,
+          "label": "CAMERA"
+        },
+        {
+          "index": 1933,
+          "word": "viewing",
+          "at": 21376,
+          "label": "VIEWING HISTORY"
+        },
+        {
+          "index": 1941,
+          "word": "map",
+          "at": 21438,
+          "label": "ROOM MAP"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-36",
+      "start": 21497,
+      "stop": 21627,
+      "kind": "still",
+      "asset": "final-no-single-moment",
+      "action": "Real domestic scene, one still focus purposeful for contrast before movement leak chain returns, no surplus logos.",
+      "cues": [],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "fin-37",
+      "start": 21627,
+      "stop": 21778,
+      "kind": "motion",
+      "asset": "final-small-trades",
+      "action": "At each keyed press visible clean swatch slides one layer outward. The cumulative picture matters, not every activation transmits the same data.",
+      "cues": [
+        {
+          "index": 1956,
+          "word": "traded",
+          "at": 21640,
+          "label": "A LITTLE PRIVACY"
+        },
+        {
+          "index": 1962,
+          "word": "setup",
+          "at": 21685,
+          "label": "ONE SETUP SCREEN AT A TIME"
+        },
+        {
+          "index": 1968,
+          "word": "convenience",
+          "at": 21727,
+          "label": "FOR CONVENIENCE"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-38",
+      "start": 21778,
+      "stop": 21956,
+      "kind": "live",
+      "asset": "final-why-people-choose",
+      "action": "Verified examples actual door-cam housing and thermostat dial, appropriate different angles not a re-use. Trade-off shown without moralizing.",
+      "cues": [
+        {
+          "index": 1980,
+          "word": "camera",
+          "at": 21866,
+          "label": "DOOR CAMERA"
+        },
+        {
+          "index": 1984,
+          "word": "thermostat",
+          "at": 21896,
+          "label": "SMART THERMOSTAT"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-39",
+      "start": 21956,
+      "stop": 22109,
+      "kind": "motion",
+      "asset": "final-choice-not-default",
+      "action": "One clear tall physical switch comes closer and remains accessible on the choice cue. A stack slides back on menus, no dark pattern branded to a pictured company.",
+      "cues": [
+        {
+          "index": 1993,
+          "word": "choice",
+          "at": 21994,
+          "label": "A CHOICE"
+        },
+        {
+          "index": 1996,
+          "word": "default",
+          "at": 22020,
+          "label": "NOT A DEFAULT"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-40",
+      "start": 22109,
+      "stop": 22221,
+      "kind": "live",
+      "asset": "invite-natural-setup",
+      "action": "Real living-room or hand clip provides concrete context for question rather than familiar CTA slide.",
+      "cues": [
+        {
+          "index": 2014,
+          "word": "comments",
+          "at": 22188,
+          "label": "WHERE DO YOU STAND?"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-41",
+      "start": 22221,
+      "stop": 22316,
+      "kind": "still",
+      "asset": "invite-smart-home",
+      "action": "Distinct product or clean arrangement as users choosing connected control, real exact media. One dominant phrase in perspective, brief hold.",
+      "cues": [
+        {
+          "index": 2015,
+          "word": "team",
+          "at": 22221,
+          "label": "SMART HOME FOREVER"
+        }
+      ],
+      "cost_per_frame": 0.7
+    },
+    {
+      "id": "fin-42",
+      "start": 22316,
+      "stop": 22394,
+      "kind": "live",
+      "asset": "invite-offline",
+      "action": "Actual toaster working without network assumptions of this specific unit; turn logo away if unknown internals.",
+      "cues": [
+        {
+          "index": 2025,
+          "word": "team",
+          "at": 22316,
+          "label": "DUMB HOME"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-43",
+      "start": 22394,
+      "stop": 22512,
+      "kind": "motion",
+      "asset": "invite-check-tv",
+      "action": "Third choice is physically highlighted under a short TV privacy strip. End shape stable by actual phrase; no reused template.",
+      "cues": [
+        {
+          "index": 2040,
+          "word": "check",
+          "at": 22446,
+          "label": "CHECK MY TV SETTINGS"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-44",
+      "start": 22512,
+      "stop": 22640,
+      "kind": "live",
+      "asset": "invite-comments-action",
+      "action": "Real device interaction timed with viewer prompt. Generic context, no real usernames, devices data or fake comments.",
+      "cues": [
+        {
+          "index": 2050,
+          "word": "weirdest",
+          "at": 22530,
+          "label": "WEIRDEST REQUEST?"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-45",
+      "start": 22640,
+      "stop": 22805,
+      "kind": "live",
+      "asset": "outro-last-room",
+      "action": "Distinct wide home scene moving gently through frame with one direct cut as narrator mentions like, without burning a fixed platform UI.",
+      "cues": [
+        {
+          "index": 2076,
+          "word": "hit",
+          "at": 22728,
+          "label": "LIKE"
+        }
+      ],
+      "cost_per_frame": 0.52
+    },
+    {
+      "id": "fin-46",
+      "start": 22805,
+      "stop": 22995,
+      "kind": "motion",
+      "asset": "outro-tactile-setup",
+      "action": "Physical reconstructed Accept button appears on voice and moves through foreground occlusion. Add follow tag at subscribe; reserve unobstructed area for cards if needed.",
+      "cues": [
+        {
+          "index": 2087,
+          "word": "accept",
+          "at": 22822,
+          "label": "ACCEPT"
+        },
+        {
+          "index": 2093,
+          "word": "subscribe",
+          "at": 22888,
+          "label": "SUBSCRIBE"
+        }
+      ],
+      "cost_per_frame": 1.68
+    },
+    {
+      "id": "fin-47",
+      "start": 22995,
+      "stop": 23095,
+      "kind": "live",
+      "asset": "outro-washer-signature",
+      "action": "Return to distinct real laundry close, no repeat opener footage. Quiet point at birthday exactly, then 1080p cut on complete sentence.",
+      "cues": [
+        {
+          "index": 2114,
+          "word": "birthday",
+          "at": 23080,
+          "label": "NO BIRTHDAY REQUIRED FOR THE DRUM"
+        }
+      ],
+      "cost_per_frame": 0.52
+    }
+  ]
+}
