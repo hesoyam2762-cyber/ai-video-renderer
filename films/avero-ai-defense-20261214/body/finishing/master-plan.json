@@ -1,0 +1,121 @@
+{
+  "frame_rate": 30,
+  "frames": 18145,
+  "opening_frames": 1783,
+  "voice_sha256": "16d6a61afab5de74704ea4acf6c95e92b2780d67490ca11f4c83707363be281a",
+  "artifact_sources": [
+    [
+      "opening",
+      0,
+      1783,
+      49267706833,
+      16745865784,
+      "AVERO-AI-Defense-Opening.mp4"
+    ],
+    [
+      "body01",
+      1783,
+      2555,
+      49285825666,
+      16753892913,
+      "AVERO-AI-Defense-Body01.mp4"
+    ],
+    [
+      "body02",
+      2555,
+      3326,
+      49285825561,
+      16754873229,
+      "AVERO-AI-Defense-Body02.mp4"
+    ],
+    [
+      "body03",
+      3326,
+      4299,
+      49287594058,
+      16757265452,
+      "AVERO-AI-Defense-Body03.mp4"
+    ],
+    [
+      "body0406",
+      4299,
+      6854,
+      49299143927,
+      null,
+      "AVERO-AI-Defense-Body04-06.mp4"
+    ],
+    [
+      "body0710",
+      6854,
+      9990,
+      49305089142,
+      null,
+      "AVERO-AI-Defense-Body07-10.mp4"
+    ],
+    [
+      "body1115",
+      9990,
+      13634,
+      49311296122,
+      null,
+      "AVERO-AI-Defense-Body11-15.mp4"
+    ],
+    [
+      "body1621",
+      13634,
+      18145,
+      49317783614,
+      null,
+      "AVERO-AI-Defense-Body16-21.mp4"
+    ]
+  ],
+  "patch": {
+    "run": 49311414830,
+    "file": "AVERO-Art-Corrections.mp4",
+    "map": "patch-map.json",
+    "frames": 1224
+  },
+  "releases": [
+    0,
+    4299,
+    7707,
+    11258,
+    15346,
+    18145
+  ],
+  "chapters": [
+    {
+      "frame": 0,
+      "title": "The 27-second warning"
+    },
+    {
+      "frame": 1783,
+      "title": "What scale actually changes"
+    },
+    {
+      "frame": 5067,
+      "title": "What the reports establish"
+    },
+    {
+      "frame": 6854,
+      "title": "A case measured in hours"
+    },
+    {
+      "frame": 9990,
+      "title": "When a document looks like an instruction"
+    },
+    {
+      "frame": 12127,
+      "title": "Capability is not reliable success"
+    },
+    {
+      "frame": 12936,
+      "title": "How defenders buy time"
+    },
+    {
+      "frame": 15346,
+      "title": "What you can do"
+    }
+  ],
+  "nat_live_frames": 5769
+}
