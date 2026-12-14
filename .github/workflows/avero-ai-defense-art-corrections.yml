@@ -1,0 +1,120 @@
+name: AVERO targeted art corrections
+on:
+  push:
+    branches: [film/avero-ai-defense-20261214]
+    paths: [films/avero-ai-defense-20261214/body/finishing/render-request.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-ai-defense-art-corrections-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  OPENING: films/avero-ai-defense-20261214/opening
+  FILM: films/avero-ai-defense-20261214/body/finishing
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      matrix: ${{ steps.split.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm every frame has exactly one owner
+        id: split
+        run: |
+          python "$FILM/patch.py" plan
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/avero-render
+          key: avero-blender-official-linux-x64-4.3.2-4da1c956
+      - name: Prime the verified native Blender build
+        run: bash "$OPENING/install-blender.sh"
+  watchdog:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Monitor the 20 ranges independently every two minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$OPENING/watchdog.py"
+  prepare_media:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash "$OPENING/install-ffmpeg.sh"
+          curl -fsSL --retry 4 --retry-all-errors --max-time 180 'https://d34w7g4gy10iej.cloudfront.net/video/2403/DOD_110183118/DOD_110183118.mp4' -o dc3-source.mp4
+          echo 'ae39a2cc27eecb87f346937ed7f1cf9aadc59676cf900d6851d37dda04f74c01  dc3-source.mp4' | sha256sum -c
+          python "$FILM/../block03/prepare-live.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-art-corrections-live-frames
+          path: live/
+          if-no-files-found: error
+          retention-days: 7
+  render:
+    needs: [plan, prepare_media]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/avero-render
+          key: avero-blender-official-linux-x64-4.3.2-4da1c956
+      - name: Prepare Blender, fonts and hash-checked image sources
+        run: |
+          bash "$OPENING/install-blender.sh"
+          bash "$OPENING/install-ffmpeg.sh"
+          bash "$FILM/../block02/assets.sh" "$RUNNER_TEMP/media"
+          bash "$FILM/../block03/assets.sh" "$RUNNER_TEMP/media"
+      - uses: actions/download-artifact@v4
+        with:
+          name: avero-art-corrections-live-frames
+          path: ${{ runner.temp }}/media
+      - name: Render assigned native Blender range
+        env:
+          FIRST: ${{ matrix.first }}
+          STOP: ${{ matrix.stop }}
+          IDX: ${{ matrix.i }}
+        run: |
+          timeout --verbose 125m python "$FILM/patch.py" render "$FIRST" "$STOP" "$IDX" > "$RUNNER_TEMP/correction.log" 2>&1 || { tail -60 "$RUNNER_TEMP/correction.log"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-ai-defense-art-corrections-range-${{ matrix.i }}
+          path: part/
+          retention-days: 7
+          if-no-files-found: error
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: avero-ai-defense-art-corrections-range-*
+          path: parts
+          merge-multiple: true
+      - name: Validate patch frame identities and assemble silent replacement picture
+        run: |
+          bash "$OPENING/install-ffmpeg.sh"
+          python "$FILM/patch.py" assemble
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-ai-defense-art-corrections-for-review
+          path: |
+            output/AVERO-Art-Corrections.mp4
+            output/patch-map.json
+          retention-days: 14
+          if-no-files-found: error
