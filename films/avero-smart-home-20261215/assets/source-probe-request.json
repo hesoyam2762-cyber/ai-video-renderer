@@ -1,66 +1,74 @@
 {
-  "toast": [
-    "https://www.pexels.com/download/video/4386681/",
+  "switch_close": [
+    "https://www.pexels.com/download/video/4403890/",
     "mp4"
   ],
-  "toaster_inside": [
-    "https://www.pexels.com/download/video/4061915/",
+  "switch_hand": [
+    "https://www.pexels.com/download/video/5498990/",
     "mp4"
   ],
-  "breakfast": [
-    "https://www.pexels.com/download/video/5147312/",
+  "lamp_switch": [
+    "https://www.pexels.com/download/video/6634585/",
     "mp4"
   ],
-  "dog_door": [
-    "https://www.pexels.com/download/video/5357501/",
+  "lamp_couch": [
+    "https://www.pexels.com/download/video/6263196/",
     "mp4"
   ],
-  "porch_parcel": [
-    "https://www.pexels.com/download/video/6667244/",
+  "frontdoor_enter": [
+    "https://www.pexels.com/download/video/7646797/",
     "mp4"
   ],
-  "pickup": [
-    "https://www.pexels.com/download/video/6031871/",
+  "door_lock_exit": [
+    "https://www.pexels.com/download/video/4066287/",
     "mp4"
   ],
-  "mail": [
-    "https://www.pexels.com/download/video/6994417/",
+  "door_lock_interior": [
+    "https://www.pexels.com/download/video/8293019/",
     "mp4"
   ],
-  "phone_pen": [
-    "https://www.pexels.com/download/video/6278832/",
+  "door_view": [
+    "https://www.pexels.com/download/video/2108274/",
     "mp4"
   ],
-  "phone_laptop": [
-    "https://www.pexels.com/download/video/5076636/",
+  "door_contact": [
+    "https://www.pexels.com/download/video/7702049/",
     "mp4"
   ],
-  "phone_table": [
-    "https://www.pexels.com/download/video/8546880/",
+  "door_latch": [
+    "https://www.pexels.com/download/video/35999369/",
     "mp4"
   ],
-  "kitchen": [
-    "https://www.pexels.com/download/video/5124579/",
+  "door_key": [
+    "https://www.pexels.com/download/video/2070044/",
     "mp4"
   ],
-  "remote_room": [
-    "https://www.pexels.com/download/video/29734553/",
+  "calendar_flip": [
+    "https://www.pexels.com/download/video/35332817/",
     "mp4"
   ],
-  "remote_detail": [
-    "https://www.pexels.com/download/video/6975845/",
+  "empty_home_opening": [
+    "https://www.pexels.com/download/video/9460727/",
     "mp4"
   ],
-  "screen_remote": [
-    "https://www.pexels.com/download/video/5813772/",
+  "book_turn": [
+    "https://www.pexels.com/download/video/7404959/",
     "mp4"
   ],
-  "vacuum_floor": [
-    "https://www.pexels.com/download/video/8566514/",
+  "separate_kitchen_close": [
+    "https://www.pexels.com/download/video/9346255/",
     "mp4"
   ],
-  "vacuum_rug": [
-    "https://www.pexels.com/download/video/9472812/",
+  "camera_table_candidate": [
+    "https://www.pexels.com/download/video/7600541/",
+    "mp4"
+  ],
+  "airfryer_candidate": [
+    "https://www.pexels.com/download/video/8880958/",
+    "mp4"
+  ],
+  "calendar_point": [
+    "https://www.pexels.com/download/video/8134590/",
     "mp4"
   ]
 }
