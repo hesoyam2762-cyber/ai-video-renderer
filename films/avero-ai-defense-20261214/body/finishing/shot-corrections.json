@@ -1,0 +1,47 @@
+{
+  "status": "Source changes staged; not rerendered. Retain all unaffected frames and approved opener.",
+  "edits": [
+    {
+      "block": "block02",
+      "shots": [
+        [
+          2654,
+          2825
+        ],
+        [
+          2825,
+          2986
+        ],
+        [
+          2986,
+          3159
+        ]
+      ]
+    },
+    {
+      "block": "block03",
+      "shots": [
+        [
+          3326,
+          3434
+        ],
+        [
+          3590,
+          3692
+        ],
+        [
+          3692,
+          3786
+        ],
+        [
+          3884,
+          3960
+        ],
+        [
+          3960,
+          4299
+        ]
+      ]
+    }
+  ]
+}

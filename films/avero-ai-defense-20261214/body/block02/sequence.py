@@ -75,6 +75,16 @@ teal=mat('teal rubber inlay','007D82',.56,.14)
 mint=mat('mint ceramic glaze','A9E9CC',.45,.12)
 violet=mat('deep aubergine','2A132A',.61,.12)
 
+
+def emit_caption(name,h):
+    m=bpy.data.materials.new(name);m.use_nodes=True
+    g=m.node_tree;g.nodes.clear()
+    e=g.nodes.new('ShaderNodeEmission');e.inputs['Color'].default_value=(*rgb(h),1)
+    o=g.nodes.new('ShaderNodeOutputMaterial');g.links.new(e.outputs[0],o.inputs['Surface'])
+    return m
+read_white=emit_caption('Fixed contrast caption white','F0F5FF')
+read_ink=emit_caption('Fixed contrast caption ink','171625')
+
 def surface(art,xy,z,w,h):
     return cardframe(MEDIA/art,xy,z,w,h)[0]
 def made_row(txt,x,y,z,size,m=ink):
@@ -96,14 +106,14 @@ def build_case(k):
         made_row('DEERE',1.97,1.66,.14,.66,white)
         made_row('NO INDICATION',1.99,.52,.14,.39,mint)
         label('of sensitive data access',(1.99,-.10,.14),.29,white,'Medium',True)
-        label('Product photo, not incident footage',(-6.19,-3.22,.10),.246,ink,'Medium',True)
-        label('JoachimKohler-HB / CC BY-SA 4.0',(-6.19,-2.98,.10),.223,ink,'Regular',True)
+        label('Product photo, not incident footage',(-6.19,-3.40,.10),.43,read_ink,'SemiBold',True)
+        label('JoachimKohler-HB / CC BY-SA 4.0',(-6.19,-2.94,.10),.37,read_ink,'Medium',True)
     elif k=='shark':
         floor(mint);lights();flatcam(scale=13.7)
         box('Brand paper on table',(0,1.03,.04),(10.9,3.55,.14),white,.018)
         surface('sharkninja.png',(-.01,1.03),.12,8.00,1.87)
         made_row('STANDALONE SUPPORT PAGE',-5.26,-1.47,.05,.59,ink)
-        label('Company says the threat was contained.',(-5.23,-2.22,.05),.33,ink,'Regular',True)
+        label('Company says the threat was contained.',(-5.23,-2.22,.05),.43,read_ink,'Medium',True)
     elif k=='cummins':
         floor(violet);lights(True);flatcam(scale=13.7)
         o['photo']=surface('cummins.jpg',(3.09,.51),.045,6.87,4.36)
@@ -111,8 +121,8 @@ def build_case(k):
         made_row('POTENTIAL',-6.00,.55,.10,.46,lime)
         made_row('THIRD-PARTY SITE',-6.00,-.05,.10,.42,white)
         label('Company said it was investigating.',(-6.00,-.68,.10),.292,white,'Regular',True)
-        label('Corporate exhibit, not incident footage',(-.24,-2.30,.10),.225,white,'Medium',True)
-        label('Photo: Jeff Hart / CC BY 2.0',(-.24,-2.64,.10),.224,white,'Regular',True)
+        label('Corporate exhibit, not incident footage',(-.24,-2.36,.10),.43,read_white,'SemiBold',True)
+        label('Photo: Jeff Hart / CC BY 2.0',(-.24,-2.88,.10),.37,read_white,'Medium',True)
     elif k=='out':
         floor(ink);lights();flatcam(scale=13.7)
         made_row('DIFFERENT SCOPES',-5.99,2.50,.11,.73,white)

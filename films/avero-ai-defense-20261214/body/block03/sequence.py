@@ -75,6 +75,16 @@ teal=mat('teal rubber inlay','007D82',.56,.14)
 mint=mat('mint ceramic glaze','A9E9CC',.45,.12)
 violet=mat('deep aubergine','2A132A',.61,.12)
 
+
+def emit_caption(name,h):
+    m=bpy.data.materials.new(name);m.use_nodes=True
+    g=m.node_tree;g.nodes.clear()
+    e=g.nodes.new('ShaderNodeEmission');e.inputs['Color'].default_value=(*rgb(h),1)
+    o=g.nodes.new('ShaderNodeOutputMaterial');g.links.new(e.outputs[0],o.inputs['Surface'])
+    return m
+read_white=emit_caption('Fixed contrast caption white','F0F5FF')
+read_ink=emit_caption('Fixed contrast caption ink','171625')
+
 def workbench(k):
     drop(); sc=bpy.context.scene; sc.view_settings.view_transform='AgX'; sc.world.color=(.05,.05,.06)
     o={}
@@ -83,8 +93,8 @@ def workbench(k):
         flatcam(scale=16)
         pic,node=cardframe(MEDIA/f'{k}-000001.jpg',(0,0),0,16,9)
         o['node']=node
-        box('Source lower third',(-4.28,-3.93,.035),(6.88,.62,.055),ink,.008)
-        label('ILLUSTRATION  /  DC3 LAB FOOTAGE',(-7.52,-4.05,.075),.31,white,'SemiBold',True)
+        box('Source lower third',(-4.28,-3.93,.035),(7.23,.62,.055),read_ink,.008)
+        label('ILLUSTRATION  /  DC3 LAB FOOTAGE',(-7.52,-4.02,.075),.43,read_white,'SemiBold',True)
     elif k=='scale':
         floor(paper);lights(True)
         box('Heavy open work tray',(0,.10,.10),(10.9,5.2,.23),violet,.055)
@@ -110,10 +120,11 @@ def workbench(k):
     elif k=='bill':
         floor(violet);lights(True)
         box('Paper end-on',(.14,.02,.17),(10.1,5.8,.29),paper,.023)
-        label('WHO PAYS FOR',(-4.45,1.05,.322),.73,ink,'SemiBold',True,.012)
-        label('UNCERTAINTY?',(-4.45,-.03,.322),.94,cobalt,'SemiBold',True,.018)
+        o['firstBeat']=label('THE COST OF SCALE',(-4.45,.12,.322),.68,ink,'SemiBold',True,.008)
+        o['extra']=label('MORE WORK FOR EVERYONE ELSE',(-4.45,.12,.322),.50,ink,'SemiBold',True,.008)
+        o['question1']=label('WHO PAYS FOR',(-4.45,1.05,.322),.73,ink,'SemiBold',True,.012)
+        o['question2']=label('UNCERTAINTY?',(-4.45,-.03,.322),.94,cobalt,'SemiBold',True,.018)
         o['rule']=box('Amber underline',(-2.51,-.47,.34),(3.86,.06,.018),warm,.006)
-        label('THE PEOPLE WHO HAVE TO CHECK.',(-4.40,-1.45,.322),.33,ink,'Medium',True)
         camera((.0,-5.2,12.0),(.05,0,.24),41)
     o['cam']=tuple(sc.camera.location)
     return o
@@ -136,7 +147,12 @@ def move_workbench(mode,info,t,l,n,i):
             o.hide_render=i<n['start']+8*j
     if mode=='bill':
         cam.location=(x+.2*ease(l),y+.18*ease(l),z-.24*ease(l))
-        info['rule'].scale.x=max(.01,ease((i-4155)/32))
+        info['firstBeat'].hide_render=i>=4063
+        info['extra'].hide_render=not 4063<=i<4228
+        info['question1'].hide_render=i<4228
+        info['question2'].hide_render=i<4228
+        info['rule'].hide_render=i<4267
+        info['rule'].scale.x=max(.01,ease((i-4267)/16))
 sc=bpy.context.scene
 sc.render.engine="CYCLES"
 sc.cycles.samples=6
