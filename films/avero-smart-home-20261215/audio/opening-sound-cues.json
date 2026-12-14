@@ -1,0 +1,22 @@
+{
+  "voice_sha256": "37d54d5466303b64ba92d2b749547bb5ea5cd7378fa8d9aaa0ff709f5f77aa54",
+  "status": "Opening motions only. Post-render picture/audio review may move SFX to measured contact frames. Body cues not authored here.",
+  "cues": [
+    [66,"glass",0.054,0.19,"The opening birthday word catches at the drum edge"],
+    [125,"rustle",0.13,-0.23,"Cut to cloth loading; first visibility of fabric movement"],
+    [386,"reverse",0.13,0,"Turning drum opens into the historical test card"],
+    [455,"click",0.07,-0.1,"Which? source label stops on the publication plane"],
+    [659,"click",0.085,0.29,"Date field selection, not a real appliance beep"],
+    [686,"fly",0.11,0.33,"Permission requests begin leaving the handset plane"],
+    [987,"decay",0.065,-0.10,"The setup reconstruction goes away at the return to actual stock"],
+    [1301,"reverse",0.115,0,"Reveal of the house cutaway and mystery question"],
+    [1466,"impact",0.048,0,"Cut from entrance to television switch, hold under voice"],
+    [1594,"fly",0.06,-0.18,"Cleaner rolls away after the far-to-near cut"],
+    [1846,"click",0.074,0.21,"Illustrative viewing-data question appears at writing down"],
+    [2062,"impact",0.066,0,"The first of five physical counters steps into place"],
+    [2384,"rustle",0.095,-0.12,"Allegation strip slides into its own lane, not a file from the case"],
+    [2448,"click",0.066,0.17,"Company-response lane visibly locks in"],
+    [2845,"impact",0.063,-0.12,"First exact survey figure enters the equal scale"],
+    [2998,"glass",0.049,0.22,"Second exact survey figure and separate measure enter"]
+  ]
+}
