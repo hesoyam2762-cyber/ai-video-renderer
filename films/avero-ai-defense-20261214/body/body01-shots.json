@@ -1,0 +1,12 @@
+{
+  "frame_rate": 30,
+  "absolute_first": 1783,
+  "absolute_end_exclusive": 2555,
+  "source": "https://www.reuters.com/legal/government/how-one-hacker-used-ai-agents-few-thousand-dollars-break-into-scores-sites-2026-10-19/",
+  "scenes": [
+    {"id":"pivot","start":1783,"stop":1934},
+    {"id":"scale","start":1934,"stop":2096},
+    {"id":"limits","start":2096,"stop":2423},
+    {"id":"meaning","start":2423,"stop":2555}
+  ]
+}
