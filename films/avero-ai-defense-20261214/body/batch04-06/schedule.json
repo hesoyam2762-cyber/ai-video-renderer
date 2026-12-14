@@ -1,0 +1,101 @@
+{
+  "frame_rate": 30,
+  "absolute_first": 4299,
+  "absolute_end_exclusive": 6854,
+  "frames": 2555,
+  "scenes": [
+    {
+      "id": "liveOpening",
+      "start": 4299,
+      "stop": 4499,
+      "direction": "Desk and shoulder, no legible screen; retain original perspective. Lower-third marks illustrative lab footage.",
+      "source_status": "Select an unused, inspected and attributable real shot before enabling render."
+    },
+    {
+      "id": "direction",
+      "start": 4499,
+      "stop": 4664,
+      "direction": "Hand-sized controller on a violet ribbed desk; HUMAN DIRECTION is physically printed on its broad face. Small status markers are subordinate."
+    },
+    {
+      "id": "liveDirection",
+      "start": 4664,
+      "stop": 4817,
+      "direction": "Neutral human action. Cut on movement, no terminal, company association, or device-specific instruction.",
+      "source_status": "Select an unused, inspected and attributable real shot before enabling render."
+    },
+    {
+      "id": "separate",
+      "start": 4817,
+      "stop": 5067,
+      "direction": "Two differently shaped insets on same plane: REPORTED FINDING vs VERIFIED FACT. Divider emerges from occlusion, no fake interface."
+    },
+    {
+      "id": "source",
+      "start": 5067,
+      "stop": 5210,
+      "direction": "Anthropic / November 2025 editorial citation on a matte folded paper surface. No screenshot of technical report."
+    },
+    {
+      "id": "count",
+      "start": 5210,
+      "stop": 5356,
+      "direction": "About 30 organizations targeted. Six across by five down is schematic for approximation, not an exact result. Number lockup large."
+    },
+    {
+      "id": "subset",
+      "start": 5356,
+      "stop": 5526,
+      "direction": "Successful intrusions: ‘A SMALL NUMBER, PER ANTHROPIC’. Keep separate from count, no colored subsets or inferred magnitude."
+    },
+    {
+      "id": "assessment",
+      "start": 5526,
+      "stop": 5702,
+      "direction": "A printed attribution strip slides into place and reveals ANTHROPIC’S ASSESSMENT. No independently confirmed identity implied."
+    },
+    {
+      "id": "distinct",
+      "start": 5702,
+      "stop": 5942,
+      "direction": "Targets ≠ breaches, legible with or without color. Hold long enough, transition through passing neutral document edge."
+    },
+    {
+      "id": "memo",
+      "start": 5942,
+      "stop": 6127,
+      "direction": "Generic reconstructed evidence envelope, visibly ILLUSTRATION. Do not depict credentials or incident records."
+    },
+    {
+      "id": "liveReview",
+      "start": 6127,
+      "stop": 6295,
+      "direction": "Human reviewing a document, no readable screen text or identity claim.",
+      "source_status": "Select an unused, inspected and attributable real shot before enabling render."
+    },
+    {
+      "id": "public",
+      "start": 6295,
+      "stop": 6498,
+      "direction": "Physical overprint PUBLIC appears on the same generic reconstruction, without showing any confidential-looking content."
+    },
+    {
+      "id": "confidence",
+      "start": 6498,
+      "stop": 6655,
+      "direction": "CONFIDENCE IS NOT EVIDENCE as spatial type; separate the paper and the projected assertion."
+    },
+    {
+      "id": "check",
+      "start": 6655,
+      "stop": 6854,
+      "direction": "Show two equally weighted review candidates, one needs checking and one warrants escalation. Never draw a route through systems."
+    }
+  ],
+  "voice_sha256": "16d6a61afab5de74704ea4acf6c95e92b2780d67490ca11f4c83707363be281a",
+  "sound_marks": [
+    200,
+    768,
+    1643
+  ]
+}
