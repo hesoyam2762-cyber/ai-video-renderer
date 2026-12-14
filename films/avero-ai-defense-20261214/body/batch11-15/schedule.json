@@ -1,0 +1,130 @@
+{
+  "frame_rate": 30,
+  "absolute_first": 9990,
+  "absolute_end_exclusive": 13634,
+  "frames": 3644,
+  "voice_sha256": "16d6a61afab5de74704ea4acf6c95e92b2780d67490ca11f4c83707363be281a",
+  "sound_marks": [
+    246,
+    586,
+    1268,
+    2137,
+    2946
+  ],
+  "scenes": [
+    {
+      "id": "liveAssistant",
+      "start": 9990,
+      "stop": 10236,
+      "direction": "Ordinary person at workstation, suggest tool use without showing their screen.",
+      "source": "hsi",
+      "source_start": 110.4,
+      "credit": "ILLUSTRATION  /  HSI LAB FOOTAGE"
+    },
+    {
+      "id": "paperRisk",
+      "start": 10236,
+      "stop": 10455,
+      "direction": "Lift a neutral page, words are placeholder marks. Keep lower citation distinct."
+    },
+    {
+      "id": "orgCount",
+      "start": 10455,
+      "stop": 10576,
+      "direction": "More than 90 organizations with reported abuse of generative AI tools. Not a network-compromise total."
+    },
+    {
+      "id": "perm",
+      "start": 10576,
+      "stop": 10900,
+      "direction": "Two separately colored and physically separated approval surfaces. Animate READ vs ACT as separate permissions."
+    },
+    {
+      "id": "send",
+      "start": 10900,
+      "stop": 11105,
+      "direction": "Use a mail envelope and blocked sender destination slot: DRAFT is distinct from SEND, never portray a real email."
+    },
+    {
+      "id": "liveDesk",
+      "start": 11105,
+      "stop": 11258,
+      "direction": "Brief neutral human decision at the desk or with paperwork.",
+      "source": "hsi",
+      "source_start": 246,
+      "credit": "ILLUSTRATION  /  HSI LAB FOOTAGE"
+    },
+    {
+      "id": "liveMail",
+      "start": 11258,
+      "stop": 11525,
+      "direction": "Actual mail worker sorting. Conceal any readable labels or addresses.",
+      "source": "mail",
+      "source_start": 6,
+      "credit": "ILLUSTRATION  /  POST OFFICE B-ROLL"
+    },
+    {
+      "id": "authority",
+      "start": 11525,
+      "stop": 11745,
+      "direction": "Place authority in a different physical tray from the letter; no malicious text."
+    },
+    {
+      "id": "liveMailClose",
+      "start": 11745,
+      "stop": 11936,
+      "direction": "Hands and paper sorting from a different shot, no readable names.",
+      "source": "mail2",
+      "source_start": 126,
+      "credit": "ILLUSTRATION  /  MAIL TERMINAL B-ROLL"
+    },
+    {
+      "id": "guard",
+      "start": 11936,
+      "stop": 12127,
+      "direction": "Three high-level actions require approval: MONEY, SENSITIVE DATA, ACCESS."
+    },
+    {
+      "id": "research",
+      "start": 12127,
+      "stop": 12470,
+      "direction": "Credit two Google report dates, neutral paraphrases; no technical source pages or workflows."
+    },
+    {
+      "id": "liveJudgment",
+      "start": 12470,
+      "stop": 12758,
+      "direction": "Real people checking evidence/having a peer conversation, avoid legible screens.",
+      "source": "wing",
+      "source_start": 285,
+      "credit": "ILLUSTRATION  /  AIR NATIONAL GUARD EXERCISE"
+    },
+    {
+      "id": "reliability",
+      "start": 12758,
+      "stop": 12936,
+      "direction": "A fixed rail can move fast; a separate fitting signifies reliable decision-making. Never claim a percentage."
+    },
+    {
+      "id": "liveOwnership",
+      "start": 12936,
+      "stop": 13201,
+      "direction": "Actual upkeep, bench check or routine staff discussion, editorial illustration.",
+      "source": "wing",
+      "source_start": 464,
+      "credit": "ILLUSTRATION  /  AIR NATIONAL GUARD EXERCISE"
+    },
+    {
+      "id": "priorities",
+      "start": 13201,
+      "stop": 13440,
+      "direction": "Removable physical objects: ownership, updates, secrets outside code. No operational detail."
+    },
+    {
+      "id": "rotate",
+      "start": 13440,
+      "stop": 13634,
+      "direction": "A generic neutral token is replaced, with emphasis on revoke/rotate and review. No real secrets."
+    }
+  ]
+}
