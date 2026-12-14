@@ -1,0 +1,41 @@
+{
+  "frame_rate": 30,
+  "absolute_first": 2555,
+  "absolute_end_exclusive": 3326,
+  "source": "https://www.reuters.com/legal/government/how-one-hacker-used-ai-agents-few-thousand-dollars-break-into-scores-sites-2026-10-19/",
+  "scenes": [
+    {
+      "id": "bridge",
+      "start": 2555,
+      "stop": 2654
+    },
+    {
+      "id": "deere",
+      "start": 2654,
+      "stop": 2825
+    },
+    {
+      "id": "shark",
+      "start": 2825,
+      "stop": 2986
+    },
+    {
+      "id": "cummins",
+      "start": 2986,
+      "stop": 3159
+    },
+    {
+      "id": "out",
+      "start": 3159,
+      "stop": 3326
+    }
+  ],
+  "frames": 771,
+  "voice_sha256": "16d6a61afab5de74704ea4acf6c95e92b2780d67490ca11f4c83707363be281a",
+  "sound_marks": [
+    99,
+    270,
+    431,
+    604
+  ]
+}
