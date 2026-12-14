@@ -46,7 +46,7 @@ def lamp(name,xyz,power,size,color):
     o=bpy.data.objects.new(name,d);SC.collection.objects.link(o);o.location=xyz;return o
 def scene_light():
     lamp('Soft key',(-4.3,3.8,7.4),990,7,'cold')
-    lamp('Warm rake',(5.8,-1.7,4.1),610,3,'amber')
+    lamp('Violet fill',(5.8,-1.7,4.1),390,4,'lilac')
 def photo(path):
     img=bpy.data.images.load(str(path));mat=bpy.data.materials.new('Camera plate');mat.use_nodes=True
     nd=mat.node_tree.nodes;nd.clear();tex=nd.new('ShaderNodeTexImage');tex.image=img
@@ -59,26 +59,32 @@ if KEY=='live':
     photo(MEDIA/'laundry.jpg')
     scene_light()
     # The target point is on the handset, not the washer drum; the graphic is not the actual app UI.
-    body=block('Phone edge',(4.8,.5,.5),(3.1,5.6,.2),'plum',.17);body.rotation_euler.z=-.12
-    screen=block('Frosted screen',(4.79,.54,.67),(2.81,5.2,.09),'lilac',.12);screen.rotation_euler.z=-.12
-    band=block('Birth date input',(4.8,.18,.77),(2.38,.66,.06),'cobalt',.07);band.rotation_euler.z=-.12
-    label('APP SETUP',3.65,2.1,.86,.27,'plum')
-    label('DATE OF BIRTH',3.65,.10,.9,.217,'paper')
-    label('NOT THE DRUM',3.63,-1.14,.86,.22,'plum')
-    block('Footage disclosure field',(-5.75,-3.93,.2),(3.8,.44,.03),'plum',.02)
-    label('ILLUSTRATION / LAUNDRY',-7.5,-4.0,.29,.19)
-    label('RECONSTRUCTION',3.06,-3.94,.76,.19)
+    body=block('Phone edge',(4.66,.48,.5),(3.64,5.76,.2),'plum',.17);body.rotation_euler.z=-.12
+    screen=block('Frosted screen',(4.65,.52,.67),(3.26,5.35,.09),'lilac',.12);screen.rotation_euler.z=-.12
+    band=block('Birth date input',(4.66,.14,.77),(2.94,.83,.06),'cobalt',.07);band.rotation_euler.z=-.12
+    label('SETUP EXAMPLE',3.14,2.1,.86,.29,'plum')
+    label('DATE OF BIRTH',3.17,.02,.9,.32,'paper')
+    label('NOT THE DRUM',3.17,-1.16,.86,.30,'plum')
+    block('Footage disclosure field',(-5.31,-3.88,.2),(4.65,.57,.03),'plum',.02)
+    label('ILLUSTRATION',-7.48,-4.0,.29,.31)
+    block('Reconstruction tag',(4.73,-3.92,.68),(3.65,.49,.04),'plum',.02)
+    label('ILLUSTRATIVE SETUP',3.04,-4.03,.76,.26)
 elif KEY=='survey':
     scene_light();block('Tactile lilac ground',(0,0,-1),(27,20,.55),'plum',.3)
     label('WHAT DO WE KNOW?',-7.1,3.18,.4,.55)
-    label('UK ICO SURVEY / JUNE 2026',-7.08,2.64,.42,.25,'lilac',True)
+    label('UK ICO SURVEY / JUNE 2026 / 2,080 ADULTS',-7.08,2.61,.42,.29,'lilac',True)
     # Two equal scales with a fixed reading direction. They do not imply overlapping individuals.
     for y,k,name,num,col in [(1.26,97,'OWN A SMART DEVICE','97%','cobalt'),(-1.3,14,'CLEARLY UNDERSTAND DATA USE','14%','lime')]:
         block(name+' platform',(-1.26,y-.27,-.11),(11.74,1.05,.46),'lilac',.09)
-        label(name,-6.95,y+.48,.53,.26,'paper')
-        label(num,4.98,y-.05,.68,.82,col)
-        for i in range(100):
-            block(name+' unit '+str(i+1),(-7+.115*i,y-.23,.16),(.080,.47,.35),col if i<k else 'plum',.022)
+        label(name,-6.95,y+.48,.53,.36,'paper')
+        label(num,4.98,y-.05,.68,.97,'paper')
+        for i in range(10):
+            x=-7.02+1.12*i
+            ratio=max(0,min(10,k-10*i))/10
+            block(name+' base '+str(i+1),(x+.52,y-.24,.16),(1.04,.52,.26),'plum',.025)
+            if ratio:
+                fill=1.04*ratio
+                block(name+' filled '+str(i+1),(x+fill/2,y-.24,.31),(fill,.51,.28),col,.025)
     label('SAME SCALE / SEPARATE SURVEY RESPONSES',-7.1,-3.58,.44,.225,'lilac',True)
 elif KEY=='detail':
     scene_light();block('Deep aubergine tabletop',(0,0,-1),(25,16,.47),'plum',.2)
@@ -94,11 +100,17 @@ elif KEY=='detail':
             ang=math.tau*i/24
             bpy.ops.mesh.primitive_cylinder_add(vertices=12,radius=.037,depth=.035,location=(-2.04+radius*math.cos(ang),-.15+radius*math.sin(ang),.235))
             tint(bpy.context.object,'plum')
-    block('App approval strip',(4.0,.68,.47),(3.82,2.77,.25),'lilac',.12)
-    label('WASH CYCLE',2.39,1.25,.78,.26,'plum')
-    label('≠',3.52,.41,.8,.58,'cobalt')
-    label('DATA CONSENT',2.4,-.23,.8,.28,'plum')
-    label('ILLUSTRATION',2.18,-1.48,.65,.22,'lilac')
+    block('Appliance painted steel top',(-2.01,3.39,.14),(6.37,1.12,.53),'lilac',.08)
+    for i in range(6):
+        block('Cycle notch '+str(i),(-4.44+.36*i,3.54,.48),(.18,.043,.14),'plum',.012)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=.32,depth=.32,location=(-.61,3.37,.54));tint(bpy.context.object,'plum')
+    block('Wash stage light',(-1.69,3.30,.48),(.17,.18,.07),'lime',.03)
+    block('Separate permission rail',(4.25,.78,.12),(4.6,2.29,.29),'plum',.10)
+    block('Separate permission line',(4.19,.01,.29),(4.12,.04,.055),'amber',.012)
+    label('WASH CYCLE',-4.04,3.29,.55,.28,'plum')
+    label('SEPARATE CHOICE',2.07,1.28,.6,.34,'lilac')
+    label('DATA CONSENT',2.07,.59,.63,.48,'paper')
+    label('ILLUSTRATION',2.08,-1.24,.65,.32,'lilac')
 else:raise SystemExit('Unknown study key')
 bpy.context.view_layer.update()
 for o in bpy.data.objects:
