@@ -1,0 +1,216 @@
+{
+  "status": "editorial block map only; author and verify distinct actual shots and movement anchors before requesting renders",
+  "frame_rate": 30,
+  "frames": 23095,
+  "voice_sha256": "37d54d5466303b64ba92d2b749547bb5ea5cd7378fa8d9aaa0ff709f5f77aa54",
+  "anchors_source_artifact": 16813633322,
+  "blocks": [
+    {
+      "id": "01",
+      "start": 0,
+      "stop": 1096,
+      "starts_with_paragraph": 1,
+      "anchor": "Your washing machine wants your birthday.",
+      "subject": "App, not drum",
+      "direction": "Moving fabric first frame; on birthday the scratched glass changes what is visible, then a clearly labeled separate example phone field. Use the precise historical Which test as audio attribution, not an actual app screenshot."
+    },
+    {
+      "id": "02",
+      "start": 1096,
+      "stop": 2160,
+      "starts_with_paragraph": 4,
+      "anchor": "So today's question is simple, and slightly unnerving. If",
+      "subject": "What else in the house?",
+      "direction": "Relevant real door/TV/counter/vacuum shots; each object enters only on mention, preserve a clear subject and not the same callout across all four."
+    },
+    {
+      "id": "03",
+      "start": 2160,
+      "stop": 3219,
+      "starts_with_paragraph": 6,
+      "anchor": "Quick note first. This is not a panic video.",
+      "subject": "Set scope and introduce survey",
+      "direction": "One ordinary home action contrasts with a clear evidence legend; shift to a phone-size comparison as the actual survey is spoken."
+    },
+    {
+      "id": "04",
+      "start": 3219,
+      "stop": 4364,
+      "starts_with_paragraph": 9,
+      "anchor": "Ninety-seven and fourteen. Almost everyone in the survey owns",
+      "subject": "Understanding versus ownership",
+      "direction": "Hold the 97/14 equal scale long enough to read; animate the understanding line in short segments linked to the narration. Cut to domestic devices for the revenue question."
+    },
+    {
+      "id": "05",
+      "start": 4364,
+      "stop": 5550,
+      "starts_with_paragraph": 12,
+      "anchor": "And that brings us to the first suspect. The",
+      "subject": "Vizio settlement",
+      "direction": "Real TV use as base, clear brand-identifying product still on Vizio, two key figures receive separate visible roles; one legal exhibit maximum here."
+    },
+    {
+      "id": "06",
+      "start": 5550,
+      "stop": 6807,
+      "starts_with_paragraph": 14,
+      "anchor": "The technology has a name you should remember. Automatic",
+      "subject": "How ACR recognizes a screen",
+      "direction": "Use an original schematic showing a recognizable noncopyrighted demo screen, receiver/console/stream input continuity, no operational settings for intrusion or surveillance."
+    },
+    {
+      "id": "07",
+      "start": 6807,
+      "stop": 7924,
+      "starts_with_paragraph": 16,
+      "anchor": "And a line in the Hisense complaint jumped out",
+      "subject": "Two hundred clicks, not a universal count",
+      "direction": "Build a visible stack of anonymous privacy panels with distinct selected items; attribute claim to Hisense complaint, not a current menu instruction or general setting."
+    },
+    {
+      "id": "08",
+      "start": 7924,
+      "stop": 8326,
+      "starts_with_paragraph": 19,
+      "anchor": "Okay. That was the TV. It watches what you",
+      "subject": "From watching to being watched",
+      "direction": "Remote action exits in silhouette; real porch visitor or unlabeled outdoor threshold leads into exact Ring product visual. No private interior footage."
+    },
+    {
+      "id": "09",
+      "start": 8326,
+      "stop": 9575,
+      "starts_with_paragraph": 21,
+      "anchor": "Ring, owned by Amazon, built a business on a",
+      "subject": "What FTC alleged about Ring",
+      "direction": "Camera field with clearly fictional room composed as empty; original visual closes a permission aperture, display separate verified 5.8m rather than anyone's image."
+    },
+    {
+      "id": "10",
+      "start": 9575,
+      "stop": 10670,
+      "starts_with_paragraph": 22,
+      "anchor": "Now let me be fair. The allegations described earlier",
+      "subject": "Separate Alexa case",
+      "direction": "Change from lens and viewing path to minimal voice-retention graphic; do not combine enforcement cases or penalty labels."
+    },
+    {
+      "id": "11",
+      "start": 10670,
+      "stop": 12022,
+      "starts_with_paragraph": 24,
+      "anchor": "In February twenty twenty-six, Ring ran a Super Bowl",
+      "subject": "The lost dog ad and the cancelled partnership",
+      "direction": "Use accurate reference still or named illustration; dates appear side by side, no causal arrow, avoid saying the ad caused cancellation."
+    },
+    {
+      "id": "12",
+      "start": 12022,
+      "stop": 12714,
+      "starts_with_paragraph": 26,
+      "anchor": "Let me tell you about the most absurd example,",
+      "subject": "Vacuum development images",
+      "direction": "Actual robot movement as illustration; late 2022 shown at the report cue; no recreation of exposed individuals or demonstration of acquiring private footage."
+    },
+    {
+      "id": "13",
+      "start": 12714,
+      "stop": 13947,
+      "starts_with_paragraph": 28,
+      "anchor": "These were test units, not ordinary retail models. iRobot",
+      "subject": "How a trial image moved across organisations",
+      "direction": "Animate only an innocuous sock example into annotation, then into a separate copy; mark collection stage as test units. No generic abstract line without revealing who handled the data."
+    },
+    {
+      "id": "14",
+      "start": 13947,
+      "stop": 14997,
+      "starts_with_paragraph": 30,
+      "anchor": "That is the part of the smart home people",
+      "subject": "The next device: a voice assistant",
+      "direction": "Use real speaker interaction, cue visual response to narration, historic Echo setting shown as labeled reconstruction or exact permitted material."
+    },
+    {
+      "id": "15",
+      "start": 14997,
+      "stop": 16319,
+      "starts_with_paragraph": 33,
+      "anchor": "Honestly, there are two reasonable ways to read that.",
+      "subject": "Capability versus choice",
+      "direction": "Two interpretations assembled around the same speaker, original live kitchen returns without repeating previous asset interval; avoid presenting retention and transmission as the same thing."
+    },
+    {
+      "id": "16",
+      "start": 16319,
+      "stop": 16961,
+      "starts_with_paragraph": 35,
+      "anchor": "Brands often respond that these requests have legitimate reasons,",
+      "subject": "What information matches the job?",
+      "direction": "Useful request versus extra information split using recognizable appliances, actual action first. Introduce day-of-life source elements in observed timing."
+    },
+    {
+      "id": "17",
+      "start": 16961,
+      "stop": 17925,
+      "starts_with_paragraph": 38,
+      "anchor": "One device may tell you very little. Thermostat use,",
+      "subject": "Separate logs can read like a diary",
+      "direction": "Different real clips of devices or routines; can combine original fictional time marks to reveal one pattern without asserting these companies pool records."
+    },
+    {
+      "id": "18",
+      "start": 17925,
+      "stop": 18404,
+      "starts_with_paragraph": 40,
+      "anchor": "Even if a company never sells a single byte,",
+      "subject": "Retained data and why choices matter",
+      "direction": "One muted illustration of a retained record, not theft workflow; cut to real remote/TV in time for the checklist."
+    },
+    {
+      "id": "19",
+      "start": 18404,
+      "stop": 19510,
+      "starts_with_paragraph": 42,
+      "anchor": "First, your TV. Look in the privacy or advertising",
+      "subject": "Five checks start with TV and accounts",
+      "direction": "Exact verified VIZIO menu only if illustrating a current example. Follow with generic app permission card; clarify no claim that ACR off halts streaming."
+    },
+    {
+      "id": "20",
+      "start": 19510,
+      "stop": 20562,
+      "starts_with_paragraph": 44,
+      "anchor": "Third, your cameras. Think about where they are. A",
+      "subject": "Cameras and account protection",
+      "direction": "Empty-room camera placement comparison, actual lens controls where possible, then two visible changes for password and MFA; don't use private footage."
+    },
+    {
+      "id": "21",
+      "start": 20562,
+      "stop": 21170,
+      "starts_with_paragraph": 46,
+      "anchor": "And fifth, my favorite rule. Before buying, ask whether",
+      "subject": "Do you really need that device online?",
+      "direction": "Show actual toast action, then a playful original but clearly illustrative graphic; no fake brand allegation."
+    },
+    {
+      "id": "22",
+      "start": 21170,
+      "stop": 22105,
+      "starts_with_paragraph": 49,
+      "anchor": "The home is where we expect to be able",
+      "subject": "One setup screen at a time",
+      "direction": "Use an original edit that revisits domestic theme with new takes. Animate consent as a decision, not a decorative effect."
+    },
+    {
+      "id": "23",
+      "start": 22105,
+      "stop": 23095,
+      "starts_with_paragraph": 51,
+      "anchor": "So now I'm curious where you stand. Be honest",
+      "subject": "Audience choice and close",
+      "direction": "Three options emerge in distinct purposeful beats over an everyday device action; leave room for future end screen only if a verified matching video exists."
+    }
+  ]
+}
