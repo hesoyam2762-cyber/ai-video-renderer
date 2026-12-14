@@ -1,0 +1,110 @@
+{
+  "fps": 30,
+  "frames": 1532,
+  "anchors": {
+    "center": 18,
+    "deadline": 541,
+    "june": 683,
+    "once": 1508
+  },
+  "shots": [
+    {
+      "id": "rack",
+      "start": 0,
+      "spoken_word": "a",
+      "word_index": 0,
+      "end": 52
+    },
+    {
+      "id": "meter",
+      "start": 52,
+      "spoken_word": "kilowatt",
+      "word_index": 6,
+      "end": 122
+    },
+    {
+      "id": "street",
+      "start": 122,
+      "spoken_word": "so",
+      "word_index": 11,
+      "end": 258
+    },
+    {
+      "id": "report",
+      "start": 258,
+      "spoken_word": "in",
+      "word_index": 25,
+      "end": 484
+    },
+    {
+      "id": "paper",
+      "start": 484,
+      "spoken_word": "bidding",
+      "word_index": 49,
+      "end": 619
+    },
+    {
+      "id": "relief",
+      "start": 619,
+      "spoken_word": "what's",
+      "word_index": 58,
+      "end": 756
+    },
+    {
+      "id": "hidden",
+      "start": 756,
+      "spoken_word": "and",
+      "word_index": 69,
+      "end": 833
+    },
+    {
+      "id": "fire",
+      "start": 833,
+      "spoken_word": "imagine",
+      "word_index": 81,
+      "end": 1029
+    },
+    {
+      "id": "power",
+      "start": 1029,
+      "spoken_word": "the",
+      "word_index": 101,
+      "end": 1106
+    },
+    {
+      "id": "hydro",
+      "start": 1106,
+      "spoken_word": "it",
+      "word_index": 107,
+      "end": 1212
+    },
+    {
+      "id": "flyer",
+      "start": 1212,
+      "spoken_word": "when",
+      "word_index": 117,
+      "end": 1263
+    },
+    {
+      "id": "meter-return",
+      "start": 1263,
+      "spoken_word": "its",
+      "word_index": 124,
+      "end": 1352
+    },
+    {
+      "id": "question",
+      "start": 1352,
+      "spoken_word": "the",
+      "word_index": 132,
+      "end": 1427
+    },
+    {
+      "id": "wide",
+      "start": 1427,
+      "spoken_word": "that",
+      "word_index": 138,
+      "end": 1532
+    }
+  ]
+}

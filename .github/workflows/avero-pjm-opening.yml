@@ -1,0 +1,106 @@
+name: AVERO Blender render
+on:
+  push:
+    branches: [film/pjm-capacity-opening-20261213]
+    paths: [films/pjm-ai-power/opening/render-request.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pjm-opening-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  FILM: films/pjm-ai-power/opening
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      matrix: ${{ steps.split.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm every frame has exactly one owner
+        id: split
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['FILM']);q=json.loads((p/'schedule.json').read_text());n=q['frames'];assert n==1532
+          rows=[dict(i=i,first=i*n//20,last=(i+1)*n//20-1) for i in range(20)]
+          assert [f for r in rows for f in range(r['first'],r['last']+1)]==list(range(n))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out: print('matrix='+json.dumps(dict(include=rows)),file=out)
+          PY
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/avero-render
+          key: avero-blender-official-linux-x64-4.3.2-4da1c956
+      - name: Prime the verified native Blender build
+        run: bash "$FILM/install-blender.sh"
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 165
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/avero-render
+          key: avero-blender-official-linux-x64-4.3.2-4da1c956
+      - name: Prepare Blender, fonts and hash-checked image sources
+        run: |
+          bash "$FILM/install-blender.sh"
+          sudo apt-get -qq install -y --no-install-recommends ffmpeg python3-pil
+          /usr/bin/python3 "$FILM/assets.py" "$RUNNER_TEMP/media"
+      - name: Render assigned native Blender range
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+          IDX: ${{ matrix.i }}
+        run: |
+          export PJM_MEDIA="$RUNNER_TEMP/media" PJM_OUTPUT="$RUNNER_TEMP/frames"
+          mkdir -p "$PJM_OUTPUT" part
+          "$RUNNER_TEMP/avero-blender/blender" -b -t 4 --python-exit-code 1 --python "$FILM/sequence.py" -- "$FIRST" "$LAST" "$FILM/schedule.json" > "$RUNNER_TEMP/progress.log" 2>&1 || { tail -45 "$RUNNER_TEMP/progress.log"; exit 1; }
+          python "$FILM/check-part.py" "$PJM_OUTPUT" "$FIRST" "$LAST" "part/index-$IDX.json"
+          ffmpeg -hide_banner -loglevel error -framerate 30 -start_number "$FIRST" -i "$PJM_OUTPUT/f%06d.png" -frames:v "$((LAST-FIRST+1))" -an -c:v libx264 -pix_fmt yuv420p -preset fast -crf 15 -threads 4 "part/part-$IDX.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pjm-opening-range-${{ matrix.i }}
+          path: part/
+          retention-days: 7
+          if-no-files-found: error
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pjm-opening-range-*
+          path: parts
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49127624391
+          github-token: ${{ github.token }}
+          name: pjm-ai-capacity-20261213-avero-timed-narration
+          path: voice
+      - name: Join and verify actual picture and sound
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-numpy python3-scipy
+          /usr/bin/python3 "$FILM/score.py"
+          python "$FILM/join.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pjm-opening-for-approval
+          path: |
+            output/AVERO-PJM-Opening.mp4
+            output/verification.json
+          retention-days: 14
+          if-no-files-found: error
