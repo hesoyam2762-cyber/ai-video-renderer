@@ -64,13 +64,13 @@ def still(row,path):
             put(g,208,139,a,57,'#171625' if n%4!=1 else '#F0F5FF',max_width=1490)
             put(g,198,386,b,77,fg,max_width=1520)
             g.line((205,600,1702,600),fill=accent,width=3)
-            put(g,202,675,e,48,fg,True,max_width=1480)
+            put(g,202,666,e,59 if k is None and row['design'] in {'case_hisense','case_scope','case_texas_temp'} else 48,fg,True,max_width=1480)
         put(g,167,955,c,34,fg,True,max_width=1436 if not k else 865)
         if not k and not row['design'].startswith('case_search_party'):
             put(g,167,1003,'SOURCE SUMMARY / NOT A DOCUMENT IMAGE',25,fg)
     elif k:
         photo(mats[k],(145,76),(1627,860),img)
-        put(g,144,968,row.get('display','PRODUCT EXAMPLE'),33,fg)
+        put(g,144,960,row.get('display','PRODUCT EXAMPLE'),43,fg)
         put(g,145,1011,asset[k]['artist']+' / '+asset[k]['license'],25,fg,True)
     else: raise ValueError(f'No still plate for {row["id"]}')
     img.save(path)

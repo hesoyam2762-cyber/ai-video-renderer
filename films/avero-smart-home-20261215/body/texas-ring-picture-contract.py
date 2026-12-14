@@ -31,7 +31,7 @@ videos={
  'true-doorbell-press':('door_contact',1.22,'ILLUSTRATION'),
  'home-door-close-safe':('door_lock_exit',.41,'ILLUSTRATION'),
  'empty-threshold':('camera-corridor',2.18,'ILLUSTRATION / NOT CASE FOOTAGE'),
- 'ordinary-door-changing-light':('quiet-corridor',4.01,'ILLUSTRATION'),
+ 'ordinary-door-changing-light':('quiet-corridor',4.01,'ILLUSTRATION / NOT CASE FOOTAGE'),
  'ordinary-door-lights':('frontdoor_enter',.27,'ILLUSTRATION'),
  'home-private-threshold':('camera-corridor',11.1,'ILLUSTRATION / NOT CASE FOOTAGE'),
  'lost-dog-context':('golden-retriever-lakeside',.66,'ILLUSTRATION'),
@@ -48,6 +48,8 @@ for row in manifest['scenes']:
   row.update(transfer=source,source_start=sec,display=txt);used[source]=info
  elif k in img:
   key=img[k];info=visual[key];row.update(transfer=key,display='PRODUCT EXAMPLE / NOT CASE FOOTAGE');used[key]=info
+  if k=='alexa-separate-order':
+   row['cues'][0]['at']=row['start']
  elif k in labels:
   style,*lines=labels[k];row.update(kind='still',transfer=None,design=style,card=lines)
   if k=='ring-company-response':

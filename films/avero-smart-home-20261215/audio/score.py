@@ -14,7 +14,15 @@ voice=Path(sys.argv[1]);out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=Tr
 assert hashlib.file_digest(voice.open('rb'),'sha256').hexdigest()==cfg['voice_sha256']
 with wave.open(str(voice)) as w: duration=w.getnframes()/w.getframerate()
 seed=np.random.default_rng(20261215)
-events=cfg['cues']
+events=list(cfg['cues'])
+# Body events are optional until independently matched to actual approved frames.
+# A supplied cue list is a private local review artifact, not narration or public delivery.
+if len(sys.argv)>3:
+    v=json.loads(Path(sys.argv[3]).read_text())
+    assert v['voice_sha256']==cfg['voice_sha256'] and v.get('status')=='observed_picture'
+    assert len(v['picture_sha256'])==64 and v['picture_sha256'].isalnum()
+    assert v['events'] and all(3219<=e[0]<23095 for e in v['events'])
+    events+=v['events']
 score=np.zeros((round(duration*RATE),2),dtype=np.float32)
 sfx=np.zeros_like(score)
 def add(target,start,x,pan,gain):

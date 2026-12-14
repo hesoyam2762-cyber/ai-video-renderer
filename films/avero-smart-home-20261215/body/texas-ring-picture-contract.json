@@ -646,7 +646,7 @@
       "cost_per_frame": 0.52,
       "transfer": "quiet-corridor",
       "source_start": 4.01,
-      "display": "ILLUSTRATION"
+      "display": "ILLUSTRATION / NOT CASE FOOTAGE"
     },
     {
       "id": "txr-27",
@@ -659,7 +659,7 @@
         {
           "index": 890,
           "word": "separate",
-          "at": 9827,
+          "at": 9816,
           "label": "SEPARATE ALEXA CASE"
         },
         {
