@@ -1,0 +1,53 @@
+name: Smart home static reference plates
+on:
+  push:
+    branches: [film/avero-smart-home-20261215]
+    paths: [films/avero-smart-home-20261215/look/look-request.json]
+permissions:
+  contents: read
+jobs:
+  verify-and-capture-static-art:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      STUDY: films/avero-smart-home-20261215/look
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/avero-render
+          key: avero-blender-official-linux-x64-4.3.2-4da1c956
+      - name: Fetch and verify the source and font
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get -qq install --no-install-recommends -y ffmpeg; fi
+          mkdir -p study-input study-output
+          curl -fsSL --retry 3 'https://upload.wikimedia.org/wikipedia/commons/a/a2/The_washing_machine_that_is_being_operated.webm' -o study-input/laundry.webm
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/fonts/complete/ttf/IBMPlexSans-SemiBold.ttf' -o study-input/IBM.ttf
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/fonts/complete/ttf/IBMPlexSans-Regular.ttf' -o study-input/IBM-Regular.ttf
+          sha256sum -c <<'CHECKSUM'
+          cf060289b3fbfd4a3ce824797ad7ae80ead4f2bab43ce2d93d60d2c7a7768ffd  study-input/laundry.webm
+          c51119b25f4a296da2b66edf3201b9aa1735091ed7efc1fca0313346f3851a4d  study-input/IBM.ttf
+          b47ebd72b5ce53b60f909033ff84d6fc12358cc147e2981f8c321ad3f36246b6  study-input/IBM-Regular.ttf
+          CHECKSUM
+          ffmpeg -v error -y -ss 8.6 -i study-input/laundry.webm -frames:v 1 study-input/laundry.jpg
+          bash "$STUDY/install-blender.sh"
+      - name: Verify the three static compositions with the exact font
+        run: |
+          export AVERO_STUDY_MEDIA="$PWD/study-input" AVERO_STUDY_FONT="$PWD/study-input/IBM.ttf" AVERO_STUDY_FONT_REG="$PWD/study-input/IBM-Regular.ttf"
+          for v in live survey detail; do
+            "$RUNNER_TEMP/avero-blender/blender" -b -t 3 --python-exit-code 1 --python "$STUDY/study_plates.py" -- "$v"
+          done
+      - name: Capture the 3 separate static frames for art review, no video output
+        run: |
+          export AVERO_STUDY_MEDIA="$PWD/study-input" AVERO_STUDY_FONT="$PWD/study-input/IBM.ttf" AVERO_STUDY_FONT_REG="$PWD/study-input/IBM-Regular.ttf"
+          for v in live survey detail; do
+            AVERO_STUDY_OUTPUT="$PWD/study-output/$v.png" "$RUNNER_TEMP/avero-blender/blender" -b -t 4 --python-exit-code 1 --python "$STUDY/study_plates.py" -- "$v" --render
+            test -s "study-output/$v.png"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-static-art-review
+          path: study-output/*.png
+          if-no-files-found: error
+          retention-days: 10
