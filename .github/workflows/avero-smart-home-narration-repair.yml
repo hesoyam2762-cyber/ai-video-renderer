@@ -24,6 +24,10 @@ jobs:
       - name: Verify the original WAV and install alignment tools
         run: |
           echo 'dba8c69098eaa5be9e3bccd207b8c0b155b6b4e4bf285052fb9093485b59012e  build/voice.wav' | sha256sum -c
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
           python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2
       - name: Align retained narration without changing audio or lowering the gate
         run: python films/avero-smart-home-20261215/narration/align_checked.py build/voice.wav films/avero-smart-home-20261215/narration/sections.json build/words.json
