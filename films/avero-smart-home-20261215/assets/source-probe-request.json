@@ -1,42 +1,66 @@
 {
-  "vacuum": [
-    "https://upload.wikimedia.org/wikipedia/commons/3/32/Robot_vacuum_cleaner_-_Japan_-_2024_June_24.webm",
-    "webm"
-  ],
-  "spin": [
-    "https://upload.wikimedia.org/wikipedia/commons/b/b4/Washing_machine_120fps.webm",
-    "webm"
-  ],
-  "echo": [
-    "https://upload.wikimedia.org/wikipedia/commons/4/4c/Amazon_Echo_Dot_5th_generation_plugged_in_for_first_time_-_and_you_think_a_UFO_has_just_landed_%28video%29.webm",
-    "webm"
-  ],
-  "speaks": [
-    "https://www.pexels.com/download/video/6855616/",
+  "toast": [
+    "https://www.pexels.com/download/video/4386681/",
     "mp4"
   ],
-  "close_drum": [
-    "https://www.pexels.com/download/video/15432350/",
+  "toaster_inside": [
+    "https://www.pexels.com/download/video/4061915/",
     "mp4"
   ],
-  "remote": [
-    "https://www.pexels.com/download/video/35999382/",
+  "breakfast": [
+    "https://www.pexels.com/download/video/5147312/",
     "mp4"
   ],
-  "thermostat": [
-    "https://www.pexels.com/download/video/35999366/",
+  "dog_door": [
+    "https://www.pexels.com/download/video/5357501/",
     "mp4"
   ],
-  "vacuum_alt": [
-    "https://www.pexels.com/download/video/8566378/",
+  "porch_parcel": [
+    "https://www.pexels.com/download/video/6667244/",
     "mp4"
   ],
-  "doorbell": [
-    "https://www.pexels.com/download/video/7701961/",
+  "pickup": [
+    "https://www.pexels.com/download/video/6031871/",
     "mp4"
   ],
-  "tv": [
-    "https://www.pexels.com/download/video/7184588/",
+  "mail": [
+    "https://www.pexels.com/download/video/6994417/",
+    "mp4"
+  ],
+  "phone_pen": [
+    "https://www.pexels.com/download/video/6278832/",
+    "mp4"
+  ],
+  "phone_laptop": [
+    "https://www.pexels.com/download/video/5076636/",
+    "mp4"
+  ],
+  "phone_table": [
+    "https://www.pexels.com/download/video/8546880/",
+    "mp4"
+  ],
+  "kitchen": [
+    "https://www.pexels.com/download/video/5124579/",
+    "mp4"
+  ],
+  "remote_room": [
+    "https://www.pexels.com/download/video/29734553/",
+    "mp4"
+  ],
+  "remote_detail": [
+    "https://www.pexels.com/download/video/6975845/",
+    "mp4"
+  ],
+  "screen_remote": [
+    "https://www.pexels.com/download/video/5813772/",
+    "mp4"
+  ],
+  "vacuum_floor": [
+    "https://www.pexels.com/download/video/8566514/",
+    "mp4"
+  ],
+  "vacuum_rug": [
+    "https://www.pexels.com/download/video/9472812/",
     "mp4"
   ]
 }
