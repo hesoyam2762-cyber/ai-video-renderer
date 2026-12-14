@@ -1,0 +1,180 @@
+{
+  "status": "first authored-shot timing draft; footage windows and exact sub-cue timings must pass checks before render; portrait assets need composition not stretching",
+  "frame_rate": 30,
+  "absolute_first": 0,
+  "absolute_end_exclusive": 3856,
+  "anchor_artifact": 16813633322,
+  "scenes": [
+    {
+      "id": "sm-001",
+      "start": 0,
+      "stop": 125,
+      "kind": "live",
+      "asset": "close_drum",
+      "action": "Native 1080p spinning drum. Start in motion; no logos or slate. Put a short word close to the glass only on the birthday cue, with foreground rim occlusion.",
+      "cost_per_frame": 0.4
+    },
+    {
+      "id": "sm-002",
+      "start": 125,
+      "stop": 295,
+      "kind": "live",
+      "asset": "load-laundry",
+      "action": "Hands and wet textiles. Use only playable source duration, then true spinning alternative to keep the visual action out of the flat cut.",
+      "cost_per_frame": 0.4
+    },
+    {
+      "id": "sm-003",
+      "start": 295,
+      "stop": 486,
+      "kind": "live",
+      "asset": "spin",
+      "action": "Different real moving angle. Anchor a temporary '2023 UK APP TEST' note in perspective; don't label a generic machine LG.",
+      "cost_per_frame": 0.45
+    },
+    {
+      "id": "sm-004",
+      "start": 486,
+      "stop": 686,
+      "kind": "still",
+      "asset": "lg-washer",
+      "action": "Clearly identified illustrative LG product photo, not Which's test unit. Phone field enters separately at the exact 'LG laundry app' words; don't claim shown mockup is their software.",
+      "cost_per_frame": 1.1
+    },
+    {
+      "id": "sm-005",
+      "start": 686,
+      "stop": 1068,
+      "kind": "graphics",
+      "asset": "requests",
+      "action": "Confirmed historical app request: one tangible birth-date strip locks in first; identity and phone permissions then split apart to explain that requested does not mean mandatory for every field. Indicate reconstruction.",
+      "cost_per_frame": 2.2
+    },
+    {
+      "id": "sm-006",
+      "start": 1068,
+      "stop": 1225,
+      "kind": "live",
+      "asset": "laundry-illustration",
+      "action": "Re-establish real movement and keep the mock-up away from the footage. Switch topic as narration asks the question.",
+      "cost_per_frame": 0.42
+    },
+    {
+      "id": "sm-007",
+      "start": 1225,
+      "stop": 1370,
+      "kind": "live",
+      "asset": "doorbell",
+      "action": "Hands at a threshold, truthful illustrative view. See device at cue without claiming this site belongs to a case.",
+      "cost_per_frame": 0.42
+    },
+    {
+      "id": "sm-008",
+      "start": 1370,
+      "stop": 1450,
+      "kind": "live",
+      "asset": "tv",
+      "action": "Real moving television use; confirm screen rights or mask screen that is not reusable.",
+      "cost_per_frame": 0.45
+    },
+    {
+      "id": "sm-009",
+      "start": 1450,
+      "stop": 1535,
+      "kind": "live",
+      "asset": "speaks",
+      "action": "Speaker interaction, distinct clear action in a room.",
+      "cost_per_frame": 0.4
+    },
+    {
+      "id": "sm-010",
+      "start": 1535,
+      "stop": 1665,
+      "kind": "live",
+      "asset": "vacuum",
+      "action": "Robot passes close to frame. Keep the four devices in different real environments, not four identical plates.",
+      "cost_per_frame": 0.4
+    },
+    {
+      "id": "sm-011",
+      "start": 1665,
+      "stop": 1810,
+      "kind": "still",
+      "asset": "ring-doorbell",
+      "action": "Exact Ring photo, argument relates to indoor cameras later; do not imply this unit recorded a bedroom.",
+      "cost_per_frame": 0.8
+    },
+    {
+      "id": "sm-012",
+      "start": 1810,
+      "stop": 1970,
+      "kind": "live",
+      "asset": "remote",
+      "action": "Real thumb over remote, outline one observed action rather than decorative visuals.",
+      "cost_per_frame": 0.42
+    },
+    {
+      "id": "sm-013",
+      "start": 1970,
+      "stop": 2161,
+      "kind": "live",
+      "asset": "vacuum_alt",
+      "action": "Independent floor angle; stage the reveal in a clean location with no private images.",
+      "cost_per_frame": 0.4
+    },
+    {
+      "id": "sm-014",
+      "start": 2161,
+      "stop": 2505,
+      "kind": "graphics",
+      "asset": "scope",
+      "action": "An optical permission gate opens only for visible claim/settlement distinctions; use a different physical composition from the consent prompt. Avoid generic paperwork or adding a document appearance unnecessarily.",
+      "cost_per_frame": 1.6
+    },
+    {
+      "id": "sm-015",
+      "start": 2505,
+      "stop": 2670,
+      "kind": "live",
+      "asset": "speaks",
+      "action": "Use a distinct background action, a nonoverlapping verified source window, no implication of product identification; introduce why the survey measures understanding.",
+      "cost_per_frame": 0.4
+    },
+    {
+      "id": "sm-016",
+      "start": 2670,
+      "stop": 3220,
+      "kind": "graphics",
+      "asset": "survey",
+      "action": "Use two same-denominator separate measures from reviewed art, reveal ownership and understanding at verified number anchors and retain n=2080. Add one foreground layer and cue transitions without distorting any amount.",
+      "cost_per_frame": 1.7
+    },
+    {
+      "id": "sm-017",
+      "start": 3220,
+      "stop": 3415,
+      "kind": "live",
+      "asset": "phone_table",
+      "action": "Show context of actual phone use on prior data rather than confusing the statistics with a depicted individual.",
+      "cost_per_frame": 0.4
+    },
+    {
+      "id": "sm-018",
+      "start": 3415,
+      "stop": 3652,
+      "kind": "graphics",
+      "asset": "survey_compare",
+      "action": "Maintain the survey's actual orientation briefly, spotlight the difference while the muted ownership rail stays visible. Then remove the card in a purposeful transition.",
+      "cost_per_frame": 1.7
+    },
+    {
+      "id": "sm-019",
+      "start": 3652,
+      "stop": 3856,
+      "kind": "live",
+      "asset": "toast",
+      "action": "Use a real kitchen action at the device economics turn. Live-dominant cut.",
+      "cost_per_frame": 0.4
+    }
+  ]
+}
