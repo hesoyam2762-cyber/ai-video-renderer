@@ -1,0 +1,118 @@
+{
+  "frame_rate": 30,
+  "absolute_first": 6854,
+  "absolute_end_exclusive": 9990,
+  "frames": 3136,
+  "voice_sha256": "16d6a61afab5de74704ea4acf6c95e92b2780d67490ca11f4c83707363be281a",
+  "sound_marks": [
+    280,
+    853,
+    1605,
+    2247,
+    2584
+  ],
+  "scenes": [
+    {
+      "id": "liveTriage",
+      "start": 6854,
+      "stop": 7134,
+      "direction": "Human triage / peer check at an operations desk",
+      "source": "wing",
+      "source_start": 198.5,
+      "credit": "ILLUSTRATION  /  AIR NATIONAL GUARD EXERCISE"
+    },
+    {
+      "id": "unitSource",
+      "start": 7134,
+      "stop": 7315,
+      "direction": "Unit 42 attribution folded into angled source folio"
+    },
+    {
+      "id": "caseClock",
+      "start": 7315,
+      "stop": 7532,
+      "direction": "Two separate labels: WEEKS ESTIMATED and UNDER 10 HOURS IN THIS CASE"
+    },
+    {
+      "id": "liveObserve",
+      "start": 7532,
+      "stop": 7707,
+      "direction": "A defender watches and speaks, no screen content",
+      "source": "hsi",
+      "source_start": 239,
+      "credit": "ILLUSTRATION  /  HSI LAB FOOTAGE"
+    },
+    {
+      "id": "report",
+      "start": 7707,
+      "stop": 7964,
+      "direction": "Eighty-page blank-paper reconstruction; photographic pull focus"
+    },
+    {
+      "id": "liveCompare",
+      "start": 7964,
+      "stop": 8271,
+      "direction": "People in collaboration, never presented as this case’s responders",
+      "source": "wing",
+      "source_start": 261.5,
+      "credit": "ILLUSTRATION  /  AIR NATIONAL GUARD EXERCISE"
+    },
+    {
+      "id": "defensePair",
+      "start": 8271,
+      "stop": 8459,
+      "direction": "Surface labels DETECT CHANGE and LIMIT IMPACT"
+    },
+    {
+      "id": "liveInfrastructure",
+      "start": 8459,
+      "stop": 8651,
+      "direction": "Existing real infrastructure, not a vulnerability demonstration",
+      "source": "wing",
+      "source_start": 487,
+      "credit": "ILLUSTRATION  /  AIR NATIONAL GUARD EXERCISE"
+    },
+    {
+      "id": "own",
+      "start": 8651,
+      "stop": 8863,
+      "direction": "Physical object labels LIMIT ACCESS, ASSIGN AN OWNER"
+    },
+    {
+      "id": "liveWalk",
+      "start": 8863,
+      "stop": 9101,
+      "direction": "Quiet movement in workplace, human reaction time",
+      "source": "hsi",
+      "source_start": 8.5,
+      "credit": "ILLUSTRATION  /  HSI LAB FOOTAGE"
+    },
+    {
+      "id": "extreme",
+      "start": 9101,
+      "stop": 9276,
+      "direction": "27 SEC is fastest observed; source CrowdStrike, not a normal deadline"
+    },
+    {
+      "id": "average",
+      "start": 9276,
+      "stop": 9438,
+      "direction": "29 MIN average breakout time in that dataset"
+    },
+    {
+      "id": "yearGrowth",
+      "start": 9438,
+      "stop": 9755,
+      "direction": "89% growth figure on separate material plate, not an axis with times"
+    },
+    {
+      "id": "liveHandoff",
+      "start": 9755,
+      "stop": 9990,
+      "direction": "Human handoff on alert; no visible alert content and no actual incident claim",
+      "source": "wing",
+      "source_start": 274.5,
+      "credit": "ILLUSTRATION  /  AIR NATIONAL GUARD EXERCISE"
+    }
+  ]
+}
