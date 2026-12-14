@@ -1,0 +1,153 @@
+name: AVERO Blender body 16–21
+on:
+  push:
+    branches: [film/avero-ai-defense-20261214]
+    paths: [films/avero-ai-defense-20261214/body/batch16-21/render-request.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-ai-defense-body1621-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  OPENING: films/avero-ai-defense-20261214/opening
+  FILM: films/avero-ai-defense-20261214/body/batch16-21
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      matrix: ${{ steps.split.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm every frame has exactly one owner
+        id: split
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['FILM']);q=json.loads((p/'schedule.json').read_text());n=q['frames'];a=q['absolute_first'];b=q['absolute_end_exclusive'];assert b-a==n and n==4511 and q['frame_rate']==30
+          assert q['scenes'][0]['start']==a and q['scenes'][-1]['stop']==b
+          assert all(a['stop']==b['start'] for a,b in zip(q['scenes'],q['scenes'][1:]))
+          rows=[dict(i=i,first=a+i*n//20,last=a+(i+1)*n//20-1) for i in range(20)]
+          assert [f for r in rows for f in range(r['first'],r['last']+1)]==list(range(a,b))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out: print('matrix='+json.dumps(dict(include=rows)),file=out)
+          PY
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/avero-render
+          key: avero-blender-official-linux-x64-4.3.2-4da1c956
+      - name: Prime the verified native Blender build
+        run: bash "$OPENING/install-blender.sh"
+  watchdog:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Monitor the 20 ranges independently every two minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$FILM/watchdog.py"
+  prepare_media:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash "$OPENING/install-ffmpeg.sh"
+          curl -fsSL --retry 4 --retry-all-errors --max-time 180 'https://d34w7g4gy10iej.cloudfront.net/video/2608/DOD_111897317/DOD_111897317.mp4' -o train.mp4
+          echo '3bc0ead660179691cea71dfaee4034366a02b357cb8d2919be872e67c2787ad0  train.mp4' | sha256sum -c -
+          curl -fsSL --retry 4 --retry-all-errors --max-time 180 'https://videos.pexels.com/video-files/3044274/3044274-uhd_3840_2160_24fps.mp4' -o phone.mp4
+          echo '97ee5c28a8a8ec0bad4b05116715aa370ef6b9e48e74428848ab8dcc13a44246  phone.mp4' | sha256sum -c -
+          curl -fsSL --retry 4 --retry-all-errors --max-time 180 'https://videos.pexels.com/video-files/40886374/17476908_3840_2160_60fps.mp4' -o business.mp4
+          echo 'a9559975d398ec513aca866924ffacacaaea288b35390a49df5d18efadf9e9d4  business.mp4' | sha256sum -c -
+          curl -fsSL --retry 4 --retry-all-errors --max-time 180 'https://videos.pexels.com/video-files/5977124/5977124-uhd_3840_2160_25fps.mp4' -o cafe.mp4
+          echo '4f8834096832e08443cf156dfbe723eadd26ebf24b80dbbc13459962c84c3f46  cafe.mp4' | sha256sum -c -
+          curl -fsSL --retry 4 --retry-all-errors --max-time 180 'https://www.pexels.com/download/video/7983123/' -o close.mp4
+          echo 'cfc1c6a4167d3afdc681bae72de7a29dae842fc4653c64a073a0dad52f4307a0  close.mp4' | sha256sum -c -
+          python "$FILM/prepare-live.py"
+          bash "$OPENING/install-blender.sh"
+          bash "$FILM/assets.sh" "$PWD/live"
+          AVERO_GEOMETRY_CHECK=1 AVERO_MEDIA="$PWD/live" AVERO_FRAMES="$RUNNER_TEMP/geometry" "$RUNNER_TEMP/avero-blender/blender" -b -t 2 --python-exit-code 1 --python "$FILM/sequence.py" -- 13634 18144 "$FILM/schedule.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-body1621-live-frames
+          path: live/
+          if-no-files-found: error
+          retention-days: 7
+  render:
+    needs: [plan, prepare_media]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/avero-render
+          key: avero-blender-official-linux-x64-4.3.2-4da1c956
+      - name: Prepare Blender, fonts and hash-checked image sources
+        run: |
+          bash "$OPENING/install-blender.sh"
+          bash "$OPENING/install-ffmpeg.sh"
+          bash "$FILM/assets.sh" "$RUNNER_TEMP/media"
+          for weight in Regular Medium SemiBold; do test -s "$FILM/fonts/$weight.ttf"; done
+      - uses: actions/download-artifact@v4
+        with:
+          name: avero-body1621-live-frames
+          path: ${{ runner.temp }}/media
+      - name: Render assigned native Blender range
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+          IDX: ${{ matrix.i }}
+        run: |
+          export AVERO_MEDIA="$RUNNER_TEMP/media" AVERO_FRAMES="$RUNNER_TEMP/frames"
+          mkdir -p "$AVERO_FRAMES" part
+          timeout --verbose 205m "$RUNNER_TEMP/avero-blender/blender" -b -t 4 --python-exit-code 1 --python "$FILM/sequence.py" -- "$FIRST" "$LAST" "$FILM/schedule.json" > "$RUNNER_TEMP/progress.log" 2>&1 || { tail -45 "$RUNNER_TEMP/progress.log"; exit 1; }
+          python "$OPENING/check-part.py" "$AVERO_FRAMES" "$FIRST" "$LAST" "part/index-$IDX.json"
+          ffmpeg -hide_banner -loglevel error -framerate 30 -start_number "$FIRST" -i "$AVERO_FRAMES/f%06d.png" -frames:v "$((LAST-FIRST+1))" -an -c:v libx264 -pix_fmt yuv420p -preset fast -crf 15 -threads 4 "part/part-$IDX.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-ai-defense-body1621-range-${{ matrix.i }}
+          path: part/
+          retention-days: 7
+          if-no-files-found: error
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: avero-ai-defense-body1621-range-*
+          path: parts
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49236181361
+          github-token: ${{ github.token }}
+          name: avero-ai-defense-20261214-clean-timed-narration
+          path: voice
+      - name: Join and verify actual picture and sound
+        run: |
+          bash "$OPENING/install-ffmpeg.sh"
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          python "$OPENING/score.py"
+          python "$FILM/join.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-ai-defense-body1621-for-review
+          path: |
+            output/AVERO-AI-Defense-Body16-21.mp4
+            output/verification.json
+            films/avero-ai-defense-20261214/body/batch16-21/SOURCES.md
+          retention-days: 14
+          if-no-files-found: error

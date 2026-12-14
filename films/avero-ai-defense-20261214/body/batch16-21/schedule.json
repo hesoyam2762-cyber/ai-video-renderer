@@ -1,0 +1,140 @@
+{
+  "frame_rate": 30,
+  "absolute_first": 13634,
+  "absolute_end_exclusive": 18145,
+  "frames": 4511,
+  "voice_sha256": "16d6a61afab5de74704ea4acf6c95e92b2780d67490ca11f4c83707363be281a",
+  "sound_marks": [
+    448,
+    843,
+    1712,
+    2567,
+    3247,
+    3942
+  ],
+  "scenes": [
+    {
+      "id": "least",
+      "start": 13634,
+      "stop": 13835,
+      "direction": "Nested clearances: three separate surfaces, isolate the smallest required area."
+    },
+    {
+      "id": "liveShift",
+      "start": 13835,
+      "stop": 14082,
+      "direction": "Staff taking over a desk. Editorial training, no actual incident or accessible operational detail.",
+      "source": "train",
+      "source_start": 32,
+      "credit": "ILLUSTRATION  /  CYBER SHIELD TRAINING"
+    },
+    {
+      "id": "drill",
+      "start": 14082,
+      "stop": 14224,
+      "direction": "Circular standby marker turns ready; no intrusion drawing."
+    },
+    {
+      "id": "liveExercise",
+      "start": 14224,
+      "stop": 14477,
+      "direction": "Real people practicing coordination, no screens readable.",
+      "source": "train",
+      "source_start": 46.5,
+      "credit": "ILLUSTRATION  /  CYBER SHIELD TRAINING"
+    },
+    {
+      "id": "summary",
+      "start": 14477,
+      "stop": 14803,
+      "direction": "Benign events coalesce as a summary card beside original evidence."
+    },
+    {
+      "id": "evidence",
+      "start": 14803,
+      "stop": 15077,
+      "direction": "Paper records remain separate and unaltered; check against originals."
+    },
+    {
+      "id": "liveDecide",
+      "start": 15077,
+      "stop": 15346,
+      "direction": "Human decision / colleague speaking. Not original incident footage.",
+      "source": "train",
+      "source_start": 71,
+      "credit": "ILLUSTRATION  /  CYBER SHIELD TRAINING"
+    },
+    {
+      "id": "personal",
+      "start": 15346,
+      "stop": 15645,
+      "direction": "Personal security headings refer to password manager and strong two-factor sign-in."
+    },
+    {
+      "id": "livePhone",
+      "start": 15645,
+      "stop": 15929,
+      "direction": "Person considers a request off-screen; no message text or identifiers.",
+      "source": "phone",
+      "source_start": 2,
+      "credit": "ILLUSTRATION  /  STOCK FOOTAGE"
+    },
+    {
+      "id": "verify",
+      "start": 15929,
+      "stop": 16201,
+      "direction": "Independent check visualized as a separate path from the incoming message."
+    },
+    {
+      "id": "liveBusiness",
+      "start": 16201,
+      "stop": 16552,
+      "direction": "A real everyday business after hours. It is not shown as a victim.",
+      "source": "business",
+      "source_start": 1.3,
+      "credit": "ILLUSTRATION  /  STOCK FOOTAGE"
+    },
+    {
+      "id": "window",
+      "start": 16552,
+      "stop": 16881,
+      "direction": "A moving geometric aperture narrows warning time, without extrapolating data."
+    },
+    {
+      "id": "response",
+      "start": 16881,
+      "stop": 17243,
+      "direction": "Three distinct surfaces: limit access, let the right person act, verify facts."
+    },
+    {
+      "id": "question",
+      "start": 17243,
+      "stop": 17576,
+      "direction": "Come back to the difference between observed and inferred, no attack diagram."
+    },
+    {
+      "id": "liveQuiet",
+      "start": 17576,
+      "stop": 17808,
+      "direction": "Lower the pulse while audience question lands, living desk scene.",
+      "source": "cafe",
+      "source_start": 1.5,
+      "credit": "ILLUSTRATION  /  STOCK FOOTAGE"
+    },
+    {
+      "id": "outTitle",
+      "start": 17808,
+      "stop": 18009,
+      "direction": "Quiet editorial end title, no recommendation for another video."
+    },
+    {
+      "id": "liveClose",
+      "start": 18009,
+      "stop": 18145,
+      "direction": "Close the workday; retain final share and sign-off and do not cut narration.",
+      "source": "close",
+      "source_start": 21.12,
+      "credit": "ILLUSTRATION  /  STOCK FOOTAGE"
+    }
+  ]
+}
