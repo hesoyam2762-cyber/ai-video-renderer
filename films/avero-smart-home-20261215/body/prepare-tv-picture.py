@@ -42,19 +42,21 @@ def make_still(s,where):
     bg=Image.new('RGB',(1920,1080),'#171625')
     dd=ImageDraw.Draw(bg)
     if s['mode']=='official-summary':
-        dd.rounded_rectangle((176,152,1744,925),radius=34,fill='#F3F4F8')
-        dd.rectangle((183,364,1737,370),fill='#3658EE')
         if s['plate']=='vizio-case-summary':
+            dd.rounded_rectangle((176,152,1744,925),radius=34,fill='#F3F4F8')
+            dd.rectangle((183,364,1737,370),fill='#3658EE')
             put(dd,(240,200),'FTC + NEW JERSEY',66,'#171625')
             put(dd,(240,442),'VIZIO',142,'#3658EE')
             put(dd,(240,680),'Federal complaint / February 2017',49,'#171625',True)
-            put(dd,(240,764),'OFFICIAL SOURCE SUMMARY / NOT A DOCUMENT IMAGE',30,'#354272')
+            put(dd,(240,790),'SOURCE SUMMARY / NOT A DOCUMENT IMAGE',46,'#354272')
         else:
-            put(dd,(240,200),'VIZIO’S POSITION',66,'#171625')
-            put(dd,(240,445),'No admission of wrongdoing',73,'#3658EE')
-            put(dd,(240,597),'Vizio said viewing data was not joined to',51,'#171625',True)
-            put(dd,(240,668),'names or contact details.',51,'#171625',True)
-            put(dd,(240,807),'COMPANY’S STATEMENT / SUMMARY',31,'#354272')
+            dd.rectangle((155,117,1765,974),fill='#14342E')
+            dd.rectangle((210,196,232,840),fill='#A9E9CC')
+            put(dd,(301,211),'VIZIO’S POSITION',69,'#A9E9CC')
+            put(dd,(301,438),'No admission of wrongdoing',76,'#FFFFFF')
+            put(dd,(301,591),'Vizio said viewing data was not joined to',54,'#F0F5FF',True)
+            put(dd,(301,665),'names or contact details.',54,'#F0F5FF',True)
+            put(dd,(301,828),'COMPANY STATEMENT / SUMMARY',49,'#A9E9CC')
     elif s['mode']=='illustrated':
         dd.rectangle((82,88,1838,985),fill='#260F2A')
         # Seam separates an actual animal image from the deliberate fictional wardrobe joke.
@@ -80,6 +82,9 @@ def make_still(s,where):
         tile(mats[s['source_key']],(220,204),(1000,700),bg)
         put(dd,(1200,453),'THE PRICE',61,'#171625')
         put(dd,(1200,543),'ON THE BOX',45,'#3658EE')
+        dd.polygon([(1234,643),(1292,601),(1534,601),(1534,733),(1292,733),(1234,691)],fill='#E6DDFB')
+        dd.ellipse((1264,652,1285,673),outline='#3658EE',width=3)
+        dd.line((1304,664,1513,664),fill='#3658EE',width=4)
     else:
         tile(mats[s['source_key']],(190,83),(1540,866),bg)
     if s.get('attribution'):
@@ -108,7 +113,8 @@ for rr in ranges:
             wide='scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1'
             port='scale=1120:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0x171625,setsar=1'
             mode=s['mode']
-            assert mode in ('wide','portrait')
+            assert mode in ('wide','portrait','dog-crop')
+            if mode=='dog-crop':port='crop=iw:1900:0:950,scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0x171625,setsar=1'
             sp.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(s['source_start']+(a-s['start'])/30),'-i',str(v),'-vf','fps=30,'+(wide if mode=='wide' else port),
              '-frames:v',str(z-a),'-an','-c:v','ffv1','-level','3','-threads','2',str(f)],check=True)
             row['media']=f.name

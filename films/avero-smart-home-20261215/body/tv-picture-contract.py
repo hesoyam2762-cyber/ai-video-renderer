@@ -6,7 +6,7 @@ manifest=json.loads((r/'television.json').read_text())
 pub=json.loads((r/'tv-vetted-media.json').read_text())['assets']
 used={}
 patch={
- 'dog-threshold':('dog-threshold',.65,'portrait','DOG / ILLUSTRATION'),
+ 'dog-threshold':('dog-threshold',3.65,'dog-crop','DOG / ILLUSTRATION'),
  'toaster-inside':('toaster-inside',1.14,'wide',''),
  'real-vacuum-wide':('real-vacuum-wide',1.3,'wide','ROBOT VACUUM / ILLUSTRATION'),
  'remote-room':('remote-room',.89,'wide',''),
@@ -37,8 +37,9 @@ for s in manifest['scenes']:
  else:
   assert s['kind']=='motion',s
   s['kind']='graphics'
+ if k in cards:s['cues']=[]  # source text is already laid out on the evidence card
  for cue in s['cues']:
-  cue['text']=cue['label']
+  cue['text']='TV REMOTE / ILLUSTRATION' if k=='screen-remote' else cue['label']
   cue['position']='lowerleft'
 manifest['assets']=used
 # These three globally licensed example input photos are composed into the layered ACR scene.

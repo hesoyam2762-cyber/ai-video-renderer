@@ -13,7 +13,7 @@ a,b=int(first),int(last)
 out=Path(dest);out.mkdir(parents=True,exist_ok=True)
 repo=os.environ['GITHUB_REPOSITORY']
 prefix=os.environ.get('AVERO_FRAME_ARTIFACT_PREFIX','opener-frames-')
-assert prefix in {'opener-frames-','opening-patch-frames-','tv-body-frames-'}
+assert prefix in {'opener-frames-','opening-patch-frames-','tv-body-frames-','texas-ring-frames-'}
 arts=json.loads(sp.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}/artifacts?per_page=100']))
 for art in sorted(arts['artifacts'], key=lambda x:x['name'],reverse=True):
     if art['expired'] or not art['name'].startswith(f'{prefix}{idx}-period-'): continue

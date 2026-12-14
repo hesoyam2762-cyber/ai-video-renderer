@@ -65,8 +65,8 @@
       "action": "Verified household dog entering or looking around a threshold; visual context for a joke, not affected household.",
       "cost_per_frame": 0.52,
       "source_key": "dog-threshold",
-      "source_start": 0.65,
-      "mode": "portrait",
+      "source_start": 3.65,
+      "mode": "dog-crop",
       "attribution": "DOG / ILLUSTRATION"
     },
     {
@@ -261,7 +261,7 @@
           "word": "the",
           "at": 4449,
           "label": "THE TELEVISION",
-          "text": "THE TELEVISION",
+          "text": "TV REMOTE / ILLUSTRATION",
           "position": "lowerleft"
         }
       ],
@@ -279,24 +279,7 @@
       "kind": "still",
       "asset": "ftc-vizio-complaint",
       "subject": "named source exhibit",
-      "cues": [
-        {
-          "index": 418,
-          "word": "twenty",
-          "at": 4496,
-          "label": "2017",
-          "text": "2017",
-          "position": "lowerleft"
-        },
-        {
-          "index": 421,
-          "word": "federal",
-          "at": 4522,
-          "label": "FTC + NEW JERSEY",
-          "text": "FTC + NEW JERSEY",
-          "position": "lowerleft"
-        }
-      ],
+      "cues": [],
       "action": "One public document insert; cite cover and switch to product at Vizio, not another successive document.",
       "cost_per_frame": 0.7,
       "source_key": null,
@@ -435,24 +418,7 @@
       "kind": "still",
       "asset": "vizio-product-second-angle",
       "subject": "company response",
-      "cues": [
-        {
-          "index": 506,
-          "word": "admit",
-          "at": 5382,
-          "label": "NO ADMISSION OF WRONGDOING",
-          "text": "NO ADMISSION OF WRONGDOING",
-          "position": "lowerleft"
-        },
-        {
-          "index": 518,
-          "word": "names",
-          "at": 5488,
-          "label": "NO NAMES OR CONTACT INFO, VIZIO SAID",
-          "text": "NO NAMES OR CONTACT INFO, VIZIO SAID",
-          "position": "lowerleft"
-        }
-      ],
+      "cues": [],
       "action": "Use a distinct product image and attribute both claims in title. This is not a second legal insert.",
       "cost_per_frame": 0.7,
       "source_key": null,

@@ -6,7 +6,7 @@ from bpy_extras.object_utils import world_to_camera_view
 
 args=sys.argv[sys.argv.index('--')+1:]
 root=Path(__file__).parent
-manifest=json.loads((root/'texas-ring.json').read_text())
+manifest=json.loads((root/'texas-ring-picture-contract.json').read_text())
 scene=next(s for s in manifest['scenes'] if s['asset']==args[0])
 cue={i['label']:i['at'] for i in scene['cues']}
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
@@ -105,6 +105,22 @@ def reveal_path(name,coords,k,f,length):
     o.data.bevel_factor_end=1;o.data.keyframe_insert('bevel_factor_end',frame=f+1+length)
     return o
 
+def remote_photo(path,x,y):
+    img=bpy.data.images.load(str(path),check_existing=True)
+    wi,he=img.size
+    fac=min(2.42/wi,3.0/he)
+    bpy.ops.mesh.primitive_plane_add(size=2,location=(x,y,.54))
+    o=bpy.context.object;o.name=path.stem+' / licensed example'
+    o.scale=(wi*fac/2,he*fac/2,1)
+    mat_=bpy.data.materials.new(o.name); mat_.use_nodes=True
+    nd=mat_.node_tree.nodes;nd.clear()
+    tex=nd.new('ShaderNodeTexImage');tex.image=img
+    em=nd.new('ShaderNodeEmission');out=nd.new('ShaderNodeOutputMaterial')
+    mat_.node_tree.links.new(tex.outputs['Color'],em.inputs['Color'])
+    mat_.node_tree.links.new(em.outputs[0],out.inputs['Surface'])
+    o.data.materials.append(mat_)
+    return o
+
 key=args[0]
 if key=='texas-orient':
     from mathutils.geometry import tessellate_polygon
@@ -134,6 +150,17 @@ if key=='texas-orient':
     title_panel('DECEMBER 2025',(.08,3.18),.61,'ink','TEXAS / DECEMBER 2025')
     title_panel('FIVE LAWSUITS',(3.68,-2.62),.56,'ink','FIVE LAWSUITS')
     sign('State boundaries: U.S. Census Bureau',(-6.93,-3.76,.62),.46,'ink',True)
+elif key=='five-brands-separate':
+    room('paper','lilac')
+    media=Path(os.environ['AVERO_TXR_MEDIA'])
+    sign('FIVE TEXAS LAWSUITS / DECEMBER 2025',(-6.91,3.07,.75),.60,'ink')
+    for n,(name,f) in enumerate(zip(('Samsung','LG','Sony','Hisense','TCL'),scene['remotes'])):
+        x=-5.85+n*2.88
+        card=slab('Separate filing scale for '+name,(x,.39,-.07),(2.71,3.96,.28),'lilac',.07)
+        o=remote_photo(media/(f+'.jpg'),x,.55)
+        txt=sign(name,(x-1.10,-2.16,.65),.57,'ink')
+        for q in (card,o,txt):enter(q,name,delta=(0,.34,0),length=9)
+    sign('BRAND EXAMPLES / NOT TESTED OR CASE UNITS',(-6.83,-3.65,.58),.50,'ink')
 elif key=='texas-agreement-different':
     room('paper','mint')
     # Two distinct case milestones. Neither is wholesale disposition of Texas litigation.

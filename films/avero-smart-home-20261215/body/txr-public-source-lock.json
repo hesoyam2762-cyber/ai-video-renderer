@@ -1,0 +1,166 @@
+{
+  "ring-official": {
+    "id": "ring-official",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/2/26/Ring_video_doorbell.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ring_video_doorbell.jpg",
+    "artist": "Ring",
+    "license": "CC BY-SA 4.0",
+    "source_sha256": "24466e7234af1d1f73dc97968960e3caf571127d6fdef6460ff54428bb5f9b38"
+  },
+  "ring-stone": {
+    "id": "ring-stone",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Ring_video_doorbell_on_stone.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ring_video_doorbell_on_stone.jpg",
+    "artist": "Robert Nelson",
+    "license": "CC BY 2.0",
+    "source_sha256": "f654a8627aff2ce349e3e073a99abef1568259e49cd549b9327ae8f5f2e006b4"
+  },
+  "ring-alexa": {
+    "id": "ring-alexa",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Amazon_Echo_Dot_%2827716286638%29.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Amazon_Echo_Dot_%2827716286638%29.jpg",
+    "artist": "Mack Male",
+    "license": "CC BY-SA 2.0",
+    "source_sha256": "9bf85d78d0369c2eebbfa07215a129a39e9fc58ef5445314af39585b72521c66"
+  },
+  "hisense-remote": {
+    "id": "hisense-remote",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/6/68/Remote_control_for_Hisense_TV.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Remote_control_for_Hisense_TV.jpg",
+    "artist": "Curpharar",
+    "license": "CC BY-SA 4.0",
+    "source_sha256": "62617c54003d9ee3f19071333a252cb278847d6dd7e2c3db5ae303d94e25d7f9"
+  },
+  "tcl-remote": {
+    "id": "tcl-remote",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/1/1a/TCL_Roku_TV_Remote.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:TCL_Roku_TV_Remote.jpg",
+    "artist": "TaurusEmerald",
+    "license": "CC BY-SA 4.0",
+    "source_sha256": "1eb94e1c2ff434f0f1ba2f48b77c97d1508a8619a4a7284aab79f24e3f520a62"
+  },
+  "samsung-remote": {
+    "id": "samsung-remote",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/1/10/Samsung_Smart_TV_remote.JPG",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Samsung_Smart_TV_remote.JPG",
+    "artist": "Receptie123",
+    "license": "CC BY-SA 3.0",
+    "source_sha256": "a368411b05f30b13ced2d9a7f9fa911a3af94c55700ed1acb268c7c656ce73f1"
+  },
+  "lg-remote": {
+    "id": "lg-remote",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Tv_Remote.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tv_Remote.jpg",
+    "artist": "Kid Keen 47",
+    "license": "CC BY-SA 4.0",
+    "source_sha256": "5609bddb6fc7ad60945687e1e939c5a61cffb66893ed2d2aeeaf709783765f1a"
+  },
+  "sony-remote": {
+    "id": "sony-remote",
+    "direct": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Telecomando_televisore_Sony.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Telecomando_televisore_Sony.jpg",
+    "artist": "Air fans",
+    "license": "CC BY-SA 4.0",
+    "source_sha256": "c9eecf24dd4b1d8cfa12dd76b6513055152fa79e2660f561a9c486ccc9169060"
+  },
+  "cheese-hand": {
+    "id": "cheese-hand",
+    "direct": "https://www.pexels.com/download/video/8928524/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/8928524/",
+    "artist": "Pexels contributor, clip 8928524",
+    "license": "Pexels License",
+    "source_sha256": "b0970300f7fb47c9ccfb8aeef5d83f9b1ece9f38f789a924b72b40db600586da",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 2160,
+          "height": 3840
+        }
+      ],
+      "format": {
+        "duration": "10.000000"
+      }
+    },
+    "status": "candidate: actual cheese picked up in an outdoor food setting; never imply specific free retailer or repeated menu presses"
+  },
+  "empty-corridor": {
+    "id": "empty-corridor",
+    "direct": "https://www.pexels.com/download/video/6010698/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/6010698/",
+    "artist": "Pexels contributor, clip 6010698",
+    "license": "Pexels License",
+    "source_sha256": "788b087763625e67e9abe6102eced6d541a6c850be1d03bc213ebc0f6e919f43",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 2160,
+          "height": 3840
+        }
+      ],
+      "format": {
+        "duration": "9.320000"
+      }
+    },
+    "status": "reject: tunnel-like dark location does not read as domestic interior"
+  },
+  "camera-corridor": {
+    "id": "camera-corridor",
+    "direct": "https://www.pexels.com/download/video/9658661/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/9658661/",
+    "artist": "Pexels contributor, clip 9658661",
+    "license": "Pexels License",
+    "source_sha256": "0625ef1a6b4581e3925e3a809be9150dab076dc49014584d2bf4a371f9fa8640",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 2560,
+          "height": 1440
+        }
+      ],
+      "format": {
+        "duration": "31.146667"
+      }
+    },
+    "status": "candidate: generic empty white corridor; no connection to Ring cases and no actual victim house. Scope as illustration."
+  },
+  "quiet-corridor": {
+    "id": "quiet-corridor",
+    "direct": "https://www.pexels.com/download/video/1509536/",
+    "ext": "mp4",
+    "page": "https://www.pexels.com/video/1509536/",
+    "artist": "Pexels contributor, clip 1509536",
+    "license": "Pexels License",
+    "source_sha256": "67a59109741e76747e7e31cb3ad61ae5aaa50d69cceb84819cf82be0670856df",
+    "geometry": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "format": {
+        "duration": "19.605000"
+      }
+    },
+    "status": "candidate: generic empty carpeted corridor; illustrative only, frame out door number/identifiers"
+  }
+}
