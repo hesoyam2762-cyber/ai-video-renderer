@@ -210,7 +210,8 @@
       "cost_per_frame": 0.7,
       "transfer": "blank_phone_action",
       "freeze_s": 8.49,
-      "display": "ILLUSTRATION / DIFFERENT DEVICES, NOT AN ACTUAL PROFILE"
+      "display": "ILLUSTRATION / DIFFERENT DEVICES, NOT AN ACTUAL PROFILE",
+      "soft_screen": true
     },
     {
       "id": "fin-10",
@@ -298,7 +299,8 @@
       "source_start": 1.1,
       "anchor": "upperleft",
       "treatment": "retain",
-      "display": "Storage example, no actual incident"
+      "display": "Storage example, no actual incident",
+      "scope": "ILLUSTRATION / NOT INCIDENT HARDWARE"
     },
     {
       "id": "fin-14",
@@ -432,7 +434,8 @@
       "cost_per_frame": 0.52,
       "transfer": "blank_phone_action",
       "source_start": 2.51,
-      "display": "ILLUSTRATION"
+      "display": "ILLUSTRATION / SCREEN OBSCURED",
+      "soft_screen": true
     },
     {
       "id": "fin-19",
@@ -517,7 +520,7 @@
       "cost_per_frame": 0.52,
       "transfer": "washer_detergent",
       "source_start": 2.82,
-      "display": "ILLUSTRATION"
+      "display": "APPLIANCE EXAMPLE / NOT THE TESTED APP"
     },
     {
       "id": "fin-22",
@@ -597,7 +600,8 @@
       "source_start": 0,
       "anchor": "right",
       "treatment": "optional",
-      "display": "Optional settings vary; separate product image"
+      "display": "Optional settings vary; separate product image",
+      "scope": "DEVICE EXAMPLE / SETTINGS VARY"
     },
     {
       "id": "fin-25",
@@ -619,7 +623,8 @@
       "source_start": 0,
       "anchor": "right",
       "treatment": "retention",
-      "display": "Camera-family context, not a feature claim or settings screenshot"
+      "display": "Camera-family context, not a feature claim or settings screenshot",
+      "scope": "DEVICE EXAMPLE / SETTINGS VARY"
     },
     {
       "id": "fin-26",
@@ -643,9 +648,10 @@
         }
       ],
       "cost_per_frame": 0.52,
-      "transfer": "phone_application_scroll",
-      "source_start": 0.68,
-      "display": "ILLUSTRATION / NOT A PRODUCT TUTORIAL"
+      "transfer": "blank_phone_action",
+      "source_start": 8.35,
+      "display": "ILLUSTRATION / NOT A SETTINGS SCREEN",
+      "soft_screen": true
     },
     {
       "id": "fin-27",
@@ -960,11 +966,12 @@
         }
       ],
       "cost_per_frame": 1.68,
-      "transfer": "phone_application_scroll",
-      "source_start": 3.65,
+      "transfer": "door_latch",
+      "source_start": 0.35,
       "anchor": "right",
       "treatment": "choice",
-      "display": "Phone usage illustration, no personal data"
+      "display": "A physical convenience example instead of retail page imagery",
+      "scope": "ILLUSTRATION / NO PRODUCT FEATURE CLAIM"
     },
     {
       "id": "fin-38-0",
@@ -1134,7 +1141,8 @@
       "cost_per_frame": 0.52,
       "transfer": "blank_phone_action",
       "source_start": 6.43,
-      "display": "ILLUSTRATION"
+      "display": "ILLUSTRATION / SCREEN OBSCURED",
+      "soft_screen": true
     },
     {
       "id": "fin-45",
@@ -1182,7 +1190,9 @@
       "source_start": 3.9,
       "anchor": "right",
       "treatment": "outro",
-      "display": "Illustrative generic screen, mask unreadable page content"
+      "display": "Illustrative generic screen, mask unreadable page content",
+      "soft_screen": true,
+      "scope": "ILLUSTRATION / SCREEN OBSCURED"
     },
     {
       "id": "fin-47",
@@ -1537,26 +1547,6 @@
         }
       },
       "status": "candidate: generic empty carpeted corridor; illustrative only, frame out door number/identifiers"
-    },
-    "phone_application_scroll": {
-      "direct": "https://www.pexels.com/download/video/5700371/",
-      "ext": "mp4",
-      "license": "Pexels License",
-      "artist": "Pexels contributor, clip 5700371",
-      "source_sha256": "ca10436db4f7bfdc59b13303e705d1fd0ccb7c92de4db2fef16b56cf91db9bbe",
-      "geometry": {
-        "streams": [
-          {
-            "width": 2560,
-            "height": 1440,
-            "r_frame_rate": "24000/1001",
-            "duration": "8.883875"
-          }
-        ],
-        "format": {
-          "duration": 8.883875
-        }
-      }
     },
     "door_latch": {
       "direct": "https://www.pexels.com/download/video/35999369/",

@@ -225,8 +225,20 @@ short={
  'factors':'Conceptual example / no account data','reuse':'Conceptual analogy',
  'joke':'Deliberate illustration','choice':'Example / no personal data',
  'switch':'Conceptual analogy','invite':'Television example','outro':'Reconstruction / generic screen'}
-for n,ch in enumerate(textwrap.wrap(short[treatment],width=27,break_long_words=False)):
-    sign(ch,(x0+.17,y0-2.07-.38*n,.83),.37,'lilac',True)
+if scene.get('scope'):
+    msg=scene['scope']
+    # Always present on the first frame; geometrically stable, separate from the timed claim.
+    z=.97
+    proof=sign(msg,(-7.31,-3.63,z),.46,'white')
+    bpy.context.view_layer.update()
+    xs=[co[0] for co in proof.bound_box]
+    width=max(xs)-min(xs)+.46
+    assert width<13.9,(msg,width)
+    bar=slab('Permanent explicitly scoped source banner',(-7.31+width/2-.23,-3.49,.62),(width,.66,.13),'ink',.07)
+    bar.data.materials.clear();bar.data.materials.append(mat('ink',False))
+else:
+    for n,ch in enumerate(textwrap.wrap(short[treatment],width=27,break_long_words=False)):
+        sign(ch,(x0+.17,y0-2.07-.38*n,.83),.37,'lilac',True)
 s.frame_set(b+1);bpy.context.view_layer.update()
 for o in bpy.data.objects:
     if o.type=='FONT':

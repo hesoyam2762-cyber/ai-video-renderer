@@ -110,7 +110,8 @@
       "source_start": 25.5,
       "anchor": "upperleft",
       "treatment": "withhold",
-      "display": "No victim or actual test image. Suppress identifiers"
+      "display": "No victim or actual test image. Suppress identifiers",
+      "scope": "ILLUSTRATION / NOT TRIAL FOOTAGE"
     },
     {
       "id": "re-06",
@@ -196,11 +197,12 @@
         }
       ],
       "cost_per_frame": 1.68,
-      "transfer": "floor-socks-b",
-      "source_start": 5.2,
+      "transfer": "robot_clean_low",
+      "source_start": 26.0,
       "anchor": "upperleft",
       "treatment": "label",
-      "display": "Generic cleaning footage, not the actual labeling setup"
+      "display": "Generic robot on floor, no trial footage or people",
+      "scope": "ILLUSTRATION / NOT TRIAL FOOTAGE"
     },
     {
       "id": "re-09",
@@ -228,7 +230,8 @@
       "source_start": 0,
       "anchor": "right",
       "treatment": "copy",
-      "display": "Retail product photo, not test unit"
+      "display": "Retail product photo, not test unit",
+      "scope": "RETAIL EXAMPLE / NOT A TEST UNIT"
     },
     {
       "id": "re-10",
@@ -426,7 +429,7 @@
       ],
       "cost_per_frame": 0.7,
       "transfer": "echo-privacy-product",
-      "display": "FORMER ECHO OPTION / MARCH 2025"
+      "display": "ECHO PRODUCT EXAMPLE / MODELS VARIED"
     },
     {
       "id": "re-18",
@@ -488,7 +491,8 @@
       "source_start": 0,
       "anchor": "right",
       "treatment": "measure",
-      "display": "Manufacturer-reported usage, generic model example"
+      "display": "Manufacturer-reported usage, generic model example",
+      "scope": "ECHO PRODUCT EXAMPLE / MODELS VARIED"
     },
     {
       "id": "re-20",
@@ -559,8 +563,9 @@
         }
       ],
       "cost_per_frame": 0.7,
-      "transfer": "echo-privacy-red",
-      "display": "DEVICE EXAMPLE / NOT THE RETENTION SETTING"
+      "transfer": "speaker_other_angle",
+      "display": "SPEAKER EXAMPLE / NOT A RETENTION SETTING",
+      "freeze_s": 8.2
     },
     {
       "id": "re-23",
@@ -671,7 +676,8 @@
       "source_start": 0,
       "anchor": "right",
       "treatment": "which",
-      "display": "Generic air-fryer interior; not a tested brand"
+      "display": "Generic air-fryer interior; not a tested brand",
+      "scope": "AIR FRYER EXAMPLE / NOT A TESTED BRAND"
     },
     {
       "id": "re-27",
@@ -731,7 +737,8 @@
       "source_start": 0,
       "anchor": "right",
       "treatment": "scoped",
-      "display": "Camera example, not necessarily in the sample"
+      "display": "Camera example, not necessarily in the sample",
+      "scope": "CAMERA EXAMPLE / NOT THE TEST SAMPLE"
     },
     {
       "id": "re-29",
@@ -988,7 +995,8 @@
       "cost_per_frame": 0.7,
       "transfer": "blank_phone_action",
       "freeze_s": 8.49,
-      "display": "ILLUSTRATION / DIFFERENT DEVICES, NOT AN ACTUAL PROFILE"
+      "display": "ILLUSTRATION / DIFFERENT DEVICES, NOT AN ACTUAL PROFILE",
+      "soft_screen": true
     },
     {
       "id": "fin-10",
@@ -1076,7 +1084,8 @@
       "source_start": 1.1,
       "anchor": "upperleft",
       "treatment": "retain",
-      "display": "Storage example, no actual incident"
+      "display": "Storage example, no actual incident",
+      "scope": "ILLUSTRATION / NOT INCIDENT HARDWARE"
     },
     {
       "id": "fin-14",
@@ -1210,7 +1219,8 @@
       "cost_per_frame": 0.52,
       "transfer": "blank_phone_action",
       "source_start": 2.51,
-      "display": "ILLUSTRATION"
+      "display": "ILLUSTRATION / SCREEN OBSCURED",
+      "soft_screen": true
     },
     {
       "id": "fin-19",
@@ -1295,7 +1305,7 @@
       "cost_per_frame": 0.52,
       "transfer": "washer_detergent",
       "source_start": 2.82,
-      "display": "ILLUSTRATION"
+      "display": "APPLIANCE EXAMPLE / NOT THE TESTED APP"
     },
     {
       "id": "fin-22",
@@ -1375,7 +1385,8 @@
       "source_start": 0,
       "anchor": "right",
       "treatment": "optional",
-      "display": "Optional settings vary; separate product image"
+      "display": "Optional settings vary; separate product image",
+      "scope": "DEVICE EXAMPLE / SETTINGS VARY"
     },
     {
       "id": "fin-25",
@@ -1397,7 +1408,8 @@
       "source_start": 0,
       "anchor": "right",
       "treatment": "retention",
-      "display": "Camera-family context, not a feature claim or settings screenshot"
+      "display": "Camera-family context, not a feature claim or settings screenshot",
+      "scope": "DEVICE EXAMPLE / SETTINGS VARY"
     },
     {
       "id": "fin-26",
@@ -1421,9 +1433,10 @@
         }
       ],
       "cost_per_frame": 0.52,
-      "transfer": "phone_application_scroll",
-      "source_start": 0.68,
-      "display": "ILLUSTRATION / NOT A PRODUCT TUTORIAL"
+      "transfer": "blank_phone_action",
+      "source_start": 8.35,
+      "display": "ILLUSTRATION / NOT A SETTINGS SCREEN",
+      "soft_screen": true
     },
     {
       "id": "fin-27",
@@ -1738,11 +1751,12 @@
         }
       ],
       "cost_per_frame": 1.68,
-      "transfer": "phone_application_scroll",
-      "source_start": 3.65,
+      "transfer": "door_latch",
+      "source_start": 0.35,
       "anchor": "right",
       "treatment": "choice",
-      "display": "Phone usage illustration, no personal data"
+      "display": "A physical convenience example instead of retail page imagery",
+      "scope": "ILLUSTRATION / NO PRODUCT FEATURE CLAIM"
     },
     {
       "id": "fin-38-0",
@@ -1912,7 +1926,8 @@
       "cost_per_frame": 0.52,
       "transfer": "blank_phone_action",
       "source_start": 6.43,
-      "display": "ILLUSTRATION"
+      "display": "ILLUSTRATION / SCREEN OBSCURED",
+      "soft_screen": true
     },
     {
       "id": "fin-45",
@@ -1960,7 +1975,9 @@
       "source_start": 3.9,
       "anchor": "right",
       "treatment": "outro",
-      "display": "Illustrative generic screen, mask unreadable page content"
+      "display": "Illustrative generic screen, mask unreadable page content",
+      "soft_screen": true,
+      "scope": "ILLUSTRATION / SCREEN OBSCURED"
     },
     {
       "id": "fin-47",

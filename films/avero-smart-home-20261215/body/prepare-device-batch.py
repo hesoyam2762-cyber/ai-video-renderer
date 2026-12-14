@@ -1,7 +1,7 @@
 """Public-source-only Texas/Ring timeline staging; no public export of narration."""
 import sys,json,hashlib,subprocess as sp,os
 from pathlib import Path
-from PIL import Image,ImageDraw,ImageFont,ImageOps
+from PIL import Image,ImageDraw,ImageFont,ImageOps,ImageFilter
 
 here=Path(__file__).parent
 tag=os.environ['AVERO_DEVICES_BATCH']
@@ -40,6 +40,12 @@ def photo(src,at,window,bg):
     im=ImageOps.exif_transpose(Image.open(src)).convert('RGB');im.thumbnail(window,Image.Resampling.LANCZOS)
     x,y=at
     bg.paste(im,(x+(window[0]-im.width)//2,y+(window[1]-im.height)//2))
+def soften_example_screen(im):
+    # This stock phone is in the left half, never presented as a settings UI.
+    w,h=im.size
+    mask=Image.new('L',(w,1))
+    mask.putdata([max(0,min(255,round(255*(.67-x/w)/.22))) for x in range(w)])
+    return Image.composite(im.filter(ImageFilter.GaussianBlur(radius=w*.027)),im,mask.resize((w,h)))
 def still(row,path):
     card=row.get('card');k=row.get('transfer')
     colors=[
@@ -75,9 +81,13 @@ def still(row,path):
         if 'freeze_s' in row:
             stillpath=original/(row['id']+'-frozen.png')
             sp.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(row['freeze_s']),'-i',str(mats[k]),'-frames:v','1',str(stillpath)],check=True)
+        if row.get('soft_screen'):
+            masked=original/(row['id']+'-masked.png')
+            soften_example_screen(Image.open(stillpath).convert('RGB')).save(masked)
+            stillpath=masked
         photo(stillpath,(145,76),(1627,860),img)
-        put(g,144,968,row.get('display','PRODUCT EXAMPLE'),33,fg)
-        put(g,145,1011,asset[k]['artist']+' / '+asset[k]['license'],25,fg,True)
+        put(g,144,948,row.get('display','PRODUCT EXAMPLE'),51,fg)
+        put(g,145,1016,asset[k]['artist']+' / '+asset[k]['license'],25,fg,True)
     else: raise ValueError(f'No still plate for {row["id"]}')
     img.save(path)
 for row in manifest['scenes']:
@@ -114,6 +124,9 @@ for rr in ranges:
             filt=('scale=1120:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0x171625,setsar=1' if is_portrait else 'scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1')
             if is_portrait and s['kind']=='hybrid_live':
                 filt='crop=iw:trunc(ih*0.68/2)*2:0:trunc(ih*0.16/2)*2,scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0x171625,setsar=1'
+            if s.get('soft_screen'):
+                filt+=(",split[clean][dim];[dim]gblur=sigma=42[soft];[clean][soft]"
+                       "blend=all_expr='A*(1-clip((0.67-X/W)/0.22,0,1))+B*clip((0.67-X/W)/0.22,0,1)'")
             sp.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(s['source_start']+(a-s['start'])/30),'-i',str(v),'-vf','fps=30,'+filt,
              '-frames:v',str(z-a),'-an','-c:v','ffv1','-level','3','-threads','2',str(f)],check=True)
             row['media']=f.name

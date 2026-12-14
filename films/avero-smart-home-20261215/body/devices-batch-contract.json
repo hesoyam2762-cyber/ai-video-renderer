@@ -110,7 +110,8 @@
       "source_start": 25.5,
       "anchor": "upperleft",
       "treatment": "withhold",
-      "display": "No victim or actual test image. Suppress identifiers"
+      "display": "No victim or actual test image. Suppress identifiers",
+      "scope": "ILLUSTRATION / NOT TRIAL FOOTAGE"
     },
     {
       "id": "re-06",
@@ -196,11 +197,12 @@
         }
       ],
       "cost_per_frame": 1.68,
-      "transfer": "floor-socks-b",
-      "source_start": 5.2,
+      "transfer": "robot_clean_low",
+      "source_start": 26.0,
       "anchor": "upperleft",
       "treatment": "label",
-      "display": "Generic cleaning footage, not the actual labeling setup"
+      "display": "Generic robot on floor, no trial footage or people",
+      "scope": "ILLUSTRATION / NOT TRIAL FOOTAGE"
     },
     {
       "id": "re-09",
@@ -228,7 +230,8 @@
       "source_start": 0,
       "anchor": "right",
       "treatment": "copy",
-      "display": "Retail product photo, not test unit"
+      "display": "Retail product photo, not test unit",
+      "scope": "RETAIL EXAMPLE / NOT A TEST UNIT"
     },
     {
       "id": "re-10",
@@ -426,7 +429,7 @@
       ],
       "cost_per_frame": 0.7,
       "transfer": "echo-privacy-product",
-      "display": "FORMER ECHO OPTION / MARCH 2025"
+      "display": "ECHO PRODUCT EXAMPLE / MODELS VARIED"
     },
     {
       "id": "re-18",
@@ -488,7 +491,8 @@
       "source_start": 0,
       "anchor": "right",
       "treatment": "measure",
-      "display": "Manufacturer-reported usage, generic model example"
+      "display": "Manufacturer-reported usage, generic model example",
+      "scope": "ECHO PRODUCT EXAMPLE / MODELS VARIED"
     },
     {
       "id": "re-20",
@@ -559,8 +563,9 @@
         }
       ],
       "cost_per_frame": 0.7,
-      "transfer": "echo-privacy-red",
-      "display": "DEVICE EXAMPLE / NOT THE RETENTION SETTING"
+      "transfer": "speaker_other_angle",
+      "display": "SPEAKER EXAMPLE / NOT A RETENTION SETTING",
+      "freeze_s": 8.2
     },
     {
       "id": "re-23",
@@ -671,7 +676,8 @@
       "source_start": 0,
       "anchor": "right",
       "treatment": "which",
-      "display": "Generic air-fryer interior; not a tested brand"
+      "display": "Generic air-fryer interior; not a tested brand",
+      "scope": "AIR FRYER EXAMPLE / NOT A TESTED BRAND"
     },
     {
       "id": "re-27",
@@ -731,7 +737,8 @@
       "source_start": 0,
       "anchor": "right",
       "treatment": "scoped",
-      "display": "Camera example, not necessarily in the sample"
+      "display": "Camera example, not necessarily in the sample",
+      "scope": "CAMERA EXAMPLE / NOT THE TEST SAMPLE"
     },
     {
       "id": "re-29",
@@ -923,16 +930,6 @@
         }
       }
     },
-    "echo-privacy-red": {
-      "id": "echo-privacy-red",
-      "direct": "https://upload.wikimedia.org/wikipedia/commons/4/46/Red_Ring_on_Amazon_Echo_Dot_-_Alexa_Device_-_Microphone_Off_%2831501674177%29.jpg",
-      "ext": "jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Red_Ring_on_Amazon_Echo_Dot_-_Alexa_Device_-_Microphone_Off_%2831501674177%29.jpg",
-      "artist": "Tony Webster",
-      "license": "CC BY-SA 2.0",
-      "source_sha256": "0fe09ae220df03863ef50292b0017e014606d79be2d98086fa519e88a89c0daa",
-      "status": "microphone mute example only / no claim that mute mode changes cloud retention settings"
-    },
     "tower-airfryer": {
       "id": "tower-airfryer",
       "direct": "https://upload.wikimedia.org/wikipedia/commons/2/26/Inside_a_Tower_air_fryer.jpg",
@@ -1010,28 +1007,6 @@
         }
       },
       "status": "candidate: generic empty white corridor; no connection to Ring cases and no actual victim house. Scope as illustration."
-    },
-    "floor-socks-b": {
-      "id": "floor-socks-b",
-      "direct": "https://www.pexels.com/download/video/6594037/",
-      "ext": "mp4",
-      "page": "https://www.pexels.com/video/6594037/",
-      "artist": "Pexels contributor, clip 6594037",
-      "license": "Pexels License",
-      "source_sha256": "4732313c45a7a0c519c8e0da803e49ae6e3691acbf4fb984ca3c2cb0862da885",
-      "geometry": {
-        "programs": [],
-        "stream_groups": [],
-        "streams": [
-          {
-            "width": 4096,
-            "height": 2160
-          }
-        ],
-        "format": {
-          "duration": "40.640000"
-        }
-      }
     },
     "page-notebook-b": {
       "id": "page-notebook-b",

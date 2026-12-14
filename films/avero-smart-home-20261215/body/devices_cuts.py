@@ -43,7 +43,7 @@ for n,i in enumerate(scene['cues']):
     txt.use_shadow=False
 if scene['kind']=='live' and scene.get('display'):
     label=coll.new_effect(name='Editorial source disclosure',type='TEXT',channel=9,frame_start=a,frame_end=b)
-    label.text=scene['display'];label.font=font;label.font_size=42;label.location=(.05,.94);label.align_x='LEFT'
+    label.text=scene['display'];label.font=font;label.font_size=56;label.location=(.05,.94);label.align_x='LEFT'
     label.color=(.96,.97,1.,1.);label.use_box=True;label.box_color=(.026,.018,.036,.89);label.box_margin=.018
 print(scene['id'],'Blender media strip checked',clip.frame_final_duration,'frames')
 if len(args)>2:
