@@ -1,0 +1,22 @@
+name: Smart home public footage preflight
+on:
+  push:
+    branches: [film/avero-smart-home-20261215]
+    paths: [films/avero-smart-home-20261215/assets/source-probe-request.json]
+permissions:
+  contents: read
+jobs:
+  source-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get -qq install --no-install-recommends -y ffmpeg; fi
+          python films/avero-smart-home-20261215/assets/probe.py films/avero-smart-home-20261215/assets/source-probe-request.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-footage-media-review
+          path: candidate-review/
+          if-no-files-found: error
+          retention-days: 7
