@@ -60,6 +60,15 @@ jobs:
           (cd batch; grep '^.*  \./${{ matrix.i }}/' ../checks/bundle-checksums.txt | sha256sum -c -)
           bash "$FILM/look/install-blender.sh"
           bash "$FILM/picture/font_setup.sh"
+      - name: Restore only the verified prior frames of this range
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          request="$FILM/picture/render-request.json"
+          prior=$(jq -r '.resume_from_run // empty' "$request")
+          if [[ -n "$prior" ]]; then
+            python "$FILM/picture/restore_opening.py" "$prior" "${{ matrix.i }}" "${{ matrix.first }}" "${{ matrix.last }}" frames
+          fi
       - name: Render period 1 (maximum 12 minutes)
         run: |
           set +e
@@ -145,3 +154,20 @@ jobs:
           retention-days: 7
       - name: Verify all assigned frames before treating the job as complete
         run: python "$FILM/picture/check_range.py" frames "${{ matrix.first }}" "${{ matrix.last }}"
+  observe:
+    name: one read-only render observer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 92
+    steps:
+      - uses: actions/checkout@v5
+      - name: Monitor all twenty ranges
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: timeout 5100 python "$FILM/picture/observe.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opener-observer-log
+          path: observer-logs/status.jsonl
+          if-no-files-found: warn
+          retention-days: 7

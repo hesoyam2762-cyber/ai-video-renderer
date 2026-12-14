@@ -1,0 +1,29 @@
+"""Restore a range from a prior run without rerendering its valid frames."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess as sp
+import sys
+import tempfile
+
+run,idx,first,last,dest=sys.argv[1:]
+assert run.isdigit() and idx.isdigit()
+a,b=int(first),int(last)
+out=Path(dest);out.mkdir(parents=True,exist_ok=True)
+repo=os.environ['GITHUB_REPOSITORY']
+arts=json.loads(sp.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}/artifacts?per_page=100']))
+for art in sorted(arts['artifacts'], key=lambda x:x['name'],reverse=True):
+    if art['expired'] or not art['name'].startswith(f'opener-frames-{idx}-period-'): continue
+    with tempfile.TemporaryDirectory() as td:
+        d=Path(td)
+        sp.run(['gh','run','download','-R',repo,run,'-n',art['name'],'-D',td],check=True)
+        m=json.loads((d/'checkpoint.json').read_text())
+        if int(m['first'])!=a or int(m['last'])!=b: raise ValueError('Refusing to mix different frame ranges')
+        for n,h in m['sha256'].items():
+            f=int(n[1:7]); assert a<=f<=b and n==f'f{f:06}.png',n
+            p=d/n
+            assert hashlib.file_digest(p.open('rb'),'sha256').hexdigest()==h,n
+            if (out/n).exists():continue
+            (out/n).write_bytes(p.read_bytes())
+        print(art['name'],len(m['sha256']))
