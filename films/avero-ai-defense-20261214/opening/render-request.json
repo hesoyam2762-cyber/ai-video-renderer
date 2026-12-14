@@ -8,5 +8,6 @@
     19
   ],
   "frames": 1783,
-  "timeout_minutes": 215
+  "timeout_minutes": 215,
+  "cycles_samples": 6
 }

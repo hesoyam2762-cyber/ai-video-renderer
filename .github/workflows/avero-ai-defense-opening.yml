@@ -9,7 +9,7 @@ permissions:
   actions: read
 concurrency:
   group: avero-ai-defense-opening-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 env:
   FILM: films/avero-ai-defense-20261214/opening
 jobs:

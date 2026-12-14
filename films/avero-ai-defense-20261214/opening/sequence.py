@@ -162,7 +162,7 @@ def build(k):
         label('THE SAME OLD SECURITY PROBLEMS',(-3.38,.05,1.13),.37,lime,'Medium')
         camera((.0,-11.9,5.85),(0,.75,1.61),45)
     else: raise ValueError(k)
-    sc.render.engine='CYCLES';sc.cycles.samples=20;sc.cycles.use_denoising=os.environ.get('AVERO_REVIEW')!='1'
+    sc.render.engine='CYCLES';sc.cycles.samples=6;sc.cycles.use_denoising=os.environ.get('AVERO_REVIEW')!='1'
     sc.render.resolution_x=1920;sc.render.resolution_y=1080;sc.render.resolution_percentage=50 if os.environ.get('AVERO_REVIEW')=='1' else 100
     sc.render.fps=30;sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGB'
     extra['cam0']=sc.camera.location.copy()
