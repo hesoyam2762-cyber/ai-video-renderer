@@ -1,0 +1,155 @@
+[
+  [
+    0,
+    2.7,
+    "live",
+    "open",
+    "call-new.mp4",
+    0.0,
+    "0:00 real contextual video conversation; no actual case footage"
+  ],
+  [
+    2.7,
+    5.84,
+    "live",
+    "context",
+    "call-new.mp4",
+    4.88,
+    "Jump-cut to next clear shot of ordinary video call, not case footage"
+  ],
+  [
+    5.84,
+    8.68,
+    "still",
+    "request",
+    "callback-notes.jpg",
+    0,
+    "Fast shift to a detail then hold; no substitute document"
+  ],
+  [
+    8.68,
+    11.98,
+    "motion",
+    "compare",
+    null,
+    0,
+    "Two cues in one fixed eyeline: face and voice support the wrong inference"
+  ],
+  [
+    11.98,
+    13.5,
+    "live",
+    "act",
+    "px-35402258.mp4",
+    0.31,
+    "Speed-ramp into keyboard detail; rhythm accelerates before volume reveal"
+  ],
+  [
+    13.5,
+    20.75,
+    "motion",
+    "sequence",
+    null,
+    0,
+    "Match-cut from keyboard detail into a physical route of 15 records, then same loss in two currencies"
+  ],
+  [
+    20.75,
+    22.94,
+    "still",
+    "reprise",
+    "call-new.mp4",
+    1.2,
+    "A labelled freeze/revisit exposes limits of the previously seen appearance"
+  ],
+  [
+    22.94,
+    25.44,
+    "live",
+    "harbor",
+    "hk.mp4",
+    4.15,
+    "Quick directional cut, glass/sky color continuity; geographic reveal around spoken date"
+  ],
+  [
+    25.44,
+    30.38,
+    "live",
+    "project",
+    "syd-2.webm",
+    10.5,
+    "Match edge/geometry, linked identifier; context/site relationship not incident"
+  ],
+  [
+    30.38,
+    32.74,
+    "live",
+    "memory",
+    "office-phone.mp4",
+    5.21,
+    "Parallel editorial cut to employee-side context; not actual participant"
+  ],
+  [
+    32.74,
+    35.38,
+    "live",
+    "city",
+    "hk-alt.webm",
+    18.02,
+    "Meaningful localized timelapse to establish city then source"
+  ],
+  [
+    35.38,
+    38.95,
+    "still",
+    "excerpt",
+    null,
+    0,
+    "Source insert, crop/zoom into exact qualified attribution, hold unblurred"
+  ],
+  [
+    38.95,
+    43.72,
+    "motion",
+    "length",
+    null,
+    0,
+    "Motion compares a finite recording with a continuing conversation"
+  ],
+  [
+    43.72,
+    46.38,
+    "live",
+    "office",
+    "px-8426332.mp4",
+    8.5,
+    "Actual hands/detail, no actor labelled as offender"
+  ],
+  [
+    46.38,
+    50.12,
+    "still",
+    "origin",
+    "yeouido.jpg",
+    0,
+    "Wide spatial comparison establishes actual location as narration asks the central question"
+  ],
+  [
+    50.12,
+    53.76,
+    "live",
+    "data",
+    "px-17855968.mp4",
+    3.42,
+    "Continue scale: authenticated Korean river shot and one data label"
+  ],
+  [
+    53.76,
+    57.3,
+    "live",
+    "two",
+    "px-35402258.mp4",
+    1.64,
+    "Context inset expands to actual split; anonymized hands without displaying any device number"
+  ]
+]
