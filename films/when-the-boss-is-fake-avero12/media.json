@@ -1,0 +1,117 @@
+{
+  "assets": [
+    {
+      "file": "hk.mp4",
+      "sha256": "cf08d6dc121f3754986dd28116a309a3de6be3b063ecd4f7c5ca0480eaf7ea64",
+      "direct_url": "https://videos.pexels.com/video-files/19836663/19836663-hd_1920_1080_30fps.mp4"
+    },
+    {
+      "file": "laptop.mp4",
+      "sha256": "56bc1ad3efd331bc755df1957ca0f56d1ffbbd964d0955094a6884f8c52f29ad",
+      "direct_url": "https://videos.pexels.com/video-files/4629180/4629180-uhd_2560_1440_25fps.mp4"
+    },
+    {
+      "file": "clean-phone.mp4",
+      "sha256": "b21a5cbfa14bdcd9d0302f4f64bd81411d30af1fc227ff64652d781a2aa9c2f3",
+      "direct_url": "https://videos.pexels.com/video-files/6278832/6278832-uhd_2560_1440_30fps.mp4"
+    },
+    {
+      "file": "hands.mp4",
+      "sha256": "c86534a2f2c79b79b32b1405039ba4ec19fd5cd8af2786aff997dd1284588b42",
+      "direct_url": "https://videos.pexels.com/video-files/4629683/4629683-hd_1920_1080_25fps.mp4"
+    },
+    {
+      "file": "syd.webm",
+      "sha256": "787cdc30d6a9cac04168cb3e02079fc84ba0d9386a9883b2c7701b69cba39b7a",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Sydney_Opera_House_from_Ferry_video_-1.webm"
+    },
+    {
+      "file": "hk-alt.webm",
+      "sha256": "211d7c483df17c9043586beddf3b47921040f733bb9333159035fe5b1acccc1b",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/%E8%88%AA%E6%8B%8D%E7%B6%AD%E6%B8%AF%E5%A4%A9%E6%98%9F%E5%B0%8F%E8%BC%AA2020.webm"
+    },
+    {
+      "file": "server-macro.mp4",
+      "sha256": "a1bc37a6255afa0f23c33c077cd6c36abf7289252c20a43365da6b080b8f6db6",
+      "direct_url": "https://videos.pexels.com/video-files/7140928/7140928-hd_1920_1080_24fps.mp4"
+    },
+    {
+      "file": "seoul.mp4",
+      "sha256": "de6748586fbbc1f3e564a1e60fe396e940afa6024ff0283e1912b47efe803156",
+      "direct_url": "https://videos.pexels.com/video-files/12079562/12079562-hd_1920_1080_30fps.mp4"
+    },
+    {
+      "file": "plex.ttf",
+      "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+      "direct_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth,wght%5D.ttf"
+    },
+    {
+      "file": "arup.png",
+      "sha256": "1236c64fb66628920af61d5ef895ede8fbc59659c0581dd0b009bc823cf2dd08",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Arup_2010_logo.png"
+    },
+    {
+      "file": "identity-desk.jpg",
+      "direct_url": "https://images.pexels.com/photos/6373163/pexels-photo-6373163.jpeg",
+      "license": "Pexels License",
+      "sha256": "7d6ded5746241f0bfbd41f3261a6e03969f5db70a646613e6d3134bf7659daae",
+      "author": "KATRIN BOLOVTSOVA",
+      "width": 5294,
+      "height": 3529,
+      "license_url": "https://www.pexels.com/license/",
+      "page": "https://www.pexels.com/photo/6373163/",
+      "set": "media-stills"
+    },
+    {
+      "file": "card-laptop.jpg",
+      "direct_url": "https://images.pexels.com/photos/6207736/pexels-photo-6207736.jpeg",
+      "license": "Pexels License",
+      "sha256": "9a7d71aeefa0bd97c0c5a92b3e6cd85c3e93b837bb83489beac86d9c866e918c",
+      "author": "Antoni Shkraba Studio",
+      "width": 4000,
+      "height": 2667,
+      "license_url": "https://www.pexels.com/license/",
+      "page": "https://www.pexels.com/photo/6207736/",
+      "set": "media-stills"
+    },
+    {
+      "file": "ordinary-payment.jpg",
+      "direct_url": "https://images.pexels.com/photos/6407773/pexels-photo-6407773.jpeg",
+      "license": "Pexels License",
+      "sha256": "eab066e0bc9d1ba4c2daf4a0bd0251dad6ff4c98880603a5dd0fac971fae2d82",
+      "author": "Pavel Danilyuk",
+      "width": 6016,
+      "height": 4016,
+      "license_url": "https://www.pexels.com/license/",
+      "page": "https://www.pexels.com/photo/6407773/",
+      "set": "media-stills"
+    },
+    {
+      "file": "phone-hands.mp4",
+      "direct_url": "https://videos.pexels.com/video-files/946147/946147-hd_1920_1080_30fps.mp4",
+      "license": "Pexels License",
+      "sha256": "4591ad3df616e4875dbada39cec6526724b7e47124655d7295bf0475ef4c222e",
+      "author": "Carlos Arribas",
+      "width": 1920,
+      "height": 1080,
+      "duration_seconds": 22.441667,
+      "license_url": "https://www.pexels.com/legal-pages/license/",
+      "page": "https://www.pexels.com/video/close-up-of-person-using-smartphone-indoors-946147/",
+      "set": "media-payments"
+    },
+    {
+      "file": "px-35402258.mp4",
+      "direct_url": "https://videos.pexels.com/video-files/35402258/14999559_1920_1080_25fps.mp4",
+      "license": "Pexels License",
+      "sha256": "711bf4e1ebd75203a7bc52d74c0b30628c4ba68c826efee7f343fb13ba465db7",
+      "author": "Giorgio Tomassetti",
+      "width": 1920,
+      "height": 1080,
+      "duration_seconds": 5.48,
+      "license_url": "https://www.pexels.com/license/",
+      "editorial_state": "ready",
+      "page": "https://www.pexels.com/video/close-up-of-person-typing-on-laptop-in-office-35402258/",
+      "set": "media-seoul"
+    }
+  ]
+}

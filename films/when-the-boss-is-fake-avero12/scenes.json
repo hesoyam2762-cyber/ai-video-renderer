@@ -1,0 +1,22 @@
+[
+ [0,2.7,"live","call","laptop.mp4",0.58,"Surface track; participant windows: video call"],
+ [2.7,5.84,"live","colleagues","hands.mp4",2.3,"Layered picture-in-picture; familiar colleagues"],
+ [5.84,8.68,"still","private","identity-desk.jpg",0,"Paper detail; confidential request"],
+ [8.68,11.98,"live","truth","clean-phone.mp4",0.48,"Surface track; face and voice appear right"],
+ [11.98,13.46,"live","gesture","px-35402258.mp4",0.74,"Anonymous office keyboard; transition to corporate transfers"],
+ [13.46,15.24,"motion","count",null,0,"Proportion before number: fifteen transfers"],
+ [15.24,18.2,"still","hkd","ordinary-payment.jpg",0,"Physical evidence plane: about HK$200 million"],
+ [18.2,20.75,"motion","usd",null,0,"Separate estimate and denomination: roughly US$25 million"],
+ [20.75,22.94,"motion","mirror",null,0,"Same-view comparison and reveal: face not the person"],
+ [22.94,25.44,"still","date","hk.mp4",7.1,"Date over real harbor still, originally photographed"],
+ [25.44,27.92,"still","arup","arup.png",0,"Authentic company identifier, non-implied endorsement"],
+ [27.92,30.38,"live","sydney","syd.webm",6.9,"Authentic landmark; moving view with editorial identifier"],
+ [30.38,32.74,"motion","fakes",null,0,"Two media channels, no synthetic likeness of real people"],
+ [32.74,35.38,"live","hong","hk-alt.webm",6.2,"Real Hong Kong; spatial orientation"],
+ [35.38,38.95,"still","evidence",null,0,"Exact quote, scoped attribution; not a fake publication"],
+ [38.95,43.46,"live","infra","server-macro.mp4",1.37,"Cutaway-shaped light on one visible physical surface"],
+ [43.46,46.38,"motion","agents",null,0,"Comparison of static image versus sustained activity, non-operational"],
+ [46.38,50.12,"motion","vault",null,0,"Visual question and two outcomes, no vault instruction"],
+ [50.12,53.76,"live","seoul","seoul.mp4",2.07,"Real Seoul, contrasted through new typography and aperture"],
+ [53.76,57.30,"live","money","phone-hands.mp4",1.34,"Independent second story; finishes before first chapter"]
+]

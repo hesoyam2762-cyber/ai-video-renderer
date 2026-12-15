@@ -1,0 +1,152 @@
+name: AVERO 1.2 bank film new opening (vectors only)
+on:
+  push:
+    branches: [film/when-the-boss-is-fake-avero12]
+    paths: [films/when-the-boss-is-fake-avero12/launch-minute.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-12-bank-opening
+  cancel-in-progress: false
+env:
+  EP: films/when-the-boss-is-fake-avero12
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          python - <<'PY'
+          import json,os
+          d=json.load(open(os.path.join(os.environ['EP'],'launch-minute.json')))
+          assert d['approval_gate']=='first-minute-only' and d['preserve_voice'] is True and d['publish'] is False
+          assert d['source_voice_run']==49529834238
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49529834238
+          name: bank-intro-narration-audit
+          path: voice
+      - name: Install vector and video tooling
+        run: |
+          sudo apt-get -o Acquire::Retries=3 -qq update
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check pillow==11.3.0 numpy==2.2.6 opencv-python-headless==4.11.0.86
+      - id: plan
+        run: |
+          mkdir -p audit
+          python "$EP/plan.py" voice | tee audit/audit.json
+      - uses: actions/cache/restore@v4
+        with:
+          path: media
+          key: bank-avero12-opening-media-${{ github.run_id }}
+          restore-keys: bank-avero12-opening-media-
+      - name: Verify originals plus a graphic, a real scene and a source plate in production environment
+        run: |
+          python "$EP/fetch.py" "$EP/media.json" media
+          for n in media/*.mp4 media/*.webm; do ffmpeg -v error -threads 2 -i "$n" -an -frames:v 1 -f null -; done
+          python "$EP/track.py" media
+          python "$EP/vector.py" media proof audit/visual
+          python "$EP/mix.py" voice/voice.wav audit/voice-check.wav
+          rm audit/voice-check.wav
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: media
+          key: bank-avero12-opening-media-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-opening-vector-proof
+          path: audit
+          retention-days: 10
+  monitor:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 34
+    steps:
+      - name: Check all stages about every two minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RID: ${{ github.run_id }}
+        run: |
+          set -eu
+          for counter in $(seq 1 16); do
+            json=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RID/jobs?per_page=100")
+            echo "$json" | jq -r '.jobs[]|select(.name!="monitor")|[.name,.status,.conclusion]|@tsv'
+            test "$(echo "$json" | jq '[.jobs[]|select(.conclusion=="failure")]|length')" = 0
+            test "$(echo "$json" | jq '[.jobs[]|select(.name=="assemble" and .status=="completed")]|length')" = 0 || exit 0
+            sleep 120
+          done
+          exit 1
+  render:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.preflight.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with:
+          path: media
+          key: bank-avero12-opening-media-${{ github.run_id }}
+          fail-on-cache-miss: true
+      - run: |
+          sudo apt-get -o Acquire::Retries=3 -qq update
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check pillow==11.3.0 numpy==2.2.6 opencv-python-headless==4.11.0.86
+      - name: Render assigned consecutive vector frames
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+          IDX: ${{ matrix.index }}
+        run: |
+          f="$(printf 'pieces/p%02d.mp4' "$IDX")"
+          python "$EP/vector.py" media piece "$FIRST" "$LAST" "$f"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$f")" -eq "$((LAST-FIRST+1))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-opening-frames-${{ matrix.index }}
+          path: pieces/*.mp4
+          if-no-files-found: error
+          retention-days: 10
+  assemble:
+    needs: [preflight, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: avero12-opening-vector-proof
+          path: audit
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: avero12-opening-frames-*
+          merge-multiple: true
+          path: pieces
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49529834238
+          name: bank-intro-narration-audit
+          path: voice
+      - name: Assemble for review, preserve original spoken take, check delivery export
+        run: |
+          sudo apt-get -o Acquire::Retries=3 -qq update
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          bash "$EP/assemble.sh"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-bank-opening-for-approval
+          path: out
+          if-no-files-found: error
+          retention-days: 30
