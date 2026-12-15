@@ -116,7 +116,7 @@ for scene in spec['scenes']:
                 d.rounded_rectangle((x,441,x+72,706),radius=18,fill=c)
                 if 0<=age<8:ghost(im,(x+36,443),27,amber,117)
             txt(d,(120,795),'15 TRANSFERS',67,white,'SemiBold')
-            txt(d,(124,899),'ONE MARK PER TRANSFER  /  NOT AMOUNTS',30,ice,'Medium')
+            txt(d,(124,899),'ONE MARK PER TRANSFER  /  NOT AMOUNTS',34,ice,'Medium')
             if f>=E['hkd']:
                 txt(d,(117,240),'HK$200 MILLION',103,white,'SemiBold')
             if f>=E['usd']:
@@ -141,7 +141,7 @@ for scene in spec['scenes']:
             bg=cover(photo,t); band(im)
             txt(d,(111,831),'ARUP',116,white,'SemiBold')
             txt(d,(115,940),'SYDNEY OPERA HOUSE  /  STRUCTURAL ENGINEERING',35,ice,'Medium')
-            txt(d,(116,996),'ARUP PROJECT  /  NOT THE INCIDENT SITE',25,white,'Medium')
+            txt(d,(116,996),'ARUP PROJECT  /  NOT THE INCIDENT SITE',34,white,'Medium')
         elif tag=='evidence':
             bg=base((126,151,179),(18,43,67))
             doc=Image.new('RGBA',(1320,800),white+(255,)); dd=ImageDraw.Draw(doc)
@@ -189,7 +189,7 @@ for scene in spec['scenes']:
             if f>=E['money']:
                 ghost(im,(1443,555),169,amber,72);d=ImageDraw.Draw(im)
                 txt(d,(1085,302),'MONEY',118,amber,'SemiBold')
-                txt(d,(1092,450),'AUTHORIZED',74,white,'Medium')
+                txt(d,(1092,450),'TRANSFERRED',74,white,'Medium')
                 txt(d,(1093,590),'ARUP CASE',37,amber,'Medium')
             txt(d,(130,888),'TWO DIFFERENT RISKS',62,white,'SemiBold')
         bg.save(out/'bg'/f'b{f:06d}.png',compress_level=1)
