@@ -1,0 +1,50 @@
+name: Transfer verified AVERO master without re-encoding
+on:
+  push:
+    branches: [film/when-the-boss-is-fake-preview]
+    paths: [.github/workflows/avero-bank-master-transfer.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49539810780
+          name: bank-episode-master-authored
+          path: original
+      - run: |
+          set -euxo pipefail
+          mkdir -p transfer
+          file=original/AVERO-Bank-Fraud-1080p-master.mp4
+          test "$(stat -c %s "$file")" -eq 542268839
+          sha256sum "$file" | cut -d' ' -f1 > transfer/master.sha256
+          split -d -a 2 -b 190m "$file" transfer/master.chunk-
+          du -h transfer/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-master-byte-chunk-00
+          path: |
+            transfer/master.chunk-00
+            transfer/master.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-master-byte-chunk-01
+          path: transfer/master.chunk-01
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-master-byte-chunk-02
+          path: transfer/master.chunk-02
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
