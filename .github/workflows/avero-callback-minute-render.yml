@@ -1,0 +1,128 @@
+name: AVERO The Callback Rule - 20 ranges
+on:
+  push:
+    branches: [film/avero-callback-minute-1215]
+    paths: [films/avero-callback-minute/production.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-callback-minute-production
+  cancel-in-progress: true
+env:
+  FILM: films/avero-callback-minute
+  MEDIA: media
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      matrix: ${{ steps.pre.outputs.matrix }}
+      voice-run: ${{ steps.plan.outputs.voice-run }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: plan
+        run: |
+          echo "voice-run=$(jq -er .voice_run "$FILM/production.json")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.plan.outputs.voice-run }}
+          name: avero-callback-voice
+          path: voice
+      - name: Validate source media and independent visual corrections
+        id: pre
+        run: |
+          set -eux
+          pip install pillow==11.3.0 numpy==2.2.6
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          mkdir -p audit
+          python "$FILM/prepare.py" | tee audit/media.log
+          python "$FILM/film.py" plan voice/words.json | tee audit/plan.json
+          python "$FILM/film.py" proof audit/frames voice/words.json
+          echo "matrix=$(jq -c '[.ranges[]|{lo:.[0],hi:.[1]}]' audit/plan.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: callback-preflight
+          path: audit
+          retention-days: 7
+      - uses: actions/cache/save@v4
+        with:
+          path: media
+          key: avero-callback-source-${{ github.run_id }}
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: One observer for all stages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 11); do
+            j=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100")
+            jq -r '.jobs[]|select(.name!="watch")|[.name,.status,.conclusion]|@tsv' <<<"$j"
+            if jq -e 'any(.jobs[]; .conclusion=="failure")' <<<"$j" >/dev/null; then exit 1; fi
+            if jq -e 'any(.jobs[]; .name=="finish" and .conclusion=="success")' <<<"$j" >/dev/null; then exit 0; fi
+            sleep 120
+          done
+          exit 1
+  render:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include: ${{ fromJSON(needs.preflight.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with:
+          fail-on-cache-miss: true
+          path: media
+          key: avero-callback-source-${{ github.run_id }}
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.preflight.outputs.voice-run }}
+          name: avero-callback-voice
+          path: voice
+      - run: |
+          pip install pillow==11.3.0 numpy==2.2.6
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          mkdir -p built
+          lo=${{ matrix.lo }}; hi=${{ matrix.hi }}
+          python "$FILM/film.py" render voice/words.json "$lo" "$hi" "built/$(printf '%04d-%04d.mp4' "$lo" "$hi")"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: callback-range-${{ matrix.lo }}
+          path: built/
+          retention-days: 7
+  finish:
+    needs: [preflight,render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.preflight.outputs.voice-run }}
+          name: avero-callback-voice
+          path: voice
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: callback-range-*
+          path: chunks
+      - run: |
+          pip install pillow==11.3.0 numpy==2.2.6
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python "$FILM/finish.py" voice chunks final
+          cp "$FILM/SOURCES.md" final/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-callback-minute-for-review
+          path: final/
+          if-no-files-found: error
+          retention-days: 10

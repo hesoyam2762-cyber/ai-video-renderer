@@ -1,0 +1,89 @@
+{
+  "assets": [
+    {
+      "file": "office-phone.mp4",
+      "direct_url": "https://videos.pexels.com/video-files/7693410/7693410-hd_1920_1080_25fps.mp4",
+      "license": "Pexels License",
+      "sha256": "c8fd2a3412dea6c7d4ca6d50eb369ed1a56763dc689de8d1ab0f9024e9186316",
+      "author": "Yan Krukau",
+      "width": 1920,
+      "height": 1080,
+      "duration_seconds": 14.36,
+      "license_url": "https://www.pexels.com/license/",
+      "page": "https://www.pexels.com/video/working-with-smartphone-7693410/",
+      "set": "media-trust"
+    },
+    {
+      "file": "px-8426332.mp4",
+      "direct_url": "https://videos.pexels.com/video-files/8426332/8426332-uhd_2560_1440_25fps.mp4",
+      "license": "Pexels License",
+      "sha256": "2b96a73954c3190e61b3003b559b04d152459aa679ddfd5196a24ffd4e76bc44",
+      "author": "Kampus Production",
+      "width": 2560,
+      "height": 1440,
+      "duration_seconds": 19.605,
+      "license_url": "https://www.pexels.com/license/",
+      "editorial_state": "conditional",
+      "page": "https://www.pexels.com/video/man-answering-a-call-while-working-8426332/",
+      "set": "media-seoul"
+    },
+    {
+      "file": "plex.ttf",
+      "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+      "direct_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth,wght%5D.ttf"
+    },
+    {
+      "file": "hk.mp4",
+      "sha256": "cf08d6dc121f3754986dd28116a309a3de6be3b063ecd4f7c5ca0480eaf7ea64",
+      "direct_url": "https://videos.pexels.com/video-files/19836663/19836663-hd_1920_1080_30fps.mp4"
+    },
+    {
+      "file": "callback-notes.jpg",
+      "direct_url": "https://images.pexels.com/photos/6334203/pexels-photo-6334203.jpeg",
+      "license": "Pexels License",
+      "sha256": "8aa1f795f0853d3fd29a9b6ffe19f74f2bb3aad62da425014ae9812b5ebacf86",
+      "author": "kaboompics",
+      "width": 6720,
+      "height": 4480,
+      "license_url": "https://www.pexels.com/license/",
+      "page": "https://www.pexels.com/photo/6334203/",
+      "set": "media-stills"
+    },
+    {
+      "file": "call-new.mp4",
+      "direct_url": "https://videos.pexels.com/video-files/12033698/12033698-hd_1920_1080_30fps.mp4",
+      "sha256": "90210bfadd9c58a4b6b88b4422c1162c0ce1841444e66bfb3b6e3d8c1d33d45f",
+      "author": "Towfiqu barbhuiya",
+      "license": "Pexels License",
+      "page": "https://www.pexels.com/video/video-conference-on-laptop-12033698/"
+    },
+    {
+      "file": "px-35402258.mp4",
+      "direct_url": "https://videos.pexels.com/video-files/35402258/14999559_1920_1080_25fps.mp4",
+      "license": "Pexels License",
+      "sha256": "711bf4e1ebd75203a7bc52d74c0b30628c4ba68c826efee7f343fb13ba465db7",
+      "author": "Giorgio Tomassetti",
+      "width": 1920,
+      "height": 1080,
+      "duration_seconds": 5.48,
+      "license_url": "https://www.pexels.com/license/",
+      "editorial_state": "ready",
+      "page": "https://www.pexels.com/video/close-up-of-person-typing-on-laptop-in-office-35402258/",
+      "set": "media-seoul"
+    },
+    {
+      "file": "call-photo.jpg",
+      "direct_url": "https://images.pexels.com/photos/6414715/pexels-photo-6414715.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "sha256": "d78b1dca7d827b463a29726fadf23766d0ec8b019197629dc11c76ea4d32352f"
+    },
+    {
+      "file": "phone-photo.jpg",
+      "direct_url": "https://images.pexels.com/photos/6070119/pexels-photo-6070119.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "sha256": "ff14dd152db76c9bceef4265639f3248d0e9e2a03265db4735e1460cd0a11836"
+    },
+    {
+      "file": "hk-brief.htm",
+      "direct_url": "https://www.info.gov.hk/gia/general/202406/26/P2024062600192.htm"
+    }
+  ]
+}
