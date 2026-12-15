@@ -166,7 +166,7 @@ elif key=='texas-agreement-different':
     # Two distinct case milestones. Neither is wholesale disposition of Texas litigation.
     line('Chronology rail',[(-6.97,.11,.08),(6.86,.11,.08)],'ink',.032)
     for label,x,col,y in [('Samsung / Feb. 2026',-4.34,'cobalt',1.45),('LG / May 2026',1.64,'teal',-.84)]:
-        sign(label,(x,y+.83,.57),.48,'ink')
+        sign(label,(x,y+.83 if y>0 else y-.95,.57),.59,'ink')
         tooth=slab('One agreement milestone',(x+.49,y,.02),(4.13,.91,.29),col,.075)
         enter(tooth,label,delta=(0,.54,0))
         reveal_path('Chronology contact '+label,[(x+.53,.13,.32),(x+.53,y,.32)],col,cue[label],14)

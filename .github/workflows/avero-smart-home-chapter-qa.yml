@@ -23,7 +23,8 @@ jobs:
           chapter=$(jq -er '.chapter|select(test("^(tv|texas|devices|finale)$"))' "$request")
           run=$(jq -er '.run|tostring|select(test("^[0-9]+$"))' "$request")
           mkdir -p review
-          python "$FILM/picture/chapter-qa.py" "$chapter" "$run" |
+          patch=$(jq -er '(.patch // "")|tostring' "$request")
+          python "$FILM/picture/chapter-qa.py" "$chapter" "$run" "$patch" |
             ffmpeg -nostdin -v error -y -f rawvideo -pix_fmt yuv420p -video_size 768x432 -framerate 30 -i - -an -c:v libx264 -preset veryfast -crf 18 -movflags +faststart review/"$chapter"-silent-review.mp4
           ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate,nb_frames -of json review/"$chapter"-silent-review.mp4 > review/probe.json
           frames=$(case "$chapter" in tv) echo 2730;; texas) echo 6077;; devices) echo 4692;; finale) echo 6377;; esac)

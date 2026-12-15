@@ -1,0 +1,188 @@
+name: Smart home Texas picture corrections only
+on:
+  push:
+    branches: [film/avero-smart-home-20261215]
+    paths: [films/avero-smart-home-20261215/body/texas-patch-render-request.json]
+permissions:
+  actions: read
+  contents: read
+env:
+  FILM: films/avero-smart-home-20261215
+  AVERO_FRAME_ARTIFACT_PREFIX: texas-patch-frames-
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      ranges: ${{ steps.plan.outputs.ranges }}
+      preflight-run: ${{ steps.plan.outputs.preflight_run }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          request="$FILM/body/texas-patch-render-request.json"
+          id=$(jq -er '.preflight_run|tostring|select(test("^[0-9]+$"))' "$request")
+          [[ $(jq -er '.review_passed' "$request") == true ]]
+          previous=$(jq -er '.previous_render|tostring|select(test("^[0-9]+$"))' "$request")
+          [[ $(jq -er '.include|length' "$FILM/body/texas-patch-ranges.json") == 20 ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous" --jq '.conclusion' | grep -Fx success
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '.conclusion' | grep -Fx success
+          echo "preflight_run=$id" >> "$GITHUB_OUTPUT"
+          echo "ranges=$(jq -c . "$FILM/body/texas-patch-ranges.json")" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    strategy:
+      matrix: ${{ fromJSON(needs.plan.outputs.ranges) }}
+      max-parallel: 20
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/avero-render
+          key: avero-blender-official-linux-x64-4.3.2-4da1c956
+      - uses: actions/download-artifact@v4
+        with:
+          name: avero-smart-home-texas-ring-inputs-${{ matrix.bundle }}
+          path: batch/${{ matrix.bundle }}
+          repository: ${{ github.repository }}
+          run-id: ${{ needs.plan.outputs.preflight-run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: avero-smart-home-texas-ring-checksums
+          path: checks
+          repository: ${{ github.repository }}
+          run-id: ${{ needs.plan.outputs.preflight-run }}
+          github-token: ${{ github.token }}
+      - name: Verify the assigned bundle and binaries
+        run: |
+          (cd batch; grep '^.*  \./${{ matrix.bundle }}/' ../checks/bundle-checksums.txt | sha256sum -c -)
+          bash "$FILM/look/install-blender.sh"
+          bash "$FILM/picture/font_setup.sh"
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get -qq install --no-install-recommends -y ffmpeg; fi
+      - name: Confirm revised shot opens in Blender without rendering
+        run: python "$FILM/body/texas-patch-job.py" "batch/${{ matrix.bundle }}" frames "$RUNNER_TEMP/avero-blender/blender" "${{ matrix.i }}" preflight
+      - name: Restore only the verified prior frames of this range
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          request="$FILM/body/texas-patch-render-request.json"
+          prior=$(jq -r '.resume_from_run // empty' "$request")
+          if [[ -n "$prior" ]]; then
+            python "$FILM/picture/restore_compact_range.py" "$prior" "${{ matrix.i }}" "${{ matrix.first }}" "${{ matrix.last }}" frames
+          fi
+      - name: Render period 1 (maximum 12 minutes)
+        run: |
+          set +e
+          python "$FILM/body/texas-patch-job.py" "batch/${{ matrix.bundle }}" frames "$RUNNER_TEMP/avero-blender/blender" "${{ matrix.i }}" run 720
+          rc=$?
+          if [[ $rc != 0 && $rc != 75 ]]; then exit "$rc"; fi
+      - id: done1
+        if: always()
+        run: |
+          python "$FILM/picture/check_range.py" frames "${{ matrix.first }}" "${{ matrix.last }}" --checkpoint
+      - name: Save pixel-identical silent checkpoint period 1
+        if: always() && steps.done1.outputs.any == 'true'
+        run: |
+          python "$FILM/picture/lossless-checkpoint.py" pack frames "compact-1" "${{ matrix.first }}" "${{ matrix.last }}"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.done1.outputs.any == 'true'
+        with:
+          name: texas-patch-frames-${{ matrix.i }}-period-1
+          path: compact-1/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - name: Render period 2 (maximum 12 minutes)
+        if: steps.done1.outputs.ready != 'true'
+        run: |
+          set +e
+          python "$FILM/body/texas-patch-job.py" "batch/${{ matrix.bundle }}" frames "$RUNNER_TEMP/avero-blender/blender" "${{ matrix.i }}" run 720
+          rc=$?
+          if [[ $rc != 0 && $rc != 75 ]]; then exit "$rc"; fi
+      - id: done2
+        if: always()
+        run: |
+          python "$FILM/picture/check_range.py" frames "${{ matrix.first }}" "${{ matrix.last }}" --checkpoint
+      - name: Save pixel-identical silent checkpoint period 2
+        if: always() && steps.done2.outputs.any == 'true'
+        run: |
+          python "$FILM/picture/lossless-checkpoint.py" pack frames "compact-2" "${{ matrix.first }}" "${{ matrix.last }}"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.done2.outputs.any == 'true' && steps.done1.outputs.ready != 'true'
+        with:
+          name: texas-patch-frames-${{ matrix.i }}-period-2
+          path: compact-2/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - name: Render period 3 (maximum 12 minutes)
+        if: steps.done2.outputs.ready != 'true'
+        run: |
+          set +e
+          python "$FILM/body/texas-patch-job.py" "batch/${{ matrix.bundle }}" frames "$RUNNER_TEMP/avero-blender/blender" "${{ matrix.i }}" run 720
+          rc=$?
+          if [[ $rc != 0 && $rc != 75 ]]; then exit "$rc"; fi
+      - id: done3
+        if: always()
+        run: |
+          python "$FILM/picture/check_range.py" frames "${{ matrix.first }}" "${{ matrix.last }}" --checkpoint
+      - name: Save pixel-identical silent checkpoint period 3
+        if: always() && steps.done3.outputs.any == 'true'
+        run: |
+          python "$FILM/picture/lossless-checkpoint.py" pack frames "compact-3" "${{ matrix.first }}" "${{ matrix.last }}"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.done3.outputs.any == 'true' && steps.done2.outputs.ready != 'true'
+        with:
+          name: texas-patch-frames-${{ matrix.i }}-period-3
+          path: compact-3/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - name: Render period 4 (maximum 12 minutes)
+        if: steps.done3.outputs.ready != 'true'
+        run: |
+          set +e
+          python "$FILM/body/texas-patch-job.py" "batch/${{ matrix.bundle }}" frames "$RUNNER_TEMP/avero-blender/blender" "${{ matrix.i }}" run 720
+          rc=$?
+          if [[ $rc != 0 && $rc != 75 ]]; then exit "$rc"; fi
+      - id: done4
+        if: always()
+        run: |
+          python "$FILM/picture/check_range.py" frames "${{ matrix.first }}" "${{ matrix.last }}" --checkpoint
+      - name: Save pixel-identical silent checkpoint period 4
+        if: always() && steps.done4.outputs.any == 'true'
+        run: |
+          python "$FILM/picture/lossless-checkpoint.py" pack frames "compact-4" "${{ matrix.first }}" "${{ matrix.last }}"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.done4.outputs.any == 'true' && steps.done3.outputs.ready != 'true'
+        with:
+          name: texas-patch-frames-${{ matrix.i }}-period-4
+          path: compact-4/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - name: Verify all assigned frames before treating the job as complete
+        run: python "$FILM/picture/check_range.py" frames "${{ matrix.first }}" "${{ matrix.last }}"
+  observe:
+    name: one read-only render observer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 92
+    steps:
+      - uses: actions/checkout@v5
+      - name: Monitor all twenty ranges
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: timeout 5100 python "$FILM/picture/observe.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: texas-patch-observer-log
+          path: observer-logs/status.jsonl
+          if-no-files-found: warn
+          retention-days: 2

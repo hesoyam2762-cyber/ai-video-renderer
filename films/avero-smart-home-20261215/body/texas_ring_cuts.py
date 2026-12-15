@@ -27,7 +27,12 @@ else:
     assert clip.frame_final_duration>=b-a, (len(args),clip.frame_final_duration,b-a)
     clip.frame_final_end=b
 font=bpy.data.fonts.load(os.environ['AVERO_STUDY_FONT'])
-coords={'lowerleft':(.057,.12,'LEFT',53)}
+# On reviewed stills, keep attribution and scope lines clear of the timed caption.
+caption_y=.12
+if scene['kind']=='still':
+    if scene['id'] in {'txr-18','txr-27'}:caption_y=.932
+    elif scene['id'] in {'txr-05','txr-07','txr-12','txr-20','txr-25','txr-32','txr-35','txr-38'}:caption_y=.212
+coords={'lowerleft':(.057,caption_y,'LEFT',53)}
 for n,i in enumerate(scene['cues']):
     i['text']=i['label']
     slot='lowerleft'

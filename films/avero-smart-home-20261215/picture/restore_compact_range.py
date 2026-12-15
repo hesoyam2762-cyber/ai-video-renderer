@@ -5,7 +5,7 @@ run,idx,first,last,dest=sys.argv[1:]
 assert run.isdigit() and idx.isdigit()
 path=Path(dest).resolve();path.mkdir(parents=True,exist_ok=True)
 prefix=os.environ['AVERO_FRAME_ARTIFACT_PREFIX']
-assert prefix in {'devices-frames-','finale-frames-'}
+assert prefix in {'devices-frames-','finale-frames-','texas-patch-frames-'}
 repo=os.environ['GITHUB_REPOSITORY']
 all_=json.loads(sp.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}/artifacts?per_page=100']))
 for art in sorted(all_['artifacts'], key=lambda x:x['name'],reverse=True):
