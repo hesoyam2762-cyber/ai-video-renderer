@@ -35,7 +35,7 @@ if a.full:
     from PIL import Image,ImageOps
     pdf=Image.open(a.media/'fincen-doc-1.png').convert('RGB')
     w,h=pdf.size
-    crop=pdf.crop((round(w*.09),round(h*.05),round(w*.91),round(h*.36)))
+    crop=pdf.crop((round(w*.027),round(h*.035),round(w*.975),round(h*.32)))
     preview=Image.new('RGB',(1920,1080),(247,241,231))
     crop=ImageOps.contain(crop,(1670,730),Image.Resampling.LANCZOS)
     preview.paste(crop,((1920-crop.width)//2,90))

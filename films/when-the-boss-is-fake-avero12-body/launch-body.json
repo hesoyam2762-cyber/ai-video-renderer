@@ -1,1 +1,7 @@
-{"render":false,"opening_artifact":16896846748,"original_voice_run":49536402114,"operator_note":"Examine full timeline proof after fixing runner FFmpeg and before enabling the twenty-range production render."}
+{
+  "render": true,
+  "opening_artifact": 16896846748,
+  "original_voice_run": 49536402114,
+  "reviewed_proof_artifact": 16902632494,
+  "publish": false
+}

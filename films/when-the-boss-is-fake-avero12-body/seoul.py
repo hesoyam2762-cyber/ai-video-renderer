@@ -45,7 +45,7 @@ seoul=[]
 def cut(a,b,cat,intent,*layers):
     seoul.append([1,a,b,dict(layers=list(layers),cost={'live':1.0,'still':1.3,'graphic':2.4}[cat],category=cat),intent])
 cut(0,3.28,'live','Literal place reestablishment',layer('seoul-crosswalk.mp4',at=.30),layer(place,opacity=reveal(7)))
-cut(3.28,6.68,'live','Street crosswalk match to moving aerial road geometry',layer('seoul-aerial.mp4',at=2.3,crop=[[0,[.48,.5,1.08]],[74,[.51,.5,1.01],'out']]))
+cut(3.28,6.68,'live','Street crosswalk match to moving aerial road geometry',layer('seoul-aerial.mp4',speed_map=[[0,2.3],[23,3.06,'linear'],[89,8.0,'in'],[103,8.47,'linear']],crop=[[0,[.48,.5,1.08]],[74,[.51,.5,1.01],'out']]))
 cut(6.68,10.48,'live','Early press count labelled as a different reporting stage',layer('seoul-commute.mp4',at=3.8),layer(reported,opacity=reveal(55,7)))
 cut(10.48,14.70,'still','Precise October review distinct from early footage',layer('seoul-hall.jpg',crop=[[0,[.51,.52,1.01]],[24,[.56,.52,1.18],'out']]),layer(scope,opacity=reveal(15,9)))
 fs_layers=[layer(fsc),layer(sixteen,opacity=reveal(44,8))]

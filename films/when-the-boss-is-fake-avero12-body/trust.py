@@ -32,12 +32,12 @@ terms=svg('terms',R(0,0,1920,1080,'#F7F1E7')+
 permission=svg('auth',R(0,0,1920,1080,'#102842')+
  p('M119 590l574-236 236 126-594 251Z','#233F59')+p('M989 479l610-228 259 125-603 229Z','#274F61')+
  p('M926 388l112-44v482l-112 47Z','#A4E8F0')+p('M926 388l112-44v482l-112 47Z','none','#EDF9FF',3)+
- t(100,190,'TWO TRUST CHECKS',82)+t(179,491,'Buyer',60)+t(164,781,'Is the seller real?',39)+
- t(1281,494,'Seller',60)+t(1277,681,'Is the agent authorized?',39)+t(126,956,'CONCEPTUAL DIAGRAM · NO UNIVERSAL GUARANTEE',26))
+ t(100,190,'TWO TRUST CHECKS',82)+t(179,491,'Buyer',60)+t(164,781,'Buyer checks the seller.',39)+
+ t(1281,494,'Seller',60)+t(1155,681,'Seller checks agent permission.',40)+t(126,956,'CONCEPTUAL DIAGRAM · NO UNIVERSAL GUARANTEE',26))
 bound=svg('bound',
  p('M357 634 C500 599 606 538 730 496 S820 469 919 441','none','#FFBC45',10)+
  p('M357 634 C500 599 606 538 730 496 S820 469 919 441','none','#FFEDB7',2)+
- p('M906 451l-7-22 33-11 7 22Z','#FFBC45')+t(657,768,'LIMITED AUTHORITY',37,'#FFBC45'))
+ p('M906 451l-7-22 33-11 7 22Z','#FFBC45')+t(513,817,'LIMITED AUTHORITY',39,'#FFBC45'))
 controls=svg('controls',R(0,0,1920,1080,'#F7F1E7')+
  p('M111 831l1534-252 161 104-1531 266z','#E1D2BF')+t(121,221,'KEEP CONTROL OF THE PURCHASE.',73,'#14342E',650)+
  p('M132 381h1623','none','#CBBBA8',8)+p('M132 381h520','none','#007D82',8)+p('M653 351v60','none','#E5573F',11)+
@@ -49,8 +49,7 @@ hk_tag=tag('hk','AUTHORIZED TRANSFER','HONG KONG  /  FAMILIAR FACES WERE FAKED')
 providers_tag=tag('providers','PRESSURE ON PROVIDERS','VISA REPORT  /  NOT CORE SYSTEM ACCESS')
 pause=svg('pause',t(130,236,'PAUSE THE PAYMENT.',94)+p('M133 285h655','none','#FFBC45',8)+t(133,357,'The incoming call establishes nothing on its own.',37))
 callback=svg('callback',
- p('M117 860C320 860 437 817 610 787S788 768 957 744','none','#A9E9CC',9)+
- t(119,945,'AN INDEPENDENT CALLBACK',53)+t(1084,735,'Use a number you already trust.',48,'#A9E9CC'))
+ p('M1031 823h745l63 49v139h-808Z','#102842')+p('M1046 835h729','none','#A9E9CC',5)+t(1063,904,'INDEPENDENT CALLBACK',46)+t(1064,966,'Use a number you already trust.',41,'#A9E9CC'))
 approval=svg('approval',R(0,0,1920,1080,'#F7F1E7')+
  p('M166 696l539-348 105 244-534 354z','#D0B99F')+p('M151 660l539-348 105 244-534 354z','#FCF9EF')+
  p('M1132 342l609 66-29 414-621-68z','#BDB1F4')+p('M1001 559h89','none','#007D82',7)+
@@ -69,7 +68,7 @@ L(99.2,104.65,'shopping-tablet.mp4',1.8,'Laptop to tablet changes scale and task
 L(104.65,108.8,'merchant.mp4',.7,'Real seller, visual context only')
 cut(108.8,115.06,'graphic','Shortlist creates choice, not a financial event',layer(shortlist,crop=crop(.54,.51,1.06)))
 cut(115.06,122.44,'graphic','Two states same framing; purchase view wipes into recommendation with common baseline',layer(comparison,mask=[[0,[0,0,.49,1]],[52,[0,0,.49,1]],[72,[0,0,1,1],'out']]))
-cut(122.44,126.1,'graphic','Terms are exposed one line at a time',layer(terms,mask=[[0,[0,0,1,.34]],[96,[0,0,1,1],'linear']]))
+cut(122.44,126.1,'graphic','Terms are exposed one line at a time',layer(terms,mask=[[0,[0,0,1,.56]],[34,[0,0,1,1],'out']]))
 L(126.10,129.92,'shopping-top.mp4',1.0,'Terms check returns to actual device')
 L(129.92,133.72,'parcel.mp4',2.1,'Completed order has physical result, not claim of actual fraud')
 L(133.72,138.24,'order-fulfillment.mp4',1.0,'Separate merchant fulfilment chain')
@@ -94,13 +93,13 @@ S(226.24,230.45,'patch.jpg','Tight enough to see the kind of physical infrastruc
 cut(230.45,234.74,'graphic','Keep potential losses distinct from confirmed losses',layer('plates/attempt.png',crop=crop(.50,.50,1.025)))
 L(234.74,238.45,'hk-tram.mp4',19.4,'Scale and overnight timing return to ordinary street life')
 S(238.45,242.35,'video-check.jpg','Visible familiar face is not proof; ordinary call cut',crop(.51,.49,1.15))
-L(242.35,245.66,'callback.mp4',.1,'Actual phone establishes ordinary callback situation')
+L(242.35,245.66,'notification.mp4',.1,'Actual phone establishes incoming decision; callback shot is reserved for its own cue')
 cut(245.66,252.68,'live','Purposeful text isolates stop-decision advice',layer('shopping-desk.mp4',at=3.3),layer(pause,opacity=track(16),rect=[[0,[0,60,1920,1080]],[32,[0,0,1920,1080],'out']]))
 cut(252.68,257.98,'live','Line moves only across separate callback, ends on known channel',layer('callback.mp4',at=2.05),layer(callback,mask=[[0,[0,0,0,1]],[76,[0,0,1,1],'linear']]))
 cut(257.98,264.54,'graphic','Request and review retain two independent hands-off stages',layer(approval,crop=crop(.50,.55,1.065)))
 S(264.54,270.78,'video-check.jpg','No exceptions for senior authority',crop(.53,.51,1.08))
 L(270.78,276.84,'notification.mp4',.24,'Actual notification image as cue to useful alerts without claiming bank interface')
-L(276.84,282.30,'callback.mp4',.46,'Return to independent-channel verification from a different interval')
+L(276.84,282.30,'seoul-commute.mp4',8.5,'Return to practical decisions in daily life rather than replay the callback')
 L(282.30,287.82,'branch.mp4',.34,'Official route: real bank-related interaction, no legible private information',[.64,.58,1.42])
 S(287.82,294.56,'vault.jpg','Real physical vault as analogy, not a breached site',crop(.532,.52,1.075))
 S(294.56,300.56,'opening-motif.jpg','Return to first labeled illustrative call, not real case',crop(.54,.51,1.07))
