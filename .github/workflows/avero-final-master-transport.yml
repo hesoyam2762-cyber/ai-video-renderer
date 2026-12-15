@@ -1,0 +1,91 @@
+name: AVERO final master transport and audit
+on:
+  push:
+    branches: [film/when-the-boss-is-fake-avero12]
+    paths: [.github/workflows/avero-final-master-transport.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    timeout-minutes: 14
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49588537489
+          name: avero12-bank-complete-master
+          path: delivery
+      - name: Save exact checksum and losslessly split master bytes for transfer
+        run: |
+          cd delivery
+          mkdir -p blocks
+          sha256sum AVERO-Bank-1.2-Master.mp4 > master.sha256
+          split -d -a 2 -b 96M AVERO-Bank-1.2-Master.mp4 blocks/master-
+          test "$(cat blocks/master-* | sha256sum | cut -d' ' -f1)" = "$(cut -d' ' -f1 master.sha256)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-final-subtitles-qa
+          path: |
+            delivery/verification.json
+            delivery/SOURCES.md
+            delivery/master.sha256
+            delivery/AVERO-Bank-1.2-English.srt
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-exact-master-block-00
+          path: delivery/blocks/master-00
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-exact-master-block-01
+          path: delivery/blocks/master-01
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-exact-master-block-02
+          path: delivery/blocks/master-02
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-exact-master-block-03
+          path: delivery/blocks/master-03
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-exact-master-block-04
+          path: delivery/blocks/master-04
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-exact-master-block-05
+          path: delivery/blocks/master-05
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-exact-master-block-06
+          path: delivery/blocks/master-06
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-exact-master-block-07
+          path: delivery/blocks/master-07
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 14
