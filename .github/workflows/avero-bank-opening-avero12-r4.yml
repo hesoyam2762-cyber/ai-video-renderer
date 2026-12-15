@@ -1,4 +1,4 @@
-name: AVERO 1.2 bank film opening: new edit, no blur
+name: AVERO 1.2 bank film new edit without blur
 on:
   push:
     branches: [film/when-the-boss-is-fake-avero12]
