@@ -1,0 +1,15 @@
+name: Stop AVERO bank documentary body narration
+on:
+  push:
+    branches: [film/when-the-boss-is-fake-preview]
+    paths: [films/when-the-boss-is-fake-preview/episode/stop-request.json]
+permissions: {}
+concurrency:
+  group: avero-bank-body-narration
+  cancel-in-progress: true
+jobs:
+  stop-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: echo "Body narration paused by producer; no audio or render tasks."
