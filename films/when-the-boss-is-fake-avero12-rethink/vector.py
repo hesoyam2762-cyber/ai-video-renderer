@@ -229,6 +229,7 @@ def draw(s,j,im=None):
  start,stop,kind,tag,media,off,note=s;t=j/F
  if im is None:
   if tag in ('disbelief','place'): im=point_still('hk.mp4',9.1).copy()
+  elif kind=='still' and media and media.endswith(('.mp4','.webm')):im=point_still(media,off).copy()
   elif kind=='still' and media:im=cropbg(still(media),.029,(.54,.56))
   else:im=None
  if tag in ('request','act','reality'):
