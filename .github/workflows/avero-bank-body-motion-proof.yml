@@ -1,0 +1,72 @@
+name: AVERO bank motion and perspective proof
+on:
+  push:
+    branches: [film/when-the-boss-is-fake-avero12]
+    paths: [films/when-the-boss-is-fake-avero12-body/prepare.py]
+permissions:
+  contents: read
+  actions: read
+env:
+  EP: films/when-the-boss-is-fake-avero12-body
+jobs:
+  visual-proof:
+    timeout-minutes: 18
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with:
+          path: media
+          key: bank-avero12-body-originals-ce53dc50f7404e8a5a42d8354cd51c78481a6530
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49569771454
+          name: avero12-no-blur-opening-for-approval
+          path: opening
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49536402114
+          name: bank-episode-algenib-block-1
+          path: voice1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49536402114
+          name: bank-episode-algenib-block-2
+          path: voice2
+      - name: Install vector and movie tooling
+        run: |
+          set -e
+          command -v inkscape || timeout 160 bash -c 'sudo apt-get -o Acquire::Retries=2 -qq update; sudo apt-get -y -qq install inkscape'
+          python -m pip install --disable-pip-version-check numpy==2.2.6 opencv-python-headless==4.11.0.86
+          mkdir -p ~/.local/share/fonts bank-proof combined
+          curl -fLsS --retry 2 -o ~/.local/share/fonts/IBM-Plex-Sans.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth,wght%5D.ttf'
+          fc-cache -f
+          fc-match 'IBM Plex Sans' | grep -i plex
+      - name: Verify the expanded Seoul plates and both locked voice blocks
+        run: |
+          cat "$EP/media.tsv" "$EP/seoul-supplement.tsv" > combined/media.tsv
+          python "$EP/preflight.py" combined
+          python "$EP/prepare.py" "$EP" media --seoul-proof
+      - name: Check continuous short neighborhoods across the count and visual evidence edits
+        run: |
+          python "$EP/compositor.py" media/seoul-plan.json media 403 635 bank-proof/count-and-records.mp4
+          python "$EP/compositor.py" media/seoul-plan.json media 1209 1555 bank-proof/case-evidence.mp4
+          ffmpeg -v error -y -i bank-proof/count-and-records.mp4 -ss 13.433333 -i voice1/voice.wav -c:v copy -c:a aac -shortest bank-proof/count-with-original-voice.mp4
+          ffmpeg -v error -y -i bank-proof/case-evidence.mp4 -ss 40.3 -i voice1/voice.wav -c:v copy -c:a aac -shortest bank-proof/evidence-with-original-voice.mp4
+          ffmpeg -v error -xerror -i bank-proof/count-with-original-voice.mp4 -f null -
+          ffmpeg -v error -xerror -i bank-proof/evidence-with-original-voice.mp4 -f null -
+          cp proof/assets.json media/seoul-plan.json bank-proof/
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: media
+          key: bank-avero12-body-motion-v1-${{ github.sha }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: avero12-bank-seoul-motion-proof
+          path: bank-proof
+          retention-days: 7

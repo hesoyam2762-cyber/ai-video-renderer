@@ -13,6 +13,8 @@ def ease(x,mode):
     if mode=='in': return x*x*x
     return x*x*(3-2*x)
 def curve(track,frame,default):
+    if track is None:return default
+    if not isinstance(track,(list,tuple)):return track
     if not track:return default
     if not isinstance(track[0],list):return track
     if frame<=track[0][0]:return track[0][1]
@@ -73,7 +75,13 @@ def draw(canvas,source,layer,n):
     ix,iy,ex,ey=max(0,int(np.floor(x))),max(0,int(np.floor(y))),min(W,int(np.ceil(x+w))),min(H,int(np.ceil(y+h)))
     if ex<=ix or ey<=iy:return
     mat[:,2]-=np.array([ix,iy],dtype=np.float32)
-    warp=cv2.warpAffine(im,mat,(ex-ix,ey-iy),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    quad=curve(layer.get('quad'),n,None)
+    if quad is not None:
+        corners=np.array([[0,0],[sw-1,0],[sw-1,sh-1],[0,sh-1]],dtype=np.float32)
+        dest=np.array(quad,dtype=np.float32).reshape(4,2)-np.array([ix,iy],dtype=np.float32)
+        warp=cv2.warpPerspective(im,cv2.getPerspectiveTransform(corners,dest),(ex-ix,ey-iy),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
+    else:
+        warp=cv2.warpAffine(im,mat,(ex-ix,ey-iy),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
     dst=canvas[iy:ey,ix:ex]
     left,top,right,bottom=curve(layer.get('mask'),n,[0,0,1,1])
     mx,my,rx,by=map(int,[left*warp.shape[1],top*warp.shape[0],right*warp.shape[1],bottom*warp.shape[0]])
