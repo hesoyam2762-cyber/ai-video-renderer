@@ -46,8 +46,8 @@ jobs:
       - name: Validate dependencies without reinstalling working system packages
         run: |
           set -e
-          if ! command -v inkscape || ! command -v pdftoppm; then timeout 200 bash -c 'sudo apt-get -o Acquire::Retries=2 -qq update; sudo apt-get -y -qq install inkscape poppler-utils'; fi
-          ffmpeg -version | head -n 1
+          if ! command -v inkscape || ! command -v pdftoppm || ! command -v ffmpeg || ! command -v ffprobe; then timeout 235 bash -ec 'sudo apt-get -o Acquire::Retries=2 -qq update; sudo apt-get -y -qq install inkscape poppler-utils ffmpeg'; fi
+          command -v ffmpeg && command -v ffprobe && command -v inkscape && command -v pdftoppm
           python -m pip install --disable-pip-version-check numpy==2.2.6 opencv-python-headless==4.11.0.86 pillow==11.3.0
           mkdir -p ~/.local/share/fonts production-proof combined
           curl -fLsS --retry 2 -o ~/.local/share/fonts/IBM-Plex-Sans.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth,wght%5D.ttf'
@@ -118,7 +118,7 @@ jobs:
           key: bank-avero12-source-${{ github.run_id }}
           fail-on-cache-miss: true
       - run: |
-          command -v ffmpeg
+          if ! command -v ffmpeg || ! command -v ffprobe; then timeout 190 bash -ec 'sudo apt-get -o Acquire::Retries=2 -qq update; sudo apt-get -y -qq install ffmpeg'; fi
           python -m pip install --disable-pip-version-check numpy==2.2.6 opencv-python-headless==4.11.0.86
       - name: Render only assigned frames
         env:
@@ -178,6 +178,7 @@ jobs:
           path: voice2
       - name: Join master, verify decode, export five consecutive numbered sections and subtitles
         run: |
+          if ! command -v ffmpeg || ! command -v ffprobe; then timeout 190 bash -ec 'sudo apt-get -o Acquire::Retries=2 -qq update; sudo apt-get -y -qq install ffmpeg'; fi
           cp media/{production-ranges.json,timing.json,mix-audit.json,body-audio.wav} .
           python "$EP/finish.py"
           cat opening/SOURCES.md "$EP/sources-primary.tsv" "$EP/media.tsv" "$EP/seoul-supplement.tsv" > out/SOURCES.md
