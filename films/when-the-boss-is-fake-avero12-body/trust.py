@@ -57,7 +57,7 @@ approval=svg('approval',R(0,0,1920,1080,'#F7F1E7')+
  t(120,196,'TWO INDEPENDENT CHECKS',80,'#14342E')+t(220,677,'Request',68,'#14342E')+
  t(1236,612,'Review',72,'#14342E')+t(121,959,'The rule applies to everyone, including the boss.',32,'#14342E'))
 cta=svg('final',R(0,0,1920,1080,'#171625')+p('M127 704h1673','none','#3658EE',8)+t(121,422,'Hang up.',195)+t(124,637,'Call back.',195,'#A9E9CC')+t(139,919,'AVERO',66,'#F0F5FF',650))
-screen=svg('screen-note',R(0,0,1920,1080,'#102842')+t(115,772,'BROWSE ONLY',545,'#F0F5FF',650))
+screen=svg('screen-note',R(0,0,1920,1080,'#102842')+t(128,695,'BROWSE ONLY',254,'#F0F5FF',650))
 comparison=svg('comparison',R(0,0,1920,1080,'#171625')+p('M160 570l542-203 106 198-524 191Z','#BDB1F4')+p('M1104 391l509-61 155 331-514 79Z','#FAF6EF')+p('M950 286v505','none','#A4E8F0',3)+t(111,210,'TWO DIFFERENT MOMENTS',76)+t(144,319,'Recommendation',64)+t(1082,319,'Receipt',64)+t(1287,566,'PAID',81,'#14342E',650)+t(149,929,'Still up to you.',45,'#A9E9CC')+t(1086,929,'The purchase already happened.',42,'#FFBC45'))
 row=[]
 def cut(a,b,cat,intent,*layers):
