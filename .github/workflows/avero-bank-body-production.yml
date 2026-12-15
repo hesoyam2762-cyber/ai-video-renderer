@@ -1,0 +1,218 @@
+name: AVERO 1.2 bank film continuity and full production
+on:
+  push:
+    branches: [film/when-the-boss-is-fake-avero12]
+    paths: [films/when-the-boss-is-fake-avero12-body/launch-body.json]
+permissions:
+  contents: read
+  actions: read
+env:
+  EP: films/when-the-boss-is-fake-avero12-body
+  OPENBLAS_NUM_THREADS: 1
+jobs:
+  preflight:
+    timeout-minutes: 18
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      render: ${{ steps.plan.outputs.render }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with:
+          path: media
+          key: bank-avero12-source-${{ github.run_id }}
+          restore-keys: |
+            bank-avero12-body-motion-v1-
+            bank-avero12-body-originals-
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49569771454
+          name: avero12-no-blur-opening-for-approval
+          path: opening
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49536402114
+          name: bank-episode-algenib-block-1
+          path: voice1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49536402114
+          name: bank-episode-algenib-block-2
+          path: voice2
+      - name: Validate dependencies without reinstalling working system packages
+        run: |
+          set -e
+          if ! command -v inkscape || ! command -v pdftoppm; then timeout 200 bash -c 'sudo apt-get -o Acquire::Retries=2 -qq update; sudo apt-get -y -qq install inkscape poppler-utils'; fi
+          ffmpeg -version | head -n 1
+          python -m pip install --disable-pip-version-check numpy==2.2.6 opencv-python-headless==4.11.0.86 pillow==11.3.0
+          mkdir -p ~/.local/share/fonts production-proof combined
+          curl -fLsS --retry 2 -o ~/.local/share/fonts/IBM-Plex-Sans.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth,wght%5D.ttf'
+          fc-cache -f
+          fc-match 'IBM Plex Sans' | grep -i plex
+      - name: Verify originals, draws, planned timing and every source duration
+        id: plan
+        run: |
+          cat "$EP/media.tsv" "$EP/seoul-supplement.tsv" > combined/media.tsv
+          python "$EP/preflight.py" combined
+          python "$EP/prepare.py" "$EP" media --full
+          python "$EP/ranges.py" media/plan.json > media/production-ranges.json
+          python "$EP/mix-body.py" voice1/voice.wav voice2/voice.wav media/body-audio.wav > media/mix-audit.json
+          cp media/{plan,timing,production-ranges,mix-audit}.json production-proof/
+          cp proof/assets.json production-proof/
+          printf 'matrix=%s\n' "$(cat media/production-ranges.json)" >> "$GITHUB_OUTPUT"
+          printf 'render=%s\n' "$(jq -r '.render' "$EP/launch-body.json")" >> "$GITHUB_OUTPUT"
+      - name: Author and validate first-come phone-size temporal review
+        if: steps.plan.outputs.render == 'false'
+        run: |
+          python "$EP/proofs.py" "$EP" media production-proof
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: media
+          key: bank-avero12-source-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: avero12-bank-full-production-proof
+          path: |
+            production-proof/
+            proof/assets.json
+          retention-days: 10
+  monitor:
+    needs: preflight
+    if: needs.preflight.outputs.render == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 68
+    steps:
+      - name: One observer checks all stages at two-minute intervals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RID: ${{ github.run_id }}
+        run: |
+          for i in $(seq 1 32); do
+            json=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RID/jobs?per_page=100") || { sleep 120; continue; }
+            echo "$json" | jq -r '.jobs[]|select(.name!="monitor")|[.name,.status,.conclusion]|@tsv'
+            test "$(echo "$json" | jq '[.jobs[]|select(.conclusion=="failure")]|length')" = 0 || exit 1
+            test "$(echo "$json" | jq '[.jobs[]|select(.name=="assemble" and .status=="completed")]|length')" = 0 || exit 0
+            sleep 120
+          done
+          exit 1
+  render:
+    needs: preflight
+    if: needs.preflight.outputs.render == 'true'
+    timeout-minutes: 14
+    runs-on: ubuntu-24.04
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.preflight.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with:
+          path: media
+          key: bank-avero12-source-${{ github.run_id }}
+          fail-on-cache-miss: true
+      - run: |
+          command -v ffmpeg
+          python -m pip install --disable-pip-version-check numpy==2.2.6 opencv-python-headless==4.11.0.86
+      - name: Render only assigned frames
+        env:
+          IDX: ${{ matrix.index }}
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        run: |
+          file="$(printf 'pieces/part-%02d.mp4' "$IDX")"
+          python "$EP/compositor.py" media/plan.json media "$FIRST" "$LAST" "$file"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$file")" -eq "$((LAST-FIRST+1))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bank-av12-body-range-${{ matrix.index }}
+          path: pieces/*.mp4
+          retention-days: 14
+          compression-level: 0
+  assemble:
+    needs: [preflight,render]
+    if: needs.preflight.outputs.render == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with:
+          path: media
+          key: bank-avero12-source-${{ github.run_id }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bank-av12-body-range-*
+          path: pieces
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49569771454
+          name: avero12-no-blur-opening-for-approval
+          path: opening
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49529834238
+          name: bank-intro-narration-audit
+          path: intro-voice
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49536402114
+          name: bank-episode-algenib-block-1
+          path: voice1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49536402114
+          name: bank-episode-algenib-block-2
+          path: voice2
+      - name: Join master, verify decode, export five consecutive numbered sections and subtitles
+        run: |
+          cp media/{production-ranges.json,timing.json,mix-audit.json,body-audio.wav} .
+          python "$EP/finish.py"
+          cat opening/SOURCES.md "$EP/sources-primary.tsv" "$EP/media.tsv" "$EP/seoul-supplement.tsv" > out/SOURCES.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-bank-complete-master
+          path: |
+            out/AVERO-Bank-1.2-Master.mp4
+            out/verification.json
+            out/AVERO-Bank-1.2-English.srt
+            out/SOURCES.md
+          retention-days: 30
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-bank-part-1
+          path: out/AVERO-Bank-1.2-1-of-5.mp4
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-bank-part-2
+          path: out/AVERO-Bank-1.2-2-of-5.mp4
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-bank-part-3
+          path: out/AVERO-Bank-1.2-3-of-5.mp4
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-bank-part-4
+          path: out/AVERO-Bank-1.2-4-of-5.mp4
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero12-bank-part-5
+          path: out/AVERO-Bank-1.2-5-of-5.mp4
+          compression-level: 0

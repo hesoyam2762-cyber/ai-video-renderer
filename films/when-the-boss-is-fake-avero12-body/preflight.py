@@ -27,14 +27,16 @@ def check(line):
         target=report/(out.stem+'.jpg')
         if kind!='source':
             probe=json.loads(call('ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height:format=duration','-of','json',str(out)).stdout)
-            call('ffmpeg','-y','-loglevel','error','-threads','1','-i',str(out),'-vf','scale=640:-2','-frames:v','1',str(target))
+            call('ffmpeg','-y','-loglevel','error','-threads','1','-filter_threads','1','-i',str(out),'-vf','scale=640:-2','-frames:v','1','-threads','1',str(target))
         else:
             call('pdftoppm','-f','1','-l','1','-r','110','-jpeg',str(out),str(report/out.stem))
             probe={}
         return dict(name=name,kind=kind,credit=credit,source=canonical,probe=probe,sha256=digest(out))
     except (subprocess.CalledProcessError,OSError) as exc:
         return dict(name=name,kind=kind,source=url,error=str(exc),stderr=getattr(exc,'stderr',b'').decode()[:1200])
-with cf.ThreadPoolExecutor(5) as pool:
+with cf.ThreadPoolExecutor(4) as pool:
     entries=list(pool.map(check,(root/'media.tsv').read_text().splitlines()))
 (report/'assets.json').write_text(json.dumps(entries,indent=2))
+for x in entries:
+    if 'error' in x: print(x['name'],x.get('stderr',''),flush=True)
 assert sum(x['kind']=='live' and 'sha256' in x for x in entries)>=8 and sum(x['kind']=='still' and 'sha256' in x for x in entries)>=5
