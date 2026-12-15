@@ -1,0 +1,39 @@
+name: AVERO retain Algenib voice and remove spoken service instructions
+on:
+  push:
+    branches: [film/when-the-boss-is-fake-preview]
+    paths: [films/when-the-boss-is-fake-preview/narration/cleanup-request.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      FILM: films/when-the-boss-is-fake-preview
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49529328858
+          name: bank-intro-narration-audit
+          path: retained
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2
+          python "$FILM/opening/trim_narration.py" retained clean
+          python "$FILM/opening/align_spoken.py" --spoken-numbers clean/voice.wav "$FILM/narration/sections.json" clean/words.json
+          cp retained/narration.json clean/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bank-intro-narration-audit
+          path: clean/
+          if-no-files-found: error
+          retention-days: 10
