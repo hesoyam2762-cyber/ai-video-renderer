@@ -1,0 +1,126 @@
+{
+  "assets": [
+    {
+      "file": "office-phone.mp4",
+      "direct_url": "https://videos.pexels.com/video-files/7693410/7693410-hd_1920_1080_25fps.mp4",
+      "license": "Pexels License",
+      "sha256": "c8fd2a3412dea6c7d4ca6d50eb369ed1a56763dc689de8d1ab0f9024e9186316",
+      "author": "Yan Krukau",
+      "width": 1920,
+      "height": 1080,
+      "duration_seconds": 14.36,
+      "license_url": "https://www.pexels.com/license/",
+      "page": "https://www.pexels.com/video/working-with-smartphone-7693410/",
+      "set": "media-trust"
+    },
+    {
+      "file": "two-reviewers.mp4",
+      "direct_url": "https://videos.pexels.com/video-files/8454311/8454311-uhd_2732_1440_25fps.mp4",
+      "license": "Pexels License",
+      "sha256": "fec327165a17e9f03d5338d3f61febcd072b7f91ea28e1d584ed4ae9c1b4a4c5",
+      "author": "cottonbro studio",
+      "width": 2732,
+      "height": 1440,
+      "duration_seconds": 49.84,
+      "license_url": "https://www.pexels.com/license/",
+      "page": "https://www.pexels.com/video/a-man-and-a-woman-reviewing-documents-8454311/",
+      "set": "media-trust"
+    },
+    {
+      "file": "px-8426332.mp4",
+      "direct_url": "https://videos.pexels.com/video-files/8426332/8426332-uhd_2560_1440_25fps.mp4",
+      "license": "Pexels License",
+      "sha256": "2b96a73954c3190e61b3003b559b04d152459aa679ddfd5196a24ffd4e76bc44",
+      "author": "Kampus Production",
+      "width": 2560,
+      "height": 1440,
+      "duration_seconds": 19.605,
+      "license_url": "https://www.pexels.com/license/",
+      "editorial_state": "conditional",
+      "page": "https://www.pexels.com/video/man-answering-a-call-while-working-8426332/",
+      "set": "media-seoul"
+    },
+    {
+      "file": "city-finance.jpg",
+      "direct_url": "https://images.pexels.com/photos/7245344/pexels-photo-7245344.jpeg",
+      "license": "Pexels License",
+      "sha256": "e4a73497cba8ba6b809307ba0ef2e915e01ffe732f7ad2f5db69bc440c2240d3",
+      "author": "Olga Lioncat",
+      "width": 4000,
+      "height": 6000,
+      "license_url": "https://www.pexels.com/license/",
+      "page": "https://www.pexels.com/photo/7245344/",
+      "set": "media-stills"
+    },
+    {
+      "file": "px-17855968.mp4",
+      "direct_url": "https://videos.pexels.com/video-files/17855968/17855968-hd_1920_1080_30fps.mp4",
+      "license": "Pexels License",
+      "sha256": "ba3b457770ac0d9ed0cb8d2379b4527b691b673d0e12382b7222140618d6b5da",
+      "author": "FREE VIDEO HAPPY",
+      "width": 1920,
+      "height": 1080,
+      "duration_seconds": 17.493333,
+      "license_url": "https://www.pexels.com/license/",
+      "editorial_state": "ready",
+      "page": "https://www.pexels.com/video/han-river-yellow-sea-seoul-korea-17855968/",
+      "set": "media-seoul"
+    },
+    {
+      "file": "phone-call.mp4",
+      "direct_url": "https://videos.pexels.com/video-files/9113598/9113598-hd_1920_1080_30fps.mp4",
+      "license": "Pexels License",
+      "sha256": "0c3fc1e404f97c79531f1f40c94cdcd97eedae4a72d4a4a1ab2759524eb496d3",
+      "author": "Gilmer Diaz Estela",
+      "width": 1920,
+      "height": 1080,
+      "duration_seconds": 14.933333,
+      "license_url": "https://www.pexels.com/legal-pages/license/",
+      "page": "https://www.pexels.com/video/close-up-video-of-a-person-using-cellphone-9113598/",
+      "set": "media-payments"
+    },
+    {
+      "file": "hk-alt.webm",
+      "sha256": "211d7c483df17c9043586beddf3b47921040f733bb9333159035fe5b1acccc1b",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/%E8%88%AA%E6%8B%8D%E7%B6%AD%E6%B8%AF%E5%A4%A9%E6%98%9F%E5%B0%8F%E8%BC%AA2020.webm"
+    },
+    {
+      "file": "plex.ttf",
+      "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+      "direct_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth,wght%5D.ttf"
+    },
+    {
+      "file": "hk.mp4",
+      "sha256": "cf08d6dc121f3754986dd28116a309a3de6be3b063ecd4f7c5ca0480eaf7ea64",
+      "direct_url": "https://videos.pexels.com/video-files/19836663/19836663-hd_1920_1080_30fps.mp4"
+    },
+    {
+      "file": "syd-2.webm",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Sydney_Opera_House_from_Ferry_video_-2.webm",
+      "sha256": "5907a2dc9d6ca1a9bfe4c142186d41cc641b21ced562e72ef3818aa5d76128ff",
+      "license": "CC BY 2.0",
+      "author": "SandwichCafe",
+      "page": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_from_Ferry_video_-2.webm"
+    },
+    {
+      "file": "callback-notes.jpg",
+      "direct_url": "https://images.pexels.com/photos/6334203/pexels-photo-6334203.jpeg",
+      "license": "Pexels License",
+      "sha256": "8aa1f795f0853d3fd29a9b6ffe19f74f2bb3aad62da425014ae9812b5ebacf86",
+      "author": "kaboompics",
+      "width": 6720,
+      "height": 4480,
+      "license_url": "https://www.pexels.com/license/",
+      "page": "https://www.pexels.com/photo/6334203/",
+      "set": "media-stills"
+    },
+    {
+      "file": "call-new.mp4",
+      "direct_url": "https://videos.pexels.com/video-files/12033698/12033698-hd_1920_1080_30fps.mp4",
+      "sha256": "90210bfadd9c58a4b6b88b4422c1162c0ce1841444e66bfb3b6e3d8c1d33d45f",
+      "author": "Towfiqu barbhuiya",
+      "license": "Pexels License",
+      "page": "https://www.pexels.com/video/video-conference-on-laptop-12033698/"
+    }
+  ]
+}
