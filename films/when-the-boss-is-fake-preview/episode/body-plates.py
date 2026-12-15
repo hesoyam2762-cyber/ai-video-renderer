@@ -63,6 +63,8 @@ def raw(scene,a,b):
  speed=1.36 if scene['tag']=='seoul_train' else 1.0
  if speed!=1.0:cfg=[f'setpts={1/speed:.7f}*PTS']+[x for x in cfg]
  cfg+=['scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos','crop=1920:1080']
+ if scene['tag']=='question' and scene['asset']=='px-10347794.mp4':
+    cfg+=['crop=1056:594:26:486','scale=1920:1080:flags=lanczos']
  p=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-ss',str(scene['offset']+a*speed/30),'-i',str(A/scene['asset']),'-vf',','.join(cfg),'-frames:v',str(b-a+1),'-an','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
  try:
   for i in range(a,b+1):
@@ -135,9 +137,14 @@ for s in plan['scenes']:
     text(d,x+3,dy,s['detail'],39,ICE if qualifier or vr==5 else accent,'Medium',W-x-100)
     z=43+int(510*event);d.rounded_rectangle((x+3,dy+63,x+3+z,dy+68),radius=2,fill=accent)
    if qualifier:
-    d.rounded_rectangle((94,40,1816,146),radius=15,fill=(10,31,53,235))
-    text(d,119,51,qualifier[0],35,ICE,'SemiBold')
-    text(d,120,105,qualifier[1],31,CREAM,'Medium')
+    if tag=='attempted' and upper:
+     d.rounded_rectangle((94,907,1260,1017),radius=15,fill=(10,31,53,235))
+     text(d,119,915,qualifier[0],35,ICE,'SemiBold')
+     text(d,120,970,qualifier[1],31,CREAM,'Medium')
+    else:
+     d.rounded_rectangle((94,40,1816,146),radius=15,fill=(10,31,53,235))
+     text(d,119,51,qualifier[0],35,ICE,'SemiBold')
+     text(d,120,105,qualifier[1],31,CREAM,'Medium')
    if s['tag']=='payments_tap' and show:
     v=sat((f-firstdetail)/16)
     if 0<v<1:
@@ -217,7 +224,7 @@ for s in plan['scenes']:
    elif mode=='compare':
     for j in range(2):
       y=285+j*224;x=807
-      w=360 if j==0 else int(360*min(2.5,{'third_parties':1.62,'uk_half':1.22}.get(tag,3.0)))
+      w=(338 if j==0 else 1014) if tag=='blocked' else (360 if j==0 else int(360*min(2.5,{'third_parties':1.62,'uk_half':1.22}.get(tag,3.0))))
       d.rounded_rectangle((x,y,x+(w if j==0 else int(w*q)),y+93),radius=22,fill=(*mix((63,112,144),MINK,.7 if j else .2),255))
       text(d,x,y-62,['PRECEDING PERIOD','CURRENT PERIOD'][j],31,ink,'Medium')
     if show:text(d,110,400,b0,143,ink,'SemiBold',620)

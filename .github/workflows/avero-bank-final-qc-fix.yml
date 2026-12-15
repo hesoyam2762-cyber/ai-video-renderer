@@ -1,0 +1,177 @@
+name: AVERO bank episode targeted final corrections
+on:
+  push:
+    branches: [film/when-the-boss-is-fake-preview]
+    paths: [.github/workflows/avero-bank-final-qc-fix.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-bank-episode-final-corrections
+  cancel-in-progress: false
+env:
+  EP: films/when-the-boss-is-fake-preview/episode
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      FIRST: ${{ matrix.first }}
+      LAST: ${{ matrix.last }}
+      IDX: ${{ matrix.index }}
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        include:
+          - {index: 11, first: 10401, last: 11304}
+          - {index: 12, first: 11305, last: 12234}
+          - {index: 19, first: 17932, last: 18895}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49539810780
+          name: bank-episode-plan-and-native-proof
+          path: layout
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            media
+            ~/.cache/avero-render
+          key: bank-episode-media-49539810780
+          fail-on-cache-miss: true
+      - run: |
+          sudo apt-get -o Acquire::Retries=3 -qq update
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check pillow==11.3.0 numpy
+          bash "$EP/install-blender.sh"
+      - name: Render assigned range with local exact checkpoints
+        run: bash "$EP/render-range.sh" "$EP" media layout/timeline.json "$RUNNER_TEMP/avero-blender/blender" working "$FIRST" "$LAST" "$IDX" pieces
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bank-fix-range-${{ matrix.index }}
+          path: pieces/
+          if-no-files-found: error
+          retention-days: 10
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: bank-episode-checkpoint-${{ matrix.index }}
+          path: working/p*.mp4
+          if-no-files-found: ignore
+          retention-days: 10
+  assemble:
+    needs: [render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49539810780
+          name: bank-episode-plan-and-native-proof
+          path: layout
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49539810780
+          pattern: bank-episode-range-*
+          path: pieces
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bank-fix-range-*
+          path: pieces
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49534564965
+          name: bank-v2-for-independent-review
+          path: opening
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49529834238
+          name: bank-intro-narration-audit
+          path: opening-audio
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49536402114
+          name: bank-episode-algenib-block-1
+          path: audio1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49536402114
+          name: bank-episode-algenib-block-2
+          path: audio2
+      - name: Preserve approved opening and assemble body, audio, subtitles and five files
+        run: |
+          sudo apt-get -o Acquire::Retries=3 -qq update
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check numpy
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          t=json.load(open('layout/timeline.json'))
+          final=[]
+          for r in t['include']:
+              f=Path('pieces')/f"p{r['index']:02d}.mp4"
+              k=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=nb_frames,width,height,r_frame_rate','-of','json',f]))['streams'][0]
+              assert k['nb_frames']==str(r['last']-r['first']+1) and (k['width'],k['height'],k['r_frame_rate'])==(1920,1080,'30/1')
+              final.append(f"file '{f.resolve()}'")
+          assert len(final)==20
+          Path('body-concat.txt').write_text('\n'.join(final)+'\n')
+          PY
+          ffmpeg -y -v error -safe 0 -f concat -i body-concat.txt -c:v copy -an body.mp4
+          python "$EP/close-edit.py" opening/AVERO-Bank-Fraud-Opening-master.mp4 body.mp4 audio1/voice.wav audio2/voice.wav opening-audio/words.json layout/words-joined.json layout/timeline.json "$EP" out
+          cp layout/credits.txt out/BODY-CREDITS.txt
+          cp opening/SOURCES.md out/OPENING-CREDITS.md
+          cp layout/timeline.json out/EPISODE-TIMELINE.json
+      - name: Preserve the authored master in bit-exact transfer chunks
+        run: |
+          set -euxo pipefail
+          mkdir -p master-transfer
+          head=out/AVERO-Bank-Fraud-1080p-master.mp4
+          sha256sum "$head" | cut -d' ' -f1 > master-transfer/master.sha256
+          split -d -a 2 -b 190m "$head" master-transfer/master.chunk-
+          du -h master-transfer/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-final-master-byte-chunk-00
+          path: |
+            master-transfer/master.chunk-00
+            master-transfer/master.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-final-master-byte-chunk-01
+          path: master-transfer/master.chunk-01
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVERO-final-master-byte-chunk-02
+          path: master-transfer/master.chunk-02
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bank-episode-five-viewing-parts
+          path: |
+            out/AVERO-Bank-Fraud-Part-*.mp4
+            out/AVERO-Bank-Fraud.en.srt
+            out/verification.json
+            out/*CREDITS*
+            out/EPISODE-TIMELINE.json
+          if-no-files-found: error
+          retention-days: 30
