@@ -155,7 +155,7 @@ def trust_model(t):
  if t>.7:
   d(im).rounded_rectangle((1375,450,1796,654),radius=26,fill=rgba((17,62,70),249))
   tx(im,(1585,523),'REQUEST',58,cream,'SemiBold',378,'mm')
-  tx(im,(1585,592),'LOOKED TRUSTWORTHY',27,ice,'Medium',382,'mm')
+  tx(im,(1585,592),'SEEMED REAL',39,ice,'Medium',382,'mm')
  tx(im,(133,950),'LOOKING REAL IS NOT THE SAME AS BEING REAL.',37,navy,'Medium')
  return im
 def ledger(t):
@@ -172,8 +172,8 @@ def ledger(t):
    line(p,[(x,y+34),(x+31,y)],teal,7)
   else:line(p,[(x,y+34),(x+31,y)],m(navy,cream,.21),2)
  for r in range(3):line(p,[(90,306+94*r),(523,306+94*r)],m(navy,cream,.38),1)
- tx(p,(91,578),'ONE MARK PER TRANSFER',27,navy,'Medium')
- tx(p,(91,623),'MARKS DO NOT REPRESENT AMOUNTS',26,teal,'Medium')
+ tx(p,(91,569),'1 MARK = 1 TRANSFER',34,navy,'Medium')
+ tx(p,(91,625),'COUNT, NOT VALUES',34,teal,'Medium')
  line(p,[(627,198),(627,661)],m(navy,cream,.49),2)
  if t>=1.55:
   tx(p,(699,210),'TOTAL REPORTED LOSS',41,navy,'Medium')
@@ -195,14 +195,14 @@ def govt(t):
   fx=Image.new('RGBA',p.size);d(fx).rounded_rectangle((89,284,565,370),radius=7,fill=rgba(amber,181));p.alpha_composite(fx)
  tx(p,(95,292),'Police believed',70,navy)
  tx(p,(97,413),'“pre-recorded video conference”',74,cobalt,limit=1310)
- tx(p,(98,651),'SHORT SOURCE EXCERPT',31,navy,'Medium')
+ tx(p,(98,651),'EDITORIAL SOURCE EXCERPT',31,navy,'Medium')
  q=[(192,134),(1729,198),(1650,954),(121,872)]
  shadow_rect(im,q);composite(im,p,q);return im
 def duration_diagram(t):
  im=field('time').copy()
  tx(im,(101,100),'A CLIP ENDS. A CONVERSATION CAN GO ON.',66,cream,'SemiBold',1650)
  tx(im,(107,220),'ILLUSTRATION  /  DURATION, NOT ATTACK STEPS',30,ice,'Medium')
- coords=[(452,'RECORDED CALL',ice,1137),(722,'SOFTWARE CONVERSATION',lime,1692)]
+ coords=[(452,'PRE-RECORDED CLIP',ice,1137),(722,'SOFTWARE CONVERSATION',lime,1692)]
  for y,tag,color,xend in coords:
   tx(im,(109,y-100),tag,51,cream)
   line(im,[(110,y),(1693,y)],(77,102,148),2)
@@ -237,13 +237,13 @@ def draw(s,j,im=None):
   # This is real stock video of a call, not the call in the case. Protect both actors from identification.
   im=mask(im,[(0,0),(710,0),(676,492),(399,728),(0,758)],43,41)
   im=mask(im,[(990,334),(1137,340),(1131,578),(978,557)],19,34)
-  if t>.10:caption(im,'ILLUSTRATIVE FOOTAGE',(99,965))
+  caption(im,'ILLUSTRATION  /  NOT THE ACTUAL CALL',(99,965))
  elif tag=='listening':
   caption(im,'ILLUSTRATION',(104,956))
  elif tag=='request':
   caption(im,'ILLUSTRATION',(104,956))
  elif tag=='act':
-  im=mask(im,[(0,542),(870,148),(1575,411),(1918,995),(0,1064)],37,22)
+  im=mask(im,[(0,542),(870,148),(1575,411),(1918,995),(0,1064)],27,38)
   caption(im,'ILLUSTRATION',(104,956))
  elif tag=='confidence':im=trust_model(t)
  elif tag=='ledger':im=ledger(t)
@@ -253,14 +253,13 @@ def draw(s,j,im=None):
  elif tag=='sydney2':
   focus(im,594,905,180,776,156)
   tx(im,(105,758),'ARUP',81,cream)
-  if t>1.86:tx(im,(109,881),'SYDNEY OPERA HOUSE  /  NOT THE INCIDENT SITE',35,cream,'Medium')
-  else:tx(im,(111,881),'ENGINEERING FIRM',36,cream,'Medium')
+  tx(im,(109,881),'SYDNEY OPERA HOUSE  /  NOT THE INCIDENT SITE',37,cream,'Medium')
  elif tag=='city':
   if t>1.9:caption(im,'HONG KONG  /  CONTEXT FOOTAGE',(103,953))
  elif tag=='source':im=govt(t)
  elif tag=='time':im=duration_diagram(t)
  elif tag=='reality':caption(im,'ILLUSTRATION',(103,953))
- elif tag=='question':caption(im,'FINANCIAL DISTRICT  /  CONTEXT',(104,950))
+ elif tag=='question':caption(im,'HONG KONG  /  CONTEXT FOOTAGE',(104,950))
  elif tag in ('data','contrast'):
   # Shared frame geometry: data outcome stays fixed when the second outcome enters.
   if tag=='data':

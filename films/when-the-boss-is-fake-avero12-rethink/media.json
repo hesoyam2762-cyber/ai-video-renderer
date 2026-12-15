@@ -41,18 +41,6 @@
       "set": "media-seoul"
     },
     {
-      "file": "city-finance.jpg",
-      "direct_url": "https://images.pexels.com/photos/7245344/pexels-photo-7245344.jpeg",
-      "license": "Pexels License",
-      "sha256": "e4a73497cba8ba6b809307ba0ef2e915e01ffe732f7ad2f5db69bc440c2240d3",
-      "author": "Olga Lioncat",
-      "width": 4000,
-      "height": 6000,
-      "license_url": "https://www.pexels.com/license/",
-      "page": "https://www.pexels.com/photo/7245344/",
-      "set": "media-stills"
-    },
-    {
       "file": "px-17855968.mp4",
       "direct_url": "https://videos.pexels.com/video-files/17855968/17855968-hd_1920_1080_30fps.mp4",
       "license": "Pexels License",
