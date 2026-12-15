@@ -117,7 +117,7 @@ def shape(im,pts,c,a=255):d(im).polygon(pts,fill=rgba(c,a))
 def call_crops(im,t,theme,only_inner=False):
  # This material depicts an unrelated video call, not a suspect, victim, or actual incident.
  if theme==0:
-  if t>.14:clear_tag(im,'ILLUSTRATIVE CALL  /  NOT CASE FOOTAGE')
+  clear_tag(im,'ILLUSTRATIVE CALL  /  NOT CASE FOOTAGE')
   return im
  if theme==1:
   # Pan right as the scale tightens; the desk and screen support the cut.
@@ -164,7 +164,7 @@ def compare(t):
   q=[(1017,697),(1022,756),(952,777),(950,840)]
   u=e((t-2.02)/.51)
   for z in [p,q]:line(im,pathcv(z,u),amber,4)
-  if u>.95:tx(im,(950,899),'ONE TRUSTED REQUEST',53,cream,'SemiBold',1120,'mm')
+  if u>.95:tx(im,(950,899),'REQUEST SEEMED CREDIBLE',53,cream,'SemiBold',1300,'mm')
  return im
 def ticket_scene(t):
  # Orthographic perspective bridge from keyboard geometry; use one count scale for all fifteen.

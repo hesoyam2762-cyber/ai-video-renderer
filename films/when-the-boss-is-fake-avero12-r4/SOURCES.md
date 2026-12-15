@@ -5,7 +5,7 @@ All contextual examples are ordinary, not videos of the incident. Unblurred appe
 - Bert Brothers: [Star Ferry in Victoria Harbour](https://commons.wikimedia.org/wiki/File:%E8%88%AA%E6%8B%8D%E7%B6%AD%E6%B8%AF%E5%A4%A9%E6%98%9F%E5%B0%8F%E8%BC%AA2020.webm), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), excerpt, retimed, muted.
 - SandwichCafe: [Sydney Opera House from Ferry #2](https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_from_Ferry_video_-2.webm), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), excerpt, muted and editorially framed.
 - FREE VIDEO HAPPY: [Seoul Han River](https://www.pexels.com/video/han-river-yellow-sea-seoul-korea-17855968/). Pexels License.
-- [Yeouido skyline photo](https://commons.wikimedia.org/wiki/File:Skyline_of_Yeouido,_a_prominent_finance_district_in_Seoul.jpg), authorship and license recorded in the verified media manifest. Cropped; see individual Commons file.
+- [Yeouido skyline photo](https://commons.wikimedia.org/wiki/File:Skyline_of_Yeouido,_a_prominent_finance_district_in_Seoul.jpg), S h y numis, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cropped.
 - [Pexels License](https://www.pexels.com/license/). IBM Plex Sans, SIL OFL 1.1. Original audio and effects.
 - [Hong Kong Legislative Council reply, 26 June 2024](https://www.info.gov.hk/gia/general/202406/26/P2024062600192.htm), [Sydney Opera House / Arup engineering](https://www.arup.com/en-us/projects/designing-the-sydney-opera-house/), [South Korean FSC/FSS consumer alert](https://www.fsc.go.kr/eng/pr010101/87887).
 - AVERO Macro v3, Blue Dot, Hong Kong and Luxembourg films were reviewed for style; no reference frames or audio were inserted.
