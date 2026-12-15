@@ -1,0 +1,47 @@
+name: AVERO bank documentary full narration blocks
+on:
+  push:
+    branches: [film/when-the-boss-is-fake-preview]
+    paths: [films/when-the-boss-is-fake-preview/episode/narration-request.json]
+permissions:
+  contents: read
+concurrency:
+  group: avero-bank-body-narration
+  cancel-in-progress: false
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 27
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        block: [1, 2]
+    env:
+      EP: films/when-the-boss-is-fake-preview/episode
+      OPEN: films/when-the-boss-is-fake-preview/opening
+      BLOCK: ${{ matrix.block }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get -o Acquire::Retries=3 -qq update
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2
+          python "$OPEN/align_spoken.py" --preflight
+      - name: Record same Google Gemini Algenib voice, text only
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python "$EP/narrate.py" --sections "$EP/block-$BLOCK.json" --output build/voice.wav --metadata build/narration.json --voice Algenib
+      - name: Align the actual spoken words to each script
+        run: python "$OPEN/align_spoken.py" --spoken-numbers build/voice.wav "$EP/block-$BLOCK.json" build/words.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bank-episode-algenib-block-${{ matrix.block }}
+          path: build/
+          if-no-files-found: warn
+          retention-days: 10
