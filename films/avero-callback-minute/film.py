@@ -12,7 +12,7 @@ SHOTS=[
 ("","live","keyboard","px-35402258.mp4",.22,1.0,0),
 ("your boss","live","call","call-new.mp4",1.25,1.0,0),
 ("confidential payment","still","request","call-photo.jpg",0,1.0,0),
-("the voice sounds right","gfx","recognition","",0,1.0,3),
+("the voice sounds right","live","recognition","office-phone.mp4",.55,.9,2),
 ("would you still","live","question","call-new.mp4",7,1.0,0),
 ("in hong kong","live","harbour","hk.mp4",3,1.7,0),
 ("the company confirmed","still","evidence","case-page.png",0,1.0,0),
@@ -114,34 +114,30 @@ def desk_light(d,cx,cy,span=110):
 def story(i,t,dur,im=None):
     kind=SHOTS[i][2]; p=clamp(t/max(.03,dur))
     if kind=="recognition":
-        im=background("blue").copy(); d=draw(im)
-        micro(d,50,45,"CONCEPTUAL DIAGRAM"); headline(d,49,81,"Feels familiar.",66)
-        off=8*(1-ease(t/.48))
-        geo=[(90,268),(404,267),(702,270)]
-        for k,(x,y) in enumerate(geo):
-            y+=off*(k+1)
-            ln(d,[(x-7,y+111),(x+163,y+111)],"#28436A",1)
-            active=ease((t-[0,.36,1.02][k])/.36)
-            if k<2:
-                rr(d,(x,y,x+157,y+94),8,("#174269" if k==0 else "#233E87"),"#4265B4")
+        d=draw(im)
+        label(d,"ILLUSTRATION  /  NOT CASE FOOTAGE")
+        # A desk boundary separates the real action from the diagram.
+        poly(d,[(515,0),(960,0),(960,540),(455,540)],"#102842")
+        ln(d,[(516,0),(456,540)],"#8BADD3",1)
+        micro(d,545,44,"WHAT A CALL SHOWS")
+        T(d,542,86,"Feels familiar.",47,COLD,'bold')
+        dash=638
+        for n,(y,word) in enumerate([(199,"Voice"),(275,"Face"),(356,"Identity")]):
+            a=ease((t-[0,dur*.32,dur*.59][n])/.28)
+            if a<.02:continue
+            y+=7*(1-a)
+            T(d,545,y,word,27,COLD,'bold')
+            if n==0:
+                points=[(666+j*11,y+17+math.sin(j*2.35)*[8,16,6,9,13,16,7,9,6,11,0,9][j]) for j in range(12)]
+                ln(d,points[:max(2,round(12*a))],LIME,2)
+            elif n==1:
+                for xx,yy,dx,dy in [(671,y-3,1,1),(725,y-3,-1,1),(671,y+38,1,-1),(725,y+38,-1,-1)]:
+                    ln(d,[(xx,yy+dy*8),(xx,yy),(xx+dx*8,yy)],LIME,2)
+                disc(d,698,y+17,10,"#6F9FE3")
             else:
-                x+=10*(1-active); rr(d,(x,y,x+154,y+94),6,"#0F2346","#577A9D")
-            if k==0:
-                v=[]
-                for j in range(13):
-                    jj=j/12; x1=x+11+jj*134; y1=y+47+math.sin(j*2.35)*[9,15,12,23,3,14,30,13,22,32,14,5,0][j]
-                    v.append((x1,y1))
-                ln(d,v[:max(2,round(13*active))],LIME,2)
-            elif k==1:
-                for xx,yy,dx,dy in [(x+53,y+19,1,1),(x+107,y+19,-1,1),(x+53,y+73,1,-1),(x+107,y+73,-1,-1)]:
-                    ln(d,[(xx,yy+dy*11),(xx,yy),(xx+dx*11,yy)],LIME if active>.65 else "#6893BC",2)
-                disc(d,x+80,y+46,17,"#5778C9")
-            else:
-                if active>.68:
-                    ln(d,[(x+47,y+41),(x+68,y+62),(x+111,y+25)],RED,4)
-                    ln(d,[(x+47,y+66),(x+113,y+27)],"#FFAA7D",2)
-            T(d,x,y+128,["Voice","Face","Identity"][k],24,COLD,'bold')
-        T(d,51,488,"A familiar signal is not an identity check.",23,"#B9D2EA")
+                ln(d,[(667,y+16),(708,y+16)],RED,2)
+                T(d,723,y-1,"not verified",25,"#FFD08A")
+        ln(d,[(548,331),(907,331)],"#335885",1)
     elif kind=="transfers":
         im=background("paper").copy(); d=draw(im)
         micro(d,53,36,"HONG KONG  /  JANUARY 2024",INK)
