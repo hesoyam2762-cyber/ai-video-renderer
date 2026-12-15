@@ -1,0 +1,49 @@
+name: AVERO 1.2 bank film approved continuity preflight
+on:
+  push:
+    branches: [film/when-the-boss-is-fake-avero12]
+    paths: [films/when-the-boss-is-fake-avero12-body/preflight.py]
+permissions:
+  contents: read
+  actions: read
+env:
+  EP: films/when-the-boss-is-fake-avero12-body
+jobs:
+  preflight:
+    timeout-minutes: 14
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49569771454
+          name: avero12-no-blur-opening-for-approval
+          path: opening
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49536402114
+          name: bank-episode-algenib-block-1
+          path: voice1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49536402114
+          name: bank-episode-algenib-block-2
+          path: voice2
+      - name: Validate picture sources and original voices
+        run: |
+          command -v ffmpeg && command -v pdftoppm || timeout 150 bash -c 'sudo apt-get -o Acquire::Retries=2 -qq update && sudo apt-get -qq install ffmpeg poppler-utils'
+          python "$EP/preflight.py" "$EP"
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: media
+          key: bank-avero12-body-originals-${{ github.sha }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: avero12-body-source-audit
+          path: proof
+          retention-days: 7
