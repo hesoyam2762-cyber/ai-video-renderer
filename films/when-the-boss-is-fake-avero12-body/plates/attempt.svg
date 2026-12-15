@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><linearGradient id="surface" x2="1" y2="1"><stop stop-color="#F4F7FF"/><stop offset="1" stop-color="#C3C9EA"/></linearGradient><linearGradient id="top" x2="1" y2="1"><stop stop-color="#3658EE"/><stop offset="1" stop-color="#244FE5"/></linearGradient></defs>
+<path d="M0 0h1920v1080H0z" fill="url(#surface)"/>
+<path d="M982 776l383-105 441 11-447 154z" fill="#283776" fill-opacity=".15"/>
+<path d="M1004 606l462-142 342 208-466 138z" fill="#182D77"/>
+<path d="M1004 606l462-142 342 176-466 140z" fill="url(#top)"/>
+<path d="M1004 606l338 174 466-140" fill="none" stroke="#BCCAFF" stroke-width="5"/>
+<path d="M1322 552l153-44 168 85-145 46z" fill="#BDB1F4" fill-opacity=".88" stroke="#F0F5FF" stroke-width="2"/>
+<path d="M1361 558l96-28m-71 41l103-30m-78 46l102-30" stroke="#244FE5" stroke-width="2"/>
+<g fill="#18264F" font-family="IBM Plex Sans">
+<text x="116" y="230" font-size="38" font-weight="600">VISA SCAM DISRUPTION • H1 2026</text>
+<text x="101" y="505" font-size="167" font-weight="600">&gt;US$1.4B</text>
+<text x="122" y="587" font-size="55" font-weight="500">attempted fraud identified</text>
+<text x="123" y="655" font-size="35">Not confirmed losses. Not an AI-only total.</text>
+<text x="122" y="929" font-size="32">+40% compared with the prior six months.</text>
+</g>
+</svg>

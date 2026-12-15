@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="stone" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#FFF8ED"/><stop offset="1" stop-color="#D8CBBA"/></linearGradient>
+<linearGradient id="sheet" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#FFFAF1"/><stop offset=".76" stop-color="#F7F1E7"/><stop offset="1" stop-color="#E9D5BE"/></linearGradient>
+<pattern id="rows" width="71" height="43" patternUnits="userSpaceOnUse"><path d="M7 16h45m-45 9h45" stroke="#007D82" stroke-opacity=".43" stroke-width="2"/><circle cx="53" cy="16" r="2.4" fill="#007D82"/></pattern>
+</defs>
+<path fill="url(#stone)" d="M0 0h1920v1080H0z"/>
+<path fill="#C5A890" opacity=".35" d="M1005 762l742 112 102-375-685-103z"/>
+<g transform="translate(1010 231) skewY(10)">
+<path d="M53 178h740v397H53z" fill="#AA6B57"/>
+<path d="M34 157h740v402H34z" fill="#F0BEA9" stroke="#AE8069" stroke-width="2"/>
+<path d="M17 136h740v405H17z" fill="#E0CBB7" stroke="#A68C75" stroke-width="2"/>
+<path d="M0 114h740v408H0z" fill="url(#sheet)" stroke="#A78C74" stroke-width="2"/>
+<path d="M36 193h640v294H36z" fill="url(#rows)"/>
+<path d="M36 172h640" stroke="#C9AB91" stroke-width="3"/>
+<path d="M222 212h288v54H222z" fill="#007D82" fill-opacity=".09" stroke="#007D82" stroke-width="3"/>
+<path d="M225 214h282" stroke="#E4FFF3" stroke-width="2"/>
+<text x="36" y="156" font-family="IBM Plex Sans" font-size="24" font-weight="600" fill="#14342E">CONCEPTUAL COUNT • NOT ORIGINAL RECORDS</text>
+</g>
+<g fill="#14342E" font-family="IBM Plex Sans">
+<text x="124" y="201" font-size="38" font-weight="600">SOUTH KOREA • OCTOBER 2026</text>
+<text x="105" y="475" font-size="175" font-weight="600">≈100,000</text>
+<text x="127" y="560" font-size="49" font-weight="500">reported data leakage</text>
+<text x="128" y="634" font-size="33">Estimated data items, not unique people.</text>
+<text x="128" y="697" font-size="33">No single campaign established.</text>
+<text x="128" y="913" font-size="27">Financial Services Commission • 14 October 2026</text>
+</g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><linearGradient id="air" x2="0" y2="1"><stop stop-color="#202447"/><stop offset="1" stop-color="#101A31"/></linearGradient><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#E3DFFF" stop-opacity=".85"/><stop offset=".69" stop-color="#7394DD" stop-opacity=".25"/><stop offset="1" stop-color="#6789EC" stop-opacity=".55"/></linearGradient></defs>
+<path d="M0 0h1920v1080H0z" fill="url(#air)"/>
+<path d="M180 802l1160-266 394 162-1144 285z" fill="#10132A"/>
+<path d="M197 684l1269-239 268 254-1255 273z" fill="#313D73"/>
+<path d="M197 684l1269-239 268 254" fill="none" stroke="#7186CF" stroke-width="3"/>
+<path d="M891 303l233 127v469l-233-137z" fill="url(#glass)" stroke="#BDB1F4" stroke-width="4"/>
+<path d="M891 303l38-5 235 123-40 9z" fill="#E2DCFF" stroke="#BDB1F4" stroke-width="2"/>
+<path d="M1124 430l40-9v472l-40 6z" fill="#759DF2" opacity=".55"/>
+<path d="M564 770 C666 746 785 719 879 695" fill="none" stroke="#E1F05B" stroke-width="10" stroke-linecap="round"/>
+<circle cx="879" cy="695" r="12" fill="#E1F05B"/>
+<path d="M871 704L886 712" stroke="#E1F05B" stroke-width="15" opacity=".17" stroke-linecap="round"/>
+<g fill="#F0F5FF" font-family="IBM Plex Sans">
+<text x="120" y="201" font-size="90" font-weight="600">Permission has a boundary.</text>
+<text x="404" y="580" font-size="47" font-weight="600">Recommend</text><text x="404" y="630" font-size="40" fill="#DDD5FC">No money moves.</text>
+<text x="1260" y="564" font-size="47" font-weight="600">Pay</text><text x="1260" y="616" font-size="40">Only with permission.</text>
+<text x="730" y="815" font-size="44" font-weight="600" fill="#E1F05B">STOP</text><text x="122" y="988" font-size="25">CONCEPTUAL DIAGRAM • NOT A PRODUCT INTERFACE</text>
+</g>
+</svg>
