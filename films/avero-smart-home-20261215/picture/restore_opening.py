@@ -15,6 +15,7 @@ repo=os.environ['GITHUB_REPOSITORY']
 prefix=os.environ.get('AVERO_FRAME_ARTIFACT_PREFIX','opener-frames-')
 assert prefix in {'opener-frames-','opening-patch-frames-','tv-body-frames-','texas-ring-frames-'}
 arts=json.loads(sp.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}/artifacts?per_page=100']))
+verified=set()
 for art in sorted(arts['artifacts'], key=lambda x:x['name'],reverse=True):
     if art['expired'] or not art['name'].startswith(f'{prefix}{idx}-period-'): continue
     with tempfile.TemporaryDirectory() as td:
@@ -26,6 +27,13 @@ for art in sorted(arts['artifacts'], key=lambda x:x['name'],reverse=True):
             f=int(n[1:7]); assert a<=f<=b and n==f'f{f:06}.png',n
             p=d/n
             assert hashlib.file_digest(p.open('rb'),'sha256').hexdigest()==h,n
-            if (out/n).exists():continue
-            (out/n).write_bytes(p.read_bytes())
+            q=out/n
+            if q.exists():
+                if f not in verified and hashlib.file_digest(q.open('rb'),'sha256').hexdigest()==h:verified.add(f)
+                continue
+            q.write_bytes(p.read_bytes());verified.add(f)
         print(art['name'],len(m['sha256']))
+        # Checkpoints for the running range are cumulative. All loaded bytes
+        # were verified above; skip older downloads only when coverage is complete.
+        if len(verified)==b-a+1:
+            break
