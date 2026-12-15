@@ -1,0 +1,133 @@
+{
+  "seoul_river": [
+    "seoul-han-dusk.mp4",
+    0.9
+  ],
+  "seoul_finance": [
+    "px-17855968.mp4",
+    4
+  ],
+  "seoul_train": [
+    "seoul-station-ktx.webm",
+    115
+  ],
+  "desk_journal": [
+    "review-hands-and-pen.mp4",
+    0.3
+  ],
+  "office_receiver": [
+    "px-8426332.mp4",
+    3.1,
+    "hands"
+  ],
+  "identity_office": [
+    "px-35402258.mp4",
+    0.15
+  ],
+  "office_laptop": [
+    "second-check.mp4",
+    0.6,
+    "hands"
+  ],
+  "commerce_warehouse": [
+    "warehouse-box-stream.mp4",
+    1.3
+  ],
+  "bank_phone": [
+    "phone-shop.mp4",
+    0.9,
+    "hands"
+  ],
+  "london_river": [
+    "london-thames.mp4",
+    0.28
+  ],
+  "uk_street": [
+    "london-day-street.mp4",
+    3.4
+  ],
+  "office_review": [
+    "review.mp4",
+    0.25,
+    "hands"
+  ],
+  "phone_close": [
+    "office-phone.mp4",
+    0.25,
+    "hands"
+  ],
+  "callback": [
+    "callback-desk.mp4",
+    1.2,
+    "hands"
+  ],
+  "payments_tap": [
+    "tap.mp4",
+    0.35
+  ],
+  "office_server": [
+    "rack-side-profile.mp4",
+    0.35
+  ],
+  "ops_review": [
+    "two-reviewers.mp4",
+    2,
+    "hands"
+  ],
+  "ops_terminal": [
+    "smartwatch-payment.mp4",
+    0.43
+  ],
+  "shopping_browse": [
+    "browse.mp4",
+    0.1
+  ],
+  "parcel_logistics": [
+    "sort.mp4",
+    0.4,
+    "hands"
+  ],
+  "parcel_door": [
+    "doorstep.mp4",
+    0.35
+  ],
+  "phone_compare": [
+    "seal.mp4",
+    0.45,
+    "metaphor"
+  ],
+  "studio_notes": [
+    "secondary-approval-signature.mp4",
+    0.3
+  ],
+  "stop_at_phone": [
+    "callback-cafe.mp4",
+    0.6,
+    "hands"
+  ],
+  "dial_known": [
+    "callback-florist.mp4",
+    0.35,
+    "hands"
+  ],
+  "two_signatures": [
+    "second-sign.mp4",
+    0.35,
+    "hands"
+  ],
+  "account_alert": [
+    "alerts.mp4",
+    0.8,
+    "hands"
+  ],
+  "contact_bank": [
+    "px-8439967.mp4",
+    0.4,
+    "hands"
+  ],
+  "callback_close": [
+    "callback-home.mp4",
+    0.45,
+    "hands"
+  ]
+}

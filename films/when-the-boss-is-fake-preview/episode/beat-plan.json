@@ -1,0 +1,490 @@
+[
+  [
+    "start in seoul",
+    "live",
+    "seoul_river",
+    "SEOUL",
+    "SOUTH KOREA",
+    "Live Han River context. Place city text behind nearby rail only when there is actual rail geometry."
+  ],
+  [
+    "south korean financial firms",
+    "live",
+    "seoul_finance",
+    "DATA BREACHES",
+    "FINANCIAL SECTOR",
+    "Distinct street-level finance context, no building implicated."
+  ],
+  [
+    "the early news stories",
+    "number",
+    "scope",
+    "EARLY REPORTING",
+    "7 FIRMS",
+    "Seven nodes light before the count. Title says this is preliminary."
+  ],
+  [
+    "by october fourteenth",
+    "number",
+    "scope_final",
+    "REGULATOR UPDATE",
+    "16 FIRMS",
+    "The reporting scope expands, independent of the earlier estimate."
+  ],
+  [
+    "and about one hundred thousand",
+    "number",
+    "leak_cases",
+    "≈100,000",
+    "DATA LEAKAGE CASES",
+    "Second count on a new field; no silhouette tally implying unique people."
+  ],
+  [
+    "and it does not mean",
+    "live",
+    "seoul_train",
+    "NOT ONE ATTRIBUTION",
+    "REPORTING SCOPE",
+    "Train passes across anchored label, never implying relation to breaches."
+  ],
+  [
+    "the part we can connect to",
+    "portrait",
+    "archive",
+    "SEPARATE INVESTIGATION",
+    "CROWDSTRIKE",
+    "An editorial note, not a reconstruction of actual records."
+  ],
+  [
+    "think of it as a notebook",
+    "live",
+    "desk_journal",
+    "A NOTEBOOK LEFT OPEN",
+    "ILLUSTRATION",
+    "Real paper turns once at 'notebook', no story of actual forensic recovery."
+  ],
+  [
+    "they do not prove",
+    "curve",
+    "boundary",
+    "ASSISTED",
+    "NOT FULLY AUTONOMOUS",
+    "Vector line stops at evidence boundary; far space remains unfilled."
+  ],
+  [
+    "the important result was",
+    "split",
+    "data_impact",
+    "DATA TAKEN",
+    "BALANCES NOT SHOWN CHANGED",
+    "Two distinct concepts in a single neutral view."
+  ],
+  [
+    "south korea's financial regulators",
+    "portrait",
+    "fsc_alert",
+    "CONSUMER ALERT",
+    "FSC / FSS  ·  6 OCT 2026",
+    "Summarize regulator warning without showing real leaked data."
+  ],
+  [
+    "someone who already knows",
+    "live",
+    "office_receiver",
+    "FAMILIAR DETAILS",
+    "DO NOT PROVE IDENTITY",
+    "Hands set down phone; no actors presented as actual victims."
+  ],
+  [
+    "now put the data breach",
+    "live",
+    "identity_office",
+    "SYSTEM ACCESS",
+    "IS NOT IDENTITY",
+    "Brief real work scene."
+  ],
+  [
+    "identity checks are meant",
+    "curve",
+    "identity_glass",
+    "APPEARANCE",
+    "IDENTITY",
+    "Focus changes between frosted foreground silhouette and independently verified fact."
+  ],
+  [
+    "in november of twenty",
+    "portrait",
+    "fincen",
+    "U.S. TREASURY ALERT",
+    "FINCEN  ·  NOV 2024",
+    "Show one legible sourced finding as banking-regulator summary."
+  ],
+  [
+    "the alert did not say",
+    "split",
+    "scope_fin",
+    "REPORTED ATTEMPTS",
+    "NOT UNIVERSAL BYPASS",
+    "Same frame comparison; no actionable identity procedure."
+  ],
+  [
+    "lexisnexis risk solutions",
+    "proportion",
+    "identity_fraud",
+    "≈85%",
+    "INDUSTRY ESTIMATE",
+    "Show exact approximate portion; denominator identity fraud cases; independent provider estimate."
+  ],
+  [
+    "live video checks",
+    "live",
+    "office_laptop",
+    "A CHECK CAN WORK",
+    "NO SINGLE CHECK IS PERFECT",
+    "Use sharply framed objects, no human likeness assigned real misconduct."
+  ],
+  [
+    "there is also a change",
+    "live",
+    "commerce_warehouse",
+    "COST OF AN ATTEMPT",
+    "ONE REPORTED CAMPAIGN",
+    "Warehouse footage clearly context, not an attacked site."
+  ],
+  [
+    "roughly fifty dollars",
+    "number",
+    "estimated_cost",
+    "≈US$50",
+    "ESTIMATED AI USAGE PER COMPROMISE",
+    "One estimate across online shops, not banking; no methods, platform details or operating advice."
+  ],
+  [
+    "the price of another attempt",
+    "curve",
+    "repeat_cost",
+    "LOWER COST",
+    "MORE ATTEMPTS TO DEFEND AGAINST",
+    "Physical envelopes accumulate, then one stops at review."
+  ],
+  [
+    "picture the bank app",
+    "live",
+    "bank_phone",
+    "YOU ARE LOGGED IN",
+    "ILLUSTRATION",
+    "Generic phone closeup; anchor to real glass and mask readable details."
+  ],
+  [
+    "but you were lied to",
+    "split",
+    "authorized_difference",
+    "YOUR PAYMENT",
+    "A FALSE REASON",
+    "Two portions independently distinguished by color and labels."
+  ],
+  [
+    "uk finance's twenty",
+    "live",
+    "london_river",
+    "UNITED KINGDOM",
+    "APP FRAUD LOSSES",
+    "Exact real London establishing, contextual only."
+  ],
+  [
+    "about five hundred",
+    "number",
+    "uk_losses",
+    "£576.4M",
+    "2025 REPORTED LOSSES",
+    "Animate exact source figure after proportional bars, then +19%."
+  ],
+  [
+    "in the first half",
+    "compare",
+    "uk_half",
+    "£316M",
+    "FIRST HALF OF 2026  /  +22%",
+    "Compare matching periods, do not place full-year and half-year side by side as like units."
+  ],
+  [
+    "those are reported losses",
+    "live",
+    "uk_street",
+    "ALL REPORTED APP FRAUD",
+    "NOT AN AI-ONLY TOTAL",
+    "Ground qualifying label anchored to real architecture, no ongoing claim."
+  ],
+  [
+    "banks can still intervene",
+    "live",
+    "office_review",
+    "SUSPICIOUS PAYMENT",
+    "HUMAN REVIEW MAY INTERVENE",
+    "Generic desk showing no bank account details."
+  ],
+  [
+    "the scam can begin",
+    "live",
+    "phone_close",
+    "THE PAYMENT APP",
+    "IS NOT WHERE IT ALWAYS STARTS",
+    "Separate earlier actual communication from later fake premise."
+  ],
+  [
+    "this is where conversational",
+    "curve",
+    "conversation",
+    "MORE CONVERSATIONS",
+    "SAME BASIC DECEPTION",
+    "Ward off confusion without chatbot UI or persuasive messages."
+  ],
+  [
+    "the right question",
+    "live",
+    "callback",
+    "VERIFY SEPARATELY",
+    "DO NOT TRUST THE INCOMING REQUEST",
+    "Hands hold phone then switch to an independent known contact."
+  ],
+  [
+    "now look at how",
+    "live",
+    "payments_tap",
+    "THE PAYMENT NETWORK",
+    "JAN–JUN 2026",
+    "Natural shot of a legitimate card contact; no overstated relation."
+  ],
+  [
+    "incidents involving third",
+    "compare",
+    "third_parties",
+    "+62%",
+    "THIRD-PARTY PAYMENT PROVIDER INCIDENTS",
+    "Before/after bars with explicit previous six months; exclude AI interpretation."
+  ],
+  [
+    "it does not mean",
+    "live",
+    "office_server",
+    "PAYMENT AGENTS",
+    "NOT NECESSARILY AI AGENTS",
+    "Network hardware macro, diagram follows real cable plane and avoids tech reproduction."
+  ],
+  [
+    "visa said those third",
+    "proportion",
+    "credentials",
+    "≈56%",
+    "OF COMPROMISED CREDENTIALS VISA IDENTIFIED",
+    "Wholly observed sample, not all customer cards."
+  ],
+  [
+    "its scam disruption",
+    "number",
+    "attempted",
+    ">US$1.4B",
+    "ATTEMPTED FRAUD IDENTIFIED",
+    "Display the label first, amount then +40%, not losses."
+  ],
+  [
+    "a separate visa report",
+    "portrait",
+    "forum_caveat",
+    "MENTIONS",
+    "ARE NOT CONFIRMED ATTACKS",
+    "Editorial cards de-emphasized; no screenshot or identifiers of criminal channels."
+  ],
+  [
+    "visa said its team",
+    "compare",
+    "blocked",
+    "3×",
+    "SUSPICIOUS TRANSACTIONS BLOCKED",
+    "One-vs-three physical groups, not percentage or share of all attempts."
+  ],
+  [
+    "more activity and better",
+    "live",
+    "ops_review",
+    "MORE ACTIVITY",
+    "BETTER BLOCKING CAN COEXIST",
+    "Natural defocused workspace; no real institution claimed."
+  ],
+  [
+    "mastercard likewise describes",
+    "live",
+    "ops_terminal",
+    "DEFENDERS USE AUTOMATION",
+    "RISK FLAGS  /  NOT GUARANTEES",
+    "Local pulse on illustrative data dot, no logo unless citation alone."
+  ],
+  [
+    "there is one more",
+    "live",
+    "shopping_browse",
+    "WHO GETS TO SPEND?",
+    "AGENTIC COMMERCE",
+    "Lifestyle shot living in current palate; no real merchant endorsement."
+  ],
+  [
+    "picture the two versions",
+    "compare",
+    "recommendation",
+    "RECOMMENDATION",
+    "YOU STILL CHOOSE",
+    "Compare the same position of phone and clearly different output states."
+  ],
+  [
+    "it comes back with a receipt",
+    "split",
+    "receipt",
+    "ALREADY BOUGHT",
+    "A DIFFERENT PERMISSION",
+    "Receipt settles on the tabletop before result label appears."
+  ],
+  [
+    "visa has argued",
+    "live",
+    "parcel_logistics",
+    "WHO IS AUTHORIZED?",
+    "BUYER  /  MERCHANT  /  AGENT",
+    "Actual desk parcel scene, lines end at physical objects."
+  ],
+  [
+    "payment companies are developing",
+    "curve",
+    "allowed_scope",
+    "RESTRICTED PERMISSION",
+    "MERCHANT  /  AMOUNT  /  TASK",
+    "Neat motion through three control boundaries with no network/provider tech."
+  ],
+  [
+    "what happens when an automated",
+    "live",
+    "parcel_door",
+    "CHECK THE TERMS",
+    "KEEP YOUR RECEIPT",
+    "Delivery at a generic real doorstep; motion-following label; not implied dispute."
+  ],
+  [
+    "so if you try",
+    "live",
+    "phone_compare",
+    "START WITH FINDING",
+    "NOT AUTOMATIC BUYING",
+    "Ordinary shopping closeup, shows safe behavior only."
+  ],
+  [
+    "if you give it spending",
+    "numbersafe",
+    "limits",
+    "SET A LIMIT",
+    "ASK BEFORE EACH PAYMENT",
+    "No specific payment vendor interface; stylized paper not realistic UI."
+  ],
+  [
+    "check that you can revoke",
+    "live",
+    "phone_table",
+    "REVIEW THE RECORD",
+    "REVOKE ACCESS IF NEEDED",
+    "Hand switches focus to paper receipt text; redact private details."
+  ],
+  [
+    "so did ai crack",
+    "live",
+    "vault_door",
+    "DID AI CRACK THE VAULT?",
+    "THE EVIDENCE IS NARROWER",
+    "Use only licensed vault interior/location footage if available; otherwise clearly illustrative 3D door."
+  ],
+  [
+    "there was evidence of stolen data",
+    "split",
+    "closing_comparison",
+    "DATA STOLEN",
+    "PEOPLE DECEIVED",
+    "Two different incidents, same trustworthy editorial baseline."
+  ],
+  [
+    "keep the sources",
+    "live",
+    "studio_notes",
+    "COMPARE THE DENOMINATORS",
+    "DO NOT ADD THESE FIGURES",
+    "Real desktop source-check shot with clear light."
+  ],
+  [
+    "the story is not",
+    "curve",
+    "old_new",
+    "OLD SCAM",
+    "FASTER TO RUN",
+    "Action and response while word 'faster' lands, no evasion method."
+  ],
+  [
+    "here is what you can",
+    "live",
+    "stop_at_phone",
+    "PAUSE",
+    "VERIFY BEFORE SENDING",
+    "Phone screen goes down, reaction/delay exact."
+  ],
+  [
+    "end the call",
+    "live",
+    "dial_known",
+    "CALL A KNOWN NUMBER",
+    "NOT THE NUMBER IN THE MESSAGE",
+    "No legitimate number shown."
+  ],
+  [
+    "if you run a business",
+    "live",
+    "two_signatures",
+    "TWO APPROVALS",
+    "EVEN FOR THE BOSS",
+    "Actual document handling, secure invented summary overlay."
+  ],
+  [
+    "for your own account",
+    "live",
+    "account_alert",
+    "USE ALERTS",
+    "SET TRANSFER LIMITS",
+    "Accessibly scaled phone overlays, no real sensitive credentials."
+  ],
+  [
+    "if you think you have",
+    "live",
+    "contact_bank",
+    "CONTACT THE BANK",
+    "THROUGH AN OFFICIAL CHANNEL",
+    "No timing guarantee/process claims."
+  ],
+  [
+    "the image of bank security",
+    "curve",
+    "vault_close",
+    "THE LOCK",
+    "THE TRUST",
+    "Distinct close on material then comparison shifts to familiar voice."
+  ],
+  [
+    "which would worry you more",
+    "split",
+    "question",
+    "FAKE MANAGER",
+    "SPENDING AGENT",
+    "Balanced compare in one angle, no flashing instruction prompt."
+  ],
+  [
+    "and the next time",
+    "live",
+    "callback_close",
+    "HANG UP.",
+    "CALL BACK.",
+    "Last meaningful action on word, then a short hold."
+  ]
+]
