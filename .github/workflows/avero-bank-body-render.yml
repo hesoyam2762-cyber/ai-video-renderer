@@ -62,6 +62,11 @@ jobs:
           assert len({s['asset'] for s in t['scenes'] if s['kind']=='video'})==sum(s['kind']=='video' for s in t['scenes'])
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('matrix='+json.dumps({'include':t['include']},separators=(',',':')),file=f)
           PY
+      - uses: actions/cache/restore@v4
+        with:
+          path: media
+          key: bank-episode-pulled-${{ github.run_id }}
+          restore-keys: bank-episode-pulled-
       - name: Acquire each verified original once and render native design plates
         run: |
           sudo apt-get -o Acquire::Retries=3 -qq update
@@ -84,6 +89,11 @@ jobs:
           echo '3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3  media/plex.ttf' | sha256sum -c -
           bash "$EP/install-blender.sh"
           "$RUNNER_TEMP/avero-blender/blender" -b -t 4 --python-exit-code 1 --python "$EP/body-models.py" -- "$(realpath media)"
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: media
+          key: bank-episode-pulled-${{ github.run_id }}
       - name: Validate actual pictures and native compositor before the render
         run: |
           python - <<'PY' > /tmp/avero-keys
