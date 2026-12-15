@@ -1,0 +1,176 @@
+name: AVERO revised bank documentary Blender introduction
+on:
+  push:
+    branches: [film/when-the-boss-is-fake-preview]
+    paths: [films/when-the-boss-is-fake-preview/opening-v2/render-request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-bank-v2-v2
+  cancel-in-progress: false
+env:
+  OPEN: films/when-the-boss-is-fake-preview/opening-v2
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      voice: ${{ steps.plan.outputs.voice }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      kind: ${{ steps.plan.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate authorized internal continuation
+        id: request
+        run: |
+          python - <<'PY'
+          import json,os
+          d=json.load(open(os.path.join(os.environ['OPEN'],'render-request.json')))
+          assert set(d)=={'kind','narration_run','art_review'}
+          assert d['kind'] in ('preflight','render')
+          assert isinstance(d['narration_run'],int) and d['narration_run']>0
+          if d['kind']=='render': assert d['art_review'] is True
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('voice='+str(d['narration_run']),file=f)
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.request.outputs.voice }}
+          name: bank-intro-narration-audit
+          path: narration
+      - name: Prepare and verify footage, photograph and font
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check pillow==11.3.0 opencv-python-headless==4.11.0.86
+          bash "$OPEN/asset.sh" assets
+      - name: Require actual word timings and plan load-weighted contiguous ranges
+        id: plan
+        run: |
+          sed -n '1,6p' narration/narration.json
+          python -c "import json; d=json.load(open('narration/words.json')); assert d['match_ratio']>=.95; assert 48<d['duration_seconds']<76"
+          mkdir -p prepared
+          matrix="$(python "$OPEN/timeline.py" narration/words.json prepared/timeline.json)"
+          printf 'matrix=%s\nvoice=%s\nkind=%s\n' "$matrix" '${{ steps.request.outputs.voice }}' "$(jq -r '.kind' "$OPEN/render-request.json")" >> "$GITHUB_OUTPUT"
+      - name: Install exact verified Blender build
+        run: bash "$OPEN/install-blender.sh"
+      - name: Render physical counting tray and symbolic vault in Cycles
+        run: |
+          "$RUNNER_TEMP/avero-blender/blender" -b -t 4 --python-exit-code 1 --python "$OPEN/physical.py" -- "$(realpath assets)"
+          test -s assets/physical.json
+          python "$OPEN/plates.py" assets prepared/timeline.json tracking 0 0 --scan-tracks
+          test -s assets/screen-tracks.json
+      - uses: actions/cache/save@v4
+        with:
+          path: |
+            assets
+            ~/.cache/avero-render
+          key: avero-bank-v2-inputs-${{ github.run_id }}
+      - name: Verify that native Blender opens plates and produces a key frame
+        run: |
+          for f in 0 150 280 532 1095 1600; do
+            python "$OPEN/plates.py" assets prepared/timeline.json "proof-$f" "$f" "$f"
+            "$RUNNER_TEMP/avero-blender/blender" -b -t 4 --python-exit-code 1 --python "$OPEN/blender-vse.py" -- "$(realpath "proof-$f")" "$f" "$f"
+            mv "proof-$f"/render/*.png "prepared/native-proof-$f.png"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bank-v2-verified-inputs
+          path: prepared/
+          if-no-files-found: error
+          retention-days: 5
+  watchdog:
+    needs: inspect
+    if: needs.inspect.outputs.kind == 'render'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Observe jobs, report only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$OPEN/watch.py"
+  render:
+    needs: inspect
+    if: needs.inspect.outputs.kind == 'render'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.inspect.outputs.matrix) }}
+    env:
+      FIRST: ${{ matrix.first }}
+      LAST: ${{ matrix.last }}
+      IDX: ${{ matrix.index }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: bank-v2-verified-inputs
+          path: prepared
+      - uses: actions/cache/restore@v4
+        id: assets
+        with:
+          path: |
+            assets
+            ~/.cache/avero-render
+          key: avero-bank-v2-inputs-${{ github.run_id }}
+          fail-on-cache-miss: true
+      - run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check pillow==11.3.0 opencv-python-headless==4.11.0.86
+          bash "$OPEN/install-blender.sh"
+      - name: Render assigned range in Blender
+        run: |
+          mkdir -p parts range
+          python "$OPEN/plates.py" assets prepared/timeline.json range "$FIRST" "$LAST"
+          "$RUNNER_TEMP/avero-blender/blender" -b -t 4 --python-exit-code 1 --python "$OPEN/blender-vse.py" -- "$(realpath range)" "$FIRST" "$LAST"
+          printf -v fn 'parts/p%02d.mp4' "$IDX"
+          ffmpeg -y -v error -framerate 30 -start_number "$((FIRST+1))" -i range/render/%04d.png -frames:v "$((LAST-FIRST+1))" -an -c:v libx264 -preset fast -crf 15 -pix_fmt yuv420p -threads 4 "$fn"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bank-v2-range-${{ matrix.index }}
+          path: parts/
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: [inspect, render]
+    if: needs.inspect.outputs.kind == 'render'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: bank-v2-verified-inputs
+          path: prepared
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.inspect.outputs.voice }}
+          name: bank-intro-narration-audit
+          path: narration
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bank-v2-range-*
+          path: parts
+          merge-multiple: true
+      - name: Assemble, mix and verify the MP4
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check numpy
+          bash "$OPEN/join.sh" out prepared/timeline.json narration/voice.wav parts
+          cp "$OPEN/SOURCES.md" out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bank-v2-for-independent-review
+          path: |
+            out/*.mp4
+            out/verification.json
+            out/SOURCES.md
+          if-no-files-found: error
+          retention-days: 14
