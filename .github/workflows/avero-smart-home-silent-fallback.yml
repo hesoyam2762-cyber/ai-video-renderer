@@ -1,0 +1,75 @@
+name: Recover full silent picture after failed assembly
+on:
+  push:
+    branches: [film/avero-smart-home-20261215]
+    paths: [films/avero-smart-home-20261215/picture/silent-recovery-request.json]
+permissions:
+  contents: read
+  actions: read
+env:
+  FILM: films/avero-smart-home-20261215
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prior=$(jq -er '.failed_run|tostring|select(test("^[0-9]+$"))' "$FILM/picture/silent-recovery-request.json")
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$prior" --jq .conclusion | grep -Ex 'failure|timed_out|cancelled'
+  assemble:
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4]
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get -qq install --no-install-recommends -y ffmpeg; fi
+          mkdir -p review
+          python "$FILM/picture/stream-verified-part.py" "$FILM/picture/full-silent-request.json" "$PART" |
+            ffmpeg -nostdin -v error -y -f rawvideo -pix_fmt yuv420p -video_size 1920x1080 -framerate 30 -i - -an -c:v libx264 -preset fast -crf 17 -video_track_timescale 30000 -movflags +faststart "review/part-$PART.mp4"
+          python "$FILM/picture/verify-silent-assembly.py" "$PART" "review/part-$PART.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-silent-assembly-part-${{ matrix.part }}
+          path: review/
+          if-no-files-found: error
+          retention-days: 2
+  stitch:
+    needs: assemble
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: verified-silent-assembly-part-*
+          path: parts
+      - run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get -qq install --no-install-recommends -y ffmpeg; fi
+          mkdir -p delivery
+          for i in {0..4}; do
+            p="parts/verified-silent-assembly-part-$i/part-$i.mp4"
+            python "$FILM/picture/verify-silent-assembly.py" "$i" "$p"
+            printf "file '%s'\n" "$p" >>playlist.ffconcat
+          done
+          ffmpeg -nostdin -v error -xerror -f concat -safe 0 -i playlist.ffconcat -an -map 0:v:0 -c:v copy -video_track_timescale 30000 -movflags +faststart delivery/full-silent.mp4
+          python "$FILM/picture/verify-silent-assembly.py" full delivery/full-silent.mp4 > delivery/probe.json
+          ffmpeg -nostdin -v error -xerror -i delivery/full-silent.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-smart-home-full-silent-verified-picture
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 2
