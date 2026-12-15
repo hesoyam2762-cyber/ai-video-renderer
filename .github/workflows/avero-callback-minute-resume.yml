@@ -1,0 +1,51 @@
+name: AVERO callback - recover only last missing range
+on:
+  push:
+    branches: [film/avero-callback-minute-1215]
+    paths: [films/avero-callback-minute/resume.json]
+permissions:
+  contents: read
+  actions: read
+env:
+  FILM: films/avero-callback-minute
+  MEDIA: media
+jobs:
+  finish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49638333629
+          pattern: callback-range-*
+          path: chunks
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49638333629
+          name: callback-verified-narration
+          path: voice
+      - uses: actions/cache/restore@v4
+        with:
+          path: media
+          key: avero-callback-source-49638333629
+      - run: |
+          set -eux
+          pip install --retries 2 --timeout 20 pillow==11.3.0 numpy==2.2.6
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          if [ ! -e chunks/callback-range-1668/1668-1734.mp4 ]; then
+            test "$(find chunks -name '*.mp4' | wc -l)" -eq 19
+            test -s media/plex.ttf
+            mkdir -p chunks/callback-range-1668
+            python "$FILM/film.py" render voice/words.json 1668 1734 chunks/callback-range-1668/1668-1734.mp4
+          fi
+          python "$FILM/finish.py" voice chunks final
+          cp "$FILM/SOURCES.md" final/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avero-callback-minute-for-review
+          path: final/
+          if-no-files-found: error
+          retention-days: 10
