@@ -1,0 +1,40 @@
+name: AVERO mobile-compatible delivery copies
+on:
+  push:
+    branches: ['film/wagon-wheel-ru']
+    paths: ['.github/workflows/avero-wheel-chat-copies.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wheel-native-final
+          run-id: 49896401560
+          github-token: ${{ github.token }}
+      - name: Make 1080p Android-compatible attachments without changing cuts or audio
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          mkdir source chat
+          unzip -oq AVERO-wheel-native.zip -d source
+          frames=(0 287 358 366 171 346)
+          cp "source/"*мастер.mp4 chat/
+          for i in 1 2 3 4 5; do
+            f=(source/*" $i из 5.mp4")
+            out="chat/${f[0]#source/}"
+            ffmpeg -y -v error -threads 3 -i "${f[0]}" -map 0:v:0 -map 0:a:0 -map_metadata 0 -threads 3 -c:v libx264 -preset veryfast -crf 16 -profile:v high -pix_fmt yuv420p -bf 0 -video_track_timescale 90000 -c:a copy -movflags +faststart "$out"
+            [[ "$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,width,height,avg_frame_rate,nb_frames -of csv=p=0 "$out")" == "h264,High,1920,1080,30/1,${frames[i]}" ]]
+            ffmpeg -nostdin -v error -xerror -threads 3 -i "$out" -f null -
+          done
+          (cd chat && zip -0 AVERO-wheel-chat.zip ./*.mp4)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-chat-compatible
+          path: chat/AVERO-wheel-chat.zip
+          if-no-files-found: error
+          retention-days: 7
