@@ -30,7 +30,7 @@ jobs:
           path: work/audio
           github-token: ${{ github.token }}
           run-id: 49892654573
-      - name: Verify the exact PCM, assemble and decode all six files
+      - name: Verify exact PCM and normalized 30 fps exports
         run: |
           set -euo pipefail
           if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get install -y --no-install-recommends ffmpeg; fi
