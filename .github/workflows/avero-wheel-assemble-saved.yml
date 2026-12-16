@@ -39,7 +39,7 @@ jobs:
           import hashlib,json,wave
           from pathlib import Path
           with wave.open('work/audio/voice-locked.wav','rb') as w:
-              assert (w.getframerate(),w.getsamplewidth(),w.getnchannels(),w.getnframes())==(24000,2,1,1222400)
+              assert (w.getframerate(),w.getsampwidth(),w.getnchannels(),w.getnframes())==(24000,2,1,1222400)
               pcm=w.readframes(w.getnframes())
           x=json.loads(Path('films/wagon-wheel-ru/narration/words-locked.json').read_text())
           assert hashlib.sha256(pcm).hexdigest()==x['voice_pcm_sha256']
