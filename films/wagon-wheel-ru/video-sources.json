@@ -1,0 +1,86 @@
+{
+  "s01": {
+    "source_url": "https://www.pexels.com/video/close-up-video-of-moving-car-wheel-4707186/",
+    "download": "https://videos.pexels.com/video-files/4707186/4707186-hd_1920_1080_24fps.mp4",
+    "credit": "Ricky Esquivel / Pexels",
+    "license": "Pexels License, https://www.pexels.com/license/",
+    "sha256": "a2cd68be820f607c09b24c222193111dc5076a422346657ddc4a137b39efba93",
+    "start": 0.0,
+    "native_size": [
+      1920,
+      1080
+    ],
+    "source_id": "pexels-4707186",
+    "observation": "Проверены три кадра; подтверждено движение и релевантная деталь"
+  },
+  "s03": {
+    "source_url": "https://www.pexels.com/video/adjusting-the-lens-of-a-camera-2512876/",
+    "download": "https://videos.pexels.com/video-files/2512876/2512876-hd_1920_1080_30fps.mp4",
+    "credit": "Nino Souza / Pexels",
+    "license": "Pexels License, https://www.pexels.com/license/",
+    "sha256": "76e75a814b954f37475db879d2832b0c838eaba1c7c6b19f80a0941df9549a2a",
+    "start": 1.22,
+    "native_size": [
+      1920,
+      1080
+    ],
+    "source_id": "pexels-2512876",
+    "observation": "Проверены три кадра; подтверждено движение и релевантная деталь"
+  },
+  "s11": {
+    "source_url": "https://www.pexels.com/video/close-up-video-of-a-moving-car-8104040/",
+    "download": "https://videos.pexels.com/video-files/8104040/8104040-uhd_3840_2160_25fps.mp4",
+    "credit": "KoolShooters / Pexels",
+    "license": "Pexels License, https://www.pexels.com/license/",
+    "sha256": "6c0caf7ce51156dc53c531bb37d5f72fae35d37582953d70c951ea365a79d187",
+    "start": 0.15,
+    "native_size": [
+      3840,
+      2160
+    ],
+    "source_id": "pexels-8104040",
+    "observation": "Проверены три кадра; подтверждено движение и релевантная деталь"
+  },
+  "s13": {
+    "source_url": "https://www.pexels.com/video/close-up-of-a-spinning-bike-wheel-8926815/",
+    "download": "https://videos.pexels.com/video-files/8926815/8926815-uhd_3840_2160_25fps.mp4",
+    "credit": "Anastasia Shuraeva / Pexels",
+    "license": "Pexels License, https://www.pexels.com/license/",
+    "sha256": "1e05df69f1eb3f4a359bfd5e93055e9b1ce8c2494a3c8da7a6133591188b66a1",
+    "start": 0.38,
+    "native_size": [
+      3840,
+      2160
+    ],
+    "source_id": "pexels-8926815",
+    "observation": "Проверены три кадра; подтверждено движение и релевантная деталь"
+  },
+  "s14": {
+    "source_url": "https://www.pexels.com/video/cinematic-filmmaking-with-lens-filters-30742631/",
+    "download": "https://videos.pexels.com/video-files/30742631/13150672_1080_1920_30fps.mp4",
+    "credit": "Amar Preciado / Pexels",
+    "license": "Pexels License, https://www.pexels.com/license/",
+    "sha256": "fa5f54a9d45df543ead7d33c29ab621ca784b7437f5cd5c6410bd2bd10db0f80",
+    "start": 0.16,
+    "native_size": [
+      1080,
+      1920
+    ],
+    "source_id": "pexels-30742631",
+    "observation": "Проверены три кадра; подтверждено движение и релевантная деталь"
+  },
+  "s17": {
+    "source_url": "https://www.pexels.com/video/footage-of-vehicles-passing-by-on-the-other-side-of-the-road-3679675/",
+    "download": "https://videos.pexels.com/video-files/3679675/3679675-uhd_3840_2160_30fps.mp4",
+    "credit": "George Morina / Pexels",
+    "license": "Pexels License, https://www.pexels.com/license/",
+    "sha256": "4e059456fefa5e755b4f3eac64fe4c9adc5c68559de806f8d5ba82847819f336",
+    "start": 0.79,
+    "native_size": [
+      3840,
+      2160
+    ],
+    "source_id": "pexels-3679675",
+    "observation": "Проверены три кадра; подтверждено движение и релевантная деталь"
+  }
+}

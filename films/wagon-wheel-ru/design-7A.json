@@ -1,0 +1,17 @@
+{
+ "default":"ordinary cut at each timeline boundary not explicitly listed; anchor inherited from visual-plan",
+ "transitions":[
+  {"name":"object-wipe","between":["s02","s03"],"start":188,"key":197,"end":207,"mask":"large round dark lens cutout with a glint travels left to right across the existing shot; incoming footage follows the trailing silhouette","why":"from wheel to recording apparatus, lens shape motivates the cut","check":"outgoing and incoming change under the moving lens, no text remains when it crosses"},
+  {"name":"shape-match","between":["s04","s05"],"start":352,"key":364,"end":374,"mask":"ring on photographed wheel grows, snaps to centre of first drawn card, fades","why":"same round object, from real photo to schematic","check":"rim shape centered on cut; title unobscured"},
+  {"name":"whip-pan","between":["s10","s11"],"start":924,"key":932,"end":939,"mask":"horizontal motion blur at maximum speed, resolves on moving real tire","why":"from relative visual motion into road footage","check":"quick but legible after cut"},
+  {"name":"graphic-wipe","between":["s14","s15"],"start":1255,"key":1264,"end":1273,"mask":"perforated drawn film strip moves left to right and recalls the row of frame windows","why":"carry frame openings from camera to comparison chart","check":"base is chart after strip travels, no arbitrary flash"}
+ ],
+ "effects":[
+  {"name":"zoom","shot":"s09","start":742,"key":754,"end":770,"from":1.0,"to":1.18,"center":[1330,482],"why":"locate slight offset between spokes and keep near detail readable"},
+  {"name":"split","shot":"s10","start":849,"key":864,"end":890,"at_x":960,"why":"emphasize two equally scaled views with opposite motion and compare at one time"},
+  {"name":"source-light","shot":"s12","start":1061,"key":1066,"end":1079,"center":[1300,320],"radius":100,"why":"draw eye at arrival of the single marked spoke; illuminate nearby rim only"},
+  {"name":"freeze","shot":"s13","start":1101,"end":1115,"reference_frame":1101,"why":"inspect the hub before scale reveal; only footage stops, annotation develops"},
+  {"name":"speed-ramp","shot":"s11","start":950,"key":967,"end":989,"speeds":[1,1.45,0.64,1],"why":"make viewer notice the continuous mechanical movement; no factual speed labels"}
+ ],
+ "quality":"four distinct transitions plus five visual effects across the episode; no fixed interval; keep captions within safe boundaries, retain source labels, preserve narrative timing"
+}

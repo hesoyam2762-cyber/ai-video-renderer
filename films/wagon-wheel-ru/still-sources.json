@@ -1,0 +1,80 @@
+{
+  "s02": {
+    "source_url": "https://www.pexels.com/photo/dynamic-close-up-of-a-spinning-car-wheel-29615588/",
+    "download": "https://images.pexels.com/photos/29615588/pexels-photo-29615588.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "credit": "ammar abbas / Pexels",
+    "license": "Pexels License, https://www.pexels.com/license/",
+    "sha256": "74980bad33dcc12524d92512ab48730cd91929a1a56a55ec0cfea328d8f762d1",
+    "native_size": [
+      1920,
+      2880
+    ],
+    "source_id": "pexels-29615588",
+    "observation": "Проверена оригинальная фотография, читается зона колеса в выбранном масштабе."
+  },
+  "s04": {
+    "source_url": "https://www.pexels.com/photo/a-close-up-shot-of-bicycle-wheel-spokes-6149731/",
+    "download": "https://images.pexels.com/photos/6149731/pexels-photo-6149731.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "credit": "ömer çelik / Pexels",
+    "license": "Pexels License, https://www.pexels.com/license/",
+    "sha256": "dd5a951f2efa336b070adaefd50bd3176dbfa5ee36ad4e0dd297ff6faf3f396d",
+    "native_size": [
+      1920,
+      2879
+    ],
+    "source_id": "pexels-6149731",
+    "observation": "Проверена оригинальная фотография, читается зона колеса в выбранном масштабе."
+  },
+  "s07": {
+    "source_url": "https://www.pexels.com/photo/close-up-of-bicycle-wheel-with-black-and-white-effect-37923985/",
+    "download": "https://images.pexels.com/photos/37923985/pexels-photo-37923985.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "credit": "Alexas Fotos / Pexels",
+    "license": "Pexels License, https://www.pexels.com/license/",
+    "sha256": "880d0362c227d0e9d11e1abccaafce5fb1fbd2440347af27ca15e72c8166c7cb",
+    "native_size": [
+      1920,
+      1280
+    ],
+    "source_id": "pexels-37923985",
+    "observation": "Проверена оригинальная фотография, читается зона колеса в выбранном масштабе."
+  },
+  "s09": {
+    "source_url": "https://www.pexels.com/photo/close-up-of-a-bicycle-wheel-on-paved-surface-38725699/",
+    "download": "https://images.pexels.com/photos/38725699/pexels-photo-38725699.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "credit": "Jan van der Wolf / Pexels",
+    "license": "Pexels License, https://www.pexels.com/license/",
+    "sha256": "9c204688c2efe55b0f87936c5f098fd9eca938b2661c3bd49739cce2d4b875e2",
+    "native_size": [
+      1920,
+      1280
+    ],
+    "source_id": "pexels-38725699",
+    "observation": "Проверена оригинальная фотография, читается зона колеса в выбранном масштабе."
+  },
+  "s12": {
+    "source_url": "https://www.pexels.com/photo/a-close-up-shot-of-a-yellow-bicycle-rim-12471796/",
+    "download": "https://images.pexels.com/photos/12471796/pexels-photo-12471796.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "credit": "Daka / Pexels",
+    "license": "Pexels License, https://www.pexels.com/license/",
+    "sha256": "45e58f42b4e14f2fbf5c3b4ab3caf9712a69fb4eb14a3a912a0ea5f449a871aa",
+    "native_size": [
+      1920,
+      2885
+    ],
+    "source_id": "pexels-12471796",
+    "observation": "Проверена оригинальная фотография, читается зона колеса в выбранном масштабе."
+  },
+  "s16": {
+    "source_url": "https://www.pexels.com/photo/close-up-photo-of-bicycle-wheels-5807753/",
+    "download": "https://images.pexels.com/photos/5807753/pexels-photo-5807753.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "credit": "Pavel Danilyuk / Pexels",
+    "license": "Pexels License, https://www.pexels.com/license/",
+    "sha256": "9ec79688b118f2daa7516a199ab6c812b776bc470cb8d21a65103fc91a48ae11",
+    "native_size": [
+      1920,
+      2876
+    ],
+    "source_id": "pexels-5807753",
+    "observation": "Проверена оригинальная фотография, читается зона колеса в выбранном масштабе."
+  }
+}
