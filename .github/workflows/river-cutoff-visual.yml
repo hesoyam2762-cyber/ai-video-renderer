@@ -8,7 +8,7 @@ permissions:
   actions: read
 concurrency:
   group: river-cutoff-locked-visual
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   visual:
     runs-on: ubuntu-24.04

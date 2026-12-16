@@ -38,7 +38,7 @@ def main(root,out,local,limit):
  def render(s):
   shot=s['shot'];n=s['end_frame']-s['start_frame'];target=clips/(shot+'.mp4')
   if target.exists() and int(probe(target).get('nb_frames',0))!=n:target.unlink()
-  codec=['-an','-frames:v',str(n),'-c:v','libx264','-threads','2','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-video_track_timescale','30000']
+  codec=['-an','-frames:v',str(n),'-c:v','libx264','-threads','2','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-video_track_timescale','30000','-movie_timescale','30000']
   if s['kind']=='V':
    a=v[shot]; ident=a['source_id'].split('-')[-1]; f=root/'footage'/(ident+'.mp4')
    if not local or not f.exists():
@@ -81,10 +81,13 @@ def main(root,out,local,limit):
    data[k]=o;print('verified clip',k,flush=True)
  if limit:return
  concat=out/'concat.txt'
- concat.write_text(''.join(f"file '{clips/(s['shot']+'.mp4')}'\n" for s in plan))
+ concat.write_text(''.join(f"file '{clips/(s['shot']+'.mp4')}'\nduration {(s['end_frame']-s['start_frame'])/30:.9f}\n" for s in plan))
  picture=out/'visual.mp4'
  sp.run(ff('-f','concat','-safe','0','-i',concat,'-c','copy','-movflags','+faststart',picture),check=True)
  if int(probe(picture)['nb_frames'])!=q['frame_count']:raise ValueError('Edited frames drifted')
+ packets=json.loads(sp.check_output(['ffprobe','-v','error','-select_streams','v','-show_packets','-show_entries','packet=pts','-of','json',str(picture)]))['packets']
+ if sorted(int(p['pts']) for p in packets)!=list(range(0,q['frame_count']*1000,1000)):
+  raise ValueError('Cut contains timestamp overlap or gaps; refusing a variable-rate master')
  timing=j(root/'audio'/'words.json')['words']
  cuts=[]
  for a in plan:

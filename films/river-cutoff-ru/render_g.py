@@ -17,7 +17,7 @@ cflush=sig(c,'cairo_surface_flush',None,P)
 cdel=sig(c,'cairo_destroy',None,P)
 sdel=sig(c,'cairo_surface_destroy',None,P)
 def main(shot,n,out,w=1920,h=1080):
- ff=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgra','-r','30','-s',f'{w}x{h}','-i','-','-an','-vcodec','libx264','-threads','2','-preset','veryfast','-crf','17','-pix_fmt','yuv420p',out]
+ ff=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgra','-r','30','-s',f'{w}x{h}','-i','-','-an','-vcodec','libx264','-threads','2','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-video_track_timescale','30000','-movie_timescale','30000',out]
  p=sp.Popen(ff,stdin=sp.PIPE)
  box=Rect(0,0,w,h)
  surf=snew(0,w,h); ctx=cnew(surf)
