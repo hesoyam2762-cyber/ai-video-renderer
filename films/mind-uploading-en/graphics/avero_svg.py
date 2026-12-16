@@ -1,5 +1,5 @@
 """Frame-evaluated, smooth-vector 2.5D scene staging for the AVERO mind film."""
-import math,html
+import math,html,re
 W,H=1920,1080
 def clamp(x): return max(0.0,min(1.0,x))
 def ease(x): x=clamp(x); return x*x*(3-2*x)
@@ -41,8 +41,29 @@ def cube(x,y,s=100,depth=.34,colors=('#8de1dd','#426b9b','#6d50a0'),alpha=1,edge
  return group(poly([A,E,F,B],colors[0],edge,1.3)+poly([B,F,G,C],colors[2],edge,1.3)+poly([A,B,C,D],colors[1],edge,1.3),opacity=alpha)
 def shadow(x,y,rx,ry,op=.8):return shine(x,y,rx,ry,op,'shadow')
 def progress(t,d):return clamp(t/max(.033,d))
+def distance(d):
+ tok=re.findall(r'[MCLQS]|[-+]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)',d)
+ j=0; pt=(0.,0.);c_last=None;total=0.
+ while j<len(tok):
+  C=tok[j];j+=1
+  n={'M':2,'L':2,'C':6,'Q':4,'S':4}.get(C)
+  if n is None:return 1700.
+  x=[float(k) for k in tok[j:j+n]];j+=n
+  end=(x[-2],x[-1])
+  if C=='M':pt=end;c_last=None;continue
+  if C=='L':total+=math.dist(pt,end);pt=end;c_last=None;continue
+  ctrl=[pt]
+  if C=='S':ctrl.append((2*pt[0]-c_last[0],2*pt[1]-c_last[1]) if c_last else pt)
+  ctrl+=list(zip(x[::2],x[1::2]))
+  last=pt;npts=len(ctrl)-1
+  for i in range(1,17):
+   f=i/16;pos=tuple(sum(math.comb(npts,j)*(1-f)**(npts-j)*f**j*z[k] for j,z in enumerate(ctrl)) for k in (0,1))
+   total+=math.dist(last,pos);last=pos
+  c_last=ctrl[-2] if C in ('C','S') else None;pt=end
+ return max(1.,total)
 def branch(d,p,c,w=4,base='#5fa2bb',lineop=.48):
- return path(d,stroke=base,width=w*.64,opacity=lineop)+path(d,stroke=c,width=w,pathLength=1000,stroke_dasharray=f'{max(.01,p)*1000:.1f} 1100',opacity=min(1,p*6))
+ L=distance(d);dash=None if p>=.999 else f'{max(.01,p)*L:.2f} {L+40:.2f}'
+ return path(d,stroke=base,width=w*.64,opacity=lineop)+path(d,stroke=c,width=w,stroke_dasharray=dash,opacity=min(1,p*6))
 def fly(scale,x,y,phase=0,mode='solid',pose='walk'):
  dx=math.sin(phase*math.tau)
  teal='#6bffde';gold='#ffc69c';out=teal if mode=='wire' else gold;fill='url(#glass)' if mode=='wire' else 'url(#flesh)'
@@ -51,13 +72,19 @@ def fly(scale,x,y,phase=0,mode='solid',pose='walk'):
   for i in range(3):
    px=side*(21+7*i); yy=-10+i*31
    w=(9 if mode=='solid' else 4);u=side*(103+i*8);vy=yy+(16 if i%2 else -8)+math.sin(phase*7+i*2+side)*15
-   q+=path(f'M{px} {yy} Q{u*.68:.1f} {yy-30:.1f} {u} {vy:.1f} Q{u*1.28:.1f} {vy+39:.1f} {u*1.37:.1f} {vy+54:.1f}',stroke=out,width=w,opacity=.88)
+   if pose=='groom' and i==0:
+    q+=path(f'M{px} {yy} Q{side*78} -43 {side*49} -73 Q{side*29} -92 {side*(16+5*dx):.1f} {-70+4*dx:.1f}',stroke=out,width=w,opacity=.88);u=side*49;vy=-73
+   elif pose=='feed' and i==0:
+    q+=path(f'M{px} {yy} Q{side*60} -35 {side*71} 8 Q{side*76} 26 {side*79} 44',stroke=out,width=w,opacity=.88);u=side*71;vy=8
+   else:
+    q+=path(f'M{px} {yy} Q{u*.68:.1f} {yy-30:.1f} {u} {vy:.1f} Q{u*1.28:.1f} {vy+39:.1f} {u*1.37:.1f} {vy+54:.1f}',stroke=out,width=w,opacity=.88)
    q+=circ(u,vy,4,'#edffff')
  q+=path('M-36 35 C-50 -40 45 -44 41 35 C35 98 18 124 -3 125 C-29 119 -47 78 -36 35Z',fill,out,3,opacity=.72)
  for yy in (38,54,70,89):
   q+=path(f'M-32 {yy} Q0 {yy+11} 31 {yy}',stroke=out,width=2,opacity=.48)
  q+=ell(0,-29,42,38,fill,stroke=out,stroke_width=2)+ell(-27,-39,19,21,'#c45b6c' if mode=='solid' else '#244a72',stroke=out,stroke_width=2)+ell(26,-39,19,21,'#cb6572' if mode=='solid' else '#244a72',stroke=out,stroke_width=2)
  q+=path('M-19 -58 Q-37 -85 -74 -77 M19 -58 Q37 -83 68 -77',stroke=out,width=3)
+ if pose=='feed':q+=path('M0 -37 Q21 -67 3 -99',stroke=out,width=5)+ell(3,-107,19,12,'url(#brass)',stroke='#ffe6a1',stroke_width=2)
  if mode=='wire': q+=circ(0,21,6,teal)+line(0,-28,0,96,teal,2,opacity=.7)
  return group(q,transform=f'translate({x} {y}) rotate({dx*3:.2f}) scale({scale})')
 BRAIN='M-185 20 C-205 -22 -183 -79 -149 -87 C-147 -115 -107 -147 -68 -138 C-29 -156 19 -155 48 -130 C85 -147 139 -114 143 -86 C176 -69 199 -25 181 6 C189 40 158 69 130 69 C111 110 67 114 37 96 C19 118 -18 117 -41 99 C-70 113 -117 95 -128 72 C-163 71 -193 47 -185 20Z'

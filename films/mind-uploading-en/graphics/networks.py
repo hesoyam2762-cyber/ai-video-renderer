@@ -30,14 +30,14 @@ def b022(t,d,c):
  return scene(world(s,dx=mix(-34,16,q),dy=mix(9,-6,q),s=mix(.95,1.018,q)),dark='#17283b',edge='#305472',hue='#598d96')
 
 def b024(t,d,c):
- q=progress(t,d);r=ramp(t,c.get('map',2.20)-.13,c.get('map',2.20)+1.15)
+ q=progress(t,d);start=min(c.get('map',2.20),d*.48);r=ramp(t,start-.13,start+1.15)
  s=shadow(952,848,774,100)+poly([(242,814),(669,792),(833,862),(381,925)],'#466080','#9ac6cb',2)+brain(539,621,1.65,True,.3)
  xx=mix(737,1224,r);yy=mix(611,530,r)
  s+=line(778,620,1144,603,'#b3fded',3,opacity=.45)+shine(xx,yy,224,145,r*.63,'cyan')
  s+=rect(1082,338,577,400,'#0e203c',27,stroke='#628cc0',stroke_width=4)
  s+=rect(1103,359,537,354,'#163652',18)
  s+=path('M1117 370 L1606 369 L1617 432 L1122 536Z','url(#glass)',opacity=.12)
- s+=group(brain(0,0,1.12,True,.88,paint='url(#glass)'),transform=f'translate({xx:.2f} {yy:.2f})',opacity=r*.69)
+ s+=brain(xx,yy,1.08,True,r*.88,paint='url(#glass)') if r>.04 else ''
  s+=tag(294,968,'STRUCTURE MEASURED','#d2dce7')+tag(1115,798,'COMPUTER MODEL • HYPOTHETICAL','#bef1dc')
  return scene(world(s,dx=mix(25,-21,q),s=mix(1.02,.985,q)),dark='#142546',edge='#263b64')
 
