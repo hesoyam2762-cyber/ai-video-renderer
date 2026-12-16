@@ -1,0 +1,124 @@
+name: AVERO Quiet ad-style test
+on:
+  push:
+    branches: ['film/quiet-google-style-ru']
+    paths: ['.github/workflows/avero-quiet-native.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: quiet-ru-voice
+          run-id: 49903161551
+          github-token: ${{ github.token }}
+          path: voice
+      - name: Confirm Russian timing and prepare verified live opener
+        id: plan
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2
+          echo '4e5c082bde1dda1db4ba5d8e33066da1f4a105573d6284367a7f7da808096c5d  voice/voice.wav' | sha256sum -c
+          mkdir -p plan opener
+          python films/quiet-google-style-ru/prep.py plan voice/voice.wav
+          curl -fsSL --retry 2 --max-time 60 https://videos.pexels.com/video-files/856134/856134-hd_1920_1080_30fps.mp4 -o opener/source.mp4
+          echo 'e10f6de167b864deaf336d78dfe24aa011cbc636f3b030a73021eaf7d3c29ea9  opener/source.mp4' | sha256sum -c
+          ffmpeg -y -v error -ss 1.15 -i opener/source.mp4 -vf fps=30 -an -frames:v 170 -threads 3 -c:v ffv1 -level 3 opener/opener.mkv
+          curl -fsSL --retry 2 --max-time 30 'https://raw.githubusercontent.com/google/fonts/main/ofl/roboto/Roboto%5Bwdth%2Cwght%5D.ttf' -o plan/Roboto.ttf
+          echo 'd7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134  plan/Roboto.ttf' | sha256sum -c
+          rm opener/source.mp4 plan/bed.wav
+          python - <<'PY'
+          import json,os,math
+          t=json.load(open('plan/timing.json'))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+           f.write('matrix='+json.dumps([{'id':f'{i+1:02}','a':i*45,'b':(i+1)*45,'live':i*45/30<t['intro']} for i in range(20)])+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quiet-ad-plan
+          path: plan
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quiet-ad-opener
+          path: opener
+          if-no-files-found: error
+          retention-days: 7
+  render:
+    needs: prepare
+    name: Quiet frames ${{ matrix.id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: quiet-ad-plan
+          path: plan
+      - uses: actions/download-artifact@v4
+        if: matrix.live
+        with:
+          name: quiet-ad-opener
+          path: plan
+      - name: Render authored SVG geometry
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python -m pip install --disable-pip-version-check cairosvg pillow
+          mkdir -p "$HOME/.local/share/fonts"
+          cp plan/Roboto.ttf "$HOME/.local/share/fonts/"
+          fc-cache -f "$HOME/.local/share/fonts"
+          python films/quiet-google-style-ru/spot.py --a "${{ matrix.a }}" --b "${{ matrix.b }}" --root plan --out "part-${{ matrix.id }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quiet-range-${{ matrix.id }}
+          path: part-${{ matrix.id }}.mp4
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: [prepare,render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: quiet-ad-plan
+          path: plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: quiet-range-*
+          path: parts
+      - name: Join numeric order and verify exactly thirty seconds
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python - <<'PY'
+          from pathlib import Path
+          p=sorted(Path('parts').glob('**/part-*.mp4'),key=lambda f:f.name)
+          assert [x.name for x in p]==[f'part-{i:02}.mp4' for i in range(1,21)]
+          Path('concat.txt').write_text(''.join(f"file '{x.resolve()}'\n" for x in p))
+          PY
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -i plan/mix.m4a -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart -video_track_timescale 90000 -metadata 'title=Меньше гула: как работает шумоподавление' -metadata 'comment=Независимый тест, не реклама Google. Визуальный референс https://design.google/library/google-ai-era-visual-identity ; Pixabay/Pexels CC0 https://www.pexels.com/video/inside-a-tunnel-856134/ ; Roboto OFL. Условная звуковая иллюстрация, не измерение продукта.' quiet.mp4
+          [[ "$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,width,height,avg_frame_rate,nb_frames -of csv=p=0 quiet.mp4)" == "h264,High,1920,1080,30/1,900" ]]
+          ffmpeg -nostdin -v error -xerror -threads 3 -i quiet.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quiet-ad-video
+          path: |
+            quiet.mp4
+            plan/timing.json
+          if-no-files-found: error
+          retention-days: 7
