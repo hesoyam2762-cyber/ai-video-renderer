@@ -2,7 +2,6 @@ name: Steps media ingest preflight
 on:
   push:
     branches: [film/step-counter-google-en]
-    paths: ['.github/workflows/avero-steps-ingest.yml', 'episodes/steps/ingest/**']
   workflow_dispatch:
 permissions:
   contents: read
