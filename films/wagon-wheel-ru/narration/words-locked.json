@@ -2,10 +2,10 @@
   "schema": 1,
   "engine": "faster-whisper/small",
   "language": "ru",
-  "voice_sha256": "2b16378d9b1cd461ed3276076074ea233f237c356f73c5b06f9c88d6bd6666d2",
+  "voice_sha256": "f4a9142ce19d291be0df6a86872a819003acf22e80788e7eef645ae0ef60e2ab",
   "script_sha256": "b8f270e7f777808c0968826ad106b8fb7091370cfb91f44e235604a0acd9da1c",
   "duration_seconds": 50.93333333333333,
-  "match_ratio": 1.0,
+  "match_ratio": 1,
   "words": [
     {
       "index": 0,
@@ -751,5 +751,6 @@
       "start": 49.74,
       "end": 50.26
     }
-  ]
+  ],
+  "voice_pcm_sha256": "fcea1453325aea5828949d221a0416277f151cef8f69c35c6b70adf301b0699c"
 }

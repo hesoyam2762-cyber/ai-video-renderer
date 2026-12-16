@@ -1,0 +1,53 @@
+name: AVERO final assembly from saved wheel ranges
+on:
+  push:
+    branches: ['film/wagon-wheel-ru']
+    paths: ['.github/workflows/avero-wheel-assemble-saved.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheel-range-*
+          path: work/parts
+          github-token: ${{ github.token }}
+          run-id: 49894003227
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheel-range-*
+          path: work/original
+          github-token: ${{ github.token }}
+          run-id: 49892654573
+      - uses: actions/download-artifact@v4
+        with:
+          name: wheel-audio-mix
+          path: work/audio
+          github-token: ${{ github.token }}
+          run-id: 49892654573
+      - name: Verify the exact PCM, assemble and decode all six files
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          for i in 06 07 08 09 10 11 12 13 19; do cp "work/original/wheel-range-$i/part-$i.mp4" "work/parts/part-$i.mp4"; done
+          python - <<'PY'
+          import hashlib,json,wave
+          from pathlib import Path
+          with wave.open('work/audio/voice-locked.wav','rb') as w:
+              assert (w.getframerate(),w.getsamplewidth(),w.getnchannels(),w.getnframes())==(24000,2,1,1222400)
+              pcm=w.readframes(w.getnframes())
+          x=json.loads(Path('films/wagon-wheel-ru/narration/words-locked.json').read_text())
+          assert hashlib.sha256(pcm).hexdigest()==x['voice_pcm_sha256']
+          PY
+          python films/wagon-wheel-ru/deliver.py work
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-native-final
+          path: work/final/AVERO-wheel-native.zip
+          if-no-files-found: error
+          retention-days: 7
