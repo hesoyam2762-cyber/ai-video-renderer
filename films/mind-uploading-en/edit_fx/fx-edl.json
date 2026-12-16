@@ -1,0 +1,219 @@
+{
+  "timeline_plan_sha256": "ef7f78beedaf1a64c5247ebb479918228d4bb77ff7b6f2ecc85bbeadb1230b02",
+  "transition_track": "non-destructive",
+  "voice_timing_unchanged": true,
+  "simple_cuts": 142,
+  "effected_cuts": [
+    {
+      "incoming": "b003",
+      "outgoing": "b002",
+      "frame": 406,
+      "length_frames": 8,
+      "effect": "warm_reveal",
+      "reason": "First visual material-to-brass cut shifts from Portland to the stated price."
+    },
+    {
+      "incoming": "b009",
+      "outgoing": "b008",
+      "frame": 1312,
+      "length_frames": 7,
+      "effect": "plane_match",
+      "reason": "Transparent simulation boundary continues into the monitor plane."
+    },
+    {
+      "incoming": "b014",
+      "outgoing": "b013",
+      "frame": 2114,
+      "length_frames": 7,
+      "effect": "focus_match",
+      "reason": "An anatomical shape matches the object prop on the power-use workbench."
+    },
+    {
+      "incoming": "b019",
+      "outgoing": "b018",
+      "frame": 2833,
+      "length_frames": 9,
+      "effect": "aperture_zoom",
+      "reason": "Neural tissue idea resolves into an actual microscope image."
+    },
+    {
+      "incoming": "b026",
+      "outgoing": "b025",
+      "frame": 4091,
+      "length_frames": 7,
+      "effect": "line_wipe",
+      "reason": "Technical model feed line becomes a branching wiring map."
+    },
+    {
+      "incoming": "b032",
+      "outgoing": "b031",
+      "frame": 5236,
+      "length_frames": 6,
+      "effect": "clean_match_cut",
+      "reason": "Actual worm movement gives way to the intentionally simplified model. Use a clean hard match here; no crossfade over a real face."
+    },
+    {
+      "incoming": "b039",
+      "outgoing": "b038",
+      "frame": 6424,
+      "length_frames": 7,
+      "effect": "practical_light",
+      "reason": "A real lamp reflection conceals the shift between microscopy angles, no subject blur."
+    },
+    {
+      "incoming": "b048",
+      "outgoing": "b047",
+      "frame": 7849,
+      "length_frames": 8,
+      "effect": "object_wipe",
+      "reason": "Separate company demo and our own behavior illustration with its different physical plane."
+    },
+    {
+      "incoming": "b060",
+      "outgoing": "b059",
+      "frame": 9619,
+      "length_frames": 7,
+      "effect": "graphical_match",
+      "reason": "Model hardware geometry becomes the simplified routing link."
+    },
+    {
+      "incoming": "b069",
+      "outgoing": "b068",
+      "frame": 11014,
+      "length_frames": 8,
+      "effect": "focus_match",
+      "reason": "View of the tissue boundary becomes a tangible scale prop."
+    },
+    {
+      "incoming": "b073",
+      "outgoing": "b072",
+      "frame": 11668,
+      "length_frames": 8,
+      "effect": "line_wipe",
+      "reason": "Printed layers land on the microscope field, not on a substitute image."
+    },
+    {
+      "incoming": "b076",
+      "outgoing": "b075",
+      "frame": 12113,
+      "length_frames": 8,
+      "effect": "plane_match",
+      "reason": "The vessel map is followed by the stated optical comparison with the source preserved."
+    },
+    {
+      "incoming": "b081",
+      "outgoing": "b080",
+      "frame": 13243,
+      "length_frames": 8,
+      "effect": "soft_luma",
+      "reason": "Abstract storage scale gives way to a familiar photo-gallery gesture."
+    },
+    {
+      "incoming": "b087",
+      "outgoing": "b086",
+      "frame": 14136,
+      "length_frames": 8,
+      "effect": "graphical_match",
+      "reason": "Original male-fly diagram cleanly becomes the labelled brain and nerve-cord illustration."
+    },
+    {
+      "incoming": "b098",
+      "outgoing": "b097",
+      "frame": 16098,
+      "length_frames": 8,
+      "effect": "practical_light",
+      "reason": "Change from illustrative lab context to hypothetical diagram; keep labels readable."
+    },
+    {
+      "incoming": "b103",
+      "outgoing": "b102",
+      "frame": 16915,
+      "length_frames": 10,
+      "effect": "aperture_zoom",
+      "reason": "Behavioral observation resolves into the highlighted physical cells, not a medical demonstration."
+    },
+    {
+      "incoming": "b115",
+      "outgoing": "b114",
+      "frame": 19131,
+      "length_frames": 7,
+      "effect": "plane_match",
+      "reason": "Preservation claim moves into a visibly schematic structure comparison."
+    },
+    {
+      "incoming": "b120",
+      "outgoing": "b119",
+      "frame": 20155,
+      "length_frames": 7,
+      "effect": "soft_luma",
+      "reason": "Location context shifts to the preservation versus revival distinction."
+    },
+    {
+      "incoming": "b133",
+      "outgoing": "b132",
+      "frame": 22637,
+      "length_frames": 8,
+      "effect": "clean_match_cut",
+      "reason": "Real hypothetical-person illustration moves to clearly stylized matched silhouettes. Use a clean hard match here; no crossfade over a real face."
+    },
+    {
+      "incoming": "b144",
+      "outgoing": "b143",
+      "frame": 24064,
+      "length_frames": 7,
+      "effect": "graphical_match",
+      "reason": "Physical rack geometry hands off to the proposed copy-tree metaphor."
+    },
+    {
+      "incoming": "b147",
+      "outgoing": "b146",
+      "frame": 24674,
+      "length_frames": 7,
+      "effect": "outgoing_whip",
+      "reason": "Move the speculative advertisement away without smearing the real scientist."
+    },
+    {
+      "incoming": "b150",
+      "outgoing": "b149",
+      "frame": 25136,
+      "length_frames": 8,
+      "effect": "soft_luma",
+      "reason": "An explicitly hypothetical photonic arc resolves to actual observing hardware."
+    },
+    {
+      "incoming": "b158",
+      "outgoing": "b157",
+      "frame": 26473,
+      "length_frames": 8,
+      "effect": "aperture_zoom",
+      "reason": "Keyhole oval leads eye into a human conversation without changing the filmed performance."
+    },
+    {
+      "incoming": "b166",
+      "outgoing": "b165",
+      "frame": 27872,
+      "length_frames": 6,
+      "effect": "object_wipe",
+      "reason": "The in-frame last text crosses to the actual friendship moment."
+    }
+  ],
+  "retimes": {
+    "b051": [
+      "gentle_speed_ramp",
+      0.22,
+      "Carry the lab actuator motion into the model reveal, preserving length and first and last frame."
+    ],
+    "b084": [
+      "gentle_speed_ramp",
+      0.13,
+      "Make the heat-shimmer motion read before settling; no sustained hold or duplicate."
+    ],
+    "b150": [
+      "native_timelapse",
+      0,
+      "Actual observatory timelapse; no artificial speed change."
+    ]
+  },
+  "timeline_frames": 28089,
+  "fps": 30
+}

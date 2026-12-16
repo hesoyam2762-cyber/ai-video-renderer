@@ -1,0 +1,200 @@
+{
+  "affected_cuts": 24,
+  "both_sides_probed": 144,
+  "audio_cue_windows": [
+    {
+      "cut_frame": 406,
+      "left_right_words": [
+        "the",
+        "listed",
+        "price"
+      ]
+    },
+    {
+      "cut_frame": 1312,
+      "left_right_words": [
+        "so",
+        "what"
+      ]
+    },
+    {
+      "cut_frame": 2114,
+      "left_right_words": [
+        "it",
+        "runs",
+        "on"
+      ]
+    },
+    {
+      "cut_frame": 2833,
+      "left_right_words": [
+        "connect",
+        "to",
+        "thousands"
+      ]
+    },
+    {
+      "cut_frame": 4091,
+      "left_right_words": [
+        "the",
+        "map",
+        "has"
+      ]
+    },
+    {
+      "cut_frame": 5236,
+      "left_right_words": [
+        "we",
+        "have",
+        "a",
+        "perfect"
+      ]
+    },
+    {
+      "cut_frame": 6424,
+      "left_right_words": [
+        "something",
+        "changed"
+      ]
+    },
+    {
+      "cut_frame": 7849,
+      "left_right_words": [
+        "the",
+        "company's"
+      ]
+    },
+    {
+      "cut_frame": 9619,
+      "left_right_words": [
+        "and",
+        "connecting"
+      ]
+    },
+    {
+      "cut_frame": 11014,
+      "left_right_words": [
+        "tissue",
+        "about"
+      ]
+    },
+    {
+      "cut_frame": 11668,
+      "left_right_words": [
+        "then",
+        "artificial"
+      ]
+    },
+    {
+      "cut_frame": 12113,
+      "left_right_words": [
+        "millimeters"
+      ]
+    },
+    {
+      "cut_frame": 13243,
+      "left_right_words": [
+        "so",
+        "if",
+        "you"
+      ]
+    },
+    {
+      "cut_frame": 14136,
+      "left_right_words": [
+        "map",
+        "covering"
+      ]
+    },
+    {
+      "cut_frame": 16098,
+      "left_right_words": [
+        "whose",
+        "memory",
+        "cells"
+      ]
+    },
+    {
+      "cut_frame": 16915,
+      "left_right_words": [
+        "think",
+        "about",
+        "what",
+        "that"
+      ]
+    },
+    {
+      "cut_frame": 19131,
+      "left_right_words": [
+        "the",
+        "results",
+        "also"
+      ]
+    },
+    {
+      "cut_frame": 20155,
+      "left_right_words": [
+        "in",
+        "place",
+        "for",
+        "long"
+      ]
+    },
+    {
+      "cut_frame": 22637,
+      "left_right_words": [
+        "it",
+        "opens",
+        "its"
+      ]
+    },
+    {
+      "cut_frame": 24064,
+      "left_right_words": [
+        "what",
+        "happens",
+        "if"
+      ]
+    },
+    {
+      "cut_frame": 24674,
+      "left_right_words": [
+        "on",
+        "the",
+        "other"
+      ]
+    },
+    {
+      "cut_frame": 25136,
+      "left_right_words": [
+        "for",
+        "the",
+        "first",
+        "time"
+      ]
+    },
+    {
+      "cut_frame": 26473,
+      "left_right_words": [
+        "which",
+        "means",
+        "the"
+      ]
+    },
+    {
+      "cut_frame": 27872,
+      "left_right_words": [
+        "and",
+        "send"
+      ]
+    }
+  ],
+  "motion_with_voice": {
+    "b019": 27,
+    "b069": 27,
+    "b081": 27,
+    "b103": 27,
+    "b144": 27,
+    "b158": 27
+  }
+}
