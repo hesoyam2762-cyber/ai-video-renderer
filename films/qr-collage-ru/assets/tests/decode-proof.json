@@ -1,0 +1,40 @@
+{
+  "engine": "ZXing-C++",
+  "version": 3,
+  "level": "H",
+  "input": "AVERO: TEST QR CODE",
+  "module_grid": 29,
+  "border_modules": 4,
+  "module_size_px": 24,
+  "mask_shape": "opaque white square",
+  "mask_side_modules": 7,
+  "inside_mask_at_modules": [
+    11,
+    11
+  ],
+  "corner_mask_at_modules": [
+    0,
+    0
+  ],
+  "equal_mask_area_modules": 49,
+  "same_mask_area_fraction_of_symbol": 0.05826397146254459,
+  "results": {
+    "clean": {
+      "decoded": "AVERO: TEST QR CODE",
+      "sha256": "45696f2c7f9c8475cfeba0ca715d600608a05136636c245e18708b03e88ee624"
+    },
+    "centre-covered": {
+      "decoded": "AVERO: TEST QR CODE",
+      "sha256": "6d0b773f4c79c8d6d4d67f7f452118b2d32cc3f615bd9eba74f593dc0dfa295e"
+    },
+    "corner-covered": {
+      "decoded": null,
+      "sha256": "d6359c7b0780b820f3b6d148824af80d1cded31626980490f3e18d9aed136c9c"
+    },
+    "glare-simulation": {
+      "decoded": null,
+      "sha256": "4a4e3eb32926c4dad80180d261f13faf4de106d8ec2bc563d17177ee45d18859"
+    }
+  },
+  "disclaimer": "Одна цифровая демонстрация, не полевой эксперимент и не обещание таких результатов для любых кодов или камер."
+}

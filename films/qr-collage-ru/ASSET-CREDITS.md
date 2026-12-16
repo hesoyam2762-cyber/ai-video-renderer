@@ -1,0 +1,3 @@
+# AVERO test — QR code
+
+Visual-only native render. This branch does not contain any sound or narration recording. Basic concept and parameter verifications: [DENSO WAVE](https://www.qrcode.com/en/about/error_correction.html). Portrait of Masahiro Hara, [Japan Academy announcement, 2023](https://www.japan-acad.go.jp/japanese/news/2023/031301.html), cropped, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Stock and rights: see the exact per-asset URLs in the two placement manifests. The QR fixture contains only plain text, no URL or external target. The experiment is a digital test of this symbol with one decoder.

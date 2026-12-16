@@ -1,0 +1,141 @@
+name: AVERO QR collage - native picture render
+on:
+  push:
+    branches: [film/qr-collage-ru]
+    paths: [films/qr-collage-ru/requests/native-picture.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-qr-collage-picture
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+    working-directory: films/qr-collage-ru
+env:
+  OPENBLAS_NUM_THREADS: 1
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Configure rendering tools and official IBM Plex fonts
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -y && sudo apt-get -y install ffmpeg)
+          python -m pip install -q Pillow==11.3.0 numpy==2.2.6 opencv-python-headless==4.11.0.86
+          mkdir -p fonts /tmp/qr-font-cache
+          for weight in Regular Medium SemiBold; do
+            curl -fsSL "https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/fonts/complete/ttf/IBMPlexSans-$weight.ttf" -o "fonts/IBMPlexSans-$weight.ttf" 
+          done
+          FONTCONFIG_FILE="$PWD/fonts.conf" fc-match 'IBM Plex Sans:weight=demibold' -f '%{file}\n' | grep -q SemiBold
+      - name: Check approved visual-only request and range weights
+        id: plan
+        run: |
+          jq -e '.scope=="picture-only" and .upload_youtube==false and .master_frames==8889' requests/native-picture.json
+          echo "matrix=$(python native-prepare.py matrix)" >> "$GITHUB_OUTPUT"
+      - name: Fetch once, check origin, decode native preflight and package selected assets
+        run: python native-prepare.py render
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qr-picture-prepared
+          path: |
+            films/qr-collage-ru/packages/
+            films/qr-collage-ru/fonts/
+            films/qr-collage-ru/native-smoke/
+            films/qr-collage-ru/render-ranges.json
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 7
+
+  render:
+    name: 1080p shard ${{ matrix.shard }}
+    needs: prepare
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Configure rendering tools
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -y && sudo apt-get -y install ffmpeg)
+          mkdir -p /tmp/qr-font-cache /tmp/avero-qr-input
+          python -m pip install -q Pillow==11.3.0 numpy==2.2.6 opencv-python-headless==4.11.0.86
+      - uses: actions/download-artifact@v4
+        with:
+          name: qr-picture-prepared
+          path: /tmp/avero-qr-input
+      - name: Read exact inputs for this range and render with checkpoint pieces
+        run: |
+          mkdir -p fonts
+          cp /tmp/avero-qr-input/fonts/* fonts/
+          tar xf "/tmp/avero-qr-input/packages/part-${{ matrix.shard }}.tar"
+          python native-render.py "${{ matrix.shard }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qr-picture-shard-${{ matrix.shard }}
+          path: films/qr-collage-ru/clips/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 7
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: qr-picture-shard-*
+          merge-multiple: true
+          path: films/qr-collage-ru/clips
+      - name: Verify temporal coverage and assemble uncompressed-generation picture
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -y && sudo apt-get -y install ffmpeg)
+          python native-prepare.py matrix
+          python native-assemble.py
+          for f in output/*mp4; do ffmpeg -v error -i "$f" -f null - || exit; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qr-picture-master-and-five
+          path: films/qr-collage-ru/output/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  observer:
+    name: Single QR render observer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.run_id }}
+    steps:
+      - name: Check picture jobs every two minutes
+        working-directory: .
+        run: |
+          set -e
+          for n in $(seq 1 21); do
+            jobs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" --jq '.jobs[]|select(.name!="Single QR render observer")|{name,status,conclusion}')
+            printf '%s\n%s\n' "$(date -u +%FT%TZ)" "$jobs"
+            if grep -q '"name":"assemble","status":"completed"' <<<"$jobs" || jq -es 'any(.[]; .conclusion=="failure") and all(.[]; .status=="completed")' <<<"$jobs" >/dev/null; then exit 0; fi
+            sleep 120
+          done
+          exit 1

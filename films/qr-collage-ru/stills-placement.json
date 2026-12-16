@@ -1,0 +1,525 @@
+{
+  "sources": {
+    "clean": {
+      "source": "author-generated documented digital test",
+      "proof": "assets/tests/decode-proof.json",
+      "path": "assets/tests/clean.png",
+      "pixels": [
+        888,
+        888
+      ],
+      "sha256": "45696f2c7f9c8475cfeba0ca715d600608a05136636c245e18708b03e88ee624"
+    },
+    "centre-covered": {
+      "source": "author-generated documented digital test",
+      "proof": "assets/tests/decode-proof.json",
+      "path": "assets/tests/centre-covered.png",
+      "pixels": [
+        888,
+        888
+      ],
+      "sha256": "6d0b773f4c79c8d6d4d67f7f452118b2d32cc3f615bd9eba74f593dc0dfa295e"
+    },
+    "corner-covered": {
+      "source": "author-generated documented digital test",
+      "proof": "assets/tests/decode-proof.json",
+      "path": "assets/tests/corner-covered.png",
+      "pixels": [
+        888,
+        888
+      ],
+      "sha256": "d6359c7b0780b820f3b6d148824af80d1cded31626980490f3e18d9aed136c9c"
+    },
+    "hara": {
+      "title": "Masahiro Hara, notice of Japan Academy Prize 2023",
+      "source": "https://www.japan-acad.go.jp/japanese/news/2023/031301.html",
+      "credit": "Фото: Японская академия, публикация 2023 г. (кадрировано), CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/2/22/Masahiro_Hara_202303.jpg",
+      "path": "assets/stills/hara.jpg",
+      "pixels": [
+        2389,
+        2123
+      ],
+      "sha256": "d5e24e1b4a32defac76783526d363e707d927f0f026343db9e2ae75c2a5c95ff"
+    },
+    "7843978": {
+      "title": "Close-Up Shot of a Delivery Package",
+      "source": "https://www.pexels.com/photo/close-up-shot-of-a-delivery-package-7843978/",
+      "download": "https://images.pexels.com/photos/7843978/pexels-photo-7843978.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "path": "assets/stills/7843978.jpg",
+      "pixels": [
+        1920,
+        1282
+      ],
+      "sha256": "634a92cc6e48541d45fd39abd5bb36204169f1ebf420cef39083e326ab22f26f"
+    },
+    "12935064": {
+      "title": "A Close-Up Shot of a Person Scanning a QR Code",
+      "source": "https://www.pexels.com/photo/a-close-up-shot-of-a-person-scanning-a-qr-code-12935064/",
+      "download": "https://images.pexels.com/photos/12935064/pexels-photo-12935064.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "path": "assets/stills/12935064.jpg",
+      "pixels": [
+        1920,
+        1280
+      ],
+      "sha256": "43cd507eba0ecac78512228760bc0157fa3a48417fe0465aa7056ac3c9075a92"
+    },
+    "7857539": {
+      "title": "Carton Box held by a Person",
+      "source": "https://www.pexels.com/photo/carton-box-held-by-a-person-7857539/",
+      "download": "https://images.pexels.com/photos/7857539/pexels-photo-7857539.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "path": "assets/stills/7857539.jpg",
+      "pixels": [
+        1920,
+        1282
+      ],
+      "sha256": "fab867e73820460c21f8333e09a51ad4cc5f4b4b0f456fa8c46d230084b25cbf"
+    },
+    "6991435": {
+      "title": "A Blank Notebook and Creased Paper",
+      "source": "https://www.pexels.com/photo/a-blank-notebook-and-creased-paper-6991435/",
+      "download": "https://images.pexels.com/photos/6991435/pexels-photo-6991435.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "path": "assets/stills/6991435.jpg",
+      "pixels": [
+        1920,
+        1280
+      ],
+      "sha256": "7fb8100a3b11350d96da1c85a9db7d7e5947839c3e46c6de34a2d5a721e84e1f"
+    },
+    "8250995": {
+      "title": "Open Blank Notebook",
+      "source": "https://www.pexels.com/photo/open-blank-notebook-8250995/",
+      "download": "https://images.pexels.com/photos/8250995/pexels-photo-8250995.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "path": "assets/stills/8250995.jpg",
+      "pixels": [
+        1920,
+        1280
+      ],
+      "sha256": "1fb4dbb84239ff02dedb3fbd49798586f9d8bcf281ff550e3c36c75bcd84d375"
+    },
+    "8250896": {
+      "title": "Opened Notebook on Top of Book Pages",
+      "source": "https://www.pexels.com/photo/opened-notebook-on-top-of-book-pages-8250896/",
+      "download": "https://images.pexels.com/photos/8250896/pexels-photo-8250896.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "path": "assets/stills/8250896.jpg",
+      "pixels": [
+        1920,
+        2880
+      ],
+      "sha256": "90349e4bf6030d9b8a45f8863dfd51666b513691d8f3037b4393fdb513868b49"
+    },
+    "9594430": {
+      "title": "Close-up Photo of Packaging of a Product",
+      "source": "https://www.pexels.com/photo/close-up-photo-of-packaging-of-a-product-9594430/",
+      "download": "https://images.pexels.com/photos/9594430/pexels-photo-9594430.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "path": "assets/stills/9594430.jpg",
+      "pixels": [
+        1920,
+        1148
+      ],
+      "sha256": "cfb404ca702a013bc3c3bfd07f9431dae8cb4e32d92737fdd3cde72dcca930b3"
+    },
+    "7289717": {
+      "title": "Person Taking Photo of the QR Code",
+      "source": "https://www.pexels.com/photo/person-taking-photo-of-the-qr-code-7289717/",
+      "download": "https://images.pexels.com/photos/7289717/pexels-photo-7289717.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "path": "assets/stills/7289717.jpg",
+      "pixels": [
+        1920,
+        1280
+      ],
+      "sha256": "8706d687ec83d1bcef5badfb35de1b8683306a88f6b71434ea27f434ecbbbdc3"
+    },
+    "28380105": {
+      "title": "A piece of paper with a grid pattern on it",
+      "source": "https://www.pexels.com/photo/a-piece-of-paper-with-a-grid-pattern-on-it-28380105/",
+      "download": "https://images.pexels.com/photos/28380105/pexels-photo-28380105.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "path": "assets/stills/28380105.jpg",
+      "pixels": [
+        1920,
+        1280
+      ],
+      "sha256": "6d41bf59126585b115d73353e0c5a7703babb1a66e2d1ea528be74acc2ebe474"
+    },
+    "glare-simulation": {
+      "source": "author-generated documented digital test",
+      "proof": "assets/tests/decode-proof.json",
+      "path": "assets/tests/glare-simulation.png",
+      "pixels": [
+        888,
+        888
+      ],
+      "sha256": "4a4e3eb32926c4dad80180d261f13faf4de106d8ec2bc563d17177ee45d18859"
+    },
+    "6667691": {
+      "title": "Close-up Photo of a Package",
+      "source": "https://www.pexels.com/photo/close-up-photo-of-a-package-6667691/",
+      "download": "https://images.pexels.com/photos/6667691/pexels-photo-6667691.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "path": "assets/stills/6667691.jpg",
+      "pixels": [
+        1920,
+        1282
+      ],
+      "sha256": "63c6eec50268e304a2c42f33b4f8343f8712b58ac57e5820dfbfd7c7c6d172a7"
+    }
+  },
+  "clips": [
+    {
+      "id": 1,
+      "start": 73,
+      "end": 251,
+      "layers": [
+        {
+          "asset": "clean",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        },
+        {
+          "asset": "centre-covered",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Два состояния проверенного цифрового опыта. Не называть натурной съёмкой. Результат ZXing-C++ вынести на отдельный графический слой."
+    },
+    {
+      "id": 2,
+      "start": 251,
+      "end": 522,
+      "layers": [
+        {
+          "asset": "centre-covered",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        },
+        {
+          "asset": "corner-covered",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Одинаковые поля, матрица и площадь маски. Левое читается, правое нет только в этом опыте."
+    },
+    {
+      "id": 5,
+      "start": 830,
+      "end": 1045,
+      "layers": [
+        {
+          "asset": "hara",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Масахиро Хара. Портрет из сообщения Японской академии, 2023; не фото 1994. Атрибуция нужна и в кадре, и в исходниках."
+    },
+    {
+      "id": 7,
+      "start": 1297,
+      "end": 1430,
+      "layers": [
+        {
+          "asset": "7843978",
+          "crop": [
+            0.535,
+            0.305,
+            0.745,
+            0.538
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Линейный код на коробке; показать поперечную ось позже, не ось вдоль полос."
+    },
+    {
+      "id": 10,
+      "start": 1768,
+      "end": 1895,
+      "layers": [
+        {
+          "asset": "clean",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Фронтальный скрин проверенной матрицы. Три угловых маркера слева сверху, справа сверху и слева снизу."
+    },
+    {
+      "id": 14,
+      "start": 2446,
+      "end": 2560,
+      "layers": [
+        {
+          "asset": "12935064",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Настоящая фотография сканирования с контрастным экраном; реальный QR как натурный контекст, не исходник цифрового опыта."
+    },
+    {
+      "id": 15,
+      "start": 2560,
+      "end": 2827,
+      "layers": [
+        {
+          "asset": "clean",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Скрин теста точно показывает дорожку чередования и белое внешнее поле. Сравнение без подрезки."
+    },
+    {
+      "id": 17,
+      "start": 3024,
+      "end": 3095,
+      "layers": [
+        {
+          "asset": "7857539",
+          "crop": [
+            0.28,
+            0.2,
+            0.7,
+            0.6
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Этикетка на настоящей коробке, важные углы видимы. Не утверждать, что QR из цифрового опыта нанесён на эту коробку."
+    },
+    {
+      "id": 22,
+      "start": 3625,
+      "end": 3741,
+      "layers": [
+        {
+          "asset": "6991435",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Реальная фотография двух бумажных фактур: отдельные плоскости для сообщения и проверки. Вырезки и текст добавить позднее."
+    },
+    {
+      "id": 26,
+      "start": 4057,
+      "end": 4144,
+      "layers": [
+        {
+          "asset": "8250995",
+          "crop": [
+            0.16,
+            0.19,
+            0.86,
+            0.96
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Блокнот с двумя страницами и чистой зоной. Символы 4, 7 и сумма будут отдельной графикой; не выдавать блокнот за спецификацию."
+    },
+    {
+      "id": 28,
+      "start": 4376,
+      "end": 4609,
+      "layers": [
+        {
+          "asset": "8250896",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Другая фотография открытой тетради. Сохранять ракурс обеих возможных арифметических гипотез."
+    },
+    {
+      "id": 31,
+      "start": 5090,
+      "end": 5241,
+      "layers": [
+        {
+          "asset": "9594430",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Логистическая этикетка в натуре. В будущем изолировать и повторить изображение только как иллюстрацию отвергнутой идеи."
+    },
+    {
+      "id": 35,
+      "start": 5637,
+      "end": 5817,
+      "layers": [
+        {
+          "asset": "7289717",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Натурное сканирование посылки, не часть нашего опыта. Доли вычислены стандартом и не относятся к конкретной видимой наклейке."
+    },
+    {
+      "id": 38,
+      "start": 6134,
+      "end": 6451,
+      "layers": [
+        {
+          "asset": "centre-covered",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        },
+        {
+          "asset": "corner-covered",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Возврат к одному и тому же цифровому эксперименту, площади обе 49 клеток. Очерёдность сравнения по отметкам речи."
+    },
+    {
+      "id": 43,
+      "start": 7019,
+      "end": 7244,
+      "layers": [
+        {
+          "asset": "28380105",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Настоящий снимок клетчатого листа как физический масштаб; поверх в будущем два размера одной тестовой матрицы."
+    },
+    {
+      "id": 46,
+      "start": 7807,
+      "end": 8000,
+      "layers": [
+        {
+          "asset": "glare-simulation",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        },
+        {
+          "asset": "clean",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Снимки цифровой имитации блика, ясно подписать. Положение и масштаб не меняются, убирается только имитация света."
+    },
+    {
+      "id": 48,
+      "start": 8192,
+      "end": 8286,
+      "layers": [
+        {
+          "asset": "6667691",
+          "crop": [
+            0.08,
+            0.16,
+            0.99,
+            0.83
+          ],
+          "role": "основа фото или проверенный скрин; компоновка и анимация позднее"
+        }
+      ],
+      "notes": "Живая фотодеталь посылки, крупная бумажная маркировка и рука. В финале вернуться к коду из теста, не выдавать этот ярлык за тот же символ."
+    }
+  ]
+}

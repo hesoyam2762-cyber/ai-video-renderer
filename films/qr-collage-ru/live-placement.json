@@ -1,0 +1,463 @@
+{
+  "sources": {
+    "28405807": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "25/1",
+      "duration": "7.800000",
+      "source": "https://www.pexels.com/video/a-person-is-folding-a-piece-of-paper-28405807/",
+      "download": "https://www.pexels.com/download/video/28405807/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "2d64753764847bb3f4bce1cf5c8e97c334a806022047581a779cda6149490427",
+      "title": "A person is folding a piece of paper"
+    },
+    "29832466": {
+      "width": 4096,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "5.360000",
+      "source": "https://www.pexels.com/video/retail-checkout-process-with-scanner-and-items-29832466/",
+      "download": "https://www.pexels.com/download/video/29832466/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "2124e6f03a886032b4ce584903015594075f781cc5513f552fec3f339b65210d",
+      "title": "Retail Checkout Process with Scanner and Items"
+    },
+    "29975898": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "24000/1001",
+      "duration": "75.700625",
+      "source": "https://www.pexels.com/video/industrial-printing-press-producing-paper-sheets-29975898/",
+      "download": "https://www.pexels.com/download/video/29975898/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "c4566fbf01da096653d6ef413338598f2e69679322f32e900718884e51a3ca9c",
+      "title": "Industrial Printing Press Producing Paper Sheets"
+    },
+    "34741560": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "60/1",
+      "duration": "5.783333",
+      "source": "https://www.pexels.com/video/close-up-of-cardboard-box-corner-with-label-34741560/",
+      "download": "https://www.pexels.com/download/video/34741560/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "2a180d03c4b825c2d7e7b3f4073f766ca9439b14dbc9f6472222ea702f5cd70e",
+      "title": "Close-Up of Cardboard Box Corner with Label"
+    },
+    "3826639": {
+      "width": 2160,
+      "height": 4096,
+      "r_frame_rate": "25/1",
+      "duration": "7.760000",
+      "source": "https://www.pexels.com/video/a-person-tearing-off-a-piece-of-paper-3826639/",
+      "download": "https://www.pexels.com/download/video/3826639/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "111c553cbebc1322b081c95de99bf4b3dcd467b0aa203e55c00cdd036927d0a7",
+      "title": "A Person Tearing off a Piece of Paper"
+    },
+    "5226464": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "30000/1001",
+      "duration": "3.156667",
+      "source": "https://www.pexels.com/video/a-person-scanning-a-qr-code-5226464/",
+      "download": "https://www.pexels.com/download/video/5226464/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "fa3018f78d8bfe42647f16fd92fb8bb49f9e2237b0601e5b0a7eb236918b9d28",
+      "title": "A Person Scanning a QR Code"
+    },
+    "5393028": {
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "30000/1001",
+      "duration": "15.380000",
+      "source": "https://www.pexels.com/video/close-up-video-of-a-moving-printer-head-5393028/",
+      "download": "https://www.pexels.com/download/video/5393028/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "3d2ad8e8a75ad245a4f6c8d9c9e92f73f30531b40019dabb9659503bc0a68197",
+      "title": "Close-Up Video of a Moving Printer Head"
+    },
+    "6364305": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "30000/1001",
+      "duration": "34.046667",
+      "source": "https://www.pexels.com/video/a-person-making-origami-6364305/",
+      "download": "https://www.pexels.com/download/video/6364305/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "2f5a34a773e2358c547a8767ac386c98928814b8a2ddaf9cc94ea6b9a7e91699",
+      "title": "A Person Making Origami"
+    },
+    "6612517": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "25/1",
+      "duration": "15.520000",
+      "source": "https://www.pexels.com/video/person-opening-box-6612517/",
+      "download": "https://www.pexels.com/download/video/6612517/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "c01df0134037f71577bb49f82cd838b4c8e49fdeec5e42b1a933554b1c8f31e4",
+      "title": "Person Opening Box"
+    },
+    "7287300": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "10.320000",
+      "source": "https://www.pexels.com/video/man-taking-photo-of-the-qr-code-on-the-box-7287300/",
+      "download": "https://www.pexels.com/download/video/7287300/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "eb4996d0be29a05cbb313f837e6a5fed2434e5bb898a66571edf8ca2bb01dad0",
+      "title": "Man Taking Photo of the QR Code on the Box"
+    },
+    "7287306": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "11.760000",
+      "source": "https://www.pexels.com/video/man-taking-photo-of-the-qr-code-on-the-box-7287306/",
+      "download": "https://www.pexels.com/download/video/7287306/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "25c174f4fccff65badaa396d2649a2b274c2af6c6f629e8e6af85ee28a1ca69d",
+      "title": "Man Taking Photo of the QR Code on the Box"
+    },
+    "7287312": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "14.600000",
+      "source": "https://www.pexels.com/video/woman-taking-photo-of-the-qr-code-on-the-box-7287312/",
+      "download": "https://www.pexels.com/download/video/7287312/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "2737d77731da6896ebf7883031c8e24c1a963c308fc2eb48e8b3b2d9bd9cc23d",
+      "title": "Woman Taking Photo of the QR Code on the Box"
+    },
+    "7287317": {
+      "width": 2160,
+      "height": 3840,
+      "r_frame_rate": "25/1",
+      "duration": "15.920000",
+      "source": "https://www.pexels.com/video/man-taking-photo-of-the-qr-code-on-the-box-7287317/",
+      "download": "https://www.pexels.com/download/video/7287317/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "7b53e38ac27162e265b90a222bd51b6508b3c74d15e614b30cb8a344d7a539fe",
+      "title": "Man Taking Photo of the QR Code on the Box"
+    },
+    "7362811": {
+      "width": 720,
+      "height": 1280,
+      "r_frame_rate": "24/1",
+      "duration": "11.476667",
+      "source": "https://www.pexels.com/video/a-delivery-man-scanning-parcel-barcodes-7362811/",
+      "download": "https://www.pexels.com/download/video/7362811/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "edb5143f383ad03fdc44521f331d6ffd7a994fc6754ff724ab7d6d3a0ff2b4b3",
+      "title": "A Delivery Man Scanning Parcel Barcodes"
+    },
+    "7855145": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "17.280000",
+      "source": "https://www.pexels.com/id-id/video/orang-meja-perbelanjaan-bisnis-7855145/",
+      "download": "https://www.pexels.com/download/video/7855145/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "e7aa794ff869c6fdeae5ce4bbf7a81e6340701cb50abae06f73f9f1017c845ef",
+      "title": "Packing boxes at an online store"
+    },
+    "7855148": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "14.613333",
+      "source": "https://www.pexels.com/video/a-seller-putting-barcode-item-to-the-package-7855148/",
+      "download": "https://www.pexels.com/download/video/7855148/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "5e62295f77abd2f812b821f8f1fd423ff4cae01511a824e30456c6f192ed3e32",
+      "title": "A Seller Putting Barcode Item to the Package"
+    },
+    "7855154": {
+      "width": 3840,
+      "height": 2160,
+      "r_frame_rate": "25/1",
+      "duration": "10.921667",
+      "source": "https://www.pexels.com/video/a-seller-packing-the-purchase-order-7855154/",
+      "download": "https://www.pexels.com/download/video/7855154/",
+      "license": "https://www.pexels.com/legal-pages/license/",
+      "sha256": "7c7ec5bfbe61d747540c6bc8f2fb7e5f44a3322869510862e3f99b88c6235c58",
+      "title": "A Seller Packing the Purchase Order"
+    }
+  },
+  "clips": [
+    {
+      "id": 0,
+      "source": "7287306",
+      "start": 0,
+      "end": 73,
+      "in_sec": 0.1,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Реальный QR на коробке; рука и телефон уже движутся. Не называть запись опытом.",
+      "visible_change": [
+        28.15,
+        22.82
+      ],
+      "on_screen_source_scope": ""
+    },
+    {
+      "id": 3,
+      "source": "7287312",
+      "start": 522,
+      "end": 660,
+      "in_sec": 3.55,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Другой человек и ракурс; коробка поворачивается, угловая метка видна.",
+      "visible_change": [
+        47.84,
+        44.86
+      ],
+      "on_screen_source_scope": ""
+    },
+    {
+      "id": 6,
+      "source": "29832466",
+      "start": 1045,
+      "end": 1171,
+      "in_sec": 0.35,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Реальное кассовое сканирование предметов, половина сцены.",
+      "visible_change": [
+        43.29,
+        35.61
+      ],
+      "on_screen_source_scope": ""
+    },
+    {
+      "id": 6,
+      "source": "7362811",
+      "start": 1171,
+      "end": 1297,
+      "in_sec": 1.15,
+      "rate": 1.0,
+      "fit": "portrait",
+      "scope": "Натурный второй план: курьер проводит телефоном над маркировкой.",
+      "visible_change": [
+        44.51,
+        52.7
+      ],
+      "on_screen_source_scope": ""
+    },
+    {
+      "id": 9,
+      "source": "7855145",
+      "start": 1566,
+      "end": 1768,
+      "in_sec": 6.25,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Лист и небольшая маркировка вокруг коробки; не утверждать успешное считывание.",
+      "visible_change": [
+        38.93,
+        63.63
+      ],
+      "on_screen_source_scope": "Иллюстрация"
+    },
+    {
+      "id": 12,
+      "source": "7855154",
+      "start": 2016,
+      "end": 2139,
+      "in_sec": 2.25,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Рука поворачивает реальную коробку с этикеткой; форма маркировки остаётся опорой.",
+      "visible_change": [
+        42.01,
+        39.66
+      ],
+      "on_screen_source_scope": ""
+    },
+    {
+      "id": 13,
+      "source": "28405807",
+      "start": 2139,
+      "end": 2446,
+      "in_sec": 0.15,
+      "rate": 0.72,
+      "fit": "wide",
+      "scope": "Реальная бумага наклоняется и изгибается; салфетку обозначить как иллюстрацию.",
+      "visible_change": [
+        34.34,
+        37.26
+      ],
+      "on_screen_source_scope": "Иллюстрация"
+    },
+    {
+      "id": 18,
+      "source": "34741560",
+      "start": 3095,
+      "end": 3170,
+      "in_sec": 0.03,
+      "rate": 0.84,
+      "fit": "wide",
+      "scope": "Реальный ракурс крупной печатной этикетки, край коробки меняет резкость. Линейный код — иллюстрация контраста.",
+      "visible_change": [
+        37.61,
+        79.77
+      ],
+      "on_screen_source_scope": "Иллюстрация"
+    },
+    {
+      "id": 18,
+      "source": "5226464",
+      "start": 3170,
+      "end": 3245,
+      "in_sec": 0.48,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Живой экран и рука под углом; тёмно-светлые области QR становятся видны на экране. Не утверждать чтение повреждённой метки.",
+      "visible_change": [
+        16.2,
+        13.46
+      ],
+      "on_screen_source_scope": ""
+    },
+    {
+      "id": 20,
+      "source": "7855148",
+      "start": 3371,
+      "end": 3470,
+      "in_sec": 9.15,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Наклеивание настоящей печатной маркировки, отрезок крупным планом.",
+      "visible_change": [
+        24.57,
+        26.75
+      ],
+      "on_screen_source_scope": "Иллюстрация"
+    },
+    {
+      "id": 23,
+      "source": "6364305",
+      "start": 3741,
+      "end": 3893,
+      "in_sec": 8.9,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Руки собирают разные бумажные детали; поверх показываем условные проверочные карточки, не выдавая за сканер.",
+      "visible_change": [
+        15.27,
+        24.62
+      ],
+      "on_screen_source_scope": "Иллюстрация"
+    },
+    {
+      "id": 30,
+      "source": "7287306",
+      "start": 4827,
+      "end": 5090,
+      "in_sec": 2.82,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Другой, не пересекающийся интервал записи, QR виден на коробке и на экране. Группы показывать только как абстрактный графический слой.",
+      "visible_change": [
+        33.76,
+        25.36
+      ],
+      "on_screen_source_scope": "Иллюстрация"
+    },
+    {
+      "id": 37,
+      "source": "6612517",
+      "start": 5938,
+      "end": 6134,
+      "in_sec": 1.35,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Настоящая прорезь по краю упаковки; видимая подпись «Иллюстрация». Не подменять ей сам опыт повреждения QR.",
+      "visible_change": [
+        12.91,
+        19.03
+      ],
+      "on_screen_source_scope": "Иллюстрация"
+    },
+    {
+      "id": 40,
+      "source": "29975898",
+      "start": 6554,
+      "end": 6669,
+      "in_sec": 26.5,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Реальная промышленная печать, листы движутся. Иллюстрация подготовки материала, не печать конкретного QR.",
+      "visible_change": [
+        2.83,
+        5.24
+      ],
+      "on_screen_source_scope": "Иллюстрация"
+    },
+    {
+      "id": 44,
+      "source": "5393028",
+      "start": 7244,
+      "end": 7506,
+      "in_sec": 5.15,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Новый интервал прохода печатной головки; показать тонкие штрихи, не утверждать, что это матрица QR. Точный диапазон скорости отделить в 7А.",
+      "visible_change": [
+        41.52,
+        41.38
+      ],
+      "on_screen_source_scope": "Иллюстрация"
+    },
+    {
+      "id": 45,
+      "source": "7287300",
+      "start": 7506,
+      "end": 7807,
+      "in_sec": 0.2,
+      "rate": 1.0,
+      "fit": "wide",
+      "scope": "Реальная рука с телефоном над маркировкой; вставки советов в 6А, не утверждать, что человеку в стоке удалось убрать блик.",
+      "visible_change": [
+        35.97,
+        17.4
+      ],
+      "on_screen_source_scope": "Иллюстрация"
+    },
+    {
+      "id": 47,
+      "source": "3826639",
+      "start": 8000,
+      "end": 8192,
+      "in_sec": 0.6,
+      "rate": 1.0,
+      "fit": "portrait",
+      "scope": "Бумажная метка на стене физически рвётся; подписать, что это иллюстрация повреждения, не QR-эксперимент.",
+      "visible_change": [
+        13.03,
+        35.78
+      ],
+      "on_screen_source_scope": "Иллюстрация"
+    },
+    {
+      "id": 50,
+      "source": "7287317",
+      "start": 8579,
+      "end": 8754,
+      "in_sec": 8.35,
+      "rate": 1.0,
+      "fit": "portrait",
+      "scope": "Новый ракурс натурного сканирования как визуальная рифма с началом. Царапина в тексте отдельно демонстрируется проверенным опытом, не приписывать её стоку.",
+      "visible_change": [
+        30.03,
+        24.68
+      ],
+      "on_screen_source_scope": "Иллюстрация"
+    }
+  ]
+}
