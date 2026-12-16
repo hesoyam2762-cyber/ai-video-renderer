@@ -37,14 +37,17 @@ class Gate(unittest.TestCase):
     def test_ranges(self):
         a=ranges(29344)
         self.assertEqual(len(a),20);self.assertEqual(sum(r["frames"] for r in a),29344)
-        self.assertEqual(len(ranges(282)),1)
+        self.assertEqual(len(ranges(282)),20)
+        short=ranges(7)
+        self.assertEqual(len(short),7)
+        self.assertTrue(all(x['frames']==1 for x in short))
         for x,y in zip(a,a[1:]):self.assertEqual(x["start"]+x["frames"],y["start"])
-    def test_a_real_two_shard_join(self):
+    def test_a_real_twenty_shard_join(self):
         with tempfile.TemporaryDirectory() as d:
             base=Path(d);src=base/"source.mp4";voice=base/"voice.wav";out=base/"final.mp4";plan=base/"plan.json"
             ff("-f","lavfi","-i","testsrc2=s=1920x1080:r=30:d=15.033333","-c:v","libx264","-preset","ultrafast","-threads",2,"-frames:v",451,src)
             ff("-f","lavfi","-i","sine=frequency=440:sample_rate=24000:duration=15.033333","-c:a","pcm_s16le",voice)
-            a=ranges(count(src));self.assertEqual(len(a),2)
+            a=ranges(count(src));self.assertEqual(len(a),20)
             plan.write_text(json.dumps({"shots":[{"start_frame":x["start"],"end_frame":x["start"]+x["frames"],"anchors":[{"frame":x["start"]+min(5,x["frames"]-1)}]} for x in a]}))
             for x in a:shard(src,x["start"],x["frames"],base/f"part-{x['index']:03}.mp4")
             assemble(base,src,voice,plan,out);self.assertEqual(count(out),451)
