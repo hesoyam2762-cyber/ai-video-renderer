@@ -8,7 +8,7 @@
     "b009": 6.3,
     "b014": 6.82,
     "b018": 5.81,
-    "b020": 5.72,
+    "b020": 9.67,
     "b022": 8.7,
     "b024": 4.43,
     "b026": 10.28,
@@ -61,7 +61,7 @@
     "identity.py": "525ee7e33a5ce0d13a8dc4b44618227ed1fff7d8bb13885e78c8fb58b0aeb541",
     "insects.py": "8f81df3d1df1ac30b276a5bbdb26aad2f3b4eea6ab54b4e88670a8c49ff0a189",
     "memory.py": "53c447de08bb267b4d421f583e8fd88840613d1a227adbdda80460a164eb179a",
-    "networks.py": "f3423d56ddaa5d4c62689d3e45d0d422c913516e48a93d165bbbee771c8303fe",
+    "networks.py": "71a7a832beb7d59338a3535d8e9156ab9fce9287db85796375026f4886e9bdb3",
     "opening_scenes.py": "df786eda90a883ff50817961afcd97de1010d64d27b70e7eb316788eea249a7d"
   },
   "review": "All 47 full-screen scenes sampled in three states at real frame indices with Whisper cue alignment. Numeric, comparison and crop/readability corrections reviewed. Not final playback or master QC.",

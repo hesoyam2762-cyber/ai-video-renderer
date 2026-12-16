@@ -13,7 +13,9 @@ def b020(t,d,c):
   k=ramp(t,c.get('synapses',1.8)+i*.064,c.get('synapses',1.8)+i*.064+1.6)
   x=904+k*(135+15*math.cos(i));y=510+17*i-60+14*math.sin(5*k+i)
   s+=circ(x,y,5+1.7*math.sin(i), '#ffcd80' if i%2 else '#c2fae2',opacity=k*(1-.59*k))
- s+=path('M971 803Q965 693 967 625',stroke='#ffedcf',width=2.3,opacity=r)+txt(970,896,'SYNAPSE',70,'#fff1d2',700,'middle',opacity=r)
+ count=ramp(t,c.get('hundred',1.8)-.25,c.get('hundred',1.8)+.5)
+ s+=path('M971 803Q965 693 967 625',stroke='#ffedcf',width=2.3,opacity=r)+txt(970,896,'SYNAPSES',64,'#fff1d2',700,'middle',opacity=r)
+ s+=txt(960,226,'100 TRILLION OR MORE',84,'#fff2dc',720,'middle',opacity=count)+tag(781,278,'ESTIMATED TOTAL','#f9d1c5')
  return scene(world(s,dx=mix(14,-12,q),s=mix(.91,1.10,q)),dark='#392d4f',edge='#54496c',hue='#91759d')
 
 def b022(t,d,c):
