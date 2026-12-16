@@ -1,0 +1,41 @@
+name: AVERO Russian narration test
+on:
+  push:
+    branches: ['film/wagon-wheel-ru']
+    paths: ['films/wagon-wheel-ru/narration/sections.json', '.github/workflows/avero-wheel-narration.yml']
+permissions:
+  contents: read
+concurrency:
+  group: avero-wheel-narration
+  cancel-in-progress: false
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+          python films/wagon-wheel-ru/narration/align_ru.py --preflight
+      - name: Record in Russian using the standard Algenib voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_gemini_tts.py --sections "films/wagon-wheel-ru/narration/sections.json" --output build/voice.wav --metadata build/narration.json --voice Algenib --group-around-1000
+      - name: Measure Russian word timings with multilingual Whisper
+        id: align
+        run: python films/wagon-wheel-ru/narration/align_ru.py build/voice.wav "films/wagon-wheel-ru/narration/sections.json" build/words.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wagon-wheel-ru-timed-narration
+          path: |
+            build/voice.wav
+            build/narration.json
+            build/words.json
+          if-no-files-found: warn
+          retention-days: 7
