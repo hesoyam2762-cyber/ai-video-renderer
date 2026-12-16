@@ -71,7 +71,7 @@ jobs:
       - name: Install FFmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - id: validate
-        name: Gate exact cut, word anchors, 2.5D, and reviewed unique sources
+        name: Gate exact cut, word anchors, motion design, and reviewed unique sources
         run: |
           set -euo pipefail
           dir="films/$FILM"

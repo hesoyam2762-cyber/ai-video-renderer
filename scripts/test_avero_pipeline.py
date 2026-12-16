@@ -31,6 +31,18 @@ class Gate(unittest.TestCase):
     def test_stale_review(self):
         p,r,t=self.records();r["plan_sha256"]="other"
         with self.assertRaisesRegex(ValueError,"not for this exact cut"):self.apply(p,r,t)
+    def test_long_form_all_flat_motion_passes_without_25d(self):
+        p,r,t=self.records()
+        a,b=p["shots"]
+        a["end_frame"]=33
+        b["start_frame"]=33
+        b["motion"].update(method="layered_2d",layers=["cutout"])
+        result=validate(p,r,t,100,"a","b","c",True)
+        self.assertEqual(result["layered_2_5d_shots"],0)
+        self.assertEqual(result["external_video_fraction"],.33)
+        b["motion"]["layers"]=[]
+        with self.assertRaisesRegex(ValueError,"2D motion needs named layers"):
+            validate(p,r,t,100,"a","b","c",True)
     def test_alignment_not_invented(self):
         r,q=align(words("brush touches glass"),[{"word":"brush","start":0,"end":.1},{"word":"glass","start":.5,"end":.7}],1)
         self.assertIsNone(r[1]["start"]);self.assertAlmostEqual(q,2/3)

@@ -9,7 +9,7 @@ FPS=30
 HEX=re.compile(r"[0-9a-f]{64}")
 SLUG=re.compile(r"[a-z0-9]+(?:[-_][a-z0-9]+)*")
 KINDS={"external_video","external_still","own_recording","own_still","motion","comparison"}
-MOTION={"layered_2_5d","blender_eevee","blender_cycles"}
+MOTION={"layered_2d","layered_2_5d","blender_eevee","blender_cycles"}
 REAL={"external_video","external_still","own_recording","own_still"}
 REVIEW=("semantic_sync","perceived_uniqueness","source_quality")
 def need(ok,message):
@@ -95,7 +95,7 @@ def validate(p,r,timing,frames,visual_sha,plan_sha,timing_sha,longform):
                 need(end-start<=10*FPS,f"external shot over 10 seconds: {name}")
                 n_real+=end-start
         if kind=="motion":
-            need(not sources,f"motion assets belong in the 2.5D asset ledger, not the footage ledger: {name}")
+            need(not sources,f"motion assets belong in the motion asset ledger, not the footage ledger: {name}")
             m=s["motion"];method=m["method"];sig=m["motion_signature"];design=m["design_id"]
             need(method in MOTION and slug(sig) and slug(design) and design not in designs and sig not in signatures,f"repeat or missing motion design: {name}")
             designs.add(design);signatures.add(sig);motions+=1
@@ -103,11 +103,14 @@ def validate(p,r,timing,frames,visual_sha,plan_sha,timing_sha,longform):
                 l=m["layers"]
                 need(len(l)>=3 and len(set(l))==len(l) and all(slug(x) for x in l),f"2.5D needs independent foreground, backdrop and lighting/shadow/annotation layers: {name}")
                 layers+=1
+            elif method=="layered_2d":
+                l=m.get("layers")
+                need(isinstance(l,list) and bool(l) and all(slug(x) for x in l) and len(set(l))==len(l),f"2D motion needs named layers: {name}")
             else:need(nonempty(m.get("why_live_3d_is_needed")),f"justify heavier 3D: {name}")
     need(prev==frames,"the shot manifest does not cover the whole cut")
     if longform:
         need(.30<=n_real/frames<=.35,f"external real video must cover about one third (30–35%); got {n_real/frames:.1%}")
-        need(motions>0 and layers*2>=motions,"2.5D must be the primary explanatory motion approach")
+        need(motions>0,"long-form edits need authored explanatory motion")
     reviewed=r["shots"]
     need(len(reviewed)==len(expected) and {x["id"] for x in reviewed}==expected,"review every actual shot, not a sampling")
     for check in reviewed:
