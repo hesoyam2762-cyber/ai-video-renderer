@@ -1,0 +1,195 @@
+{
+  "locked_plan_sha256": "ef7f78beedaf1a64c5247ebb479918228d4bb77ff7b6f2ecc85bbeadb1230b02",
+  "voice_sha256": "c1563d938219ad5795ad7614a8717589a6ce624b313811bdc09998bbbb1151dd",
+  "music_sha256": "7d790afabe01c1d822d74c6da7ce9aabf821e4745a61cfc280a10ee15604062a",
+  "output_sha256": "96aa25b4a7c1e423948c550c3c3feccb3a87b961f7c08ae0d79baf9337c6aef2",
+  "frames": 28089,
+  "fps": 30,
+  "audio_sample_rate": 48000,
+  "audio_samples": 44942400,
+  "channels": 2,
+  "cue_track": [
+    {
+      "shot": "b003",
+      "effect": "mechanical",
+      "frame": 457,
+      "seconds": 15.23333,
+      "duration_seconds": 0.145,
+      "peak_before_pan_dbfs": -25,
+      "spoken_cue": "quarter",
+      "visual_reason": "Price plate seats against the glass after the amount cue."
+    },
+    {
+      "shot": "b008",
+      "effect": "glass",
+      "frame": 1266,
+      "seconds": 42.2,
+      "duration_seconds": 0.39,
+      "peak_before_pan_dbfs": -31,
+      "spoken_cue": "uploaded",
+      "visual_reason": "The glass boundary shifts as the uploaded claim is questioned."
+    },
+    {
+      "shot": "b064",
+      "effect": "material",
+      "frame": 10282,
+      "seconds": 342.73333,
+      "duration_seconds": 0.38,
+      "peak_before_pan_dbfs": -28,
+      "spoken_cue": "the",
+      "visual_reason": "Paper turns in the real cutaway; not a new news event."
+    },
+    {
+      "shot": "b068",
+      "effect": "air",
+      "frame": 10958,
+      "seconds": 365.26667,
+      "duration_seconds": 0.46,
+      "peak_before_pan_dbfs": -30,
+      "spoken_cue": "tiny",
+      "visual_reason": "The camera starts moving out from the fixed specimen landmark."
+    },
+    {
+      "shot": "b073",
+      "effect": "reverse",
+      "frame": 11702,
+      "seconds": 390.06667,
+      "duration_seconds": 0.39,
+      "peak_before_pan_dbfs": -32,
+      "spoken_cue": "stitched",
+      "visual_reason": "Build into the moment the graphic section plane aligns with the image."
+    },
+    {
+      "shot": "b078",
+      "effect": "low",
+      "frame": 12490,
+      "seconds": 416.33333,
+      "duration_seconds": 0.27,
+      "peak_before_pan_dbfs": -27,
+      "spoken_cue": "petabytes",
+      "visual_reason": "A single low accent when the data magnitude lands."
+    },
+    {
+      "shot": "b157",
+      "effect": "decay",
+      "frame": 26366,
+      "seconds": 878.86667,
+      "duration_seconds": 0.63,
+      "peak_before_pan_dbfs": -32,
+      "spoken_cue": "keyhole",
+      "visual_reason": "The research keyhole eases away into quiet."
+    }
+  ],
+  "check_notes": "Original sound effects. Voice unchanged. Voice-led score, sparse transparent timing accents.",
+  "integrated_lufs": -18.5,
+  "true_peak_dbfs": -1.6,
+  "speech_window_checks": [
+    {
+      "shot": "b003",
+      "speech_mix_corr": 0.9971,
+      "speech_vs_accompaniment_db": 22.3,
+      "quiet_check_gain_db": -18,
+      "quiet_preserves_digital_balance": true
+    },
+    {
+      "shot": "b008",
+      "speech_mix_corr": 0.9927,
+      "speech_vs_accompaniment_db": 18.3,
+      "quiet_check_gain_db": -18,
+      "quiet_preserves_digital_balance": true
+    },
+    {
+      "shot": "b064",
+      "speech_mix_corr": 0.9995,
+      "speech_vs_accompaniment_db": 29.74,
+      "quiet_check_gain_db": -18,
+      "quiet_preserves_digital_balance": true
+    },
+    {
+      "shot": "b068",
+      "speech_mix_corr": 0.9989,
+      "speech_vs_accompaniment_db": 26.39,
+      "quiet_check_gain_db": -18,
+      "quiet_preserves_digital_balance": true
+    },
+    {
+      "shot": "b073",
+      "speech_mix_corr": 0.9997,
+      "speech_vs_accompaniment_db": 32.15,
+      "quiet_check_gain_db": -18,
+      "quiet_preserves_digital_balance": true
+    },
+    {
+      "shot": "b078",
+      "speech_mix_corr": 0.9955,
+      "speech_vs_accompaniment_db": 20.39,
+      "quiet_check_gain_db": -18,
+      "quiet_preserves_digital_balance": true
+    },
+    {
+      "shot": "b157",
+      "speech_mix_corr": 0.9989,
+      "speech_vs_accompaniment_db": 26.45,
+      "quiet_check_gain_db": -18,
+      "quiet_preserves_digital_balance": true
+    }
+  ],
+  "normal_quiet_asr_check": [
+    {
+      "shot": "b003",
+      "speech_agreement": 1.0,
+      "tokens_normal": 15,
+      "tokens_quiet": 15,
+      "normal": "The listed price is a quarter of a million dollars. There is no demonstrated technology.",
+      "quiet": "The listed price is a quarter of a million dollars. There is no demonstrated technology."
+    },
+    {
+      "shot": "b008",
+      "speech_agreement": 1.0,
+      "tokens_normal": 15,
+      "tokens_quiet": 15,
+      "normal": "the hood and pushed back on that word, upload it. So what is actually going...",
+      "quiet": "the hood and pushed back on that word, upload it. So what is actually going..."
+    },
+    {
+      "shot": "b064",
+      "speech_agreement": 1.0,
+      "tokens_normal": 13,
+      "tokens_quiet": 13,
+      "normal": "any subjective experience. The headline traveled around the world. The footnotes stayed home.",
+      "quiet": "any subjective experience. The headline traveled around the world. The footnotes stayed home."
+    },
+    {
+      "shot": "b068",
+      "speech_agreement": 0.903,
+      "tokens_normal": 17,
+      "tokens_quiet": 14,
+      "normal": "In the problem area, surgeons had to remove a tiny piece of healthy-looking brain tissue. 1.",
+      "quiet": "problem area, surgeons had to remove a tiny piece of healthy looking brain tissue."
+    },
+    {
+      "shot": "b073",
+      "speech_agreement": 1.0,
+      "tokens_normal": 13,
+      "tokens_quiet": 13,
+      "normal": "on microscope, then artificial intelligence stitched it all back together in three dimensions.",
+      "quiet": "on microscope, then artificial intelligence stitched it all back together in three dimensions."
+    },
+    {
+      "shot": "b078",
+      "speech_agreement": 1.0,
+      "tokens_normal": 10,
+      "tokens_quiet": 10,
+      "normal": "came to about 1.4 petabytes. That is 1.4",
+      "quiet": "came to about 1.4 petabytes. That is 1.4"
+    },
+    {
+      "shot": "b157",
+      "speech_agreement": 1.0,
+      "tokens_normal": 16,
+      "tokens_quiet": 16,
+      "normal": "either, what we have is a keyhole, and what we can see through it is astonishing.",
+      "quiet": "either, what we have is a keyhole. And what we can see through it is astonishing."
+    }
+  ]
+}
