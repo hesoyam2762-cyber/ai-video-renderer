@@ -1,0 +1,104 @@
+name: AVERO native wheel collage recovery
+on:
+  push:
+    branches: ['film/wagon-wheel-ru']
+    paths: ['.github/workflows/avero-wheel-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: avero-wheel-recovery
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: '01', start: 0, end: 75}
+          - {id: '02', start: 75, end: 149}
+          - {id: '03', start: 149, end: 226}
+          - {id: '04', start: 226, end: 302}
+          - {id: '05', start: 302, end: 370}
+          - {id: '14', start: 919, end: 986}
+          - {id: '15', start: 986, end: 1059}
+          - {id: '16', start: 1059, end: 1146}
+          - {id: '17', start: 1146, end: 1228}
+          - {id: '18', start: 1228, end: 1318}
+          - {id: '20', start: 1412, end: 1528}
+    name: Render wheel range ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: wheel-input-${{ matrix.id }}
+          path: input-bundles
+          github-token: ${{ github.token }}
+          run-id: 49892654573
+      - name: Render from the validated cut
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python -m pip install --disable-pip-version-check pillow numpy cairosvg
+          src=films/wagon-wheel-ru
+          unzip -oq "input-bundles/${{ matrix.id }}.zip" -d "$src"
+          python "$src/wheel_render.py" --start "${{ matrix.start }}" --end "${{ matrix.end }}" --out "$PWD/part-${{ matrix.id }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-range-${{ matrix.id }}
+          path: part-${{ matrix.id }}.mp4
+          if-no-files-found: error
+          retention-days: 7
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheel-range-*
+          path: work/parts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheel-range-*
+          path: work/original
+          github-token: ${{ github.token }}
+          run-id: 49892654573
+      - uses: actions/download-artifact@v4
+        with:
+          name: wheel-audio-mix
+          path: work/audio
+          github-token: ${{ github.token }}
+          run-id: 49892654573
+      - name: Assemble, synchronize and verify every file
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          for i in 06 07 08 09 10 11 12 13 19; do cp "work/original/wheel-range-$i/part-$i.mp4" "work/parts/part-$i.mp4"; done
+          python films/wagon-wheel-ru/deliver.py work
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-native-final
+          path: work/final/AVERO-wheel-native.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  observer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Observe jobs about every two minutes
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 11); do
+            jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=50")
+            echo "$jobs" | jq -r '.jobs[] | [.name,.status,.conclusion] | @tsv'
+            if echo "$jobs" | jq -e 'any(.jobs[]; .name=="assemble" and .status=="completed")' >/dev/null; then exit 0; fi
+            sleep 120
+          done

@@ -44,6 +44,13 @@ def decode_plates(id):
    if count-10 in shelf:del shelf[count-10]
   return shelf[i]
  return p,get
+def close_source(proc):
+ # A frame decoder can block writing a full pipe if this range ends mid-shot.
+ proc.stdout.close()
+ if proc.poll() is None:proc.terminate()
+ try:proc.wait(timeout=4)
+ except subprocess.TimeoutExpired:
+  proc.kill();proc.wait()
 def render(a,b,out):
  cmd=['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-video_size',f'{W}x{H}','-framerate','30','-i','-','-an','-threads','3','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-bf','0','-g','900','-sc_threshold','0','-video_track_timescale','90000','-movflags','+faststart']
  k=[f'{(j-a)/30:.7f}' for j in plan['chapter_boundaries'] if a<j<b]
@@ -54,13 +61,13 @@ def render(a,b,out):
   for f in range(a,b):
    s=shots[bisect.bisect_right(bounds,f)-1];i=s['id']
    if i!=prev:
-    if sub:sub.terminate();sub.wait();sub=None;get=None
+    if sub:close_source(sub);sub=None;get=None
     if s['kind']=='video':sub,get=decode_plates(i)
     prev=i
    raw=get(source_frame(i,f,s['start_frame'])) if get else None
    p.stdin.write(stage(f,raw).tobytes())
  finally:
-  if sub:sub.terminate();sub.wait()
+  if sub:close_source(sub)
   p.stdin.close()
  if p.wait()!=0:raise RuntimeError('video encoder failed')
 if __name__=='__main__':
