@@ -1,0 +1,65 @@
+name: AVERO Russian river test - locked visual assembly
+on:
+  push:
+    branches: [film/river-cutoff-ru]
+    paths: [films/river-cutoff-ru/requests/visual.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: river-cutoff-locked-visual
+  cancel-in-progress: false
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      XDG_CACHE_HOME: /tmp/avero-river-cache
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install renderer and typeface
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg librsvg2-2 libcairo2 fontconfig
+          python -m pip install --disable-pip-version-check pillow numpy scipy
+          mkdir -p "$HOME/.local/share/fonts/manrope" "$XDG_CACHE_HOME"
+          cp films/river-cutoff-ru/fonts/*.ttf "$HOME/.local/share/fonts/manrope/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: river-cutoff-ru-avero-timed-narration
+          path: films/river-cutoff-ru/audio
+          run-id: 49749323887
+          github-token: ${{ github.token }}
+      - name: Build and verify the locked visual
+        run: |
+          set -euo pipefail
+          root=films/river-cutoff-ru
+          test -s "$root/audio/voice.wav"
+          test -s "$root/audio/words.json"
+          python "$root/render_visual.py" "$root" build
+          python "$root/river_score.py" "$root/audio/voice.wav" "$root/audio/music.wav"
+          python "$root/river_mix.py" "$root" build/river-mix.wav
+          ffmpeg -hide_banner -i build/river-mix.wav -af ebur128=peak=true -f null -
+          ffmpeg -hide_banner -loglevel error -y -ss 116.8 -i build/visual.mp4 -ss 116.8 -i build/river-mix.wav -t 14.5 -vf scale=640:360 -c:v libx264 -crf 20 -c:a aac -b:a 100k -movflags +faststart build/phone-review.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: river-cutoff-ru-visual
+          path: |
+            build/visual.mp4
+            build/river-mix.wav
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: river-cutoff-ru-visual-review
+          path: |
+            build/review-*.jpg
+            build/shot-plan.json
+            build/manifest-hashes.json
+            build/phone-review.mp4
+          if-no-files-found: error
+          retention-days: 3
