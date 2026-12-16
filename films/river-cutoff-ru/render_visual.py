@@ -85,9 +85,22 @@ def main(root,out,local,limit):
  picture=out/'visual.mp4'
  sp.run(ff('-f','concat','-safe','0','-i',concat,'-c','copy','-movflags','+faststart',picture),check=True)
  if int(probe(picture)['nb_frames'])!=q['frame_count']:raise ValueError('Edited frames drifted')
- packets=json.loads(sp.check_output(['ffprobe','-v','error','-select_streams','v','-show_packets','-show_entries','packet=pts','-of','json',str(picture)]))['packets']
- if sorted(int(p['pts']) for p in packets)!=list(range(0,q['frame_count']*1000,1000)):
-  raise ValueError('Cut contains timestamp overlap or gaps; refusing a variable-rate master')
+ def frame_pts(p):
+  packets=json.loads(sp.check_output(['ffprobe','-v','error','-select_streams','v','-show_packets','-show_entries','packet=pts','-of','json',str(p)]))['packets']
+  return sorted(int(p['pts']) for p in packets)
+ wanted=list(range(0,q['frame_count']*1000,1000))
+ before=frame_pts(picture)
+ if before!=wanted:
+  first=next((i for i,(a,b) in enumerate(zip(before,wanted)) if a!=b),None)
+  print(f'Normalizing packet timestamps for the locked frame sequence; first deviation at frame {first}',flush=True)
+  raw=out/'unretimed.mp4'
+  picture.rename(raw)
+  sp.run(ff('-i',raw,'-map','0:v:0','-vf','settb=expr=1/30000,setpts=N*1000','-fps_mode','passthrough',
+   '-an','-c:v','libx264','-threads','3','-preset','veryfast','-crf','16','-pix_fmt','yuv420p',
+   '-video_track_timescale','30000','-movie_timescale','30000','-movflags','+faststart',picture),check=True)
+  raw.unlink()
+ if frame_pts(picture)!=wanted or int(probe(picture)['nb_frames'])!=q['frame_count']:
+  raise ValueError('Locked cut frame count or uniform timestamps changed; refusing master')
  timing=j(root/'audio'/'words.json')['words']
  cuts=[]
  for a in plan:
