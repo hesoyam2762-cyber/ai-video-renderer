@@ -1,0 +1,31 @@
+name: AVERO mind-uploading narration intro repair
+on:
+  push:
+    branches: [film/mind-uploading-en]
+    paths: [films/mind-uploading-en/requests/trim-intro.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: mind-uploading-en-avero-timed-narration
+          path: raw-narration
+          run-id: 49771865601
+          github-token: ${{ github.token }}
+      - name: Remove verified spoken style instructions and shift exact word timestamps
+        run: python films/mind-uploading-en/narration/repair_intro.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mind-uploading-en-avero-timed-narration
+          path: |
+            build/voice.wav
+            build/words.json
+            build/narration.json
+          if-no-files-found: error
+          retention-days: 7
