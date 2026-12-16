@@ -1,0 +1,35 @@
+name: Steps media ingest preflight
+on:
+  push:
+    branches: [film/step-counter-google-en]
+    paths: ['.github/workflows/avero-steps-ingest.yml', 'episodes/steps/ingest/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get -yqq install ffmpeg librsvg2-2 libfontconfig1 libcairo2
+          python3 -m pip install --break-system-packages Pillow
+          mkdir -p still/refs
+          curl -fLsS 'https://raw.githubusercontent.com/google/fonts/main/ofl/googlesansflex/GoogleSansFlex%5BROND%2Copsz%2Cslnt%2Cwdth%2Cwght%5D.ttf' -o still/refs/google-font.ttf
+          curl -fLsS 'https://www.pexels.com/download/video/5321384/' -o motion-source.mp4
+          echo 'fc71a7f3b2d454b235255ab8bc8a63153e27ade98c3abdb7b94fda83a4cb6e34  motion-source.mp4' | sha256sum --check
+          curl -fLsS 'https://images.pexels.com/photos/6373129/pexels-photo-6373129.jpeg?auto=compress&cs=tinysrgb&w=1920' -o still-source.jpg
+          ffmpeg -hide_banner -loglevel error -ss 3.0 -i motion-source.mp4 -frames:v 1 -vf scale=1920:1080 live-sample.png
+          cp episodes/steps/ingest/svg_render.py .
+          python3 - <<'PY'
+          from PIL import Image,ImageFont
+          from svg_render import render,FONT_READY,FAMILY
+          assert FONT_READY and FAMILY == 'Google Sans Flex'
+          for path in ('live-sample.png','still-source.jpg'):
+              Image.open(path).verify()
+          s=render('<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><path d="M25 540 C350 540 500 180 910 180 S1510 740 1870 740" fill="none" stroke="#416DBF" stroke-width="26"/><text x="320" y="730" font-family="Google Sans Flex" font-size="80">Motion sensor</text></svg>',alpha=True)
+          assert s.size==(1920,1080) and s.mode=='RGBA' and s.getbbox()
+          print('Pexels moving footage identity, still-image decoder, Google Sans Flex and independent vector/alpha layer verified.')
+          PY
