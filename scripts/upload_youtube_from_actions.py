@@ -93,7 +93,6 @@ def main() -> None:
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--metadata", type=Path, required=True)
     parser.add_argument("--thumbnail", type=Path, required=True)
-    parser.add_argument("--captions", type=Path)
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
 
@@ -157,22 +156,6 @@ def main() -> None:
     )
     thumbnail_response.raise_for_status()
 
-    if args.captions is not None:
-        upload(
-            session,
-            "https://www.googleapis.com/upload/youtube/v3/captions",
-            params={"uploadType": "resumable", "part": "snippet"},
-            metadata={
-                "snippet": {
-                    "videoId": video_id,
-                    "language": package.get("language", "en"),
-                    "name": "English",
-                    "isDraft": False,
-                }
-            },
-            media=args.captions,
-            mime="text/vtt",
-        )
 
     deadline = time.monotonic() + 3600
     item: dict[str, Any] = {}
@@ -197,15 +180,6 @@ def main() -> None:
             raise TimeoutError("YouTube processing did not finish in one hour")
         time.sleep(20)
 
-    captions = []
-    if args.captions is not None:
-        caption_response = session.get(
-            "https://www.googleapis.com/youtube/v3/captions",
-            params={"part": "id,snippet", "videoId": video_id},
-            timeout=45,
-        )
-        caption_response.raise_for_status()
-        captions = caption_response.json().get("items", [])
     snippet = item["snippet"]
     status = item["status"]
     checks = {
@@ -219,10 +193,6 @@ def main() -> None:
         "thumbnail_present": bool(snippet.get("thumbnails")),
         "processing_succeeded": item.get("processingDetails", {}).get("processingStatus") == "succeeded",
     }
-    if args.captions is not None:
-        checks["english_captions_present"] = any(
-            track.get("snippet", {}).get("language") == "en" for track in captions
-        )
     report = {
         "video_id": video_id,
         "url": f"https://www.youtube.com/watch?v={video_id}",
@@ -235,7 +205,6 @@ def main() -> None:
         "status": status,
         "processing_details": item.get("processingDetails", {}),
         "content_details": item.get("contentDetails", {}),
-        "caption_tracks": [track.get("snippet", {}) for track in captions],
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2), encoding="utf-8")

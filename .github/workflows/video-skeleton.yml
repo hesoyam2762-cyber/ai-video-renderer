@@ -195,7 +195,6 @@ jobs:
           set -euo pipefail
           pkg="films/$FILM/packaging"
           opts=()
-          if [[ -s "$pkg/captions.en.vtt" ]]; then opts+=(--captions "$pkg/captions.en.vtt"); fi
           python scripts/upload_youtube_from_actions.py --video delivery/final.mp4 --metadata "$pkg/youtube-metadata.json" --thumbnail "$pkg/thumbnail-final.png" --report delivery/youtube-verification.json "${opts[@]}"
       - uses: actions/upload-artifact@v4
         if: always()

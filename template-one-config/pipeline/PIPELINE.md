@@ -26,7 +26,7 @@ The canonical operating standards are `pipeline/MASTER_VIDEO_PRODUCTION_STANDARD
 12. Edit in passes: radio edit, evidence cut, narrative rough cut, attention/cognition pass, motion/compositing, sound editorial, color/finishing, and whole-film review.
 13. Build a project-specific Remotion composition. Graphics on images must track their perspective, depth, objects, or causal meaning; a generic overlay layer is not sufficient.
 14. Render Remotion through the GitHub Actions parallel shard workflow by default. Use the workspace Colab runner only for workloads that genuinely require GPU acceleration, with the required GPU and NVIDIA encoder preflight.
-15. Review the whole film at normal speed, the first 30 seconds separately, without sound, audio-only, on mobile, and at TV distance. Complete technical, fact, source, rights, disclosure, loudness, subtitle, and packaging QC. Register the fingerprint and lessons.
+15. Review the whole film at normal speed, the first 30 seconds separately, without sound, audio-only, on mobile, and at TV distance. Complete technical, fact, source, rights, disclosure, loudness, and packaging QC. Register the fingerprint and lessons.
 16. After publication and sufficient data, write `performance-review.md` from retention, traffic-source-aware CTR, watch time, satisfaction proxies, audience segments, comments, end-screen behavior, and rights outcomes. Do not convert one result into a universal editing rule.
 
 ## Per-film production record
@@ -61,7 +61,7 @@ This folder structure is reusable infrastructure. It does not prescribe scene co
 - Use a hybrid shot when the image provides context and graphics identify, measure, connect, reveal, or transform something anchored in that image.
 - Keep each third-party video excerpt at five seconds or less, normally mute its original audio, and integrate it into the original narration and edit. Do not chain neighboring excerpts from the same source to simulate a longer clip.
 - Minimize documents. Show only the decisive fragment when a document is essential evidence; do not let pages, screenshots, or reports turn the film into a slideshow.
-- Use kinetic type sparingly when the exact phrase is the visual event. It must not become subtitles that duplicate the narration.
+- Use kinetic type sparingly when the exact phrase is the visual event. It must not duplicate the narration.
 - There is no target percentage, alternation rule, or standard duration for any medium.
 
 ## Quality rules

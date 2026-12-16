@@ -61,7 +61,6 @@ def load_request(root: Path, relative: str) -> dict[str, object]:
             "package-lock.json",
             "packaging/youtube-metadata.json",
             "packaging/thumbnail-final.png",
-            "packaging/captions.en.vtt",
         )
         missing = [name for name in required if not (root / "films" / film / name).is_file()]
         if missing:

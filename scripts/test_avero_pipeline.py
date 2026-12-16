@@ -12,7 +12,7 @@ class Gate(unittest.TestCase):
         a={"id":"cut-a","start_frame":0,"end_frame":60,"kind":"external_video","visual_signature":"real-bristle-contact","what_viewer_sees":"Brush bristles meet the pane","why_this_matches":"Exactly on touches","anchors":[{"word_index":0,"word":"touches","frame":31}],"sources":[source]}
         b={"id":"cut-b","start_frame":60,"end_frame":100,"kind":"motion","visual_signature":"explain-transfer-in-cross-section","what_viewer_sees":"Paint on glass","why_this_matches":"Pane remains visible","anchors":[{"word_index":1,"word":"glass","frame":64}],"motion":{"method":"layered_2_5d","design_id":"cutaway","motion_signature":"cross-section-and-reveal","layers":["pane","brush-bristles","wet-edge-and-shadow"]}}
         p={"schema":1,"fps":30,"frame_count":100,"shots":[a,b]}
-        review={"schema":1,"reviewer":"test","visual_sha256":"a","plan_sha256":"b","words_sha256":"c","semantic_sync":True,"perceived_uniqueness":True,"source_quality":True,"no_burned_subtitles":True,"shots":[{"id":s["id"],"matches_narration":True,"visually_distinct":True,"observation":s["what_viewer_sees"]} for s in p["shots"]]}
+        review={"schema":1,"reviewer":"test","visual_sha256":"a","plan_sha256":"b","words_sha256":"c","semantic_sync":True,"perceived_uniqueness":True,"source_quality":True,"shots":[{"id":s["id"],"matches_narration":True,"visually_distinct":True,"observation":s["what_viewer_sees"]} for s in p["shots"]]}
         return p,review,timing
     def apply(self,p,r,t):return validate(p,r,t,100,"a","b","c",False)
     def test_pass_and_deliberate_anchor_failure(self):

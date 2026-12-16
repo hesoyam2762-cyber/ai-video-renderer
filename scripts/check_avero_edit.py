@@ -11,7 +11,7 @@ SLUG=re.compile(r"[a-z0-9]+(?:[-_][a-z0-9]+)*")
 KINDS={"external_video","external_still","own_recording","own_still","motion","comparison"}
 MOTION={"layered_2_5d","blender_eevee","blender_cycles"}
 REAL={"external_video","external_still","own_recording","own_still"}
-REVIEW=("semantic_sync","perceived_uniqueness","source_quality","no_burned_subtitles")
+REVIEW=("semantic_sync","perceived_uniqueness","source_quality")
 def need(ok,message):
     if not ok:raise ValueError(message)
 def read(p):return json.loads(Path(p).read_text(encoding="utf-8"))
@@ -25,7 +25,7 @@ def url(x):
 def timeline(t,sections,voice):
     original=read(sections)
     expected=words(" ".join(original if isinstance(original,list) else original["sections"]))
-    need(t["schema"]==1 and t["engine"]=="faster-whisper/small.en","expected Faster-Whisper word timestamps, not subtitle blocks or estimates")
+    need(t["schema"]==1 and t["engine"]=="faster-whisper/small.en","expected Faster-Whisper word timestamps, not estimates")
     need(t["voice_sha256"]==sha(voice) and t["script_sha256"]==sha(sections),"word times do not belong to this voice/script")
     need(.95<=t["match_ratio"]<=1,"spoken text failed matching threshold")
     with wave.open(str(voice),"rb") as wav:duration=wav.getnframes()/wav.getframerate()

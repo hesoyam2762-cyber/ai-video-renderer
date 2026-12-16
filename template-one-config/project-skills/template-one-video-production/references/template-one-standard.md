@@ -96,7 +96,7 @@ Verify:
 - readability and safe areas;
 - meaningful attention progress through the full runtime;
 - absence of accidental frozen intervals, black frames, silence, clipping, missing media, or shard seams;
-- resolution, frame rate, codecs, duration, loudness, captions, and checksum.
+- resolution, frame rate, codecs, duration, loudness, and checksum.
 
 If QA finds a qualitative defect, revise and rerender before delivery. Do not treat a technically valid MP4 as a finished film.
 
@@ -116,9 +116,9 @@ Upload through the official YouTube Data API using the existing local OAuth tool
 - category: Science & Technology;
 - default language and audio language: English;
 - playlist: none unless explicitly requested;
-- custom thumbnail and timed English captions.
+- custom thumbnail.
 
-Poll processing to `succeeded`. Verify the exact current title, description, five tags, six hashtags, chapters, thumbnail availability, captions status, privacy, audience, HD status, and synthetic-media update response. Store the video ID, URL, processing result, and final settings in `youtube-upload.json`.
+Poll processing to `succeeded`. Verify the exact current title, description, five tags, six hashtags, chapters, thumbnail availability, privacy, audience, HD status, and synthetic-media update response. Store the video ID, URL, processing result, and final settings in `youtube-upload.json`.
 
 ### 11. Durable memory
 

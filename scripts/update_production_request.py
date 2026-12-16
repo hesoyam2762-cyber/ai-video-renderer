@@ -46,7 +46,6 @@ def main() -> None:
             "package-lock.json",
             "packaging/youtube-metadata.json",
             "packaging/thumbnail-final.png",
-            "packaging/captions.en.vtt",
         ):
             required(film_dir / relative, relative)
 

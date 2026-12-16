@@ -67,7 +67,6 @@ jobs:
           test -f "${film_dir}/package-lock.json"
           test -f "${film_dir}/packaging/youtube-metadata.json"
           test -f "${film_dir}/packaging/thumbnail-final.png"
-          test -f "${film_dir}/packaging/captions.en.vtt"
           test -f "template-one-config/pipeline/credential-map.json"
           jq -e '.services.image_generation.enabled == false' \
             template-one-config/pipeline/credential-map.json >/dev/null

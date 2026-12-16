@@ -109,7 +109,6 @@ jobs:
             --video "${video}" \
             --metadata "films/${{ inputs.film }}/packaging/youtube-metadata.json" \
             --thumbnail "films/${{ inputs.film }}/packaging/thumbnail-final.png" \
-            --captions "films/${{ inputs.film }}/packaging/captions.en.vtt" \
             --report "delivery/youtube-verification.json"
 
       - name: Upload delivery report

@@ -52,7 +52,7 @@ Template One is complete only when:
 - the MP4 filename matches the chosen final YouTube title as closely as Windows permits;
 - the thumbnail is assembled once as a finished 16:9 asset from exact sourced visuals, typography, and code-built composition; no image-generation API is used;
 - the English title, description, five focused tags, six hashtags, and five to eight factual chapters are prepared from the actual runtime;
-- YouTube receives the video, custom thumbnail, captions, `Unlisted` privacy, `Not made for kids`, English language fields, and `containsSyntheticMedia=true`;
+- YouTube receives the video, custom thumbnail, `Unlisted` privacy, `Not made for kids`, English language fields, and `containsSyntheticMedia=true`;
 - YouTube processing succeeds and the settings are verified through the official API;
 - `youtube-upload.json` and the creative registry contain the final outcome.
 
