@@ -1,0 +1,264 @@
+{
+  "timeline_plan_sha256": "ef7f78beedaf1a64c5247ebb479918228d4bb77ff7b6f2ecc85bbeadb1230b02",
+  "status": "verified_placement",
+  "frame_canvas": [
+    1920,
+    1080
+  ],
+  "layer": "only overlays over closed V/P layer",
+  "probe_count": 36,
+  "slots": [
+    {
+      "id": "b001",
+      "start_frame": 0,
+      "end_frame_exclusive": 188,
+      "cue_frame": 85,
+      "cue_time_seconds": 2.84,
+      "cue_word": "portland",
+      "technique": "Привязка подписи к поверхности",
+      "clarifies": "The first frame is real motion, and the label never misidentifies a substitute as Nectome property.",
+      "reference": "08 Shift — moving subject in front of wall; Blue Dot approved — local cue retained on moving surface.",
+      "opacity_checked": [
+        0.0051,
+        0.0086,
+        0.0051
+      ],
+      "probe_local_seconds": [
+        2.71,
+        3.44,
+        4.9507
+      ]
+    },
+    {
+      "id": "b007",
+      "start_frame": 1001,
+      "end_frame_exclusive": 1136,
+      "cue_frame": 1001,
+      "cue_time_seconds": 33.3667,
+      "cue_word": "uploaded",
+      "technique": "Выделение строки документа",
+      "clarifies": "Publisher and date remain visible, and the highlight points to the exact claim.",
+      "reference": "12 The Source — one exact phrase, not decorative paper.",
+      "opacity_checked": [
+        0.0,
+        0.00484,
+        0.00484
+      ],
+      "probe_local_seconds": [
+        0.033,
+        0.72,
+        3.555
+      ]
+    },
+    {
+      "id": "b019",
+      "start_frame": 2833,
+      "end_frame_exclusive": 2963,
+      "cue_frame": 2833,
+      "cue_time_seconds": 94.4333,
+      "cue_word": "to",
+      "technique": "От общего к детали",
+      "clarifies": "The highlighted region and scientific term match the voice.",
+      "reference": "01 Signal Path — precise sparse leader.",
+      "opacity_checked": [
+        0.0,
+        0.01226,
+        0.01226
+      ],
+      "probe_local_seconds": [
+        0.033,
+        0.72,
+        3.4233
+      ]
+    },
+    {
+      "id": "b045",
+      "start_frame": 7416,
+      "end_frame_exclusive": 7519,
+      "cue_frame": 7430,
+      "cue_time_seconds": 247.68,
+      "cue_word": "march",
+      "technique": "Выделение даты и источника",
+      "clarifies": "No unsupported breaking-news date or staged headline.",
+      "reference": "12 The Source — contact shadow on paper.",
+      "opacity_checked": [
+        0.0,
+        0.0013,
+        0.0013
+      ],
+      "probe_local_seconds": [
+        0.35,
+        1.08,
+        2.7123
+      ]
+    },
+    {
+      "id": "b057",
+      "start_frame": 9176,
+      "end_frame_exclusive": 9304,
+      "cue_frame": 9187,
+      "cue_time_seconds": 306.24,
+      "cue_word": "yelling",
+      "technique": "Действие и отклик в одном кадре",
+      "clarifies": "The driver’s hand turns the actual wheel in the same take; choose visual emphasis from hand to rim.",
+      "reference": "03 Pressure — anchored interaction cue; 10 Distribution — actual foreground occlusion.",
+      "opacity_checked": [
+        0.0,
+        0.00867,
+        0.00453
+      ],
+      "probe_local_seconds": [
+        0.2433,
+        0.9733,
+        3.3707
+      ]
+    },
+    {
+      "id": "b068",
+      "start_frame": 10866,
+      "end_frame_exclusive": 11014,
+      "cue_frame": 10948,
+      "cue_time_seconds": 364.94,
+      "cue_word": "tiny",
+      "technique": "Раскрытие масштаба",
+      "clarifies": "A stable tissue landmark grows from a cropped field to reveal the complete actual section around it.",
+      "reference": "09 Catchment — same scale anchor through reveal; 04 Scale — typography responds to real depth.",
+      "opacity_checked": [
+        0.00103,
+        0.01148,
+        0.01198
+      ],
+      "probe_local_seconds": [
+        2.61,
+        3.34,
+        3.92
+      ]
+    },
+    {
+      "id": "b073",
+      "start_frame": 11668,
+      "end_frame_exclusive": 11806,
+      "cue_frame": 11707,
+      "cue_time_seconds": 390.22,
+      "cue_word": "stitched",
+      "technique": "Техническая схема скрытого процесса",
+      "clarifies": "A local perspective stack shows the abstract step from aligned sections to reconstruction, while actual EM image remains.",
+      "reference": "02 Heat Path — matte casing, warm light only in open area; 01 Signal Path — controlled layer depth.",
+      "opacity_checked": [
+        0.0,
+        0.04004,
+        0.0574
+      ],
+      "probe_local_seconds": [
+        1.1567,
+        1.8867,
+        3.634
+      ]
+    },
+    {
+      "id": "b079",
+      "start_frame": 12628,
+      "end_frame_exclusive": 12740,
+      "cue_frame": 12655,
+      "cue_time_seconds": 421.82,
+      "cue_word": "less",
+      "technique": "Пропорция до цифры",
+      "clarifies": "Three nested samples of one out of a hundred produce an order-of-magnitude one-in-a-million volume intuition before the number appears.",
+      "reference": "06 Five of Ten — matched units and number delayed.",
+      "opacity_checked": [
+        0.00023,
+        0.02311,
+        0.04283
+      ],
+      "probe_local_seconds": [
+        0.7567,
+        1.4867,
+        2.9493
+      ]
+    },
+    {
+      "id": "b109",
+      "start_frame": 17998,
+      "end_frame_exclusive": 18178,
+      "cue_frame": 18004,
+      "cue_time_seconds": 600.12,
+      "cue_word": "headlines",
+      "technique": "Выноска к подтверждаемому источнику",
+      "clarifies": "Viewer can distinguish reporting on a refundable deposit from a current buying price.",
+      "reference": "07 Estimate — crop to the relevant clause.",
+      "opacity_checked": [
+        0.0,
+        0.00716,
+        0.00716
+      ],
+      "probe_local_seconds": [
+        0.0567,
+        0.7867,
+        4.74
+      ]
+    },
+    {
+      "id": "b116",
+      "start_frame": 19243,
+      "end_frame_exclusive": 19569,
+      "cue_frame": 19295,
+      "cue_time_seconds": 643.16,
+      "cue_word": "well",
+      "technique": "Сравнение в одном ракурсе",
+      "clarifies": "The same microscope field stays still and only its annotated region is revealed; this does not claim a pig before/after comparison.",
+      "reference": "07 Estimate — accurate local mask; 12 The Source — narrow evidence callout.",
+      "opacity_checked": [
+        0.0,
+        0.01414,
+        0.01424
+      ],
+      "probe_local_seconds": [
+        1.5967,
+        2.3267,
+        8.5847
+      ]
+    },
+    {
+      "id": "b134",
+      "start_frame": 22819,
+      "end_frame_exclusive": 23005,
+      "cue_frame": 22853,
+      "cue_time_seconds": 761.76,
+      "cue_word": "it",
+      "technique": "Параллакс в фото",
+      "clarifies": "Shot reads as a thought experiment, not evidence that memories were transferred.",
+      "reference": "04 Scale — glass masks a small part of an image.",
+      "opacity_checked": [
+        0.0,
+        0.00141,
+        0.00141
+      ],
+      "probe_local_seconds": [
+        0.9967,
+        1.7267,
+        4.898
+      ]
+    },
+    {
+      "id": "b143",
+      "start_frame": 23882,
+      "end_frame_exclusive": 24064,
+      "cue_frame": 24032,
+      "cue_time_seconds": 801.06,
+      "cue_word": "server",
+      "technique": "Перекрытие графики при движении камеры",
+      "clarifies": "Movements and foreground occlusion track the real rack, and the overlay is incidental to the live shot.",
+      "reference": "05 Capacity — frame naturally occludes letters.",
+      "opacity_checked": [
+        0.01105,
+        0.01053,
+        0.01069
+      ],
+      "probe_local_seconds": [
+        4.8633,
+        5.5933,
+        5.9367
+      ]
+    }
+  ]
+}
