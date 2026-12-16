@@ -10,7 +10,7 @@ def b032(t,d,c):
  for i in range(16):
   x=407+i*70;y=567-108*math.sin(i*.68)
   s+=circ(x,y,6,'#a8ffe4',opacity=.19+.7*r)
- s+=tag(436,893,'WIRING MAP','#a8f3da')+tag(1111,893,'BEHAVIOR NOT IMPLIED','#ded3f9')
+ s+=tag(436,893,'SCHEMATIC WIRING MAP','#a8f3da')+tag(1111,893,'BEHAVIOR NOT IMPLIED','#ded3f9')
  s+=line(678,884,1082,884,'#b3c8ed',2,opacity=.44*(1-r))
  return scene(world(s,s=mix(.96,1.04,q)),dark='#0e2d44',edge='#4a5073')
 def b034(t,d,c):
@@ -20,7 +20,8 @@ def b034(t,d,c):
   dx=round((1-a)*70)
   s+=cube(xx,458+dx,231,.31,(col,'#314758','#2a4664'),.42+.5*a)
   s+=txt(xx+20,876,k,51,col,720,opacity=a)+txt(xx+23,916,sub,26,col,450,opacity=a)
- s+=worm(921,546,2.59,0,'#1f858f','#eef4e2')
+ s+=path('M178 658 C256 562 472 553 696 539 C1040 515 1415 506 1724 540 C1746 546 1736 572 1716 590 C1569 681 1203 710 747 716 C492 719 294 726 178 658Z','url(#glass)','#c7fff4',3,opacity=.39)
+ s+=path('M224 677 C627 697 1269 612 1660 585',stroke='#aef7dc',width=3,opacity=.78)+tag(656,789,'STRUCTURAL MODEL • NOT A SIGNAL TRACE','#cbeed8')
  s+=path('M224 266C560 230 1301 224 1710 279',stroke='#cee9df',width=3,opacity=.42)
  return scene(world(s,dx=mix(30,-23,q)),dark='#20243e',edge='#424960',hue='#4c6a9c')
 def b036(t,d,c):
@@ -54,7 +55,18 @@ def b048(t,d,c):
  for j,(k,a) in enumerate([('WALK',0.0),('GROOM',1.45),('FEED',2.96)]):
   x=408+j*554;r=ramp(t,a,a+.48);v=0.1 if j==0 else .7 if j==1 else 1.1
   s+=ell(x,715,235,77,'#6589a0',stroke='#bae5d5',stroke_width=2,opacity=.13+r*.34)+shine(x,609,312,253,r*.52,'cyan')
-  s+=group(fly(1.47,x,542+math.sin(q*5+v)*20,q*2.6+v,mode='wire',pose=k.lower()),opacity=.14+r*.86)
+  if k=='WALK':
+   for ii in range(3):s+=ell(x-150+ii*45,667+ii*5,12,5,'#8de1c1',opacity=r*(.19+ii*.2))
+   s+=group(fly(1.43,x+mix(-68,58,q),554,q*3.4,mode='wire',pose='walk'),opacity=.14+r*.86)
+  elif k=='GROOM':
+   s+=group(fly(1.50,x,546,q*1.1+.7,mode='wire',pose='groom'),opacity=.14+r*.86)
+   s+=path(f'M{x-112} 422Q{x-66} 340 {x-27} 393',stroke='#ffc49c',width=7,opacity=r)+path(f'M{x+100} 434Q{x+44} 336 {x+27} 394',stroke='#ffc49c',width=7,opacity=r)
+   s+=shine(x,408,108,119,r*.64,'amber')
+  else:
+   s+=group(fly(1.60,0,0,q*.61+.2,mode='wire',pose='walk'),transform=f'translate({x-9} {544+78*r}) rotate(-42) scale(.93 .68)',opacity=.14+r*.86)
+   s+=ell(x-111,648,82,18,'url(#brass)',stroke='#ffe8c7',stroke_width=2,opacity=r)+shine(x-111,631,115,90,r*.72,'amber')
+   s+=path(f'M{x-71} 582 Q{x-90} 601 {x-105} 632',stroke='#ffd4a0',width=6,opacity=r)
+
   s+=txt(x,833,k,47,'#d7f9ef',700,'middle',2,opacity=r)
  s+=tag(126,199,'RECONSTRUCTED POSES • NOT THE ORIGINAL VIDEO','#dfbde5')
  return scene(world(s,dx=mix(16,-12,q)),dark='#1c244b',edge='#484271',hue='#8b7fa4')

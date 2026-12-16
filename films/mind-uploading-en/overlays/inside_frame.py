@@ -14,6 +14,8 @@ def captions(x,y,word,p=1,color='#f7f6e8',size=36):
  return txt(x+2,y+3,word,size,'#0e293d',680,opacity=p*.71)+txt(x,y,word,size,color,680,opacity=p)
 def ink(x,y,word,p=1,color='#102842',size=36):
  return txt(x,y,word,size,'#faf9e3',720,opacity=p*.49,stroke='#fff8e4',stroke_width=5,stroke_linejoin='round')+txt(x,y,word,size,color,720,opacity=p)
+def local_ink_shade(x,y,w,h,opacity=1):
+ return path(f'M{x-16} {y}Q{x+w*.52} {y-18} {x+w+12} {y+1}l-28 {h}Q{x+w*.51} {y+h+14} {x} {y+h}Z','#102842',opacity=.80*opacity)
 def faint_mark(x,y,p=1,c='#b6fae5'):
  return circ(x,y,12,'none',stroke=c,stroke_width=2.4,opacity=p)+circ(x,y,3.8,c,opacity=p)
 def over(t,a,b,d,fade=.25):
@@ -40,8 +42,8 @@ def b007(t,d,q):
 def b019(t,d,q):
  p=over(t,max(.22,q+.2),.48,d)
  s=br(815,453,248,172,'#b3ffde',p)+path('M1044 451Q1139 349 1236 343',stroke='#b8ffdf',width=3,opacity=p)
- s+=shine(931,542,164,103,p*.58,'aqua')+ink(1260,351,'Local tissue detail',p,size=46)
- s+=ink(1259,401,'H01 • electron microscopy',p*.94,size=30)
+ s+=shine(931,542,164,103,p*.58,'aqua')+local_ink_shade(1238,298,558,134,p)+captions(1260,351,'Local tissue detail',p,size=50)
+ s+=captions(1259,406,'H01 • electron microscopy',p*.96,size=34)
  return frame(s)
 
 def b045(t,d,q):
@@ -71,13 +73,13 @@ def b068(t,d,q):
 def b073(t,d,q):
  p=over(t,max(.22,q-.15),.53,d)
  # The local reconstruction sits beside an actual traced micrograph landmark, not invented on top of it.
- s=br(901,412,272,236,'#c8ffec',p)+path('M1162 479L1284 417',stroke='#b3ffe2',width=2.7,opacity=p)
+ s=br(901,412,272,236,'#c8ffec',p)+path('M1162 479L1218 417',stroke='#b3ffe2',width=2.7,opacity=p)
  for j in range(7,-1,-1):
   a=ramp(t,q+j*.076,q+j*.076+.47)
-  x=1284+j*32*a;y=484-j*24*a
+  x=1218+j*25*a;y=484-j*24*a
   s+=poly([(x,y),(x+307,y-80),(x+405,y-21),(x+112,y+78)],'#246970','#b0ebe4',2,opacity=p*(.13+.56*a))
   if j%2==0:s+=path(f'M{x+25} {y+5}Q{x+165} {y-23} {x+297} {y-37}',stroke='#ffe6aa',width=2,opacity=p*.74*a)
- s+=ink(1211,721,'RECONSTRUCTION',p,size=45)+ink(1211,769,'Sections aligned into a volume',p*.94,size=30)
+ s+=local_ink_shade(1138,659,708,161,p)+captions(1164,729,'RECONSTRUCTION',p,size=57)+captions(1164,788,'Sections aligned into a volume',p*.98,size=38)
  return frame(s)
 
 def b079(t,d,q):

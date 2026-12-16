@@ -5,8 +5,12 @@ def context_box(x,y,kind,glow=0):
  s=poly([(x,y),(x+380,y-126),(x+794,y-40),(x+360,y+108)],shadowcol,c,2,opacity=.71)
  s+=poly([(x+382,y-126),(x+382,y-302),(x+791,y-220),(x+791,y-40)],'#ada2d0',c,2,opacity=.38)
  s+=poly([(x,y),(x,y-190),(x+380,y-302),(x+380,y-126)],'#74a9bb',c,2,opacity=.38)
- if kind=='B': 
-  for j in range(6):s+=line(x+80+j*47,y-34-j*17,x+347+j*46,y+58-j*17,'#e0cfd2',2,opacity=.33)
+ if kind=='B':
+  for j in range(6):s+=line(x+80+j*47,y-34-j*17,x+347+j*46,y+58-j*17,'#e0cfd2',3,opacity=.58)
+  s+=path(f'M{x+552} {y-182} L{x+699} {y-150} L{x+699} {y-77} L{x+552} {y-104}Z','#bc9872','#fff0b8',2,opacity=.75)
+ else:
+  s+=path(f'M{x+41} {y-133}L{x+145} {y-163}L{x+145} {y-82}L{x+41} {y-51}Z','#65ccb5','#c1f0da',2,opacity=.80)
+  s+=path(f'M{x+88} {y+5} L{x+460} {y-125} L{x+511} {y-114} L{x+147} {y+22}Z','#73bda9',opacity=.67)
  s+=shine(x+351,y-41,317,195,glow,'cyan')
  return s
 
@@ -68,9 +72,13 @@ def b115(t,d,c):
   s+=path(f'M{base} 453C{base+102} 377 {base+336} 364 {base+474} 403 Q{base+663} 477 {base+459} 668Q{base+197} 769 {base} 559Z','url(#glass)','#a6f1db',2,opacity=.44)
   for j in range(11):
    xx=base+43+j*39;yy=518+46*math.sin(j*.83)
-   s+=path(f'M{xx} {yy}Q{xx+35} {yy-58} {xx+44} {yy+24}',stroke='#f0cfb7' if i else '#b3f5dd',width=2.5,opacity=.74 if i==0 else .7*(1-r)+(.2 if j%3==0 else .03))
+   if not i or j%3==0:
+    s+=path(f'M{xx} {yy}Q{xx+35} {yy-58} {xx+44} {yy+24}',stroke='#f0cfb7' if i else '#b3f5dd',width=3.0,opacity=.78 if i==0 else .53-r*.23)
+   else:
+    s+=ell(xx+12,yy-3,14+j%4*3,10+j%4*4,'#102842',stroke='#e9a1a1',stroke_width=2.1,opacity=r*.79)
+    s+=path(f'M{xx-16} {yy+18}Q{xx+6} {yy+15} {xx+13} {yy+24}',stroke='#ecafaa',width=2,opacity=r*.71)
  s+=tag(364,813,'BETTER-PRESERVED STRUCTURE','#cbf5e4')+tag(1136,813,'VISIBLE STRUCTURAL DAMAGE','#f7c5b2')
- s+=txt(960,248,'Timing mattered in these trials',70,'#fff4e0',710,'middle')
+ s+=txt(960,248,'Timing mattered in these trials',70,'#fff4e0',710,'middle')+tag(720,293,'SCHEMATIC COMPARISON','#cbd7e5')
  return scene(world(s,dx=mix(-22,19,q),s=mix(.98,1.043,q)),dark='#1a324b',edge='#504967')
 
 def b117(t,d,c):

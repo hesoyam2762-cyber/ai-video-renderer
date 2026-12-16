@@ -54,7 +54,7 @@ def b080(t,d,c):
    s+=cube(197+i*109+j*50,345+j*57,59,.46,('#abebdd','#36597c','#75649c'),op,'#a2dbdb')
  s+=cube(460,583,170,.43,('#e4dfb2','#8abaad','#6178a4'),1,'#e1ffe9')
  s+=txt(1248,531,'≈1.4 ZB',104,'#fcf3dc',715,opacity=z)+txt(1285,614,'A million similar chunks',34,'#cbdcf1',500,opacity=z)+txt(1285,663,'at the same raw data rate.',34,'#cbdcf1',500,opacity=z)
- s+=tag(1060,883,'EXTRAPOLATION • NOT A REQUIREMENT','#f4caba')
+ s+=txt(1248,752,'HYPOTHETICAL RAW-DATA',38,'#f5daba',690)+txt(1248,804,'EXTRAPOLATION',40,'#f5daba',690)
  return scene(world(s,s=mix(.94,1.005,q),dx=mix(35,-27,q)),dark='#152840',edge='#40476f',hue='#5d7eaf')
 def b087(t,d,c):
  q=progress(t,d);r=ramp(t,c.get('cord',2.5)-.33,c.get('cord',2.5)+.78)
@@ -70,7 +70,7 @@ def b089(t,d,c):
  s=shadow(974,819,778,122)
  s+=group(path(MOUSE,'url(#flesh)','#ead6de',3)+ell(62,-81,45,58,'#ffc9c8',opacity=.67)+circ(184,40,9,'#243954')+path('M-257 77C-356 142 -465 56 -470 -9',stroke='#ffa7a0',width=7),transform='translate(769 576) scale(1.46)')
  s+=cube(918+r*228,454-r*91,111,.34,('#a8f4dc','#437d98','#6d69a2'),.87,'#d7fdea')+line(967,500,1186,410,'#91ece2',2,opacity=r)+shine(1207,413,259,173,r*.57,'cyan')
- s+=txt(1707,711,'≈0.5 BILLION',80,'#fef4e6',710,'end',opacity=r)+tag(1268,760,'CONNECTIONS IN A SAMPLE','#c7ebe2')
+ s+=txt(1707,711,'≈0.5 BILLION',80,'#fef4e6',710,'end',opacity=r)+txt(1707,770,'CONNECTIONS IN THIS SAMPLE',48,'#d9f6ec',680,'end',1)
  return scene(world(s,s=mix(.96,1.024,q)),dark='#252a4c',edge='#526082',hue='#8999b9')
 def b090(t,d,c):
  q=progress(t,d);r=ramp(t,c.get('thousand',2.83)-.35,c.get('thousand',2.83)+1.15)

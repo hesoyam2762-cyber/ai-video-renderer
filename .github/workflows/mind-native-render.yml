@@ -1,0 +1,384 @@
+name: AVERO Mind Uploading native renderer
+on:
+  push:
+    branches: [film/mind-uploading-en]
+    paths: [films/mind-uploading-en/requests/native-render.json]
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    shell: bash
+    working-directory: films/mind-uploading-en
+env:
+  FILM: films/mind-uploading-en
+  XDG_CACHE_HOME: /tmp/avero-font-cache
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      mode: ${{ steps.matrix.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate approved request and load-weighted ranges
+        id: matrix
+        run: |
+          gunzip -c edit/timeline-plan.json.gz > timeline-plan.json
+          echo "ef7f78beedaf1a64c5247ebb479918228d4bb77ff7b6f2ecc85bbeadb1230b02  timeline-plan.json" | sha256sum -c
+          mode=$(jq -er '.mode|select(.=="preflight" or .=="final")' requests/native-render.json)
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(python native_publish/ranges.py)" >> "$GITHUB_OUTPUT"
+      - name: Prepare renderer and fixed font
+        run: |
+          sudo apt-get -q update && sudo apt-get -qy install ffmpeg librsvg2-2 libcairo2 fonts-dejavu-core
+          mkdir -p "$XDG_CACHE_HOME"
+          fc-match 'DejaVu Sans' | grep -q DejaVuSans
+          python -m pip install 'Pillow>=12,<14' 'numpy==2.3.5' tensorstore
+      - uses: actions/download-artifact@v4
+        with:
+          name: mind-uploading-en-avero-timed-narration
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 49774130463
+          path: films/mind-uploading-en/audio
+      - name: Verify the exact voice and word timings and reproduce locked mix
+        run: |
+          echo "1225ad8508bab0a6a2a95b73b6efa4a7dd0f8c1b0e1b0c5ad87e03900f70e62a  audio/words.json" | sha256sum -c
+          python edit/make_score.py audio/voice.wav audio/music.wav
+          python edit_audio/mix_sound.py
+          ffmpeg -hide_banner -nostats -i audio/mix-locked.wav -af loudnorm=print_format=json -f null /dev/null 2> audio/loudness.log
+          python -c "import json;from pathlib import Path; k=Path('audio/loudness.log').read_text();j=json.JSONDecoder().raw_decode(k[k.rfind('{'):])[0]; assert -19.3<float(j['input_i'])<-17.7 and float(j['input_tp'])<-0.9,j"
+      - name: Prepare each exact media source once
+        run: |
+          python native_publish/assets.py
+          python native_publish/ranges.py bundle
+          mkdir -p native-input
+          tar xf native-state/bundles/input-01.tar -C native-input
+          python native_publish/picture.py --index 1 --part 0 --assets native-input --output native-smoke --proof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mind-native-preflight
+          path: |
+            films/mind-uploading-en/native-state/ranges.json
+            films/mind-uploading-en/native-state/asset-index.json
+            films/mind-uploading-en/audio/loudness.log
+            films/mind-uploading-en/native-smoke/
+          retention-days: 10
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-audio-mix
+          path: |
+            films/mind-uploading-en/audio/mix-locked.wav
+            films/mind-uploading-en/audio/words.json
+          retention-days: 10
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-01
+          path: films/mind-uploading-en/native-state/bundles/input-01.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-02
+          path: films/mind-uploading-en/native-state/bundles/input-02.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-03
+          path: films/mind-uploading-en/native-state/bundles/input-03.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-04
+          path: films/mind-uploading-en/native-state/bundles/input-04.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-05
+          path: films/mind-uploading-en/native-state/bundles/input-05.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-06
+          path: films/mind-uploading-en/native-state/bundles/input-06.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-07
+          path: films/mind-uploading-en/native-state/bundles/input-07.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-08
+          path: films/mind-uploading-en/native-state/bundles/input-08.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-09
+          path: films/mind-uploading-en/native-state/bundles/input-09.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-10
+          path: films/mind-uploading-en/native-state/bundles/input-10.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-11
+          path: films/mind-uploading-en/native-state/bundles/input-11.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-12
+          path: films/mind-uploading-en/native-state/bundles/input-12.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-13
+          path: films/mind-uploading-en/native-state/bundles/input-13.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-14
+          path: films/mind-uploading-en/native-state/bundles/input-14.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-15
+          path: films/mind-uploading-en/native-state/bundles/input-15.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-16
+          path: films/mind-uploading-en/native-state/bundles/input-16.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-17
+          path: films/mind-uploading-en/native-state/bundles/input-17.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-18
+          path: films/mind-uploading-en/native-state/bundles/input-18.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-19
+          path: films/mind-uploading-en/native-state/bundles/input-19.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.matrix.outputs.mode == 'final'
+        with:
+          name: mind-input-20
+          path: films/mind-uploading-en/native-state/bundles/input-20.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+  render:
+    if: needs.prepare.outputs.mode == 'final'
+    needs: prepare
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    name: Frames ${{ matrix.start }} to ${{ matrix.end }} exclusive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      INDEX: ${{ matrix.index }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up exact visual sources and dependencies
+        id: range
+        run: |
+          gunzip -c edit/timeline-plan.json.gz > timeline-plan.json
+          sudo apt-get -q update && sudo apt-get -qy install ffmpeg librsvg2-2 libcairo2 fonts-dejavu-core
+          mkdir -p "$XDG_CACHE_HOME" native-input render-parts
+          python -m pip install 'Pillow>=12,<14' 'numpy==2.3.5'
+          echo "number=$(printf '%02d' "$INDEX")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: mind-input-${{ steps.range.outputs.number }}
+          path: films/mind-uploading-en/native-input
+      - run: tar xf "$(find native-input -name 'input-*.tar' -print -quit)" -C native-input
+      - name: Restore checkpoints from any preceding attempt of this run
+        if: github.run_attempt > 1
+        uses: actions/download-artifact@v4
+        with:
+          pattern: mind-ck-r${{ steps.range.outputs.number }}-p*
+          path: films/mind-uploading-en/render-parts
+          merge-multiple: true
+      - name: Render checkpoint 1
+        id: p0
+        if: matrix.parts > 0
+        timeout-minutes: 13
+        run: python native_publish/picture.py --index "$INDEX" --part 0 --assets native-input --output render-parts
+      - uses: actions/upload-artifact@v4
+        if: steps.p0.outputs.created == 'true'
+        with:
+          name: mind-ck-${{ steps.p0.outputs.checkpoint }}
+          path: films/mind-uploading-en/render-parts/${{ steps.p0.outputs.checkpoint }}.*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 10
+          overwrite: true
+      - name: Render checkpoint 2
+        id: p1
+        if: matrix.parts > 1
+        timeout-minutes: 13
+        run: python native_publish/picture.py --index "$INDEX" --part 1 --assets native-input --output render-parts
+      - uses: actions/upload-artifact@v4
+        if: steps.p1.outputs.created == 'true'
+        with:
+          name: mind-ck-${{ steps.p1.outputs.checkpoint }}
+          path: films/mind-uploading-en/render-parts/${{ steps.p1.outputs.checkpoint }}.*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 10
+          overwrite: true
+      - name: Render checkpoint 3
+        id: p2
+        if: matrix.parts > 2
+        timeout-minutes: 13
+        run: python native_publish/picture.py --index "$INDEX" --part 2 --assets native-input --output render-parts
+      - uses: actions/upload-artifact@v4
+        if: steps.p2.outputs.created == 'true'
+        with:
+          name: mind-ck-${{ steps.p2.outputs.checkpoint }}
+          path: films/mind-uploading-en/render-parts/${{ steps.p2.outputs.checkpoint }}.*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 10
+          overwrite: true
+      - name: Render checkpoint 4
+        id: p3
+        if: matrix.parts > 3
+        timeout-minutes: 13
+        run: python native_publish/picture.py --index "$INDEX" --part 3 --assets native-input --output render-parts
+      - uses: actions/upload-artifact@v4
+        if: steps.p3.outputs.created == 'true'
+        with:
+          name: mind-ck-${{ steps.p3.outputs.checkpoint }}
+          path: films/mind-uploading-en/render-parts/${{ steps.p3.outputs.checkpoint }}.*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 10
+          overwrite: true
+      - name: Render checkpoint 5
+        id: p4
+        if: matrix.parts > 4
+        timeout-minutes: 13
+        run: python native_publish/picture.py --index "$INDEX" --part 4 --assets native-input --output render-parts
+      - uses: actions/upload-artifact@v4
+        if: steps.p4.outputs.created == 'true'
+        with:
+          name: mind-ck-${{ steps.p4.outputs.checkpoint }}
+          path: films/mind-uploading-en/render-parts/${{ steps.p4.outputs.checkpoint }}.*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 10
+          overwrite: true
+  assemble:
+    needs: [prepare,render]
+    if: needs.prepare.outputs.mode == 'final'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mind-ck-r*-p*
+          path: films/mind-uploading-en/render-parts
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: mind-audio-mix
+          path: films/mind-uploading-en/mix
+      - name: Verify exact cadence and all frames; produce the master and five review files
+        run: |
+          sudo apt-get -q update && sudo apt-get -qy install ffmpeg
+          gunzip -c edit/timeline-plan.json.gz > timeline-plan.json
+          python native_publish/assemble.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mind-final-master
+          path: films/mind-uploading-en/final/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mind-five-review-parts
+          path: films/mind-uploading-en/five-parts/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 10
