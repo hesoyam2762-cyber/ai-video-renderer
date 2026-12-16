@@ -17,6 +17,32 @@ def srtwords(p):
  if isinstance(z,dict) and 'words' in z:return z['words']
  if isinstance(z,list):return z
  return [w for s in z['segments'] for w in s['words']]
+def aligned_captions(words):
+ # Whisper may return verified words without token-level timestamps.
+ # Retain this text with an adjacent spoken cue instead of inventing word times.
+ rows=[];pending=[];untimed=0
+ for word in words:
+  t=(word.get('word') or word.get('text') or '').strip()
+  if not t:continue
+  start,end=word.get('start'),word.get('end')
+  if start is None or end is None or float(end)<=float(start):
+   pending.append(t);untimed+=1;continue
+  start,end=float(start),float(end)
+  if rows and start<rows[-1]['end']:
+   start=rows[-1]['end']
+   if end<=start:pending.append(t);untimed+=1;continue
+  if pending:
+   if rows and start-rows[-1]['end']<.35:
+    rows[-1]['word']+=' '+' '.join(pending)
+   else:t=' '.join(pending+[t])
+   pending=[]
+  rows.append({'word':t,'start':start,'end':end})
+ if pending:
+  if not rows:raise ValueError('Missing all caption timestamps')
+  rows[-1]['word']+=' '+' '.join(pending)
+ assert sum(len(x['word'].split()) for x in rows)==sum(len((w.get('word') or w.get('text') or '').split()) for w in words)
+ print(f'Subtitles retained {untimed} unaligned tokens on adjacent verified cues.',flush=True)
+ return rows
 def srt(outdir):
  def ts(t):
   milli=round(float(t)*1000);sec,m=divmod(milli,1000);h,sec=divmod(sec,3600);mm,sec=divmod(sec,60);return f'{h:02d}:{mm:02d}:{sec:02d},{m:03d}'
@@ -26,7 +52,7 @@ def srt(outdir):
    a,b=float(g[0]['start']),float(g[-1]['end'])
    if b>a:lines.append(f'{len(lines)+1}\n{ts(a)} --> {ts(b)}\n'+' '.join((w.get('word') or w.get('text') or '').strip() for w in g).strip())
    g.clear()
- for w in srtwords('mix/words.json'):
+ for w in aligned_captions(srtwords('mix/words.json')):
   a,b=float(w['start']),float(w['end'])
   t=(w.get('word') or w.get('text') or '').strip()
   if not t or b<=a or a<last-.025:continue

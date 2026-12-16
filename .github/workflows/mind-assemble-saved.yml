@@ -1,0 +1,57 @@
+name: AVERO final assembly from saved frames
+on:
+  push:
+    branches: [film/mind-uploading-en]
+    paths: [films/mind-uploading-en/requests/assemble-saved.json]
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    shell: bash
+    working-directory: films/mind-uploading-en
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: input
+        run: |
+          echo "run=$(jq -er '.render_run|select(.==49792592449)' requests/assemble-saved.json)" >> "$GITHUB_OUTPUT"
+          gunzip -c edit/timeline-plan.json.gz > timeline-plan.json
+          echo "ef7f78beedaf1a64c5247ebb479918228d4bb77ff7b6f2ecc85bbeadb1230b02  timeline-plan.json" | sha256sum -c
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mind-ck-r*-p*
+          path: films/mind-uploading-en/render-parts
+          merge-multiple: true
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ steps.input.outputs.run }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mind-audio-mix
+          path: films/mind-uploading-en/mix
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ steps.input.outputs.run }}
+      - name: Verify the full film and produce review files
+        run: |
+          sudo apt-get -q update && sudo apt-get -qy install ffmpeg
+          python native_publish/assemble.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mind-final-master
+          path: films/mind-uploading-en/final/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mind-five-review-parts
+          path: films/mind-uploading-en/five-parts/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 10
