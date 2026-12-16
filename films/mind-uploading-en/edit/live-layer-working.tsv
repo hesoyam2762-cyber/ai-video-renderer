@@ -1,0 +1,25 @@
+shot_id	asset	in_seconds	status	intent
+b001	DVIDS 763577	0.40	preview	Actual unrelated laboratory freezer opens; Illustration / DVIDS, not Nectome or Portland. Review HD source before lock.
+b010	8873053	0.70	selected	Office work and closing motion.
+b012	6036531	2.30	selected	Brain teaching model, not patient.
+b015	39877486	1.90	selected	Hands and warm pot evoke childhood scent.
+b016	10302787	8.90	selected	Anonymous photo album detail.
+b021	9573565	8.25	selected	Editorial illustration of real microscope operation.
+b025	8889197	1.00	candidate	Dark workstation; inspect screen and motion.
+b029	Caenorhabditis elegans 01.webm	8.30	rights-review	Authentic 1080p Heiti Paves C. elegans; CC BY-SA 4.0, use compatible CC BY replacement if available.
+b031	8327106	2.10	selected	Actual microscope and operator eyeline, non-specific.
+b037	C. elegans Wild type adult.ogv	3.50	rights-review	Distinct C. elegans; source 640 by 480.
+b039	8325997	2.10	selected	Distinct microscope angle and hand, generic illustration.
+b044	PLOS 0112076 s003	0.30	candidate	Authentic annotated fly, vertical low pixel area; look for cleaner actual Drosophila.
+b046	31421894	1.00	candidate	Actual San Francisco; no office identification.
+b051	8863360	1.55	candidate	Real lab apparatus; illustrations only.
+b055	8381319	1.25	candidate	Automated lab hardware; verify actuator motion.
+b057	4524438	1.80	selected	Hands on actual steering wheel; metaphor.
+b064	2385274	1.00	candidate	Printed page turn, not said to be coverage of Eon.
+b067	7585005	2.25	selected	Generic surgical prep no patient; Illustration.
+b077	7140928	0.67	selected	Actual server hardware; inspect endpoint.
+b105	6667322	4.10	selected	Family keepsake, no names.
+b107	4906815	2.80	selected	Independent Portland bridge footage; no venue claim.
+b118	4477037	6.30	candidate	Actual Portland public skyline, not facility.
+b121	5357501	0.55	selected	Dog at home door; Illustration not actual client.
+b122	6477490	6.30	selected	Door opens for dog around nine source seconds; generic home footage.
