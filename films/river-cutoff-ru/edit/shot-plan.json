@@ -1,0 +1,1423 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "frame_count": 7683,
+  "shots": [
+    {
+      "id": "r01",
+      "kind": "external_video",
+      "start_frame": 0,
+      "end_frame": 181,
+      "anchors": [
+        {
+          "frame": 0,
+          "word_index": 0,
+          "word": "посмотрите"
+        }
+      ],
+      "what_viewer_sees": "Вид сверху: реальная река уже движется в первом кадре; крупная дуга сразу задаёт вопрос.",
+      "why_this_matches": "CATCHMENT; широкий беспилотный пролёт; короткий пространственный заголовок появляется в русле, не на плашке. посмотрите на реку сверху кажется она нарочно выбирает самый длинный путь",
+      "visual_signature": "river-story-r01",
+      "sources": [
+        {
+          "source_id": "pexels-33148982",
+          "source_url": "https://www.pexels.com/video/33148982/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 33148982",
+          "sha256": "fef78eee02aa6d72769128aa7b0c063642f1a11719fb53eabbde5a124ad2c2b3",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r02",
+      "kind": "external_video",
+      "start_frame": 181,
+      "end_frame": 333,
+      "anchors": [
+        {
+          "frame": 181,
+          "word_index": 11,
+          "word": "вода"
+        }
+      ],
+      "what_viewer_sees": "Косой ракурс другой реки, наблюдаем непрерывную воду, а не линию в схеме.",
+      "why_this_matches": "Кадр по ходу движения, чистый естественный цвет. вода течёт вниз а русло сворачивает то вправо то влево",
+      "visual_signature": "river-story-r02",
+      "sources": [
+        {
+          "source_id": "pexels-35569940",
+          "source_url": "https://www.pexels.com/video/35569940/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 35569940",
+          "sha256": "53d1bbd86e1b38bd8890e1a2d21ec8847ec2223bcf21e07239c51bbeb1285b6e",
+          "native_size": [
+            1920,
+            1080
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "kind": "external_video",
+      "start_frame": 333,
+      "end_frame": 449,
+      "anchors": [
+        {
+          "frame": 333,
+          "word_index": 21,
+          "word": "и"
+        }
+      ],
+      "what_viewer_sees": "Выход из тесного места к большому повороту русла.",
+      "why_this_matches": "Резкий переход на сходной форме берега. и иногда река делает то чего от неё совсем не ждёшь бросает",
+      "visual_signature": "river-story-r03",
+      "sources": [
+        {
+          "source_id": "pexels-30462784",
+          "source_url": "https://www.pexels.com/video/30462784/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 30462784",
+          "sha256": "ece38c49ccba58e9adba66e4808fa8d5aa87c144c69076321ee1f53d980b972c",
+          "native_size": [
+            2560,
+            1440
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r04",
+      "kind": "motion",
+      "start_frame": 449,
+      "end_frame": 626,
+      "anchors": [
+        {
+          "frame": 449,
+          "word_index": 33,
+          "word": "собственную"
+        }
+      ],
+      "what_viewer_sees": "Модель русла показывает, как из длинной дуги появляется короткая линия пути.",
+      "why_this_matches": "CATCHMENT; боковой свет скользит по берегу, путь доступен только в воде. собственную петлю и прокладывает короткую дорогу на том же месте остаётся озеро",
+      "visual_signature": "river-story-r04",
+      "motion": {
+        "method": "layered_2_5d",
+        "motion_signature": "r04-river-motion",
+        "design_id": "r04-river-design",
+        "layers": [
+          "relief-bed",
+          "water-plane",
+          "light-and-callouts"
+        ]
+      }
+    },
+    {
+      "id": "r05",
+      "kind": "external_still",
+      "start_frame": 626,
+      "end_frame": 745,
+      "anchors": [
+        {
+          "frame": 626,
+          "word_index": 45,
+          "word": "в"
+        }
+      ],
+      "what_viewer_sees": "Снимок реальной старицы в форме подковы, отдельно от активной воды.",
+      "why_this_matches": "USGS или Commons; отметка изогнутого водоёма на точной копии снимка. в форме подковы почему река сначала удлиняет себе",
+      "visual_signature": "river-story-r05",
+      "sources": [
+        {
+          "source_id": "eros-07",
+          "source_url": "https://eros.usgs.gov/sites/eros.usgs.gov/files/2020-12/20_7-23-2006_Cutoff%28chs.%205%2C4%2C3%29.png",
+          "license": "Public domain: USGS",
+          "credit": "Маморе • Landsat 5 / USGS, 23.07.2006",
+          "sha256": "2db1493a7d6664b0de2bf20aa6933be4c1b3147c6ea3690bb7800c6486956f5c",
+          "native_size": [
+            801,
+            607
+          ],
+          "placed_size": [
+            801,
+            607
+          ],
+          "origin": "external_still"
+        }
+      ]
+    },
+    {
+      "id": "r06",
+      "kind": "external_video",
+      "start_frame": 745,
+      "end_frame": 917,
+      "anchors": [
+        {
+          "frame": 745,
+          "word_index": 53,
+          "word": "путь"
+        }
+      ],
+      "what_viewer_sees": "Натурный воздух над узкой петлёй; удержать вопрос до смены масштаба.",
+      "why_this_matches": "Ближняя земля перекрывает контур; быстрый по смыслу переход. путь а потом его обрезает начнём с одной излучины представьте",
+      "visual_signature": "river-story-r06",
+      "sources": [
+        {
+          "source_id": "pexels-34476892",
+          "source_url": "https://www.pexels.com/video/34476892/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 34476892",
+          "sha256": "aea9f640f9b33f600e546433a4135a37c35b0098248ddb03a34d97af66575410",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r07",
+      "kind": "external_video",
+      "start_frame": 917,
+      "end_frame": 1093,
+      "anchors": [
+        {
+          "frame": 917,
+          "word_index": 63,
+          "word": "что"
+        }
+      ],
+      "what_viewer_sees": "Вид вниз по течению на изгиб, читаются обе стороны.",
+      "why_this_matches": "CATCHMENT; без декоративных стрелок. что смотрите вниз по течению снаружи поворота берег часто обрывистый поток подмывает",
+      "visual_signature": "river-story-r07",
+      "sources": [
+        {
+          "source_id": "pexels-34305556",
+          "source_url": "https://www.pexels.com/video/34305556/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 34305556",
+          "sha256": "d56bee8ae009fa196cd65fe3a3db34e8318ed7016e93cf2fa7a6bf9a5c358692",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r08",
+      "kind": "external_video",
+      "start_frame": 1093,
+      "end_frame": 1254,
+      "anchors": [
+        {
+          "frame": 1093,
+          "word_index": 75,
+          "word": "его"
+        }
+      ],
+      "what_viewer_sees": "Вода сближается с высоким внешним откосом, видна граница воды и земли.",
+      "why_this_matches": "PRESSURE; подпись только к различимому откосу. его и край отступает а по внутренней стороне нередко тянется низкая песчаная",
+      "visual_signature": "river-story-r08",
+      "sources": [
+        {
+          "source_id": "pexels-32227004",
+          "source_url": "https://www.pexels.com/video/32227004/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 32227004",
+          "sha256": "6c103b8c094dd677d3b9148845e026a00f9868c28778fbc9db7d2467b50b6399",
+          "native_size": [
+            1920,
+            1080
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r09",
+      "kind": "external_still",
+      "start_frame": 1254,
+      "end_frame": 1415,
+      "anchors": [
+        {
+          "frame": 1254,
+          "word_index": 87,
+          "word": "отмель"
+        }
+      ],
+      "what_viewer_sees": "Точный крупный кадр песчаной отмели; видна линия влажного песка и берега.",
+      "why_this_matches": "THE SOURCE; крупность ради фактуры. отмель это не два случайных пейзажа они показывают два процесса которые идут",
+      "visual_signature": "river-story-r09",
+      "sources": [
+        {
+          "source_id": "green",
+          "source_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/B.Lombard.8.BrownsPark.5.31.19.jpg",
+          "license": "Public domain: USGS",
+          "credit": "Грин-Ривер, Браунс-Парк • USGS",
+          "sha256": "24cdb3217f6944a7afe936a33012ad28d39bbd711dd812a698047a40d4288653",
+          "native_size": [
+            4608,
+            3456
+          ],
+          "placed_size": [
+            1428,
+            1080
+          ],
+          "origin": "external_still"
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "kind": "motion",
+      "start_frame": 1415,
+      "end_frame": 1622,
+      "anchors": [
+        {
+          "frame": 1415,
+          "word_index": 99,
+          "word": "в"
+        }
+      ],
+      "what_viewer_sees": "Сечение раскрывается в том же ракурсе: внешняя грань отступает, внутри вырастает отмель.",
+      "why_this_matches": "HEAT PATH; боковой разрез, тёплый ободок только около меняющейся земли. в одном месте одновременно один берег теряет грунт другой наращивает его важно не попасться",
+      "visual_signature": "river-story-r10",
+      "motion": {
+        "method": "layered_2_5d",
+        "motion_signature": "r10-river-motion",
+        "design_id": "r10-river-design",
+        "layers": [
+          "relief-bed",
+          "water-plane",
+          "light-and-callouts"
+        ]
+      }
+    },
+    {
+      "id": "r11",
+      "kind": "external_video",
+      "start_frame": 1622,
+      "end_frame": 1804,
+      "anchors": [
+        {
+          "frame": 1622,
+          "word_index": 113,
+          "word": "на"
+        }
+      ],
+      "what_viewer_sees": "Натурная вода крупно: завихрения и неоднородная поверхность.",
+      "why_this_matches": "Скорость без натяжной метафоры дорожных полос. на простое объяснение будто вода на повороте разбегается по двум жёстким полосам как машины",
+      "visual_signature": "river-story-r11",
+      "sources": [
+        {
+          "source_id": "pexels-20597719",
+          "source_url": "https://www.pexels.com/video/20597719/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 20597719",
+          "sha256": "a6b2b7b599421cf917e61d90a5f87c4e87f7d5a43413a3428b3e29a575a56461",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "kind": "motion",
+      "start_frame": 1804,
+      "end_frame": 2035,
+      "anchors": [
+        {
+          "frame": 1804,
+          "word_index": 127,
+          "word": "поток"
+        }
+      ],
+      "what_viewer_sees": "Прозрачное сечение воды: поверхностный и придонный следы идут не одинаково.",
+      "why_this_matches": "SIGNAL PATH; две дуги разного уровня, единый якорь. поток движется по сложной траектории переносит песок и меняет само дно в излучине поверхность и придонная",
+      "visual_signature": "river-story-r12",
+      "motion": {
+        "method": "layered_2_5d",
+        "motion_signature": "r12-river-motion",
+        "design_id": "r12-river-design",
+        "layers": [
+          "relief-bed",
+          "water-plane",
+          "light-and-callouts"
+        ]
+      }
+    },
+    {
+      "id": "r13",
+      "kind": "external_video",
+      "start_frame": 2035,
+      "end_frame": 2204,
+      "anchors": [
+        {
+          "frame": 2035,
+          "word_index": 143,
+          "word": "вода"
+        }
+      ],
+      "what_viewer_sees": "Небольшой песчаный поток или вода над наносами, виден перенос.",
+      "why_this_matches": "Пространственная выноска только к видимой фактуре. вода движутся не совсем одинаково для нашей истории главное то что у внешнего берега",
+      "visual_signature": "river-story-r13",
+      "sources": [
+        {
+          "source_id": "pexels-5151358",
+          "source_url": "https://www.pexels.com/video/5151358/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 5151358",
+          "sha256": "15ab0a7810241b9591b2a4dd3dbb203a1a05f3ad0776c8749a84398f422cf4ba",
+          "native_size": [
+            1920,
+            1080
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r14",
+      "kind": "external_still",
+      "start_frame": 2204,
+      "end_frame": 2419,
+      "anchors": [
+        {
+          "frame": 2204,
+          "word_index": 157,
+          "word": "обычно"
+        }
+      ],
+      "what_viewer_sees": "Подлинный пример внешнего откоса и полосы наносов; выделить нужную поверхность.",
+      "why_this_matches": "Точная привязка без прорисовки поверх всего снимка. обычно сильнее размыв а у внутреннего оседают наносы русло не просто пропускает воду вода",
+      "visual_signature": "river-story-r14",
+      "sources": [
+        {
+          "source_id": "bar-4",
+          "source_url": "https://eros.usgs.gov/sites/eros.usgs.gov/files/2020-12/17_7-15-2003_NewPointBar%28chs.%205%2C4%2C3%29.png",
+          "license": "Public domain: USGS",
+          "credit": "Маморе • Landsat 5 / USGS, 15.07.2003",
+          "sha256": "374ee5155835af4906ced8d90097e93847bf5a2db832b69da1d901eedd517bba",
+          "native_size": [
+            729,
+            490
+          ],
+          "placed_size": [
+            729,
+            490
+          ],
+          "origin": "external_still"
+        }
+      ]
+    },
+    {
+      "id": "r15",
+      "kind": "external_video",
+      "start_frame": 2419,
+      "end_frame": 2618,
+      "anchors": [
+        {
+          "frame": 2419,
+          "word_index": 171,
+          "word": "понемногу"
+        }
+      ],
+      "what_viewer_sees": "Край воды медленно меняет форму в натурной макросъёмке берега.",
+      "why_this_matches": "На ключевой фразе перехватить внимание на границу грунта. понемногу передвигает русло теперь представьте серию снимков с одной и той же точки на",
+      "visual_signature": "river-story-r15",
+      "sources": [
+        {
+          "source_id": "pexels-35835328",
+          "source_url": "https://www.pexels.com/video/35835328/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 35835328",
+          "sha256": "9ab27d5b1170e851751988c841551b70fc6bda5044c64c5909487327267add0a",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r16",
+      "kind": "external_still",
+      "start_frame": 2618,
+      "end_frame": 2820,
+      "anchors": [
+        {
+          "frame": 2618,
+          "word_index": 185,
+          "word": "первом"
+        }
+      ],
+      "what_viewer_sees": "Первый снимок ряда: положение берега и постоянный ориентир.",
+      "why_this_matches": "Архив USGS; точная дата источника, не приписывать конкретному наводнению. первом берег здесь на следующем он уже чуть дальше песчаная отмель тоже изменилась",
+      "visual_signature": "river-story-r16",
+      "sources": [
+        {
+          "source_id": "bar-0",
+          "source_url": "https://eros.usgs.gov/sites/eros.usgs.gov/files/2020-12/1_8-11-1984_NewPointBar%28chs.%205%2C4%2C3%29.png",
+          "license": "Public domain: USGS",
+          "credit": "Маморе • Landsat 5 / USGS, 11.08.1984",
+          "sha256": "ba6c0c912cedd794c1cd3fe540ba4557e35f5e73c1923b25e9cda99912c07cb6",
+          "native_size": [
+            729,
+            490
+          ],
+          "placed_size": [
+            729,
+            490
+          ],
+          "origin": "external_still"
+        }
+      ]
+    },
+    {
+      "id": "r17",
+      "kind": "external_still",
+      "start_frame": 2820,
+      "end_frame": 2966,
+      "anchors": [
+        {
+          "frame": 2820,
+          "word_index": 198,
+          "word": "по"
+        }
+      ],
+      "what_viewer_sees": "Следующий снимок той же области и масштаба: берег ушёл, ориентир не двигается.",
+      "why_this_matches": "Архив USGS; маска сравнения проходит по одной линии, затем пауза. по одному кадру вы бы увидели только берег положите кадры друг на друга и становится",
+      "visual_signature": "river-story-r17",
+      "sources": [
+        {
+          "source_id": "bar-2",
+          "source_url": "https://eros.usgs.gov/sites/eros.usgs.gov/files/2020-12/10_8-10-1995_NewPointBar%28chs.%205%2C4%2C3%29.png",
+          "license": "Public domain: USGS",
+          "credit": "Маморе • Landsat 5 / USGS, 10.08.1995",
+          "sha256": "d75e42abb52e74ca1a2c6bb8553c91801ea96cb191a2adc3416db1c5ab8ab2c6",
+          "native_size": [
+            729,
+            490
+          ],
+          "placed_size": [
+            729,
+            490
+          ],
+          "origin": "external_still"
+        }
+      ]
+    },
+    {
+      "id": "r18",
+      "kind": "external_video",
+      "start_frame": 2966,
+      "end_frame": 3152,
+      "anchors": [
+        {
+          "frame": 2966,
+          "word_index": 213,
+          "word": "видно"
+        }
+      ],
+      "what_viewer_sees": "Другой участок реки сверху: вытянутая отмель рядом с активным потоком.",
+      "why_this_matches": "Крупность контрастирует с картой. видно что весь поворот смещается процесс идёт не по календарю один период может оставить",
+      "visual_signature": "river-story-r18",
+      "sources": [
+        {
+          "source_id": "pexels-36899740",
+          "source_url": "https://www.pexels.com/video/36899740/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 36899740",
+          "sha256": "475342f0cd477d615c307db919f96074568646feb6a01a5200d459a7f5c38099",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r19",
+      "kind": "external_still",
+      "start_frame": 3152,
+      "end_frame": 3364,
+      "anchors": [
+        {
+          "frame": 3152,
+          "word_index": 227,
+          "word": "почти"
+        }
+      ],
+      "what_viewer_sees": "Реальный высокий уровень воды как иллюстрация ускоренного изменения берегов.",
+      "why_this_matches": "Без неподтверждённой привязки к показанному раньше месту. почти незаметный след другой меняет участок гораздо сильнее что получается когда рядом две излучины",
+      "visual_signature": "river-story-r19",
+      "sources": [
+        {
+          "source_id": "flood",
+          "source_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/12092000_Nov_2006.JPG",
+          "license": "Public domain: USGS",
+          "credit": "Пьюаллап, Вашингтон • Джон Клеменс / USGS, 2006",
+          "sha256": "985f2ed548a2757c3084295aa4197f07ce7b91eb499516261f2f198811211d50",
+          "native_size": [
+            2048,
+            1536
+          ],
+          "placed_size": [
+            1428,
+            1080
+          ],
+          "origin": "external_still"
+        }
+      ]
+    },
+    {
+      "id": "r20",
+      "kind": "external_video",
+      "start_frame": 3364,
+      "end_frame": 3527,
+      "anchors": [
+        {
+          "frame": 3364,
+          "word_index": 241,
+          "word": "одной"
+        }
+      ],
+      "what_viewer_sees": "Снятая последовательность излучин в створе: обе читаются вместе.",
+      "why_this_matches": "CATCHMENT; ведущий изгиб направляет взгляд к перемычке. одной реки в плане это может выглядеть как большая петля с узкой перемычкой у",
+      "visual_signature": "river-story-r20",
+      "sources": [
+        {
+          "source_id": "pexels-33135094",
+          "source_url": "https://www.pexels.com/video/33135094/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 33135094",
+          "sha256": "000813d390af4bfbe19383bb3b0972229c892b42e50bc2cc3de44daf9fca9df8",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r21",
+      "kind": "motion",
+      "start_frame": 3527,
+      "end_frame": 3730,
+      "anchors": [
+        {
+          "frame": 3527,
+          "word_index": 255,
+          "word": "основания"
+        }
+      ],
+      "what_viewer_sees": "Одна низкая перемычка в объёмном рельефе отделяет два участка воды.",
+      "why_this_matches": "CATCHMENT; камера переводится на тонкий участок, контур за рельефом скрывается. основания вы смотрите на карту и видите два участка воды почти рядом но если следовать по руслу",
+      "visual_signature": "river-story-r21",
+      "motion": {
+        "method": "layered_2_5d",
+        "motion_signature": "r21-river-motion",
+        "design_id": "r21-river-design",
+        "layers": [
+          "relief-bed",
+          "water-plane",
+          "light-and-callouts"
+        ]
+      }
+    },
+    {
+      "id": "r22",
+      "kind": "motion",
+      "start_frame": 3730,
+      "end_frame": 3894,
+      "anchors": [
+        {
+          "frame": 3730,
+          "word_index": 272,
+          "word": "между"
+        }
+      ],
+      "what_viewer_sees": "Линия фактического маршрута обходит петлю, короткий отрезок ещё остаётся сушей.",
+      "why_this_matches": "UNDER THE OCEAN; свет по линии гаснет у поверхности; не рисовать второй действующий поток раньше времени. между ними всё ещё длинный путь вокруг петли вот тут и скрыта развязка",
+      "visual_signature": "river-story-r22",
+      "motion": {
+        "method": "layered_2_5d",
+        "motion_signature": "r22-river-motion",
+        "design_id": "r22-river-design",
+        "layers": [
+          "relief-bed",
+          "water-plane",
+          "light-and-callouts"
+        ]
+      }
+    },
+    {
+      "id": "r23",
+      "kind": "external_video",
+      "start_frame": 3894,
+      "end_frame": 4055,
+      "anchors": [
+        {
+          "frame": 3894,
+          "word_index": 285,
+          "word": "два"
+        }
+      ],
+      "what_viewer_sees": "Снятая натура узкого перешейка или близко лежащих водотоков.",
+      "why_this_matches": "Явно подписать иллюстрацию, если не та же река. два берега которые на карте почти соприкасаются разделяют точки одного и того же потока",
+      "visual_signature": "river-story-r23",
+      "sources": [
+        {
+          "source_id": "pexels-34209258",
+          "source_url": "https://www.pexels.com/video/34209258/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 34209258",
+          "sha256": "d61f2da7411df952440cd6f02cd0b34ecff20a11aae8c344644d3ba9319b55f0",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r24",
+      "kind": "external_video",
+      "start_frame": 4055,
+      "end_frame": 4255,
+      "anchors": [
+        {
+          "frame": 4055,
+          "word_index": 299,
+          "word": "иногда"
+        }
+      ],
+      "what_viewer_sees": "Подъём воды и залив берега, не показывать выдуманный прорыв как документальный.",
+      "why_this_matches": "Продлить движение воды через склейку, только один звуковой акцент. иногда вода прорезает перемычку например во время высокого уровня сначала это может быть совсем",
+      "visual_signature": "river-story-r24",
+      "sources": [
+        {
+          "source_id": "pexels-37340361",
+          "source_url": "https://www.pexels.com/video/37340361/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 37340361",
+          "sha256": "f57dbb7f334031819ae18c6ea9d10034d3c8088dec2c2b83e7ed6a422c3266c6",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r25",
+      "kind": "motion",
+      "start_frame": 4255,
+      "end_frame": 4487,
+      "anchors": [
+        {
+          "frame": 4255,
+          "word_index": 313,
+          "word": "небольшой"
+        }
+      ],
+      "what_viewer_sees": "Короткий проток развивается в рабочее русло, доля потока по длинной петле уменьшается.",
+      "why_this_matches": "SIGNAL PATH; местная подсветка повторяет новое русло и затухает на результате. небольшой проток если он становится новым основным путём поток обходит длинную петлю входы в старый изгиб",
+      "visual_signature": "river-story-r25",
+      "motion": {
+        "method": "layered_2_5d",
+        "motion_signature": "r25-river-motion",
+        "design_id": "r25-river-design",
+        "layers": [
+          "relief-bed",
+          "water-plane",
+          "light-and-callouts"
+        ]
+      }
+    },
+    {
+      "id": "r26",
+      "kind": "external_still",
+      "start_frame": 4487,
+      "end_frame": 4683,
+      "anchors": [
+        {
+          "frame": 4487,
+          "word_index": 329,
+          "word": "постепенно"
+        }
+      ],
+      "what_viewer_sees": "Настоящая старица с мелководьем у одного из соединений.",
+      "why_this_matches": "В подписи описывать лишь различимую геометрию, не придумывать историю кадра. постепенно могут мелеть и зарастать тогда изгиб отделяется и получается старица",
+      "visual_signature": "river-story-r26",
+      "sources": [
+        {
+          "source_id": "eros-12",
+          "source_url": "https://eros.usgs.gov/sites/eros.usgs.gov/files/2023-07/36_6-20-2023_Cutoff%28chs_6%2C5%2C4%29.png",
+          "license": "Public domain: USGS",
+          "credit": "Маморе • Landsat 8 / USGS, 20.06.2023",
+          "sha256": "81f24314e11da296fbcd6564769d885fa8064280fb467a605aad0efee87f2663",
+          "native_size": [
+            801,
+            607
+          ],
+          "placed_size": [
+            801,
+            607
+          ],
+          "origin": "external_still"
+        }
+      ]
+    },
+    {
+      "id": "r27",
+      "kind": "external_video",
+      "start_frame": 4683,
+      "end_frame": 4840,
+      "anchors": [
+        {
+          "frame": 4683,
+          "word_index": 340,
+          "word": "её"
+        }
+      ],
+      "what_viewer_sees": "Реальный плавный пролёт над отдельным водоёмом или границей тихой воды.",
+      "why_this_matches": "Маску встраивать в берег, а не создавать отдельную карточку. её форма выдаёт прошлое раньше по этой подкове текла та же река которая теперь проходит",
+      "visual_signature": "river-story-r27",
+      "sources": [
+        {
+          "source_id": "pexels-10069767",
+          "source_url": "https://www.pexels.com/video/10069767/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 10069767",
+          "sha256": "4b9134eb9f5fa895f2e805a143f415dd865147fba5e52197c4ff218684dd65d6",
+          "native_size": [
+            1920,
+            1080
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r28",
+      "kind": "external_video",
+      "start_frame": 4840,
+      "end_frame": 5000,
+      "anchors": [
+        {
+          "frame": 4840,
+          "word_index": 355,
+          "word": "рядом"
+        }
+      ],
+      "what_viewer_sees": "Натурный водный план как переход к проверяемому примеру.",
+      "why_this_matches": "Не выдавать сток за Маморе; при имени перейти на архив. рядом это видно не только на схеме на снимках программы лэндсат которые",
+      "visual_signature": "river-story-r28",
+      "sources": [
+        {
+          "source_id": "pexels-31908234",
+          "source_url": "https://www.pexels.com/video/31908234/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 31908234",
+          "sha256": "8803ff4a42fb3ea7c249206adcf9ddc2146142d179b6ce4ac095ba44795a7def",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r29",
+      "kind": "external_still",
+      "start_frame": 5000,
+      "end_frame": 5146,
+      "anchors": [
+        {
+          "frame": 5000,
+          "word_index": 367,
+          "word": "собрала"
+        }
+      ],
+      "what_viewer_sees": "Точный снимок Landsat реки Маморе в Боливии, первый год сравнения.",
+      "why_this_matches": "USGS EROS; источник и дата, отметить постоянный ориентир. собрала геологическая служба сша рядом с рекой маморе в боливии видны",
+      "visual_signature": "river-story-r29",
+      "sources": [
+        {
+          "source_id": "eros-03",
+          "source_url": "https://eros.usgs.gov/sites/eros.usgs.gov/files/2020-12/9_8-7-1994_Cutoff%28chs.%205%2C4%2C3%29.png",
+          "license": "Public domain: USGS",
+          "credit": "Маморе, Боливия • Landsat 5 / USGS, 07.08.1994",
+          "sha256": "5615d95d4fe993205191ed7b23c30bffe1ce593ecec1bb13835d08998e258d4c",
+          "native_size": [
+            801,
+            607
+          ],
+          "placed_size": [
+            801,
+            607
+          ],
+          "origin": "external_still"
+        }
+      ]
+    },
+    {
+      "id": "r30",
+      "kind": "external_still",
+      "start_frame": 5146,
+      "end_frame": 5347,
+      "anchors": [
+        {
+          "frame": 5146,
+          "word_index": 378,
+          "word": "такие"
+        }
+      ],
+      "what_viewer_sees": "Снимок Маморе в том же масштабе за другую дату: отдельно читать подкову и активное русло.",
+      "why_this_matches": "USGS EROS; тот же ориентир, не сравнивать цвет с цветом. такие озёра у разных снимков разные даты поэтому один поворот можно проследить во времени смотрите",
+      "visual_signature": "river-story-r30",
+      "sources": [
+        {
+          "source_id": "eros-04",
+          "source_url": "https://eros.usgs.gov/sites/eros.usgs.gov/files/2020-12/10_8-10-1995_Cutoff%28chs.%205%2C4%2C3%29.png",
+          "license": "Public domain: USGS",
+          "credit": "Маморе, Боливия • Landsat 5 / USGS, 10.08.1995",
+          "sha256": "cbd7f606a2a583d06273b1a14ad7f0e03213845687305df71923b6b328f33fe6",
+          "native_size": [
+            801,
+            607
+          ],
+          "placed_size": [
+            801,
+            607
+          ],
+          "origin": "external_still"
+        }
+      ]
+    },
+    {
+      "id": "r31",
+      "kind": "motion",
+      "start_frame": 5347,
+      "end_frame": 5539,
+      "anchors": [
+        {
+          "frame": 5347,
+          "word_index": 393,
+          "word": "не"
+        }
+      ],
+      "what_viewer_sees": "На модели подсвечивается только непрерывный путь, затем показана изолированная дуга.",
+      "why_this_matches": "Реконструкция, отделённая от исходника. Две поверхности, не две карточки. не на цвет воды он зависит от снимка а на геометрию где проходит непрерывное русло и где осталась",
+      "visual_signature": "river-story-r31",
+      "motion": {
+        "method": "layered_2_5d",
+        "motion_signature": "r31-river-motion",
+        "design_id": "r31-river-design",
+        "layers": [
+          "relief-bed",
+          "water-plane",
+          "light-and-callouts"
+        ]
+      }
+    },
+    {
+      "id": "r32",
+      "kind": "external_still",
+      "start_frame": 5539,
+      "end_frame": 5749,
+      "anchors": [
+        {
+          "frame": 5539,
+          "word_index": 411,
+          "word": "отдельная"
+        }
+      ],
+      "what_viewer_sees": "Проверяемый спутниковый кадр Маморе на выходе: виден конец старой дуги.",
+      "why_this_matches": "USGS EROS; короткая привязка к элементу, удержать сравнение. отдельная дуга так можно отличить прежний изгиб от просто похожего по форме водоёма а",
+      "visual_signature": "river-story-r32",
+      "sources": [
+        {
+          "source_id": "eros-08",
+          "source_url": "https://eros.usgs.gov/sites/eros.usgs.gov/files/2020-12/28_8-1-2015_Cutoff%28chs.%206%2C5%2C4%29.png",
+          "license": "Public domain: USGS",
+          "credit": "Маморе, Боливия • Landsat 8 / USGS, 01.08.2015",
+          "sha256": "fe4bea1afde8bcb72f4f1597cf5b8bf8c39627d9f3c9b38ed20117aecc1373ac",
+          "native_size": [
+            801,
+            607
+          ],
+          "placed_size": [
+            801,
+            607
+          ],
+          "origin": "external_still"
+        }
+      ]
+    },
+    {
+      "id": "r33",
+      "kind": "external_video",
+      "start_frame": 5749,
+      "end_frame": 5878,
+      "anchors": [
+        {
+          "frame": 5749,
+          "word_index": 425,
+          "word": "что"
+        }
+      ],
+      "what_viewer_sees": "Старица с тихой водой или снятые обводнённые угодья, размытый берег как перебивка.",
+      "why_this_matches": "Натурная фактура без рассказа о неподтверждённом месте. что происходит со старицей дальше не обязательно одно и то же где то",
+      "visual_signature": "river-story-r33",
+      "sources": [
+        {
+          "source_id": "pexels-35551379",
+          "source_url": "https://www.pexels.com/video/35551379/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 35551379",
+          "sha256": "b17e149c44f3218a3cd355dcd918d7e4d93979cc56af032bd1cf814f04a88149",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r34",
+      "kind": "external_video",
+      "start_frame": 5878,
+      "end_frame": 6014,
+      "anchors": [
+        {
+          "frame": 5878,
+          "word_index": 438,
+          "word": "она"
+        }
+      ],
+      "what_viewer_sees": "При разливе вода проходит из русла к пойме.",
+      "why_this_matches": "Если пример не старица, подпись «Иллюстрация разлива». она ещё соединяется с рекой при разливе где то вода остаётся надолго",
+      "visual_signature": "river-story-r34",
+      "sources": [
+        {
+          "source_id": "pexels-35002661",
+          "source_url": "https://www.pexels.com/video/35002661/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 35002661",
+          "sha256": "9d2840faf5157a4dc93330f152317fe09fb29024eb5c39eee0f58b3bf5db8a20",
+          "native_size": [
+            1920,
+            1080
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r35",
+      "kind": "external_still",
+      "start_frame": 6014,
+      "end_frame": 6180,
+      "anchors": [
+        {
+          "frame": 6014,
+          "word_index": 450,
+          "word": "если"
+        }
+      ],
+      "what_viewer_sees": "Снимок полузаросшей пойменной дуги с растительностью.",
+      "why_this_matches": "Показать место, где читается остаточная вода; не датировать зарастание по одному кадру. если туда год за годом попадают мелкие наносы и растительные остатки озеро может мелеть",
+      "visual_signature": "river-story-r35",
+      "sources": [
+        {
+          "source_id": "eros-10",
+          "source_url": "https://eros.usgs.gov/sites/eros.usgs.gov/files/2021-10/34_6-30-2021_Cutoff%28chs_6%2C5%2C4%29.png",
+          "license": "Public domain: USGS",
+          "credit": "Маморе • Landsat 8 / USGS, 30.06.2021",
+          "sha256": "ca5c8465ecf4bfd1c62ab8cb0b5d8b90e789ffba4d576eb1426f0fc55ec8fcf7",
+          "native_size": [
+            801,
+            607
+          ],
+          "placed_size": [
+            801,
+            607
+          ],
+          "origin": "external_still"
+        }
+      ]
+    },
+    {
+      "id": "r36",
+      "kind": "external_video",
+      "start_frame": 6180,
+      "end_frame": 6364,
+      "anchors": [
+        {
+          "frame": 6180,
+          "word_index": 464,
+          "word": "и"
+        }
+      ],
+      "what_viewer_sees": "Живая болотная растительность у края воды; движение в ветре и видимая мелкая вода.",
+      "why_this_matches": "Из общего к детали естественной крупностью. и становиться заболоченным иногда издалека уже почти не видно воды но в рельефе всё",
+      "visual_signature": "river-story-r36",
+      "sources": [
+        {
+          "source_id": "pexels-27728109",
+          "source_url": "https://www.pexels.com/video/27728109/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 27728109",
+          "sha256": "070b32b146365e5038cd498198afa1c064c71d7163af17f7466482ddcff2dc39",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r37",
+      "kind": "external_still",
+      "start_frame": 6364,
+      "end_frame": 6534,
+      "anchors": [
+        {
+          "frame": 6364,
+          "word_index": 478,
+          "word": "ещё"
+        }
+      ],
+      "what_viewer_sees": "Рельефный снимок или достоверный аэрофотоснимок следа старого русла.",
+      "why_this_matches": "Указать происхождение; выделить дугу, не выдавая схему за карту. ещё можно заметить изгиб прежнего русла теперь вернёмся к вопросу в начале",
+      "visual_signature": "river-story-r37",
+      "sources": [
+        {
+          "source_id": "nasamiss",
+          "source_url": "https://eol.jsc.nasa.gov/DatabaseImages/ESC/large/ISS062/ISS062-E-121160.JPG",
+          "license": "Public domain: NASA",
+          "credit": "Миссисипи • NASA, снимок с МКС",
+          "sha256": "8e3e6fe61b6dc6446683db15d40cc8c5b30f1070f5317968e33dfb9df725b048",
+          "native_size": [
+            5568,
+            3712
+          ],
+          "placed_size": [
+            1428,
+            1080
+          ],
+          "origin": "external_still"
+        }
+      ]
+    },
+    {
+      "id": "r38",
+      "kind": "external_video",
+      "start_frame": 6534,
+      "end_frame": 6657,
+      "anchors": [
+        {
+          "frame": 6534,
+          "word_index": 490,
+          "word": "река"
+        }
+      ],
+      "what_viewer_sees": "Реальный спокойный изгиб с уровня воды возвращает к исходному вопросу.",
+      "why_this_matches": "Контраст крупности со снимком сверху; сдержанный кадр. река не выбирает маршрут по карте и не решает в какой то момент сэкономить путь",
+      "visual_signature": "river-story-r38",
+      "sources": [
+        {
+          "source_id": "pexels-4328610",
+          "source_url": "https://www.pexels.com/video/4328610/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 4328610",
+          "sha256": "8e786aac0eb8b92376ba8411912183210a065088417514d3092500f0d16456d8",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r39",
+      "kind": "motion",
+      "start_frame": 6657,
+      "end_frame": 6851,
+      "anchors": [
+        {
+          "frame": 6657,
+          "word_index": 505,
+          "word": "сначала"
+        }
+      ],
+      "what_viewer_sees": "Переход от края берега к целому изгибу: размыв и накопление в одном пространстве.",
+      "why_this_matches": "CATCHMENT; передний берег прячет текст, затем открывает; без декоративных градиентов. сначала размыв снаружи и накопление наносов изнутри меняют положение изгиба затем",
+      "visual_signature": "river-story-r39",
+      "motion": {
+        "method": "layered_2_5d",
+        "motion_signature": "r39-river-motion",
+        "design_id": "r39-river-design",
+        "layers": [
+          "relief-bed",
+          "water-plane",
+          "light-and-callouts"
+        ]
+      }
+    },
+    {
+      "id": "r40",
+      "kind": "external_video",
+      "start_frame": 6851,
+      "end_frame": 7045,
+      "anchors": [
+        {
+          "frame": 6851,
+          "word_index": 516,
+          "word": "если"
+        }
+      ],
+      "what_viewer_sees": "Реальное движение воды вдоль одной границы показывает не статичную карту.",
+      "why_this_matches": "Свет и надпись связаны с направлением потока, без подмены причинности. если открывается подходящий проход часть потока идёт по новому руслу старое может отделиться",
+      "visual_signature": "river-story-r40",
+      "sources": [
+        {
+          "source_id": "pexels-10240857",
+          "source_url": "https://www.pexels.com/video/10240857/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 10240857",
+          "sha256": "4728361b12b3e15c95a21d8e6576518a14809e1dc436015c83ffac726b6858f9",
+          "native_size": [
+            2560,
+            1440
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r41",
+      "kind": "motion",
+      "start_frame": 7045,
+      "end_frame": 7193,
+      "anchors": [
+        {
+          "frame": 7045,
+          "word_index": 529,
+          "word": "это"
+        }
+      ],
+      "what_viewer_sees": "Раскрытие масштаба: край → поворот → петля, постоянный ориентир всё время виден.",
+      "why_this_matches": "CATCHMENT/SCALE; три осмысленных шага, не долгий зум. это одна история просто у неё три разных масштаба берег поворот и вся",
+      "visual_signature": "river-story-r41",
+      "motion": {
+        "method": "layered_2_5d",
+        "motion_signature": "r41-river-motion",
+        "design_id": "r41-river-design",
+        "layers": [
+          "relief-bed",
+          "water-plane",
+          "light-and-callouts"
+        ]
+      }
+    },
+    {
+      "id": "r42",
+      "kind": "external_video",
+      "start_frame": 7193,
+      "end_frame": 7381,
+      "anchors": [
+        {
+          "frame": 7193,
+          "word_index": 542,
+          "word": "петля"
+        }
+      ],
+      "what_viewer_sees": "Настоящая река в общем ракурсе с изгибом для финального предложения.",
+      "why_this_matches": "Быстрая связка по форме с объёмной схемой. петля в следующий раз когда увидите рядом с извилистой рекой озеро подкову попробуйте мысленно",
+      "visual_signature": "river-story-r42",
+      "sources": [
+        {
+          "source_id": "pexels-38105816",
+          "source_url": "https://www.pexels.com/video/38105816/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 38105816",
+          "sha256": "0d2e0917a7bdf50f628bc60a0673582f547d0380b9dfe19c948b22cd267b00de",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    },
+    {
+      "id": "r43",
+      "kind": "motion",
+      "start_frame": 7381,
+      "end_frame": 7540,
+      "anchors": [
+        {
+          "frame": 7381,
+          "word_index": 556,
+          "word": "соединить"
+        }
+      ],
+      "what_viewer_sees": "Короткая условная линия показывает, как мысленно соединить концы озера.",
+      "why_this_matches": "DISTRIBUTION; линия на материале, остаётся там при смене ракурса. соединить его концы со старым берегом возможно вы смотрите не на соседний водоём",
+      "visual_signature": "river-story-r43",
+      "motion": {
+        "method": "layered_2_5d",
+        "motion_signature": "r43-river-motion",
+        "design_id": "r43-river-design",
+        "layers": [
+          "relief-bed",
+          "water-plane",
+          "light-and-callouts"
+        ]
+      }
+    },
+    {
+      "id": "r44",
+      "kind": "external_video",
+      "start_frame": 7540,
+      "end_frame": 7683,
+      "anchors": [
+        {
+          "frame": 7540,
+          "word_index": 569,
+          "word": "а"
+        }
+      ],
+      "what_viewer_sees": "Последний натурный план воды, осталась узнаваемая дуга, дать смыслу завершиться.",
+      "why_this_matches": "Без заставки вместо действия. Ничего нового после последней фразы. а на след самой реки река ушла а её прежний маршрут остался на месте",
+      "visual_signature": "river-story-r44",
+      "sources": [
+        {
+          "source_id": "pexels-32737663",
+          "source_url": "https://www.pexels.com/video/32737663/",
+          "license": "https://www.pexels.com/license/",
+          "credit": "Pexels, licensed source 32737663",
+          "sha256": "b13819ef4689fd78e79509b339077c2ba85310253ac3b359aecdca006814e6fd",
+          "native_size": [
+            3840,
+            2160
+          ],
+          "placed_size": [
+            1920,
+            1080
+          ],
+          "origin": "external_video"
+        }
+      ]
+    }
+  ]
+}

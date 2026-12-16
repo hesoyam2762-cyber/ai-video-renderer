@@ -1,1 +1,6 @@
-{"stage":"narrate","request_id":"river-ru-voice-1"}
+{
+  "stage": "render",
+  "narration_run_id": "49749323887",
+  "visual_run_id": "49757791401",
+  "request_id": "river-ru-reviewed-render-20-1"
+}

@@ -158,7 +158,13 @@ jobs:
           dir="films/$FILM"
           visual="$dir/input/visual.mp4"
           if [[ -n "$VISUAL_RUN" ]]; then visual=visual-input/visual.mp4; fi
-          python scripts/render_avero_shards.py assemble pieces "$visual" audio-input/voice.wav "$dir/edit/shot-plan.json" build/final.mp4 --music "$dir/input/music.wav"
+          if [[ "$FILM" == river-cutoff-ru && -n "$VISUAL_RUN" ]]; then
+            test "$PUBLISH" != true
+            test -s visual-input/river-mix.wav
+            python scripts/render_avero_shards.py assemble pieces "$visual" visual-input/river-mix.wav "$dir/edit/shot-plan.json" build/final.mp4
+          else
+            python scripts/render_avero_shards.py assemble pieces "$visual" audio-input/voice.wav "$dir/edit/shot-plan.json" build/final.mp4 --music "$dir/input/music.wav"
+          fi
           if [[ "$PUBLISH" == "true" ]]; then
             duration="$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 build/final.mp4)"
             python scripts/check_youtube_packaging.py "$dir/packaging/youtube-metadata.json" --duration "$duration"

@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "reviewer": "AVERO editorial review: rendered beginning/middle/end contact sheets and phone-scale key frames",
+  "visual_sha256": "303712e65d021b9c9d64912437d93c4c44ca915719be670bc100c11e6d86712c",
+  "plan_sha256": "45312d99e9546c30058021109db12ddeac55dc0b4ac180dd369198d4e82dc276",
+  "words_sha256": "0337da8692c0ff5118bead1a9554c1e186c9ef535c30b44e9289e740c2d92346",
+  "semantic_sync": true,
+  "perceived_uniqueness": true,
+  "source_quality": true,
+  "no_burned_subtitles": true,
+  "shots": [
+    {
+      "id": "r01",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Живая река и извилина с первого кадра; заголовок появляется позже."
+    },
+    {
+      "id": "r02",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Косой ракурс показывает непрерывность реки через склон и лес."
+    },
+    {
+      "id": "r03",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Дальний прорез в лесу сохраняет движение кадра."
+    },
+    {
+      "id": "r04",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "В сравнении читаются длинная дуга и новый соединяющий проток."
+    },
+    {
+      "id": "r05",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Подкова отделена от основного русла; указаны архив и дата."
+    },
+    {
+      "id": "r06",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Крупная извилина видна в протяжённом пространстве."
+    },
+    {
+      "id": "r07",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Поворот снят ближе к воде; видны обе стороны."
+    },
+    {
+      "id": "r08",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Контакт мутной воды с берегом не выдан за съёмку Маморе."
+    },
+    {
+      "id": "r09",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Светлая отмель относится к Грин-Ривер; источник подписан."
+    },
+    {
+      "id": "r10",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "В разрезе разведены внешний берег и внутренняя отмель."
+    },
+    {
+      "id": "r11",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Фактура потока показывает завихрения, не две ложные полосы."
+    },
+    {
+      "id": "r12",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "В прозрачном сечении два видимых уровня потока."
+    },
+    {
+      "id": "r13",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Сквозь поток видны неоднородные частицы и камни."
+    },
+    {
+      "id": "r14",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Спутниковый кадр показывает форму наносов на изгибе."
+    },
+    {
+      "id": "r15",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Берег и край воды в крупном плане; без ложного таймлапса."
+    },
+    {
+      "id": "r16",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Датированный снимок с фиксированным озером-ориентиром."
+    },
+    {
+      "id": "r17",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Сравнение сохраняет масштаб; контур русла меняется между датами."
+    },
+    {
+      "id": "r18",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Отмель рядом с активным потоком видна сверху."
+    },
+    {
+      "id": "r19",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Фото отступившего берега подписано как Пьюаллап, не Маморе."
+    },
+    {
+      "id": "r20",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "В натуре читаются две близкие части изгиба."
+    },
+    {
+      "id": "r21",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Телефонный кадр: сухая перемычка отдельно от нижней синей части русла."
+    },
+    {
+      "id": "r22",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Телефонный кадр: свет перемещается вокруг петли, сушу не пересекает."
+    },
+    {
+      "id": "r23",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Близкие водотоки помечены как иллюстрация."
+    },
+    {
+      "id": "r24",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Высокая вода в движении, без заявления, что это точный прорыв."
+    },
+    {
+      "id": "r25",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Видно, как короткая связь усиливается, а старая дуга отделяется."
+    },
+    {
+      "id": "r26",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Датированный кадр Маморе показывает дугу у действующего русла."
+    },
+    {
+      "id": "r27",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Тихий плёс обозначен как иллюстрация пойменного водоёма."
+    },
+    {
+      "id": "r28",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Натурная отмель отделена от спутникового примера Маморе."
+    },
+    {
+      "id": "r29",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "1994: ориентация и положение петли зафиксированы."
+    },
+    {
+      "id": "r30",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "1995: тот же масштаб, отделившаяся дуга и явная датировка."
+    },
+    {
+      "id": "r31",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Реконструкция отличима от спутникового изображения."
+    },
+    {
+      "id": "r32",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "2015: тот же участок, виден сохранённый изгиб."
+    },
+    {
+      "id": "r33",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Передний камыш и спокойная вода дают другой масштаб."
+    },
+    {
+      "id": "r34",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Затопленная пойма обозначена иллюстрацией разлива."
+    },
+    {
+      "id": "r35",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Видна остаточная вода; не приписана измеренная глубина."
+    },
+    {
+      "id": "r36",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Крупный план камыша показывает, как растительность закрывает воду."
+    },
+    {
+      "id": "r37",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Следы русла в пойме; фото Миссисипи подписано NASA."
+    },
+    {
+      "id": "r38",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Уровень воды и берег возвращают из аэросъёмки в натуру."
+    },
+    {
+      "id": "r39",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Два процесса разведены по сторонам одного поворота."
+    },
+    {
+      "id": "r40",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Действительный поток вдоль границы; иллюстративность обозначена."
+    },
+    {
+      "id": "r41",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Одна отмель остаётся ориентиром при изменении масштаба."
+    },
+    {
+      "id": "r42",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Конечный широкий изгиб возвращает зрителя к реальной реке."
+    },
+    {
+      "id": "r43",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "Пунктир мысленно соединяет концы и не выдаётся за актуальное течение."
+    },
+    {
+      "id": "r44",
+      "matches_narration": true,
+      "visually_distinct": true,
+      "observation": "В последнем снятом плане остаётся читаемая форма русла."
+    }
+  ]
+}

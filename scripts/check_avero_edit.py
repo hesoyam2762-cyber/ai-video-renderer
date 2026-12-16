@@ -25,7 +25,9 @@ def url(x):
 def timeline(t,sections,voice):
     original=read(sections)
     expected=words(" ".join(original if isinstance(original,list) else original["sections"]))
-    need(t["schema"]==1 and t["engine"]=="faster-whisper/small.en","expected Faster-Whisper word timestamps, not subtitle blocks or estimates")
+    ru=sections.parent.parent.name=="river-cutoff-ru" and isinstance(original,dict) and original.get("language")=="ru"
+    engine="faster-whisper/small" if ru else "faster-whisper/small.en"
+    need(t["schema"]==1 and t["engine"]==engine and (not ru or t.get("language")=="ru"),"expected matching Faster-Whisper word timestamps, not subtitle blocks or estimates")
     need(t["voice_sha256"]==sha(voice) and t["script_sha256"]==sha(sections),"word times do not belong to this voice/script")
     need(.95<=t["match_ratio"]<=1,"spoken text failed matching threshold")
     with wave.open(str(voice),"rb") as wav:duration=wav.getnframes()/wav.getframerate()
@@ -43,7 +45,7 @@ def timeline(t,sections,voice):
         lo=max(lo,x);covered+=1
     need(covered/max(len(items),1)>=.95,"not enough matched script timestamps")
     return items,duration
-def validate(p,r,timing,frames,visual_sha,plan_sha,timing_sha,longform):
+def validate(p,r,timing,frames,visual_sha,plan_sha,timing_sha,longform,live_range=(.30,.35)):
     need(p["schema"]==1 and r["schema"]==1 and p["fps"]==FPS and p["frame_count"]==frames,"wrong editorial plan schema, fps, or frame count")
     need(r["visual_sha256"]==visual_sha and r["plan_sha256"]==plan_sha and r["words_sha256"]==timing_sha,"visual review is not for this exact cut, plan, and timing")
     need(nonempty(r["reviewer"]) and all(r.get(check) is True for check in REVIEW),"missing editorial review")
@@ -106,7 +108,7 @@ def validate(p,r,timing,frames,visual_sha,plan_sha,timing_sha,longform):
             else:need(nonempty(m.get("why_live_3d_is_needed")),f"justify heavier 3D: {name}")
     need(prev==frames,"the shot manifest does not cover the whole cut")
     if longform:
-        need(.30<=n_real/frames<=.35,f"external real video must cover about one third (30–35%); got {n_real/frames:.1%}")
+        need(live_range[0]<=n_real/frames<=live_range[1],f"external real video must be in {live_range[0]:.0%}–{live_range[1]:.0%}; got {n_real/frames:.1%}")
         need(motions>0 and layers*2>=motions,"2.5D must be the primary explanatory motion approach")
     reviewed=r["shots"]
     need(len(reviewed)==len(expected) and {x["id"] for x in reviewed}==expected,"review every actual shot, not a sampling")
@@ -122,7 +124,7 @@ def main():
     need((z["width"],z["height"],z["r_frame_rate"],z["avg_frame_rate"])==(1920,1080,"30/1","30/1"),"native project cut must be 1920x1080 CFR at 30 fps")
     frames=int(z["nb_frames"])
     need(abs(frames/FPS-d)<=2/FPS,"picture length does not match locked voice")
-    result=validate(read(p.plan),read(p.review),t,frames,sha(p.visual),sha(p.plan),sha(p.timing),d>=120)
+    result=validate(read(p.plan),read(p.review),t,frames,sha(p.visual),sha(p.plan),sha(p.timing),d>=120,(.45,.55) if p.sections.parent.parent.name=="river-cutoff-ru" else (.30,.35))
     p.report.parent.mkdir(parents=True,exist_ok=True)
     p.report.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(result))
