@@ -30,7 +30,7 @@ jobs:
           path: work/audio
           github-token: ${{ github.token }}
           run-id: 49892654573
-      - name: Verify exact PCM, 30 fps and lossless chapter boundaries
+      - name: Verify sequence of all 20 ranges and build five phone-compatible chapters
         run: |
           set -euo pipefail
           if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update; sudo apt-get install -y --no-install-recommends ffmpeg; fi
