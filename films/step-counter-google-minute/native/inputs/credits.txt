@@ -1,0 +1,3 @@
+Original educational editorial motion, not Google advertising or material. Style only: https://design.google/library/google-ai-era-visual-identity ; https://blog.google/products-and-platforms/devices/pixel/pixel-buds-pro-2-design-google/.
+Technical basis: https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion ; https://www.analog.com/en/resources/technical-articles/accelerometer-and-gyroscopes-sensors-operation-sensing-and-applications.html ; https://pubmed.ncbi.nlm.nih.gov/29460319/. Visualizations are illustrations and show no experimental results.
+Footage and photographs used under Pexels License. Source IDs mapped in shot-plan.json. Google Sans Flex from Google Fonts OFL. Spoken with Google Gemini Algenib; original score and cues.

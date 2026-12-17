@@ -1,0 +1,760 @@
+[
+  {
+    "index": 0,
+    "word": "no",
+    "start": 0.2828,
+    "end": 0.6084
+  },
+  {
+    "index": 1,
+    "word": "signal",
+    "start": 0.6084,
+    "end": 0.9107
+  },
+  {
+    "index": 2,
+    "word": "no",
+    "start": 1.6549,
+    "end": 1.8642
+  },
+  {
+    "index": 3,
+    "word": "gps",
+    "start": 1.8642,
+    "end": 2.1898
+  },
+  {
+    "index": 4,
+    "word": "your",
+    "start": 3.5386,
+    "end": 3.7479
+  },
+  {
+    "index": 5,
+    "word": "phone",
+    "start": 3.7479,
+    "end": 4.0502
+  },
+  {
+    "index": 6,
+    "word": "still",
+    "start": 4.0502,
+    "end": 4.5153
+  },
+  {
+    "index": 7,
+    "word": "knows",
+    "start": 4.5153,
+    "end": 4.8177
+  },
+  {
+    "index": 8,
+    "word": "you're",
+    "start": 4.8177,
+    "end": 5.0967
+  },
+  {
+    "index": 9,
+    "word": "walking",
+    "start": 5.0967,
+    "end": 5.4456
+  },
+  {
+    "index": 10,
+    "word": "how",
+    "start": 6.3526,
+    "end": 6.7014
+  },
+  {
+    "index": 11,
+    "word": "there's",
+    "start": 8.1665,
+    "end": 8.5153
+  },
+  {
+    "index": 12,
+    "word": "a",
+    "start": 8.5153,
+    "end": 8.6549
+  },
+  {
+    "index": 13,
+    "word": "tiny",
+    "start": 8.6549,
+    "end": 8.934
+  },
+  {
+    "index": 14,
+    "word": "weight",
+    "start": 8.934,
+    "end": 9.2363
+  },
+  {
+    "index": 15,
+    "word": "suspended",
+    "start": 9.2363,
+    "end": 9.8177
+  },
+  {
+    "index": 16,
+    "word": "inside",
+    "start": 9.8177,
+    "end": 10.4223
+  },
+  {
+    "index": 17,
+    "word": "a",
+    "start": 10.4223,
+    "end": 10.6781
+  },
+  {
+    "index": 18,
+    "word": "chip",
+    "start": 10.6781,
+    "end": 10.8874
+  },
+  {
+    "index": 19,
+    "word": "when",
+    "start": 11.8409,
+    "end": 12.0967
+  },
+  {
+    "index": 20,
+    "word": "your",
+    "start": 12.0967,
+    "end": 12.2363
+  },
+  {
+    "index": 21,
+    "word": "foot",
+    "start": 12.2363,
+    "end": 12.4223
+  },
+  {
+    "index": 22,
+    "word": "hits",
+    "start": 12.4223,
+    "end": 12.6549
+  },
+  {
+    "index": 23,
+    "word": "the",
+    "start": 12.6549,
+    "end": 12.8409
+  },
+  {
+    "index": 24,
+    "word": "ground",
+    "start": 12.8409,
+    "end": 13.1433
+  },
+  {
+    "index": 25,
+    "word": "the",
+    "start": 13.5153,
+    "end": 13.7712
+  },
+  {
+    "index": 26,
+    "word": "phone",
+    "start": 13.7712,
+    "end": 13.9572
+  },
+  {
+    "index": 27,
+    "word": "moves",
+    "start": 13.9572,
+    "end": 14.3526
+  },
+  {
+    "index": 28,
+    "word": "and",
+    "start": 14.3526,
+    "end": 15.2363
+  },
+  {
+    "index": 29,
+    "word": "the",
+    "start": 15.2363,
+    "end": 15.3758
+  },
+  {
+    "index": 30,
+    "word": "weight",
+    "start": 15.3758,
+    "end": 15.5619
+  },
+  {
+    "index": 31,
+    "word": "lags",
+    "start": 15.5619,
+    "end": 15.8874
+  },
+  {
+    "index": 32,
+    "word": "behind",
+    "start": 15.8874,
+    "end": 16.3293
+  },
+  {
+    "index": 33,
+    "word": "the",
+    "start": 17.7247,
+    "end": 18.0037
+  },
+  {
+    "index": 34,
+    "word": "chip",
+    "start": 18.0037,
+    "end": 18.2363
+  },
+  {
+    "index": 35,
+    "word": "turns",
+    "start": 18.2363,
+    "end": 18.5619
+  },
+  {
+    "index": 36,
+    "word": "that",
+    "start": 18.5619,
+    "end": 18.8177
+  },
+  {
+    "index": 37,
+    "word": "tiny",
+    "start": 18.8177,
+    "end": 19.1433
+  },
+  {
+    "index": 38,
+    "word": "movement",
+    "start": 19.1433,
+    "end": 19.5619
+  },
+  {
+    "index": 39,
+    "word": "into",
+    "start": 19.5619,
+    "end": 19.9805
+  },
+  {
+    "index": 40,
+    "word": "a",
+    "start": 19.9805,
+    "end": 20.213
+  },
+  {
+    "index": 41,
+    "word": "signal",
+    "start": 20.213,
+    "end": 20.5619
+  },
+  {
+    "index": 42,
+    "word": "one",
+    "start": 21.8409,
+    "end": 22.0735
+  },
+  {
+    "index": 43,
+    "word": "jolt",
+    "start": 22.0735,
+    "end": 22.2828
+  },
+  {
+    "index": 44,
+    "word": "could",
+    "start": 22.2828,
+    "end": 22.4921
+  },
+  {
+    "index": 45,
+    "word": "be",
+    "start": 22.4921,
+    "end": 22.6549
+  },
+  {
+    "index": 46,
+    "word": "anything",
+    "start": 22.6549,
+    "end": 23.027
+  },
+  {
+    "index": 47,
+    "word": "a",
+    "start": 23.6316,
+    "end": 23.7712
+  },
+  {
+    "index": 48,
+    "word": "chair",
+    "start": 23.7712,
+    "end": 24.1898
+  },
+  {
+    "index": 49,
+    "word": "a",
+    "start": 24.7014,
+    "end": 24.7944
+  },
+  {
+    "index": 50,
+    "word": "door",
+    "start": 24.7944,
+    "end": 25.12
+  },
+  {
+    "index": 51,
+    "word": "your",
+    "start": 25.7247,
+    "end": 25.9572
+  },
+  {
+    "index": 52,
+    "word": "phone",
+    "start": 25.9572,
+    "end": 26.1898
+  },
+  {
+    "index": 53,
+    "word": "landing",
+    "start": 26.1898,
+    "end": 26.4921
+  },
+  {
+    "index": 54,
+    "word": "on",
+    "start": 26.4921,
+    "end": 26.7014
+  },
+  {
+    "index": 55,
+    "word": "the",
+    "start": 26.7014,
+    "end": 26.8177
+  },
+  {
+    "index": 56,
+    "word": "sofa",
+    "start": 26.8177,
+    "end": 27.0735
+  },
+  {
+    "index": 57,
+    "word": "but",
+    "start": 28.0735,
+    "end": 28.4456
+  },
+  {
+    "index": 58,
+    "word": "one",
+    "start": 28.4456,
+    "end": 28.8409
+  },
+  {
+    "index": 59,
+    "word": "jolt",
+    "start": 28.8409,
+    "end": 29.0967
+  },
+  {
+    "index": 60,
+    "word": "after",
+    "start": 29.0967,
+    "end": 29.3293
+  },
+  {
+    "index": 61,
+    "word": "another",
+    "start": 29.3293,
+    "end": 29.7944
+  },
+  {
+    "index": 62,
+    "word": "with",
+    "start": 29.7944,
+    "end": 30.3991
+  },
+  {
+    "index": 63,
+    "word": "a",
+    "start": 30.3991,
+    "end": 30.5619
+  },
+  {
+    "index": 64,
+    "word": "steady",
+    "start": 30.5619,
+    "end": 30.8177
+  },
+  {
+    "index": 65,
+    "word": "beat",
+    "start": 30.8177,
+    "end": 31.1433
+  },
+  {
+    "index": 66,
+    "word": "that",
+    "start": 31.7479,
+    "end": 32.3526
+  },
+  {
+    "index": 67,
+    "word": "starts",
+    "start": 32.3526,
+    "end": 32.6549
+  },
+  {
+    "index": 68,
+    "word": "to",
+    "start": 32.6549,
+    "end": 32.9572
+  },
+  {
+    "index": 69,
+    "word": "look",
+    "start": 32.9572,
+    "end": 33.0967
+  },
+  {
+    "index": 70,
+    "word": "like",
+    "start": 33.0967,
+    "end": 33.306
+  },
+  {
+    "index": 71,
+    "word": "walking",
+    "start": 33.306,
+    "end": 33.6549
+  },
+  {
+    "index": 72,
+    "word": "the",
+    "start": 34.3991,
+    "end": 34.6316
+  },
+  {
+    "index": 73,
+    "word": "software",
+    "start": 34.6316,
+    "end": 35.0735
+  },
+  {
+    "index": 74,
+    "word": "filters",
+    "start": 35.0735,
+    "end": 35.5851
+  },
+  {
+    "index": 75,
+    "word": "out",
+    "start": 35.5851,
+    "end": 35.8409
+  },
+  {
+    "index": 76,
+    "word": "jitter",
+    "start": 35.8409,
+    "end": 36.12
+  },
+  {
+    "index": 77,
+    "word": "and",
+    "start": 36.12,
+    "end": 36.6781
+  },
+  {
+    "index": 78,
+    "word": "looks",
+    "start": 36.6781,
+    "end": 36.9107
+  },
+  {
+    "index": 79,
+    "word": "for",
+    "start": 36.9107,
+    "end": 37.1665
+  },
+  {
+    "index": 80,
+    "word": "that",
+    "start": 37.1665,
+    "end": 37.306
+  },
+  {
+    "index": 81,
+    "word": "rhythm",
+    "start": 37.306,
+    "end": 37.6316
+  },
+  {
+    "index": 82,
+    "word": "that's",
+    "start": 38.6316,
+    "end": 39.1433
+  },
+  {
+    "index": 83,
+    "word": "also",
+    "start": 39.1433,
+    "end": 39.4456
+  },
+  {
+    "index": 84,
+    "word": "how",
+    "start": 39.4456,
+    "end": 39.6316
+  },
+  {
+    "index": 85,
+    "word": "it",
+    "start": 39.6316,
+    "end": 39.7712
+  },
+  {
+    "index": 86,
+    "word": "gets",
+    "start": 39.7712,
+    "end": 39.9572
+  },
+  {
+    "index": 87,
+    "word": "fooled",
+    "start": 39.9572,
+    "end": 40.2595
+  },
+  {
+    "index": 88,
+    "word": "shake",
+    "start": 41.0735,
+    "end": 41.2828
+  },
+  {
+    "index": 89,
+    "word": "the",
+    "start": 41.2828,
+    "end": 41.4921
+  },
+  {
+    "index": 90,
+    "word": "phone",
+    "start": 41.4921,
+    "end": 41.7014
+  },
+  {
+    "index": 91,
+    "word": "just",
+    "start": 41.7014,
+    "end": 42.0502
+  },
+  {
+    "index": 92,
+    "word": "right",
+    "start": 42.0502,
+    "end": 42.3991
+  },
+  {
+    "index": 93,
+    "word": "and",
+    "start": 42.3991,
+    "end": 42.7247
+  },
+  {
+    "index": 94,
+    "word": "it",
+    "start": 42.7247,
+    "end": 42.8874
+  },
+  {
+    "index": 95,
+    "word": "may",
+    "start": 42.8874,
+    "end": 43.1665
+  },
+  {
+    "index": 96,
+    "word": "count",
+    "start": 43.1665,
+    "end": 43.4688
+  },
+  {
+    "index": 97,
+    "word": "steps",
+    "start": 43.4688,
+    "end": 43.7712
+  },
+  {
+    "index": 98,
+    "word": "you",
+    "start": 43.7712,
+    "end": 43.9805
+  },
+  {
+    "index": 99,
+    "word": "never",
+    "start": 43.9805,
+    "end": 44.1433
+  },
+  {
+    "index": 100,
+    "word": "took",
+    "start": 44.1433,
+    "end": 44.5386
+  },
+  {
+    "index": 101,
+    "word": "shuffle",
+    "start": 44.5386,
+    "end": 45.6549
+  },
+  {
+    "index": 102,
+    "word": "slowly",
+    "start": 45.6549,
+    "end": 46.0967
+  },
+  {
+    "index": 103,
+    "word": "and",
+    "start": 46.0967,
+    "end": 46.6781
+  },
+  {
+    "index": 104,
+    "word": "it",
+    "start": 46.6781,
+    "end": 46.8642
+  },
+  {
+    "index": 105,
+    "word": "can",
+    "start": 46.8642,
+    "end": 47.027
+  },
+  {
+    "index": 106,
+    "word": "miss",
+    "start": 47.027,
+    "end": 47.3526
+  },
+  {
+    "index": 107,
+    "word": "real",
+    "start": 47.3526,
+    "end": 47.7014
+  },
+  {
+    "index": 108,
+    "word": "ones",
+    "start": 47.7014,
+    "end": 48.0735
+  },
+  {
+    "index": 109,
+    "word": "try",
+    "start": 49.6084,
+    "end": 49.7014
+  },
+  {
+    "index": 110,
+    "word": "fifty",
+    "start": 49.8177,
+    "end": 50.1665,
+    "range_method": "fifty expected between spoken anchors; confirm numerals by independent ASR"
+  },
+  {
+    "index": 111,
+    "word": "steps",
+    "start": 50.1665,
+    "end": 50.4688
+  },
+  {
+    "index": 112,
+    "word": "with",
+    "start": 50.4688,
+    "end": 50.7014
+  },
+  {
+    "index": 113,
+    "word": "your",
+    "start": 50.7014,
+    "end": 50.8409
+  },
+  {
+    "index": 114,
+    "word": "phone",
+    "start": 50.8409,
+    "end": 51.0037
+  },
+  {
+    "index": 115,
+    "word": "in",
+    "start": 51.0037,
+    "end": 51.1665
+  },
+  {
+    "index": 116,
+    "word": "your",
+    "start": 51.1665,
+    "end": 51.2828
+  },
+  {
+    "index": 117,
+    "word": "pocket",
+    "start": 51.2828,
+    "end": 51.6084
+  },
+  {
+    "index": 118,
+    "word": "then",
+    "start": 52.4223,
+    "end": 52.7014
+  },
+  {
+    "index": 119,
+    "word": "try",
+    "start": 52.7014,
+    "end": 52.9572
+  },
+  {
+    "index": 120,
+    "word": "fifty",
+    "start": 52.9107,
+    "end": 53.2828,
+    "range_method": "fifty expected between spoken anchors; confirm numerals by independent ASR"
+  },
+  {
+    "index": 121,
+    "word": "shuffles",
+    "start": 53.2828,
+    "end": 53.8409
+  },
+  {
+    "index": 122,
+    "word": "same",
+    "start": 54.8409,
+    "end": 54.9805
+  },
+  {
+    "index": 123,
+    "word": "legs",
+    "start": 54.9805,
+    "end": 55.306
+  },
+  {
+    "index": 124,
+    "word": "different",
+    "start": 56.12,
+    "end": 56.306
+  },
+  {
+    "index": 125,
+    "word": "signal",
+    "start": 56.306,
+    "end": 56.6316
+  }
+]

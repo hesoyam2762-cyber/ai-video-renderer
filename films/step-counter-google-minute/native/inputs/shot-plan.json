@@ -1,0 +1,300 @@
+{
+  "frames": 1800,
+  "fps": 30,
+  "percent": {
+    "live": 31.8,
+    "still": 31.4,
+    "motion": 36.8
+  },
+  "shots": [
+    {
+      "scene": 1,
+      "start": 0,
+      "end": 135,
+      "kind": "live",
+      "tag": "foot",
+      "asset": "5321384",
+      "spoken": "no signal no gps your phone still",
+      "cue": {
+        "index": 0,
+        "word": "no",
+        "start": 0.2828,
+        "end": 0.6084
+      },
+      "action": "Opening real foot strike, natural reflections; pulse begins at contact rather than a title card.",
+      "source_credits": "Pexels licensed; insert marked where illustrative"
+    },
+    {
+      "scene": 2,
+      "start": 135,
+      "end": 191,
+      "kind": "still",
+      "tag": "pocket",
+      "asset": "20557440",
+      "spoken": "knows you're walking",
+      "cue": {
+        "index": 7,
+        "word": "knows",
+        "start": 4.5153,
+        "end": 4.8177
+      },
+      "action": "Tight real denim/phone crop, no notifications; blue pearl expands into full glass contour.",
+      "source_credits": "Pexels licensed; insert marked where illustrative"
+    },
+    {
+      "scene": 3,
+      "start": 191,
+      "end": 355,
+      "kind": "motion",
+      "tag": "hero",
+      "asset": null,
+      "spoken": "how there's a tiny weight suspended inside a chip",
+      "cue": {
+        "index": 10,
+        "word": "how",
+        "start": 6.3526,
+        "end": 6.7014
+      },
+      "action": "Dark-to-silver product move, figure on glass disappears to reveal internal shape.",
+      "source_credits": null
+    },
+    {
+      "scene": 4,
+      "start": 355,
+      "end": 461,
+      "kind": "motion",
+      "tag": "chip",
+      "asset": null,
+      "spoken": "when your foot hits the ground the phone moves and the",
+      "cue": {
+        "index": 19,
+        "word": "when",
+        "start": 11.8409,
+        "end": 12.0967
+      },
+      "action": "Single hovering silicon mass, split capacitive plates and broad C curves, lateral motion preserves fixed anchors; route pulse out of right die.",
+      "source_credits": null
+    },
+    {
+      "scene": 5,
+      "start": 461,
+      "end": 565,
+      "kind": "still",
+      "tag": "board",
+      "asset": "40342987",
+      "spoken": "weight lags behind the chip turns that",
+      "cue": {
+        "index": 30,
+        "word": "weight",
+        "start": 15.3758,
+        "end": 15.5619
+      },
+      "action": "Real generic board macro; illuminated exact visual region as an illustrative cutaway, not a teardown.",
+      "source_credits": "Pexels licensed; insert marked where illustrative"
+    },
+    {
+      "scene": 6,
+      "start": 565,
+      "end": 709,
+      "kind": "still",
+      "tag": "signal",
+      "asset": "7858245",
+      "spoken": "tiny movement into a signal one jolt could be anything",
+      "cue": {
+        "index": 37,
+        "word": "tiny",
+        "start": 18.8177,
+        "end": 19.1433
+      },
+      "action": "Photo of oscilloscope, slate near-black. Separate original waveform as a broad sea-green overlay, signposted as an illustration.",
+      "source_credits": "Pexels licensed; insert marked where illustrative"
+    },
+    {
+      "scene": 7,
+      "start": 709,
+      "end": 741,
+      "kind": "live",
+      "tag": "chair",
+      "asset": "7571656",
+      "spoken": "a chair",
+      "cue": {
+        "index": 47,
+        "word": "a",
+        "start": 23.6316,
+        "end": 23.7712
+      },
+      "action": "Seated motion, a nonwalking interruption; frame only relevant motion; no fabricated measurement.",
+      "source_credits": "Pexels licensed; insert marked where illustrative"
+    },
+    {
+      "scene": 8,
+      "start": 741,
+      "end": 772,
+      "kind": "still",
+      "tag": "door",
+      "asset": "40414740",
+      "spoken": "a door",
+      "cue": {
+        "index": 49,
+        "word": "a",
+        "start": 24.7014,
+        "end": 24.7944
+      },
+      "action": "Light on door edge, view from across room; make one impact dot.",
+      "source_credits": "Pexels licensed; insert marked where illustrative"
+    },
+    {
+      "scene": 9,
+      "start": 772,
+      "end": 842,
+      "kind": "live",
+      "tag": "sofa",
+      "asset": "18877213",
+      "spoken": "your phone landing on the sofa",
+      "cue": {
+        "index": 51,
+        "word": "your",
+        "start": 25.7247,
+        "end": 25.9572
+      },
+      "action": "Hand with phone on couch, keep it clear this is a representative scene, not a measured drop.",
+      "source_credits": "Pexels licensed; insert marked where illustrative"
+    },
+    {
+      "scene": 10,
+      "start": 842,
+      "end": 952,
+      "kind": "motion",
+      "tag": "jolts",
+      "asset": null,
+      "spoken": "but one jolt after another with a steady beat",
+      "cue": {
+        "index": 57,
+        "word": "but",
+        "start": 28.0735,
+        "end": 28.4456
+      },
+      "action": "Three singly scattered jolt pearls align into a soft arc of timed pulses; establish same root trace then brighten the rhythm.",
+      "source_credits": null
+    },
+    {
+      "scene": 11,
+      "start": 952,
+      "end": 1032,
+      "kind": "live",
+      "tag": "steady",
+      "asset": "5665059",
+      "spoken": "that starts to look like walking",
+      "cue": {
+        "index": 66,
+        "word": "that",
+        "start": 31.7479,
+        "end": 32.3526
+      },
+      "action": "Full live side profile of shoes on pavement. Three contact traces appear, start with feet unobstructed.",
+      "source_credits": "Pexels licensed; insert marked where illustrative"
+    },
+    {
+      "scene": 12,
+      "start": 1032,
+      "end": 1159,
+      "kind": "motion",
+      "tag": "filter",
+      "asset": null,
+      "spoken": "the software filters out jitter and looks for that rhythm",
+      "cue": {
+        "index": 72,
+        "word": "the",
+        "start": 34.3991,
+        "end": 34.6316
+      },
+      "action": "Square-on flow across screen; remove exact small blips as luminous large wave crosses, geometry of meaningful rhythm doesn't change.",
+      "source_credits": null
+    },
+    {
+      "scene": 13,
+      "start": 1159,
+      "end": 1232,
+      "kind": "still",
+      "tag": "phone",
+      "asset": "12973919",
+      "spoken": "that's also how it gets fooled",
+      "cue": {
+        "index": 82,
+        "word": "that's",
+        "start": 38.6316,
+        "end": 39.1433
+      },
+      "action": "Blank glass viewed at an oblique angle; issue is about signal rather than typing or any real UI.",
+      "source_credits": "Pexels licensed; insert marked where illustrative"
+    },
+    {
+      "scene": 14,
+      "start": 1232,
+      "end": 1336,
+      "kind": "live",
+      "tag": "gesture",
+      "asset": "6278828",
+      "spoken": "shake the phone just right and it may count steps you never took",
+      "cue": {
+        "index": 88,
+        "word": "shake",
+        "start": 41.0735,
+        "end": 41.2828
+      },
+      "action": "Real phone in hand, unbranded gesture illustration; no measured fake result. ",
+      "source_credits": "Pexels licensed; insert marked where illustrative"
+    },
+    {
+      "scene": 15,
+      "start": 1336,
+      "end": 1488,
+      "kind": "live",
+      "tag": "slow",
+      "asset": "40260111",
+      "spoken": "shuffle slowly and it can miss real ones",
+      "cue": {
+        "index": 101,
+        "word": "shuffle",
+        "start": 44.5386,
+        "end": 45.6549
+      },
+      "action": "Real slow deliberate gait, comparable visual stride scale; no diagnosis or claimed counting demonstration.",
+      "source_credits": "Pexels licensed; insert marked where illustrative"
+    },
+    {
+      "scene": 16,
+      "start": 1488,
+      "end": 1645,
+      "kind": "still",
+      "tag": "test",
+      "asset": "8036457",
+      "spoken": "try fifty steps with your phone in your pocket then try fifty shuffles",
+      "cue": {
+        "index": 109,
+        "word": "try",
+        "start": 49.6084,
+        "end": 49.7014
+      },
+      "action": "Phone slips into pocket image; lower bar shows progress as a sample instruction, not a result.",
+      "source_credits": "Pexels licensed; insert marked where illustrative"
+    },
+    {
+      "scene": 17,
+      "start": 1645,
+      "end": 1800,
+      "kind": "motion",
+      "tag": "final",
+      "asset": null,
+      "spoken": "same legs different signal",
+      "cue": {
+        "index": 122,
+        "word": "same",
+        "start": 54.8409,
+        "end": 54.9805
+      },
+      "action": "Two rows presented as different acceleration curves with same foot icons; no results invented; land in one center-aligned line with room to read.",
+      "source_credits": null
+    }
+  ]
+}
