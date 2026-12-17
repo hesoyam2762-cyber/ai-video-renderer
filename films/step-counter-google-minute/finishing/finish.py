@@ -8,6 +8,9 @@ s['asset']='41087740'
 s['action']='Visible feet take shorter careful steps through the gate. Illustrative stock, no claim of an actual phone test.'
 (d/'shot-plan.json').write_text(json.dumps(plan))
 t=json.load(open(d/'asset-lock.json'));t['slow']=3.32;(d/'asset-lock.json').write_text(json.dumps(t))
+c=root/'native'/'composite.py'
+q=c.read_text().replace("D=Path('native/inputs');st=json.load(open(D/", "INPUTS=Path('native/inputs');st=json.load(open(INPUTS/").replace('open(D/', 'open(INPUTS/')
+c.write_text(q)
 ranges=json.load(open('finishing/ranges.json'))
 all_existing={p.name:p for p in pathlib.Path('prior').rglob('part-[0-9][0-9].mp4')}
 out=pathlib.Path('released-ranges');out.mkdir(exist_ok=True)
