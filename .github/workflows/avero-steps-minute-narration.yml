@@ -1,8 +1,7 @@
-name: AVERO Step Counter: one-minute narration
+name: AVERO Step Counter minute narration
 on:
   push:
     branches: ['film/step-counter-google-minute']
-    paths: ['films/step-counter-google-minute/narration/sections.json']
 
 permissions:
   contents: read
