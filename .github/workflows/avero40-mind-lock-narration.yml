@@ -1,0 +1,36 @@
+name: Lock verified AVERO 4.0 Mind Uploading speech
+on:
+  push:
+    branches: [film/mind-uploading-avero40-en]
+    paths: [.github/workflows/avero40-mind-lock-narration.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  publish_verified_speech:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: mind-uploading-avero40-en-narration-diagnostic-not-approved
+          run-id: 50047819025
+          github-token: ${{ github.token }}
+          path: take2
+      - name: Replay and verify exact production-instruction trims
+        run: |
+          set -euo pipefail
+          python films/mind-uploading-avero40-en/narration/repair_take2.py take2 locked
+          test "$(sha256sum locked/voice.wav | cut -d' ' -f1)" = 55206e56de904ef951835b231e31772d52830cc8551cb917ab6b5dbf428721ca
+          test "$(sha256sum films/mind-uploading-avero40-en/narration/sections.json | cut -d' ' -f1)" = "$(python -c 'import json;print(json.load(open("locked/words.json"))["script_sha256"])')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mind-uploading-avero40-en-avero-timed-narration
+          path: |
+            locked/voice.wav
+            locked/words.json
+            locked/narration.json
+            locked/cut-recognized.json
+          if-no-files-found: error
+          retention-days: 7
