@@ -39,7 +39,9 @@ jobs:
           fi
           python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
       - name: Check WAV decoding before requesting Google narration
-        run: python scripts/align_avero_narration.py --preflight
+        run: |
+          python -m py_compile scripts/align_avero_narration.py
+          python scripts/align_avero_narration.py --preflight
       - name: Generate the locked Google Gemini Algenib voice
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -54,5 +56,17 @@ jobs:
             build/voice.wav
             build/narration.json
             build/words.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preserve unapproved narration and timestamps for diagnosis
+        if: ${{ failure() && hashFiles('build/voice.wav') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.film }}-narration-diagnostic-not-approved
+          path: |
+            build/voice.wav
+            build/narration.json
+            build/words.json
+            build/alignment-diagnostic.json
           if-no-files-found: error
           retention-days: 7
