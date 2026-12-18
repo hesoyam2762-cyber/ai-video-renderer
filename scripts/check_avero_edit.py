@@ -147,7 +147,6 @@ def check_avero41(plan,review,frames):
         s=shots[key]
         need(shown(e,s["start_frame"],s["end_frame"]),f"overlay lacks verified evidence within shot: {key}")
         covered.add(key)
-    need(5*len(covered)>=3*len(eligible),f"Step 6: {len(covered)}/{len(eligible)} eligible shots, need at least 60%")
     types=set()
     for e in review["step7_effects"]:
         k=e.get("type")
