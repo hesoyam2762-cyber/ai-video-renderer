@@ -171,6 +171,8 @@ def request_audio(key: str, model: str, voice: str, style: str, text: str) -> by
             return audio
         except (urllib.error.URLError, urllib.error.HTTPError, RuntimeError, ValueError) as exc:
             last_error = exc
+            if isinstance(exc, urllib.error.HTTPError) and exc.code == 429:
+                raise RuntimeError("Gemini TTS rate limited (HTTP 429); already saved parts are retained") from exc
             if attempt < 3:
                 time.sleep(2 ** (attempt - 1))
     raise RuntimeError(f"Gemini TTS failed after 3 attempts: {last_error}")
@@ -221,6 +223,7 @@ def main() -> int:
                         help="Pack complete editorial sections into large spoken passages")
     parser.add_argument("--model", default="gemini-3.8-flash-tts")
     parser.add_argument("--voice", default="Algenib")
+    parser.add_argument("--parts-dir", type=Path)
     args = parser.parse_args()
 
     key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -231,8 +234,25 @@ def main() -> int:
     audio_parts: list[bytes] = []
     part_records: list[dict[str, object]] = []
     for index, section in enumerate(sections, start=1):
-        audio = request_audio(key, args.model, args.voice, style, section)
-        _, _, duration = wav_info(audio)
+        identity = sha256(json.dumps([args.model, args.voice, style, section], ensure_ascii=False).encode("utf-8"))
+        path = args.parts_dir / f"part-{index:02d}-{identity}.wav" if args.parts_dir else None
+        if path is not None and path.is_file():
+            audio = path.read_bytes()
+            _, frames, duration = wav_info(audio)
+            if frames < 1:
+                raise RuntimeError(f"Saved audio part {index} is empty")
+            print(f"Reused saved audio part {index}", flush=True)
+        else:
+            audio = request_audio(key, args.model, args.voice, style, section)
+            _, frames, duration = wav_info(audio)
+            if frames < 1:
+                raise RuntimeError(f"Generated audio part {index} is empty")
+            if path is not None:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                temporary = path.with_suffix(".tmp")
+                temporary.write_bytes(audio)
+                temporary.replace(path)
+            print(f"Saved audio part {index}", flush=True)
         audio_parts.append(audio)
         part_records.append(
             {
