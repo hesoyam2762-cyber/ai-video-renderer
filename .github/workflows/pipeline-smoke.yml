@@ -1,4 +1,4 @@
-name: Verify rendering pipeline
+name: Verify AVERO pipeline instructions and code
 
 on:
   workflow_dispatch:
@@ -6,8 +6,9 @@ on:
     branches: [main]
     paths:
       - 'AGENTS.md'
-      - '.github/workflows/video-skeleton.yml'
-      - '.github/workflows/avero-timed-narration.yml'
+      - 'CLOUD_PIPELINE.md'
+      - 'AVERO_EDITORIAL_STANDARD.md'
+      - '.github/workflows/**'
       - 'scripts/*avero*.py'
 
 permissions:
@@ -16,35 +17,21 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      AVERO_DOC_CI: '1'
     steps:
       - uses: actions/checkout@v5
-      - name: Verify production infrastructure
+      - name: Validate code and active entry points without rendering media
         shell: bash
         run: |
           set -euo pipefail
-          test -f .github/workflows/render.yml
-          test -f .github/workflows/generate-narration.yml
-          test -f .github/workflows/cloud-delivery.yml
-          test -f .github/workflows/production-router.yml
-          test -f scripts/generate_gemini_tts.py
-          test -f scripts/resolve_production_requests.py
-          test -f scripts/update_production_request.py
-          test -f scripts/Download-GitHubArtifactParallel.ps1
-          test -f director-protocol-v3/AGENTS.md
-          test -f template-one-config/pipeline/credential-map.json
-          grep -q 'default: "20"' .github/workflows/render.yml
-          grep -q 'max-parallel: 20' .github/workflows/render.yml
-          grep -q 'hesoyam2762-cyber/ai-video-renderer' template-one-config/pipeline/credential-map.json
-          jq -e '.services.image_generation.enabled == false' template-one-config/pipeline/credential-map.json >/dev/null
-          jq -e '.services.gemini_tts.github_secret == "GEMINI_API_KEY"' template-one-config/pipeline/credential-map.json >/dev/null
-          jq -e '.services.youtube.github_secret == "YOUTUBE_TOKEN_JSON"' template-one-config/pipeline/credential-map.json >/dev/null
-          python -m py_compile scripts/generate_gemini_tts.py
-          python -m py_compile scripts/resolve_production_requests.py scripts/update_production_request.py
-          python scripts/resolve_production_requests.py --self-test
-      - name: Test the active editorial and split-render pipeline
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          python -m py_compile scripts/*avero*.py
-          python scripts/test_avero_pipeline.py
-          grep -q 'max-parallel: 20' .github/workflows/video-skeleton.yml
-          grep -q 'check_avero_edit.py' .github/workflows/video-skeleton.yml
+          test -f .github/workflows/avero-timed-narration.yml
+          for name in render assemble-only cloud-delivery video-skeleton publish-youtube update-youtube-thumbnail; do
+            test ! -f ".github/workflows/$name.yml"
+          done
+          if grep -Eq 'video-skeleton|preview_approved|publish_unlisted' .github/workflows/avero-api-launch.yml; then
+            echo 'Retired production entry point found' >&2
+            exit 1
+          fi
+          python3 -m py_compile scripts/*avero*.py
+          python3 scripts/test_avero_pipeline.py

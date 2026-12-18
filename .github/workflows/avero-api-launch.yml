@@ -56,31 +56,8 @@ jobs:
                   raise SystemExit("Missing locked narration script")
               if stage == "narrate" and set(payload) == {"stage"}:
                   workflow, inputs = "avero-timed-narration.yml", {"film": film}
-              elif stage in {"render", "publish_unlisted"}:
-                  allowed = {"stage", "narration_run_id", "visual_run_id", "preview_approved"}
-                  if stage == "publish_unlisted":
-                      allowed |= {"unlisted_approved"}
-                  if set(payload) - allowed or payload.get("preview_approved") is not True:
-                      raise SystemExit("Missing first-cut approval or unexpected fields")
-                  if stage == "publish_unlisted" and payload.get("unlisted_approved") is not True:
-                      raise SystemExit("Explicit unlisted publication approval required")
-                  def run_number(key, optional=False):
-                      value = payload.get(key, "")
-                      if optional and value == "":
-                          return ""
-                      if type(value) is not str or not re.fullmatch(r"[1-9][0-9]{0,19}", value):
-                          raise SystemExit(f"Invalid {key}")
-                      return value
-                  if stage == "publish_unlisted":
-                      meta = json.loads((root / "packaging/youtube-metadata.json").read_text())
-                      if meta.get("privacy_status") != "unlisted":
-                          raise SystemExit("This route only publishes unlisted videos")
-                  workflow = "video-skeleton.yml"
-                  inputs = {"film": film, "narration_run_id": run_number("narration_run_id"),
-                            "visual_run_id": run_number("visual_run_id", optional=True),
-                            "publish": stage == "publish_unlisted"}
               else:
-                  raise SystemExit("Unsupported stage or unexpected fields")
+                  raise SystemExit("GitHub only accepts narration here. Use the cloud computer for rendering and YouTube Studio only on explicit request.")
           api = os.environ["GITHUB_API_URL"].rstrip("/")
           request = urllib.request.Request(
               f"{api}/repos/{repo}/actions/workflows/{workflow}/dispatches",

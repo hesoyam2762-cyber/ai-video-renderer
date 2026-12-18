@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Credential-free editorial and parallel-render regression tests."""
-import copy,json,tempfile,unittest
+import copy,json,os,tempfile,unittest
 from pathlib import Path
+from unittest.mock import patch
+import check_avero_edit
 from check_avero_edit import validate
 from align_avero_narration import align,words
-from render_avero_shards import assemble,count,ff,ranges,shard
+from render_avero_shards import cloud,count,ff,ranges,probe
 class Gate(unittest.TestCase):
     def records(self):
         timing=[{"word":"touches","start":1.0,"end":1.25},{"word":"glass","start":2.1,"end":2.2}]
@@ -43,24 +45,52 @@ class Gate(unittest.TestCase):
         b["motion"]["layers"]=[]
         with self.assertRaisesRegex(ValueError,"2D motion needs named layers"):
             validate(p,r,t,100,"a","b","c",True)
+    def test_pre_render_with_mix_never_rechecks_steps_six_and_seven(self):
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d);report=base/"gate.json"
+            args=["gate","plan.json","review.json","words.json","voice.wav","sections.json","visual.mp4",str(report),"--mix","mix.wav"]
+            streams={"streams":[{"width":1920,"height":1080,"r_frame_rate":"30/1","avg_frame_rate":"30/1","nb_frames":"30"}]}
+            with (patch("sys.argv",args),
+                  patch.object(check_avero_edit,"timeline",return_value=([],1.0)),
+                  patch.object(check_avero_edit,"read",side_effect=[{}, {}, {"mix_sha256":"same"}]),
+                  patch.object(check_avero_edit,"sha",return_value="same"),
+                  patch.object(check_avero_edit.subprocess,"check_output",return_value=json.dumps(streams)),
+                  patch.object(check_avero_edit,"validate",return_value={"frames":30}),
+                  patch.object(check_avero_edit,"valid_mix") as mix_check,
+                  patch.object(check_avero_edit,"check_avero41",side_effect=AssertionError("second percentage gate"))):
+                check_avero_edit.main();mix_check.assert_called_once()
+            self.assertEqual(json.loads(report.read_text()),{"frames":30})
     def test_alignment_not_invented(self):
         r,q=align(words("brush touches glass"),[{"word":"brush","start":0,"end":.1},{"word":"glass","start":.5,"end":.7}],1)
         self.assertIsNone(r[1]["start"]);self.assertAlmostEqual(q,2/3)
     def test_ranges(self):
-        a=ranges(29344)
+        def plan(n):
+            return [{"start_frame":0,"end_frame":n,"render_weight":1}]
+        a=ranges(29344,plan(29344))
         self.assertEqual(len(a),20);self.assertEqual(sum(r["frames"] for r in a),29344)
-        self.assertEqual(len(ranges(282)),20)
-        short=ranges(7)
+        self.assertEqual(len(ranges(282,plan(282),12)),12)
+        short=ranges(7,plan(7))
         self.assertEqual(len(short),7)
         self.assertTrue(all(x['frames']==1 for x in short))
         for x,y in zip(a,a[1:]):self.assertEqual(x["start"]+x["frames"],y["start"])
-    def test_a_real_twenty_shard_join(self):
+    def test_ranges_are_weighted(self):
+        p=[{"start_frame":0,"end_frame":40,"render_weight":5},{"start_frame":40,"end_frame":80,"render_weight":1}]
+        a=ranges(80,p,2)
+        self.assertLess(a[0]["frames"],40)
+        self.assertEqual(sum(x["frames"] for x in a),80)
+    @unittest.skipIf(os.getenv("AVERO_DOC_CI")=="1","Run audiovisual tests on the cloud computer, not GitHub Actions")
+    def test_cloud_render_and_resume(self):
         with tempfile.TemporaryDirectory() as d:
-            base=Path(d);src=base/"source.mp4";voice=base/"voice.wav";out=base/"final.mp4";plan=base/"plan.json"
-            ff("-f","lavfi","-i","testsrc2=s=1920x1080:r=30:d=15.033333","-c:v","libx264","-preset","ultrafast","-threads",2,"-frames:v",451,src)
-            ff("-f","lavfi","-i","sine=frequency=440:sample_rate=24000:duration=15.033333","-c:a","pcm_s16le",voice)
-            a=ranges(count(src));self.assertEqual(len(a),20)
-            plan.write_text(json.dumps({"shots":[{"start_frame":x["start"],"end_frame":x["start"]+x["frames"],"anchors":[{"frame":x["start"]+min(5,x["frames"]-1)}]} for x in a]}))
-            for x in a:shard(src,x["start"],x["frames"],base/f"part-{x['index']:03}.mp4")
-            assemble(base,src,voice,plan,out);self.assertEqual(count(out),451)
+            base=Path(d);src=base/"source.mp4";voice=base/"voice.wav";mix=base/"mix.wav";out=base/"final.mp4";plan=base/"plan.json";parts=base/"private-checkpoint"
+            ff("-f","lavfi","-i","testsrc2=s=1920x1080:r=30","-c:v","libx264","-preset","ultrafast","-threads",2,"-frames:v",40,src)
+            ff("-f","lavfi","-i","sine=frequency=440:sample_rate=24000","-af","atrim=end_sample=32000","-c:a","pcm_s16le",voice)
+            ff("-f","lavfi","-i","sine=frequency=440:sample_rate=48000","-af","atrim=end_sample=64000","-c:a","pcm_s16le",mix)
+            plan.write_text(json.dumps({"shots":[{"start_frame":0,"end_frame":40,"render_weight":1,"anchors":[{"frame":20}]}]}))
+            cloud(src,plan,voice,out,mix,parts,3,min(2,os.cpu_count() or 1))
+            self.assertEqual(count(out),40)
+            self.assertEqual(len(probe(out)),2)
+            mtimes={f.name:f.stat().st_mtime_ns for f in parts.glob("part-*.mp4")}
+            self.assertEqual(len(mtimes),3)
+            cloud(src,plan,voice,out,mix,parts,3,min(2,os.cpu_count() or 1))
+            self.assertEqual(mtimes,{f.name:f.stat().st_mtime_ns for f in parts.glob("part-*.mp4")})
 if __name__=="__main__":unittest.main()
