@@ -5,6 +5,7 @@ import argparse, json, math, re, subprocess, wave
 from pathlib import Path
 from urllib.parse import urlsplit
 from align_avero_narration import sha, words
+from render_avero_shards import valid_mix
 FPS=30
 HEX=re.compile(r"[0-9a-f]{64}")
 SLUG=re.compile(r"[a-z0-9]+(?:[-_][a-z0-9]+)*")
@@ -116,16 +117,82 @@ def validate(p,r,timing,frames,visual_sha,plan_sha,timing_sha,longform):
     for check in reviewed:
         need(check.get("matches_narration") is True and check.get("visually_distinct") is True and nonempty(check.get("observation")),f"unreviewed or failing shot: {check.get('id')}")
     return dict(frames=frames,external_video_fraction=n_real/frames,shots=len(expected),layered_2_5d_shots=layers)
+# IDs follow the canonical lists in AVERO 4.1 (required types first).
+OVERLAY_TYPES=frozenset(("hidden-process","same-view-comparison","action-response","scale-reveal","proportion-before-number"))
+EFFECT_TYPES=(
+    "match-cut","object-transition","whip-pan","graphic-transition","fast-smooth-zoom",
+    "split-screen","local-light-pulse","freeze-frame","speed-change",
+    "timelapse","moment-replay","parallel-cutting","contrast-cutting","cause-effect",
+    "montage-sequence","climactic-editing","return-to-shot","visual-motif","invisible-cut",
+    "jump-cut","zoom-transition","mask","motion-blur","light-smoke-shadow-glint-transition",
+    "reframe","parallax","layer-fly-through","picture-in-picture","detail-insert","motivated-cutaway",
+)
+def check_avero41(plan,review,frames):
+    """Check totals against evidence logged by a playback reviewer, not inferred pixels."""
+    shots={s["id"]:s for s in plan["shots"]}
+    eligible={key for key,s in shots.items() if s["kind"] in REAL}
+    for key,s in shots.items():
+        w=s["render_weight"]
+        need(type(w) is int and 1<=w<=100,f"missing or invalid render workload weight: {key}")
+        if s["kind"]=="comparison":
+            need(type(s.get("source_is_base")) is bool,f"comparison must identify whether sourced media is the base: {key}")
+            if s["source_is_base"]:eligible.add(key)
+
+    def shown(e,frame_min,frame_max):
+        f=e.get("frame")
+        return (type(f) is int and frame_min<=f<frame_max and e.get("verified_visible") is True
+                and nonempty(e.get("observation")))
+
+    covered=set()
+    used={}
+    for e in review["step6_overlays"]:
+        key=e["shot_id"]
+        need(key in eligible,f"overlay does not retain an eligible base: {key}")
+        s=shots[key]
+        need(shown(e,s["start_frame"],s["end_frame"]),f"overlay lacks verified evidence within shot: {key}")
+        covered.add(key)
+        k=e.get("type")
+        need(k in OVERLAY_TYPES or k=="other-explanatory",f"unknown overlay type: {k}")
+        if k in OVERLAY_TYPES:used.setdefault(k,set()).add(e["frame"])
+    need(5*len(covered)>=3*len(eligible),f"Step 6: {len(covered)}/{len(eligible)} eligible shots, need at least 60%")
+    # Match the five mandatory types to separate observed positions, without
+    # rejecting legitimate extra overlays or multiple overlays in one shot.
+    by_frame={}
+    def assign(k,seen):
+        for f in sorted(used.get(k,())):
+            if f in seen:continue
+            seen.add(f)
+            if f not in by_frame or assign(by_frame[f],seen):
+                by_frame[f]=k
+                return True
+        return False
+    need(all(assign(k,set()) for k in sorted(OVERLAY_TYPES)),"Step 6: need all five mandatory overlay types at distinct positions")
+
+    types=set()
+    for e in review["step7_effects"]:
+        k=e.get("type")
+        need(k in EFFECT_TYPES,f"unknown Step 7 type: {k}")
+        need(shown(e,0,frames),f"effect lacks verified on-screen evidence: {k}")
+        types.add(k)
+    need(set(EFFECT_TYPES[:9])<=types,"Step 7: at least one of the nine mandatory types is missing")
+    need(10*len(types)>=7*len(EFFECT_TYPES),f"Step 7: only {len(types)}/{len(EFFECT_TYPES)} distinct types, need at least 70%")
+    return dict(eligible_shots=len(eligible),overlay_shots=len(covered),overlay_types=sorted(used),effect_types=sorted(types))
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     for x in ("plan","review","timing","voice","sections","visual","report"):a.add_argument(x,type=Path)
+    a.add_argument('--mix',type=Path,help='Reviewed Step 8 PCM mix; activates the AVERO 4.1 gate')
     p=a.parse_args()
     t,d=timeline(read(p.timing),p.sections,p.voice)
     z=json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_streams","-of","json",str(p.visual)]))["streams"][0]
     need((z["width"],z["height"],z["r_frame_rate"],z["avg_frame_rate"])==(1920,1080,"30/1","30/1"),"native project cut must be 1920x1080 CFR at 30 fps")
     frames=int(z["nb_frames"])
     need(abs(frames/FPS-d)<=2/FPS,"picture length does not match locked voice")
-    result=validate(read(p.plan),read(p.review),t,frames,sha(p.visual),sha(p.plan),sha(p.timing),d>=120)
+    plan,review=read(p.plan),read(p.review)
+    result=validate(plan,review,t,frames,sha(p.visual),sha(p.plan),sha(p.timing),d>=120)
+    if p.mix is not None:
+        need(review.get("mix_sha256")==sha(p.mix),"Step 8 mix is not the reviewed file")
+        valid_mix(p.voice,p.mix)
+        result["avero41"]=check_avero41(plan,review,frames)
     p.report.parent.mkdir(parents=True,exist_ok=True)
     p.report.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(result))

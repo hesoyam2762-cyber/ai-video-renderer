@@ -2,7 +2,7 @@
 
 Applies only when YouTube delivery is requested. It sets no rules for frames inside the video.
 
-- **Audience and upload:** English, Science & Technology, unlisted, no subscriber notification. Verify the actual audience before writing `"made_for_kids": false`. Do not use this workflow for a video directed at children or when the audience is uncertain. The existing uploader declares synthetic media and verifies the channel and resulting visibility.
+- **Audience and upload:** English, Science & Technology, unlisted, no subscriber notification. Verify the actual audience before writing `"made_for_kids": false`. Do not use this workflow for a video directed at children or when the audience is uncertain. Upload through YouTube Studio only; check the channel, appropriate synthetic-content disclosure, and resulting visibility there.
 - **Title:** Up to 70 characters. The first 60 should form an understandable, specific hook. No misleading claims.
 - **Description:** Open with two or three concise lines describing what the viewer will learn. Add relevant source links and attributions where needed. Add chapter timestamps only when they're useful and meet YouTube's rules: start at `00:00`, at least three chapters, each 10 seconds or longer. Do not invent chapters for a short clip that doesn't have them. Put exactly six distinct, relevant hashtags on the final line.
 - **Tags:** Exactly five distinct search phrases in the separate `tags` field, without the `#` prefix. Do not duplicate tags to pad the list.
