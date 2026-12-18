@@ -40,11 +40,31 @@ jobs:
           python -m pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
       - name: Check WAV decoding before requesting Google narration
         run: python scripts/align_avero_narration.py --preflight
+      - name: Restore safely saved narration parts
+        uses: actions/cache/restore@v4
+        with:
+          path: build/voice-parts
+          key: avero47-noise-ru-algenib-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: avero47-noise-ru-algenib-v1-
       - name: Generate the locked Google Gemini Algenib voice
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python scripts/generate_gemini_tts.py --sections "films/$FILM/narration/sections.json" --output build/voice.wav --metadata build/narration.json --voice Algenib --group-around-1000
+          python scripts/generate_gemini_tts.py --sections "films/$FILM/narration/sections.json" --output build/voice.wav --metadata build/narration.json --voice Algenib --group-around-1000 --parts-dir build/voice-parts
+      - name: Preserve saved narration parts across runs
+        if: ${{ always() && hashFiles('build/voice-parts/*.wav') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: build/voice-parts
+          key: avero47-noise-ru-algenib-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Preserve partial narration as a downloadable artifact
+        if: ${{ failure() && hashFiles('build/voice-parts/*.wav') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.film }}-avero-voice-parts
+          path: build/voice-parts/*.wav
+          if-no-files-found: error
+          retention-days: 7
       - name: Preserve generated voice before alignment
         uses: actions/upload-artifact@v4
         with:
@@ -55,7 +75,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Align the actual spoken words to the locked script
-        run: python scripts/align_avero_narration.py build/voice.wav "films/$FILM/narration/sections.json" build/words.json
+        run: python scripts/align_avero_narration.py build/voice.wav "films/$FILM/narration/sections.json" build/words.json --min-match-ratio 0.93
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.film }}-avero-timed-narration
