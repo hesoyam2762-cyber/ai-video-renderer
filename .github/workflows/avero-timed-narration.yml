@@ -1,6 +1,9 @@
 name: AVERO timed Google narration
 
 on:
+  push:
+    branches: [avero-cable-tech]
+    paths: ['.github/workflows/avero-timed-narration.yml']
   workflow_dispatch:
     inputs:
       film:
@@ -11,7 +14,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: avero-timed-narration-${{ inputs.film }}
+  group: avero-timed-narration-${{ inputs.film || 'avero-cable-tech' }}
   cancel-in-progress: false
 
 jobs:
@@ -19,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      FILM: ${{ inputs.film }}
+      FILM: ${{ inputs.film || 'avero-cable-tech' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -49,7 +52,7 @@ jobs:
         run: python scripts/align_avero_narration.py build/voice.wav "films/$FILM/narration/sections.json" build/words.json
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.film }}-avero-timed-narration
+          name: ${{ inputs.film || 'avero-cable-tech' }}-avero-timed-narration
           path: |
             build/voice.wav
             build/narration.json
