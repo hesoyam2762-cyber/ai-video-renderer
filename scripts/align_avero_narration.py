@@ -50,9 +50,11 @@ def preflight():
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument("--preflight",action="store_true")
+    a.add_argument("--min-match-ratio",type=float,default=.95)
     a.add_argument("voice",type=Path,nargs="?");a.add_argument("sections",type=Path,nargs="?");a.add_argument("output",type=Path,nargs="?")
     p=a.parse_args()
     if p.preflight: return preflight()
+    if not 0 < p.min_match_ratio <= 1: a.error("invalid minimum match ratio")
     if not all((p.voice,p.sections,p.output)): a.error("voice, sections and output are required")
     from faster_whisper import WhisperModel
     payload=json.loads(p.sections.read_text(encoding="utf-8"))
@@ -81,6 +83,6 @@ def main():
     data=dict(schema=1,engine="faster-whisper/"+checkpoint,language=language,voice_sha256=sha(p.voice),
               script_sha256=sha(p.sections),duration_seconds=duration,match_ratio=ratio,words=rows)
     p.output.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    if ratio<.95:raise SystemExit(f"Only {ratio:.1%} of script/recognized words agree; review actual narration")
+    if ratio<p.min_match_ratio:raise SystemExit(f"Only {ratio:.1%} of script/recognized words agree; review actual narration")
     print(f"Matched {ratio:.1%}; {duration:.3f}s")
 if __name__=="__main__":main()
