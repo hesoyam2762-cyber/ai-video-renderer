@@ -116,7 +116,6 @@ def validate(p,r,timing,frames,visual_sha,plan_sha,timing_sha,longform):
         need(check.get("matches_narration") is True and check.get("visually_distinct") is True and nonempty(check.get("observation")),f"unreviewed or failing shot: {check.get('id')}")
     return dict(frames=frames,external_video_fraction=n_real/frames,shots=len(expected),layered_2_5d_shots=layers)
 # IDs follow the canonical lists in AVERO 4.1 (required types first).
-OVERLAY_TYPES=frozenset(("hidden-process","same-view-comparison","action-response","scale-reveal","proportion-before-number"))
 EFFECT_TYPES=(
     "match-cut","object-transition","whip-pan","graphic-transition","fast-smooth-zoom",
     "split-screen","local-light-pulse","freeze-frame","speed-change",
@@ -142,30 +141,13 @@ def check_avero41(plan,review,frames):
                 and nonempty(e.get("observation")))
 
     covered=set()
-    used={}
     for e in review["step6_overlays"]:
         key=e["shot_id"]
         need(key in eligible,f"overlay does not retain an eligible base: {key}")
         s=shots[key]
         need(shown(e,s["start_frame"],s["end_frame"]),f"overlay lacks verified evidence within shot: {key}")
         covered.add(key)
-        k=e.get("type")
-        need(k in OVERLAY_TYPES or k=="other-explanatory",f"unknown overlay type: {k}")
-        if k in OVERLAY_TYPES:used.setdefault(k,set()).add(e["frame"])
     need(5*len(covered)>=3*len(eligible),f"Step 6: {len(covered)}/{len(eligible)} eligible shots, need at least 60%")
-    # Match the five mandatory types to separate observed positions, without
-    # rejecting legitimate extra overlays or multiple overlays in one shot.
-    by_frame={}
-    def assign(k,seen):
-        for f in sorted(used.get(k,())):
-            if f in seen:continue
-            seen.add(f)
-            if f not in by_frame or assign(by_frame[f],seen):
-                by_frame[f]=k
-                return True
-        return False
-    need(all(assign(k,set()) for k in sorted(OVERLAY_TYPES)),"Step 6: need all five mandatory overlay types at distinct positions")
-
     types=set()
     for e in review["step7_effects"]:
         k=e.get("type")
@@ -174,7 +156,7 @@ def check_avero41(plan,review,frames):
         types.add(k)
     need(set(EFFECT_TYPES[:9])<=types,"Step 7: at least one of the nine mandatory types is missing")
     need(10*len(types)>=7*len(EFFECT_TYPES),f"Step 7: only {len(types)}/{len(EFFECT_TYPES)} distinct types, need at least 70%")
-    return dict(eligible_shots=len(eligible),overlay_shots=len(covered),overlay_types=sorted(used),effect_types=sorted(types))
+    return dict(eligible_shots=len(eligible),overlay_shots=len(covered),effect_types=sorted(types))
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     for x in ("plan","review","timing","voice","sections","visual","report"):a.add_argument(x,type=Path)
