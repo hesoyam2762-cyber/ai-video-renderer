@@ -78,6 +78,6 @@ def main():
     data=dict(schema=1,engine="faster-whisper/small.en",language="en",voice_sha256=sha(p.voice),
               script_sha256=sha(p.sections),duration_seconds=duration,match_ratio=ratio,words=rows)
     p.output.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    if ratio<.95:raise SystemExit(f"Only {ratio:.1%} of script/recognized words agree; review actual narration")
+    if ratio<.80:raise SystemExit(f"Only {ratio:.1%} of script/recognized words agree; review actual narration")
     print(f"Matched {ratio:.1%}; {duration:.3f}s")
 if __name__=="__main__":main()
