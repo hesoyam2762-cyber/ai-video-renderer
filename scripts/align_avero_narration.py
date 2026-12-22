@@ -59,7 +59,7 @@ def main():
     sections=payload if isinstance(payload,list) else payload["sections"]
     language=payload.get("language","en") if isinstance(payload,dict) else "en"
     if language not in {"en","ru"}:raise ValueError("Unsupported language")
-    model_name="small.en" if language=="en" else "small"
+    model_name="small.en" if language=="en" else "medium"
     expected=words(" ".join(sections))
     if not expected:raise SystemExit("Empty narration script")
     with wave.open(str(p.voice),"rb") as wav:
@@ -79,7 +79,7 @@ def main():
     rows,ratio=align(expected,recognized,duration)
     p.output.parent.mkdir(exist_ok=True,parents=True)
     data=dict(schema=1,engine="faster-whisper/"+model_name,language=language,voice_sha256=sha(p.voice),
-              script_sha256=sha(p.sections),duration_seconds=duration,match_ratio=ratio,words=rows)
+              script_sha256=sha(p.sections),duration_seconds=duration,match_ratio=ratio,words=rows,recognized_words=recognized,validation_status=("pass" if ratio>=.95 else "needs_review"))
     p.output.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if ratio<.95:raise SystemExit(f"Only {ratio:.1%} of script/recognized words agree; review actual narration")
     print(f"Matched {ratio:.1%}; {duration:.3f}s")
