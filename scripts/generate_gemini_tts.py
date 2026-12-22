@@ -228,11 +228,17 @@ def main() -> int:
         raise SystemExit("GEMINI_API_KEY is not set")
 
     sections, style = read_sections(args.sections, group_for_avero=args.group_around_1000)
+    parts_dir = args.output.parent / "narration-parts"
+    parts_dir.mkdir(parents=True, exist_ok=True)
     audio_parts: list[bytes] = []
     part_records: list[dict[str, object]] = []
     for index, section in enumerate(sections, start=1):
         audio = request_audio(key, args.model, args.voice, style, section)
         _, _, duration = wav_info(audio)
+        part_path = parts_dir / f"part_{index:02}.wav"
+        part_path.write_bytes(audio)
+        assert sha256(part_path.read_bytes()) == sha256(audio)
+        print(f"Verified and saved block {index}: {len(section.split())} words, {duration:.3f}s", flush=True)
         audio_parts.append(audio)
         part_records.append(
             {
