@@ -63,7 +63,7 @@ def main():
         duration=wav.getnframes()/wav.getframerate()
     audio=decode_pcm(p.voice)
     if abs(len(audio)/16000-duration)>.025:raise ValueError("Decoded audio duration differs from WAV header")
-    model=WhisperModel("small",device="cpu",compute_type="int8")
+    model=WhisperModel("medium",device="cpu",compute_type="int8")
     segments,_=model.transcribe(audio,language="ru",word_timestamps=True,beam_size=5,
                                 vad_filter=False,condition_on_previous_text=False)
     recognized=[]
@@ -75,8 +75,8 @@ def main():
                     recognized.append(dict(word=token,start=round(lo,6),end=round(hi,6)))
     rows,ratio=align(expected,recognized,duration)
     p.output.parent.mkdir(exist_ok=True,parents=True)
-    data=dict(schema=1,engine="faster-whisper/small",language="ru",voice_sha256=sha(p.voice),
-              script_sha256=sha(p.sections),duration_seconds=duration,match_ratio=ratio,words=rows)
+    data=dict(schema=1,engine="faster-whisper/medium",language="ru",voice_sha256=sha(p.voice),
+              script_sha256=sha(p.sections),duration_seconds=duration,match_ratio=ratio,words=rows,recognized=recognized)
     p.output.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if ratio<.95:raise SystemExit(f"Only {ratio:.1%} of script/recognized words agree; review actual narration")
     print(f"Matched {ratio:.1%}; {duration:.3f}s")
