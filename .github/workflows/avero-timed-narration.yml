@@ -48,6 +48,7 @@ jobs:
       - name: Align the actual spoken words to the locked script
         run: python scripts/align_avero_narration.py build/voice.wav "films/$FILM/narration/sections.json" build/words.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ${{ inputs.film }}-avero-timed-narration
           path: |
