@@ -1,0 +1,77 @@
+name: AI at Sea | safe grouped narration recovery
+on:
+  push:
+    branches: [film/ocean-avero-english-20261224]
+    paths: [.github/workflows/ocean-avero-recovery.yml]
+permissions:
+  contents: read
+jobs:
+  stop_own_failed_attempt:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Stop our known failed decoding workflow to respect quota
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST repos/hesoyam2762-cyber/ai-video-renderer/actions/runs/51613558927/cancel >/dev/null || true
+          sleep 70
+  first:
+    needs: stop_own_failed_attempt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Google voice chapter one and direct PCM verification
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          START: '1'
+          END: '8'
+        run: python films/ocean-avero-english-20261224/narration/grouped.py
+      - name: Save approved review audio and timings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocean-avero-recovery-1-8
+          path: narration_output/
+          retention-days: 1
+          if-no-files-found: warn
+  remaining:
+    needs: first
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        include:
+          - {start: 9, end: 16}
+          - {start: 17, end: 24}
+          - {start: 25, end: 31}
+          - {start: 32, end: 38}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Google voice and direct PCM verification
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: python films/ocean-avero-english-20261224/narration/grouped.py
+      - name: Save approved review audio and timings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocean-avero-recovery-${{ matrix.start }}-${{ matrix.end }}
+          path: narration_output/
+          retention-days: 1
+          if-no-files-found: warn
