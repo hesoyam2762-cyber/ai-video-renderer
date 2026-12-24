@@ -7,7 +7,7 @@ P = pathlib.Path('films/ocean-avero-english-20261224/narration/sections.json')
 paras=json.loads(P.read_text())['sections']
 out=pathlib.Path('narration_output')
 out.mkdir(exist_ok=True)
-headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'}
+headers={'x-goog-api-key':os.environ.get('GEMINI_API_KEY',''),'Content-Type':'application/json'}
 def wavfile(path,pcm):
     with wave.open(str(path),'wb') as w:
         w.setnchannels(1);w.setsampwidth(2);w.setframerate(24000);w.writeframes(pcm)
