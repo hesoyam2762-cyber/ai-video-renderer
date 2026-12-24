@@ -57,7 +57,7 @@ def read_sections(path: Path, *, group_for_avero: bool = False) -> tuple[list[st
         if not group_for_avero and word_count > 1000:
             raise ValueError(f"Section {index} has {word_count} words; maximum is 1000")
         cleaned.append(section)
-    return (["\n\n".join(cleaned[i:i+3]) for i in range(0,len(cleaned),3)] if group_for_avero and sum(len(s.split()) for s in cleaned)<250 else (group_narration_sections(cleaned) if group_for_avero else cleaned)), style
+    return (group_narration_sections(cleaned) if group_for_avero else cleaned), style
 
 
 
@@ -128,7 +128,7 @@ def request_audio(key: str, model: str, voice: str, style: str, text: str) -> by
     endpoint = "https://generativelanguage.googleapis.com/v1beta/interactions"
     body = {
         "model": model,
-        "input": [{"type":"user_input","content":[{"type":"text","text":text,"annotations":[{"type":"speech_metadata","style":"Confident Russian documentary narrator; clear, lively and naturally paced."}]}]}],
+        "input": [{"type":"user_input","content":[{"type":"text","text":text,"annotations":[{"type":"speech_metadata","style":"Русская речь, диктор научно-популярного фильма, уверенно и естественно."}]}]}],
         "response_format": {"type":"audio"},
         "generation_config": {"speech_config":[{"voice":voice}]},
     }
@@ -205,7 +205,7 @@ def main() -> int:
     parser.add_argument("--metadata", type=Path, required=True)
     parser.add_argument("--group-around-1000", action="store_true",
                         help="Pack complete editorial sections into large spoken passages")
-    parser.add_argument("--model", default="gemini-3.8-flash-tts")
+    parser.add_argument("--model", default="gemini-3.8-flash-lite-tts")
     parser.add_argument("--voice", default="Algenib")
     args = parser.parse_args()
 
