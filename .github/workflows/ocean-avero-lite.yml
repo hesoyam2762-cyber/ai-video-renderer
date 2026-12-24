@@ -1,0 +1,103 @@
+name: AI at Sea | verified Google Flash-Lite narration
+on:
+  push:
+    branches: [film/ocean-avero-english-20261224]
+    paths: [.github/workflows/ocean-avero-lite.yml]
+permissions:
+  contents: read
+jobs:
+  first:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Google Flash-Lite Algenib voice, exact transcript
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          START: '1'
+          END: '8'
+          MODE: generate
+        run: python films/ocean-avero-english-20261224/narration/grouped_lite.py
+      - name: Checkpoint generated voice before ASR
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocean-lite-raw-1-8
+          path: narration_output/raw_*
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Whisper direct PCM verification and paragraph alignment
+        env:
+          START: '1'
+          END: '8'
+          MODE: verify
+        run: python films/ocean-avero-english-20261224/narration/grouped_lite.py
+      - name: Save verified paragraph WAVs and timing data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocean-lite-verified-1-8
+          path: |
+            narration_output/[0-9][0-9].wav
+            narration_output/[0-9][0-9].json
+            narration_output/*.failed.json
+            narration_output/*.asr.json
+          retention-days: 7
+          if-no-files-found: warn
+
+  remaining:
+    needs: first
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: true
+      max-parallel: 2
+      matrix:
+        include:
+          - {start: 9, end: 16}
+          - {start: 17, end: 24}
+          - {start: 25, end: 31}
+          - {start: 32, end: 38}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Google Flash-Lite Algenib voice, exact transcript
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+          MODE: generate
+        run: python films/ocean-avero-english-20261224/narration/grouped_lite.py
+      - name: Checkpoint generated voice before ASR
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocean-lite-raw-${{ matrix.start }}-${{ matrix.end }}
+          path: narration_output/raw_*
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Whisper direct PCM verification and paragraph alignment
+        env:
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+          MODE: verify
+        run: python films/ocean-avero-english-20261224/narration/grouped_lite.py
+      - name: Save verified paragraph WAVs and timing data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocean-lite-verified-${{ matrix.start }}-${{ matrix.end }}
+          path: |
+            narration_output/[0-9][0-9].wav
+            narration_output/[0-9][0-9].json
+            narration_output/*.failed.json
+            narration_output/*.asr.json
+          retention-days: 7
+          if-no-files-found: warn
