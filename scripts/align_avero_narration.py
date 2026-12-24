@@ -73,6 +73,8 @@ def main():
                 lo=max(0.0,float(w.start));hi=min(duration,float(w.end))
                 if hi>=lo:
                     recognized.append(dict(word=token,start=round(lo,6),end=round(hi,6)))
+    print('Expected word count:',len(expected),'recognized:',len(recognized))
+    print('Recognized excerpt:', ' '.join(x['word'] for x in recognized[:100]))
     rows,ratio=align(expected,recognized,duration)
     p.output.parent.mkdir(exist_ok=True,parents=True)
     data=dict(schema=1,engine="faster-whisper/small.en",language="en",voice_sha256=sha(p.voice),
