@@ -1,0 +1,31 @@
+name: AI at Sea | first paragraph checkpoint
+on:
+  push:
+    branches: [film/ocean-avero-english-20261224]
+    paths: [.github/workflows/ocean-avero-first-checkpoint.yml]
+permissions:
+  contents: read
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: First paragraph voice checkpoint
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          START: '1'
+          END: '1'
+        run: python films/ocean-avero-english-20261224/narration/run.py
+      - name: Save approved review audio and timings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocean-avero-first-checkpoint
+          path: narration_output/
+          retention-days: 1
+          if-no-files-found: warn
