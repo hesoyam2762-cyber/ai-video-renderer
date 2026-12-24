@@ -1,0 +1,41 @@
+name: AI at Sea | verified English narration
+on:
+  push:
+    branches: [film/ocean-avero-english-20261224]
+    paths: [.github/workflows/ocean-avero-english.yml]
+permissions:
+  contents: read
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {start: 1, end: 8}
+          - {start: 9, end: 16}
+          - {start: 17, end: 24}
+          - {start: 25, end: 31}
+          - {start: 32, end: 38}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Google Algenib voice, with per-paragraph Whisper verification
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: python films/ocean-avero-english-20261224/narration/run.py
+      - name: Save approved review audio and timings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocean-avero-english-${{ matrix.start }}-${{ matrix.end }}
+          path: narration_output/
+          retention-days: 1
+          if-no-files-found: warn
