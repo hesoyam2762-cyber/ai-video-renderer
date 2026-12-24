@@ -1,0 +1,62 @@
+name: SSD Russian-only Google narration
+on:
+  push:
+    branches: [film/claude-ssd-google-russian-20261224]
+    paths: [.github/workflows/ssd-google-russian.yml]
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Google Russian voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          cat > /tmp/ssd_russian.py <<'PY'
+          import json,os,base64,requests,pathlib,io,wave,re
+          out=pathlib.Path('russian_review');out.mkdir(exist_ok=True)
+          sections=json.loads(pathlib.Path('films/claude-ssd-ru-20261224/narration/sections.json').read_text())['sections']
+          text='\n\n'.join(sections)
+          h={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'}
+          def save(data,mime,name):
+              b=base64.b64decode(data)
+              p=out/name
+              if b.startswith(b'RIFF'):
+                  p.write_bytes(b)
+              else:
+                  rate=int(re.search(r'rate=(\d+)',mime).group(1)) if re.search(r'rate=(\d+)',mime) else 24000
+                  with wave.open(str(p),'wb') as w:
+                      w.setnchannels(1);w.setsampwidth(2);w.setframerate(rate);w.writeframes(b)
+              print(name,p.stat().st_size)
+          def request(url,body):
+              r=requests.post(url,headers=h,json=body,timeout=170)
+              if not r.ok: raise RuntimeError(f'HTTP {r.status_code}')
+              return r.json()
+          try:
+              d=request('https://generativelanguage.googleapis.com/v1beta/interactions',{'model':'gemini-3.8-flash-tts','input':[{'type':'user_input','content':[{'type':'text','text':text,'annotations':[{'type':'speech_metadata','style':'Естественная русская речь, нейтральная интонация диктора.'}]}]}],'response_format':{'type':'audio'},'generation_config':{'speech_config':[{'voice':'Algenib'}]}})
+              a=[c for s in d.get('steps',[]) if s.get('type')=='model_output' for c in s.get('content',[]) if c.get('type')=='audio'][-1]
+              save(a['data'],a.get('mime_type','audio/wav'),'google_38_russian.wav')
+          except Exception as e: print('3.8:',type(e).__name__,str(e))
+          try:
+              d=request('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent',{'contents':[{'parts':[{'text':'Прочитай дословно следующий текст на русском языке:\n\n'+text}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':'Algenib'}}}}})
+              a=next(p['inlineData'] for p in d['candidates'][0]['content']['parts'] if 'inlineData' in p)
+              save(a['data'],a.get('mimeType','audio/L16;rate=24000'),'google_25_russian.wav')
+          except Exception as e: print('2.5:',type(e).__name__,str(e))
+          if not list(out.glob('*.wav')): raise SystemExit(1)
+          PY
+          python /tmp/ssd_russian.py
+      - name: Save approved review audio
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ssd-google-russian-audio
+          path: russian_review/*.wav
+          retention-days: 1
+          if-no-files-found: warn
