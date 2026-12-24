@@ -57,7 +57,7 @@ def read_sections(path: Path, *, group_for_avero: bool = False) -> tuple[list[st
         if not group_for_avero and word_count > 1000:
             raise ValueError(f"Section {index} has {word_count} words; maximum is 1000")
         cleaned.append(section)
-    return (group_narration_sections(cleaned) if group_for_avero else cleaned), style
+    return (["\n\n".join(cleaned[i:i+3]) for i in range(0,len(cleaned),3)] if group_for_avero and sum(len(s.split()) for s in cleaned)<250 else (group_narration_sections(cleaned) if group_for_avero else cleaned)), style
 
 
 
