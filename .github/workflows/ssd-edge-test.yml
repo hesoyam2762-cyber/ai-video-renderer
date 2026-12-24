@@ -1,0 +1,53 @@
+name: SSD Edge Russian voice test
+on:
+  push:
+    branches: [film/claude-ssd-edge-20261224]
+    paths: [.github/workflows/ssd-edge-test.yml]
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'edge-tts==7.4.2' faster-whisper
+      - name: Synthesize
+        run: |
+          cat > /tmp/edge_ssd.py <<'PY'
+          import asyncio,json, pathlib
+          import edge_tts
+          sections=["Выключи компьютер, вытащи кабель из розетки и подожди. Документы и фотографии никуда не исчезнут. Но как накопитель помнит их без электричества?","Внутри твердотельного накопителя, или эс эс дэ, нет вращающихся дисков. Информация хранится в микросхемах флеш-памяти.","Каждая такая микросхема содержит множество крошечных ячеек. В упрощённой модели ячейка похожа на транзистор с изолированной областью, которая может удерживать электрический заряд.","При записи сильное электрическое поле заставляет электроны попасть в эту область.","После отключения питания заряд не исчезает сразу: его удерживает изолирующий слой.","Чтобы прочитать данные, контроллер проверяет, при каком напряжении ячейка начнёт проводить ток.","Разные уровни заряда позволяют хранить в одной ячейке даже несколько битов.","Именно поэтому накопитель сохраняет файлы без постоянного питания. Но не вечно: со временем заряд может уходить."]
+          out=pathlib.Path('edge_output')
+          out.mkdir(exist_ok=True)
+          async def synth():
+              words=[]
+              with (out/'voice.mp3').open('wb') as audio:
+                  async for part in edge_tts.Communicate('\n'.join(sections),'ru-RU-DmitryNeural',boundary='WordBoundary').stream():
+                      if part['type']=='audio': audio.write(part['data'])
+                      elif part['type']=='WordBoundary': words.append(part)
+              (out/'edge_boundaries.json').write_text(json.dumps(words,ensure_ascii=False,indent=2))
+              print('Boundaries:',len(words))
+          asyncio.run(synth())
+          PY
+          python /tmp/edge_ssd.py
+          ffmpeg -y -i edge_output/voice.mp3 -ar 48000 -ac 1 edge_output/voice.wav
+      - name: Transcribe independently
+        run: |
+          python - <<'PY'
+          import json
+          from faster_whisper import WhisperModel
+          model=WhisperModel('small',device='cpu',compute_type='int8')
+          seg, info=model.transcribe('edge_output/voice.wav',language='ru',word_timestamps=True,beam_size=5)
+          records=[{'start':s.start,'end':s.end,'text':s.text,'words':[{'word':w.word,'start':w.start,'end':w.end,'probability':w.probability} for w in s.words or []]} for s in seg]
+          print(json.dumps(records,ensure_ascii=False))
+          open('edge_output/whisper.json','w').write(json.dumps(records,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ssd-edge-voice
+          path: edge_output/
+          if-no-files-found: warn
