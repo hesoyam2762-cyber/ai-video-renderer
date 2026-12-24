@@ -124,15 +124,13 @@ def group_narration_sections(sections: list[str]) -> list[str]:
 
 
 def request_audio(key: str, model: str, voice: str, style: str, text: str) -> bytes:
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    # Gemini 3.8 treats transcript separately from performance instructions.
+    endpoint = "https://generativelanguage.googleapis.com/v1beta/interactions"
     body = {
-        "contents": [{"role": "user", "parts": [{"text": f"{style}\n\n{text}"}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {
-                "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}
-            },
-        },
+        "model": model,
+        "input": [{"type":"user_input","content":[{"type":"text","text":text,"annotations":[{"type":"speech_metadata","style":"Confident Russian documentary narrator; clear, lively and naturally paced."}]}]}],
+        "response_format": {"type":"audio"},
+        "generation_config": {"speech_config":[{"voice":voice}]},
     }
     data = json.dumps(body, ensure_ascii=False).encode("utf-8")
     last_error: Exception | None = None
@@ -149,22 +147,10 @@ def request_audio(key: str, model: str, voice: str, style: str, text: str) -> by
         try:
             with urllib.request.urlopen(request, timeout=300) as response:
                 result = json.loads(response.read().decode("utf-8"))
-            parts = (
-                result.get("candidates", [{}])[0]
-                .get("content", {})
-                .get("parts", [])
-            )
-            encoded = next(
-                (
-                    part.get("inlineData", {}).get("data")
-                    for part in parts
-                    if part.get("inlineData", {}).get("data")
-                ),
-                None,
-            )
+            parts = [item for step in result.get("steps", []) if step.get("type") == "model_output" for item in step.get("content", []) if item.get("type") == "audio"]
+            encoded = next((p.get("data") for p in reversed(parts) if p.get("data")),None)
             if not encoded:
-                finish = result.get("candidates", [{}])[0].get("finishReason", "UNKNOWN")
-                raise RuntimeError(f"Gemini returned no audio (finishReason={finish})")
+                raise RuntimeError("Gemini interactions returned no audio block")
             audio = base64.b64decode(encoded)
             if not audio.startswith(b"RIFF"):
                 raise RuntimeError("Gemini response is not a WAV file")
