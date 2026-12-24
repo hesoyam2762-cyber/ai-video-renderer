@@ -1,0 +1,33 @@
+name: SSD Google voice manual review
+on:
+  push:
+    branches: [film/claude-ssd-google-review-20261224]
+    paths: [.github/workflows/ssd-google-review.yml]
+permissions:
+  contents: read
+env:
+  FILM: claude-ssd-ru-20261224
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install --disable-pip-version-check requests
+          mkdir -p build
+      - name: Google voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_gemini_tts.py --sections "films/$FILM/narration/sections.json" --output build/voice.wav --metadata build/narration.json --voice Algenib --group-around-1000
+      - name: Save approved audio for manual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ssd-google-raw-voice
+          path: build/voice.wav
+          retention-days: 1
+          if-no-files-found: warn
