@@ -1,0 +1,177 @@
+The latest device trying to get your smartphone out of your hand doesn't even have a screen. It's a pair of glasses with a camera at your temple and artificial intelligence speaking into your ear.
+
+A tourist in Seoul could walk into a restaurant, look at a menu he can't read, and ask his glasses what to order. The waiter starts talking. The glasses translate. A few minutes later, the tourist walks out and hears directions to the station. His phone stays in his pocket.
+
+This is the kind of afternoon Google is trying to sell. And as of December tenth, twenty twenty-six, you can buy the equipment. Google, Samsung, and two eyewear brands, Warby Parker and Gentle Monster, launched intelligent glasses powered by Gemini. They're considerably closer to something you'd find in an optician's window than something you'd wear to fix the space station.
+
+The cheapest Warby Parker frames start at three hundred and ninety-five dollars. They weigh around forty-one grams, according to Google. A twelve-megapixel camera sits in the frame. Tiny speakers point toward your ears. You can ask a question about an object you're looking at, listen to somebody speaking a foreign language, capture a video, or get directions without holding a screen in front of your face.
+
+There is still a phone involved. The glasses pair with one. And if you're watching this on a phone right now, nobody is coming to confiscate it.
+
+But a remarkable thing can happen to a device long before it disappears. People can stop reaching for it.
+
+For Google, that's an attractive possibility, especially when Apple has such a commanding position in high-end phones. The interesting part of this contest is that the company trying to get between you and your iPhone might end up sitting on your nose.
+
+The phone has become a very strange object. It contains a bank, a television, a map of the planet, a camera, a flashlight, a game console, and an endless supply of people telling you how to improve your life while you waste it watching them. Everything fits into a single rectangle. Somehow, even this magical rectangle has managed to turn checking a recipe into a small administrative procedure.
+
+You are cooking dinner. Your hands are covered in flour. You want to know whether baking soda and baking powder can be substituted for each other. You wash your hands, dry them, wake the screen, find the relevant app, type a question, and eventually discover that the cake was doomed about four minutes ago.
+
+A voice assistant could already answer that question. The advantage of glasses emerges the moment the question becomes more specific. Which of these two packets have I picked up? What does this instruction mean? The camera can supply the information your words are missing.
+
+Look at a broken coffee machine. Its front panel has four buttons, an icon you've never seen, and a light flashing an angry little red triangle. A web search for "coffee machine red triangle blinking" will give you everything from useful advice for a completely different machine to an article written by a man trying to sell you a new coffee machine.
+
+With a camera-equipped assistant, the question can become much narrower. What does THIS symbol indicate? The AI can try to identify the appliance and examine the panel. It can still get the answer wrong. You'll need the manufacturer's instructions if it matters. But you've changed the character of the task. You supplied information by looking rather than describing.
+
+That sounds perfectly natural because humans do it all the time. A mechanic can glance at a part and recognize it. A friend in a foreign country can read a sign for you. At a hardware store, you can hold up a screw and say, "I need another one of these." Nobody asks you to provide the screw with a searchable file name.
+
+And the technology involved is more interesting than the camera alone. A multimodal AI system can accept speech and images, relate them to each other, and produce a response. If you ask what an object is, the word "it" can acquire meaning from information arriving through the camera. The model may recognize shapes, text, relationships, and familiar patterns. It can then use that evidence in its answer.
+
+Google's recent Gemini Live announcement put particular emphasis on cutting the delay between someone speaking and the AI responding. The company reported that its new voice model begins producing audio in about four-tenths of a second in the measurement it published, compared with more than a second for an earlier model. Those are model measurements; a pair of glasses out on a busy street has a network connection, a microphone, a phone, and plenty of other things that can slow it down.
+
+If you're sitting at a laptop and a chatbot takes five seconds to answer, you may barely notice. Have the same conversation with a person who pauses for five full seconds every time you finish speaking, and eventually you'll start wondering whether they've read something terrible in your background check.
+
+For glasses to feel natural, the assistant must handle interruptions, listen in a noisy environment, and return useful information before the person has moved on. A translation delivered after the waiter has walked away has lost some of its magic. Directions announced after you have already passed the junction become a small apology from your ears.
+
+You can appreciate the difference at an airport. There's a gate change, the announcement is in a language you don't speak, and you've got one hand on a suitcase and the other holding something you bought at a criminally overpriced sandwich counter. The traditional workflow is to stop, look for a departure board, open the relevant app, or find someone who speaks your language.
+
+A spoken translation doesn't make every airport announcement understandable. Background noise, accents and context can still cause mistakes. Important information needs checking. But receiving even an imperfect translation promptly can make you aware of something you'd otherwise have missed altogether.
+
+Google says its new glasses support live translation across more than seventy languages. The system can detect the language being spoken and deliver translated audio through the frames. Printed text can be approached through the camera. A traveler could switch between hearing an explanation and reading a sign without repositioning a phone in front of every object.
+
+Google has decided to leave one familiar part out of these new consumer frames: a display inside the lens. These are primarily audio glasses with a camera. They should not be confused with a giant transparent iPhone screen hovering in front of your eyes.
+
+That seems like a downgrade. Why create a wearable computer and deliberately remove the part that makes a computer look useful?
+
+A smartphone can accommodate a large battery because it is a flat, relatively thick object that lives in a pocket or a bag. Its screen fills most of the front. It can become warm under a heavy workload and, within reason, that is tolerable. Glasses have a rather more demanding customer: the human head.
+
+Put too much weight behind someone's ears and they'll feel it. Concentrate that weight on the nose and they'll notice it even sooner. Make the frames hot, and people will remove them. Give them a battery that dies halfway through the day, and suddenly you've sold somebody a rather expensive pair of ordinary glasses.
+
+Adding a display brings its own difficulties. You need a way to send light from a tiny optical system toward the pupil while still allowing the wearer to see through the lens. One approach uses a waveguide, an optical structure that carries light across a transparent lens. The system must work across different viewing angles, display readable information in sunlight, and fit into an object people can comfortably wear for hours.
+
+The brighter the outside world, the harder it is to make the added image visible. A theater-sized virtual monitor is lovely in a controlled demonstration. Try competing with an actual summer afternoon.
+
+And every additional component consumes space, energy, or both. The glasses need processors, microphones, antennas, speakers, a camera, a battery, controls and structural parts. The hinges still have to behave like hinges. The arms have to fold. A lens prescription might need to be accommodated. People are paying for eyewear, so the computer inside it has to deal with the same indignities as normal eyewear, including being stuffed into a bag next to a set of keys.
+
+Google's first mainstream audio design avoids the optics problem entirely. This is a strategic choice. Most small requests can be answered in a sentence. A visual interface would be valuable for others, but demanding that everything happens on a screen would make the hardware harder to build and, perhaps more importantly, harder to wear.
+
+In the November launch details, Google quoted up to nine hours of use and a charging case capable of refilling the glasses several times. That's an advertised upper estimate, not a promise that running the camera and talking to the AI continuously will get you nine hours. Battery life depends heavily on what you're doing.
+
+Nine hours also sounds very different when your device is a pair of prescription glasses. You can't leave them on a cafe table to charge in their case and continue reading the menu without them. The case is useful. But the ultimate product here has to work with a person's daily routine, not require them to redesign it around a battery.
+
+The glasses themselves don't contain an entire Gemini data center hidden behind the left hinge. They are part of a larger system. The paired phone and, for services that need it, cloud computing can do some of the processing. This arrangement lets the wearable remain much smaller than it would need to be if it had to perform every demanding AI task independently.
+
+In a simplified example, the microphone captures your question, the camera provides relevant visual information, software sends the necessary data for processing, and the answer returns as sound. The system may use the phone for connectivity or associated apps. Exactly how an individual task is processed depends on the device, the service and its implementation.
+
+This division of labor has a precedent. Wireless headphones changed where we listen to calls and music without replacing the smartphone that supplied them. Smartwatches moved a selected set of interactions to the wrist. The modern glasses want a much larger part of that territory because the head is a particularly useful place to put a camera and speakers.
+
+A person who stops opening an app fifteen times a day hasn't stopped using its underlying service. They've just stopped seeing the app's interface fifteen times a day. That changes something important about the commercial value of a smartphone.
+
+On a phone, a company can place an icon where you will see it, show suggestions on a screen, put a store at the center of the experience, and design how a customer finds the next service. Those little decisions matter enormously. They influence which map you use, whose assistant you ask, whose music app you open, and how you buy something.
+
+On a pair of glasses without a screen, the interface becomes a conversation. There are no rows of icons floating in front of you. No opportunity to compare six search results in one glance. The software listening to the request has an unusual amount of power to decide which result you receive and how it is presented.
+
+Say you are standing beside a row of coffee shops. You ask for a good place nearby that's open. A familiar map app lets you inspect the list, compare prices, look at reviews and get bored enough to choose the nearest door anyway.
+
+A spoken assistant may produce a recommendation immediately. It needs to decide what qualifies as good, what nearby means, and how much information is relevant to say out loud. It may also need to consult a map, ranking system or external service. You hear one recommendation, perhaps two. The other ten businesses have become invisible unless you request more options.
+
+It could be beneficial. A conversational system might save you from manually opening half a dozen apps and combining the information yourself. It might help a small store that has a product you want, even if you don't recognize its name. But the assistant's incentives and the way it ranks options will become worth paying very close attention to.
+
+Google already operates a search engine, a map service, email, video, translation, a mobile operating system and a personal assistant. If it can combine useful information from those systems with a wearable that people put on in the morning, it has a convincing reason to enter this market.
+
+A little detail of the launch suddenly becomes important. Google's new glasses can work with compatible iPhones, not just Android phones. The company doesn't have to persuade an Apple customer to throw away their iPhone to place Gemini closer to that customer.
+
+In the past, choosing a phone often meant choosing the collection of services and interfaces that arrived with it. An AI wearable could begin to loosen that arrangement. Keep the hardware you like. Wear an assistant selected from another company. The companies may eventually end up fighting for your questions before they fight for the next phone you purchase.
+
+Google has a formidable competitor. Meta has been pushing smart glasses through the Ray-Ban brand and other frame lines. Its display model, introduced in September twenty twenty-five, took a different route: information can appear inside one lens, and an accompanying wristband detects small electrical signals produced by muscle activity.
+
+The wristband's job is interesting because it provides a discreet physical interface. You don't have to hold your arm out like somebody trying to direct a commercial aircraft. The system can interpret subtle movements of the hand. It can turn these into commands for the glasses.
+
+It isn't reading your thoughts. Your muscles produce measurable electrical activity when you move or attempt to move them. Sensors pick up patterns; software associates them with intended inputs. A watch-like accessory can act as a way to click or scroll without touching the actual device on your head.
+
+Meta's original announcement put the display glasses and wristband at seven hundred and ninety-nine dollars. That is a launch price from twenty twenty-five, not a guarantee of what the product costs today. It illustrates how two companies have begun to approach the same broad challenge differently. Google is starting with spoken information and more traditional-looking frames. Meta has explored adding both private visual output and a new physical input device.
+
+Both designs have their merits. Try asking your glasses to repeat a long six-character booking reference in a noisy lobby. A small display that holds the code in view would be excellent. Try reading a large email thread through a tiny display in the corner of your vision. A phone becomes appealing again fairly quickly.
+
+The winning interface probably depends on the situation. A quick reply to a question while walking is naturally spoken. A photograph you want to inspect or a chart you want to compare is naturally visual. A private notification might be better handled by a glance. A complex document belongs on something with enough screen area that you won't have to turn your head to read every sentence.
+
+Think about what it is like to receive phone calls in public. If you live in a city, you have already encountered a person conducting half a business merger through the microphone next to you on the train. We have collectively agreed to tolerate a surprising amount of this.
+
+Now put thousands of people in glasses that have assistants they can talk to. The ideal use case for the technology is a quick conversation. A lot of the places where you could use that conversation are quiet, shared places.
+
+You may be standing in a museum and want to ask what a painting means. Saying it out loud could disturb the person next to you. You might be sitting in a meeting and want the AI to explain an unfamiliar abbreviation. Announcing the question to the entire room is precisely what you were trying to avoid.
+
+There is another social complication, and this one helped to haunt the earlier generation of Google Glass.
+
+A smartphone camera is fairly recognizable. A person points a rectangle at you, and you can usually tell. A camera installed in a pair of glasses faces the room whenever the wearer's head faces the room.
+
+Google's earlier Glass experiment reached enterprise customers. The company eventually stopped selling the Enterprise Edition in March twenty twenty-three and ended ongoing support later that year. The original dream of people wearing computers on their faces had not turned into the next mass consumer platform.
+
+There were several obstacles: the available hardware, the limited everyday uses, the price and the strange experience of interacting with somebody wearing a visibly electronic object on their head. Privacy concerns added another layer of discomfort. A useful lesson from that era is that the person who buys the wearable isn't the only person who gets to have an opinion about it.
+
+Google's new frames address this in several ways. The company says they have an outward-facing recording indicator and sensors designed to prevent normal photo or video capture if that indicator has been covered or manipulated. There is also a physical power switch. The camera images used for Gemini questions are, according to Google, not added to your Gemini History, not used to train its AI models, and not used for ad targeting. It says faces of people nearby are automatically obscured before the relevant images are sent to Gemini.
+
+The distinction between deliberate photo or video capture and an AI visual query is important. Taking a family photo creates a media file you want to keep. Asking Gemini to understand a menu uses captured visual data to generate an answer. These are separate activities, governed by different mechanisms and settings. The details of those protections matter, and not every product will use the same approach.
+
+The person across the table might have no idea which features are active. They may not follow consumer electronics announcements, let alone understand the different visual-processing policies of every eyewear brand. When you visit someone's home or attend a sensitive meeting, the polite response may be to disable or remove the device, even if it's operating within its privacy settings.
+
+Convenience and trust can pull in opposite directions. A camera that the assistant can activate rapidly helps you get an answer. A camera that your friend can see is securely disabled may help you maintain the friendship.
+
+Companies will have to build hardware that visibly honors those distinctions. People will also develop habits around the devices, much as they developed rules around smartphones. When phones first became widespread, society learned that it wasn't necessary to announce every dinner through a camera, although some people are still working through that particular lesson.
+
+Smart glasses might reduce the number of people staring at a screen during dinner. They could also introduce a new uncertainty about whether the person looking directly at you is fully participating in the conversation.
+
+Consider the people for whom a camera and spoken assistant might be particularly useful. Someone with impaired vision may have difficulty reading a small label or finding an object on a shelf. An audio description could help make aspects of the physical environment accessible.
+
+Google has described a feature called Guided Vision intended to provide conversational descriptions for people who are blind or have low vision, with certain availability and phone requirements. The company also gives explicit limitations: this is not a replacement for a cane, a medical vision aid or reliable safety-critical navigation. A generative system can make mistakes when interpreting what a camera sees.
+
+At the same time, a particularly useful assistive feature puts enormous pressure on the reliability of the technology. If someone depends on the answer, guessing confidently becomes a much bigger problem. The system needs to indicate when it isn't sure, and the wearer needs other ways to get reliable information.
+
+Reliability extends beyond accessibility. A tourist asks whether a train is the right one. The assistant looks at a sign. There are two trains using the same platform. The sign includes small text showing separate departure times that might not be readable from the current camera angle. A sensible AI should say that it cannot establish the answer with the information available. A less careful one might fill the missing details in with something plausible.
+
+Generative models can misinterpret an image, an ambiguous request or an unfamiliar environment. The camera's field of view is not identical to your own attention. You might be looking with your eyes toward something off to the side while your head points straight ahead. The assistant may have received an image containing the wrong object.
+
+A camera on a head also encounters interesting conditions for computer vision. When you use your phone to take a picture you tend to stop, aim the device and look at the result. A camera on glasses sees the effects of ordinary head movements. You may shift your gaze, walk quickly, enter a much brighter room, or turn toward somebody in the middle of recording. Automatic stabilization can reduce some of that movement in video, but it doesn't make every blurry object readable.
+
+This is why smartphones will be extremely difficult to eliminate.
+
+A phone is an excellent general-purpose interface. Its large screen can show lists, documents, graphs, games, photographs and payment confirmations. Touch provides a fast, reliable way to interact with specific things. You can keep what you're doing private by turning the screen toward yourself. You can carry it when you're wearing sunglasses, a bike helmet, or no glasses at all.
+
+For some people, that transformation has already started in a simpler form. Their watch receives notifications, wireless earbuds handle calls, and their phone supplies connectivity from a pocket. The ecosystem behaves like a single computer whose different components live in several places around the body.
+
+If the wearables become more capable over time, the phone could become smaller or evolve into a device with different priorities. There may be consumers who care less about the largest possible screen or the most impressive rear camera because a good portion of their everyday activity happens somewhere else. For another group, the phone screen might remain exactly where they want it.
+
+The handset is unlikely to disappear on a particular date. Usage could gradually move from one interface to another. At some point a company that makes money on phones might discover that many of its customers choose devices according to how well they work with the AI they already use, rather than choosing an AI because it was installed on the phone they bought.
+
+Even the process of buying smart glasses is different from buying headphones. People try on frames. They check whether the bridge sits correctly on their nose. They consider the proportions of their face. Some people need prescribed lenses. A color that looks brilliant in a promotional photo can make them look like an insect when they see it in the mirror.
+
+Gentle Monster and Warby Parker bring experience selling frames, fitting lenses and convincing people they look good. In the launch announcement, Google said customers could arrange demonstrations through hundreds of Warby Parker retail locations. A customer who wants to buy prescription glasses may already have a reason to enter one of those stores. The added decision to purchase AI capabilities can happen alongside a purchase they were going to make anyway.
+
+Meta's partnership with a famous sunglasses brand is built around a similar understanding of consumer behavior. Wearing technology in public is also wearing an aesthetic choice. You can put a bulky phone in a case and forget how it looks. A badly designed pair of glasses occupies the center of every photograph of your face.
+
+For people who already wear glasses every day, there's a tantalizing possibility here. If the battery, weight, heat, cost and privacy issues can be managed, they may not need to develop a new daily habit of putting on a gadget. They're already putting it on.
+
+For people who don't need glasses, the adoption problem is more demanding. The benefit has to be significant enough to persuade somebody to wear an object at times when they would normally prefer an unobstructed face. Some may start with sunglasses because that is an existing habit. Others will be attracted by travel, photography or particular professional uses. Some will see no reason to adopt any of it.
+
+The future competition may also involve something harder to market than the intelligence of an AI model: restraint.
+
+A phone has trained many of us to become vulnerable to interruptions. There is always something to check. Several services have good reasons to encourage you to look at the screen again. Notifications can be genuinely helpful, but they can also turn a perfectly ordinary afternoon into a succession of demands for attention.
+
+Moving these interruptions from your pocket to your face could turn an already distracting device into a much more intrusive one. Even a screenless wearable can play sounds, announce information or start a conversation. It could be irritating in a way a phone left face down on a desk isn't.
+
+The most difficult command for a wearable might be knowing when to remain quiet. Somebody crossing a street, speaking with a friend, listening to a lecture or preparing food doesn't necessarily want a list of extra facts. The system needs to provide help when requested and handle consequential prompts carefully. More assistant activity is not a reliable measure of a better assistant.
+
+Google markets these devices around staying engaged with the surroundings. There's a real opportunity behind that idea. A spoken direction can be less distracting than looking down at Google Maps. Hearing a brief translation can mean you remain looking at the person who is speaking. A camera can capture a moment while you continue to pay attention to it.
+
+But if the product becomes an endless source of notifications, feeds and suggested actions, the marketing promise gets turned upside down. You may spend less time looking at a screen while being subjected to even more competing demands.
+
+Think back to that tourist in Seoul. If the glasses tell him what an unfamiliar dish contains, he can make a choice and carry on talking with the waiter. If they start offering restaurant recommendations, sponsored upgrades, traffic forecasts, and an unsolicited analysis of his sodium intake, he'll be tempted to introduce several new words into the translation dictionary.
+
+The smart wearable will be successful in those moments when having it is more useful than reaching for a phone, and removing it would make everyday life noticeably less convenient.
+
+Google's latest eyewear is still a first attempt at this version of the idea. It doesn't make a smartphone unnecessary. The most meaningful change it introduces is an alternative path for small requests that previously led through a screen. A new path, installed at the place where a person sees and hears the world, has consequences well beyond the hardware itself.
+
+If the software, battery, privacy controls and comfort get good enough, you could go for a walk and have a question answered without performing that familiar ritual of stopping, pulling out a phone, unlocking it, and watching your surroundings through a piece of glass.
+
+You would have spent the afternoon using a computer. The phone would have done some of the work. But your memory of the afternoon would be the streets, the meal, the people and what you saw.
+
+The surprising thing about the next smartphone rival is that its best possible feature might be leaving you with very little memory of using it at all.
