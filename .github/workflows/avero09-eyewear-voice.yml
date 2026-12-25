@@ -1,0 +1,42 @@
+name: AVERO Eyewear | single Google Algenib voice
+on:
+  push:
+    branches: [film/avero09-gemini-single-20261225]
+    paths: [.github/workflows/avero09-eyewear-voice.yml]
+permissions:
+  contents: read
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Google Algenib one exact narration
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODE: generate
+        run: python films/avero09-eyewear-20261225/voice.py
+      - name: Save raw narration
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: avero09-eyewear-raw
+          path: narration_output/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Verify via Whisper
+        env:
+          MODE: verify
+        run: python films/avero09-eyewear-20261225/voice.py
+      - name: Save verified WAV and word timing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: avero09-eyewear-verified
+          path: narration_output/
+          retention-days: 7
+          if-no-files-found: warn
