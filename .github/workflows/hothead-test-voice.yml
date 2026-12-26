@@ -1,0 +1,44 @@
+name: Hothead | character voice test
+on:
+  push:
+    branches: [film/hothead-test-20261226]
+    paths: [.github/workflows/hothead-test-voice.yml]
+permissions:
+  contents: read
+jobs:
+  voices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Render two original Russian lines
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import base64, io, os, pathlib, requests, wave
+          out=pathlib.Path('voice_output');out.mkdir()
+          lines=[('question','Kore','Ты опять перегрелся?'),('hothead','Algenib','Нет! Я просто думаю быстрее, чем твой процессор. Так... где тут вентилятор?')]
+          for name,voice,text in lines:
+            r=requests.post('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent',headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'},json={'contents':[{'role':'user','parts':[{'text':text}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':voice}}}}},timeout=150)
+            if not r.ok: raise RuntimeError(f'TTS HTTP {r.status_code}')
+            pcm=b''
+            for p in r.json()['candidates'][0]['content']['parts']:
+              if 'inlineData' not in p:continue
+              data=p['inlineData'];x=base64.b64decode(data['data'])
+              if x.startswith(b'RIFF'):
+                with wave.open(io.BytesIO(x),'rb') as w: x=w.readframes(w.getnframes())
+              elif 'rate=24000' not in data.get('mimeType',''):raise ValueError('Unexpected sample rate')
+              pcm+=x
+            with wave.open(str(out/(name+'.wav')),'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(24000);w.writeframes(pcm)
+            print(name,len(pcm)/48000,flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hothead-voices
+          path: voice_output/
+          retention-days: 7
