@@ -1,0 +1,49 @@
+name: Meta scam ads | Google Algenib narration
+on:
+  push:
+    branches: [film/meta-scam-ads-20261226]
+    paths: [.github/workflows/meta-scam-ads-voice.yml]
+permissions:
+  contents: read
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        idx: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check faster-whisper==1.1.1 huggingface-hub==0.36.2 requests
+      - name: Google Algenib exact narration
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IDX: ${{ matrix.idx }}
+          MODE: generate
+        run: python films/meta-scam-ads-20261226/narration/voice.py
+      - name: Save raw narration
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: meta-scam-raw-${{ matrix.idx }}
+          path: narration_output/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Whisper check
+        env:
+          IDX: ${{ matrix.idx }}
+          MODE: verify
+        run: python films/meta-scam-ads-20261226/narration/voice.py
+      - name: Save verified WAV and timing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: meta-scam-verified-${{ matrix.idx }}
+          path: narration_output/
+          retention-days: 7
+          if-no-files-found: warn
