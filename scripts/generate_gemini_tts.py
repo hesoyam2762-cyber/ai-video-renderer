@@ -126,7 +126,7 @@ def group_narration_sections(sections: list[str]) -> list[str]:
 def request_audio(key: str, model: str, voice: str, style: str, text: str) -> bytes:
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {
-        "contents": [{"role": "user", "parts": [{"text": f"{style}\n\n{text}"}]}],
+        "contents": [{"role": "user", "parts": [{"text": text}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {
