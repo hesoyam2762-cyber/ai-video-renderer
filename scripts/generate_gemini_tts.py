@@ -234,6 +234,9 @@ def main() -> int:
         audio = request_audio(key, args.model, args.voice, style, section)
         _, _, duration = wav_info(audio)
         audio_parts.append(audio)
+        part_dir = args.output.parent / 'parts'
+        part_dir.mkdir(parents=True, exist_ok=True)
+        (part_dir / f'part-{index:02}.wav').write_bytes(audio)
         part_records.append(
             {
                 "part": index,
