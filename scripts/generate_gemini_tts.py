@@ -57,7 +57,7 @@ def read_sections(path: Path, *, group_for_avero: bool = False) -> tuple[list[st
         if not group_for_avero and word_count > 1000:
             raise ValueError(f"Section {index} has {word_count} words; maximum is 1000")
         cleaned.append(section)
-    return (group_narration_sections(cleaned) if group_for_avero else cleaned), style
+    return (group_narration_sections(cleaned) if group_for_avero and not all(600 <= len(section.split()) <= 900 for section in cleaned) else cleaned), style
 
 
 
@@ -232,13 +232,14 @@ def main() -> int:
     part_records: list[dict[str, object]] = []
     for index, section in enumerate(sections, start=1):
         audio = request_audio(key, args.model, args.voice, style, section)
-        _, _, duration = wav_info(audio)
+        _, frames, duration = wav_info(audio)
         audio_parts.append(audio)
         part_records.append(
             {
                 "part": index,
                 "words": len(section.split()),
                 "duration_seconds": round(duration, 3),
+                "sample_frames": frames,
                 "sha256": sha256(audio),
             }
         )
